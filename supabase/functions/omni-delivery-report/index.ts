@@ -152,6 +152,7 @@ Deno.serve(async (req) => {
           const { data: settings } = await supabase
             .from('reminder_settings')
             .select('channel_mode, sms_api_key, sms_sender_name, sms_email')
+            .eq('klinika_id', notif.klinika_id || 'moa') // podesavanja klinike kojoj podsjetnik pripada
             .limit(1)
             .maybeSingle();
 
@@ -219,6 +220,7 @@ Deno.serve(async (req) => {
         const { data: settings } = await supabase
           .from('reminder_settings')
           .select('sms_api_key, sms_sender_name, sms_email')
+          .eq('klinika_id', recipient.klinika_id || 'moa') // kredencijali klinike kampanje
           .limit(1)
           .maybeSingle();
 

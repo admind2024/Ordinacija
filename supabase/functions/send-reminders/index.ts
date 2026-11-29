@@ -33,6 +33,7 @@ interface ReminderSettings {
   omni_user_id: string | null;
   omni_auth_key: string | null;
   channel_mode: ChannelMode | null;
+  klinika_id: string;
 }
 
 interface AppointmentRow {
@@ -47,7 +48,12 @@ interface AppointmentRow {
 
 // APP_URL se koristi za gradjenje "Potvrdite dolazak" linka u SMS/Viber podsjetniku.
 // Fallback na produkcijski domen ako env nije postavljen.
-const APP_URL = Deno.env.get('APP_URL') || 'https://www.moa-app.me';
+// Klinike (MOA, Doran) dijele bazu: svaka ima svoj red u reminder_settings (klinika_id) i svoj domen.
+// MOA: APP_URL; ostale: APP_URL_<KLINIKA> (npr. APP_URL_DORAN).
+function appUrl(klinika: string): string {
+  if (klinika === 'moa') return Deno.env.get('APP_URL') || 'https://www.moa-app.me';
+  return Deno.env.get(`APP_URL_${klinika.toUpperCase()}`) || '';
+}
 
 function formatDatum(iso: string): string {
   const d = new Date(iso);
@@ -64,10 +70,10 @@ function stripDiacritics(text: string): string {
   return text.replace(/đ/g, 'dz').replace(/Đ/g, 'Dz').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-function buildReminderText(ime: string, datum: string, token: string | null): string {
+function buildReminderText(ime: string, datum: string, token: string | null, url: string): string {
   const base = `Podsjetnik: ${ime}, imate termin ${formatDatum(datum)} u ${formatVrijeme(datum)}h.`;
   // Skracena putanja /p/:token stedi ~8 karaktera u SMS-u
-  const confirmLine = token ? ` Potvrdite: ${APP_URL}/p/${token}` : ' Molimo potvrdite dolazak.';
+  const confirmLine = token && url ? ` Potvrdite: ${url}/p/${token}` : ' Molimo potvrdite dolazak.';
   return stripDiacritics(base) + stripDiacritics(confirmLine);
 }
 
@@ -159,30 +165,11 @@ async function sendViberViaOmni(
   }
 }
 
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
-  }
-
-  try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, serviceRoleKey);
-
-    // 1. Dohvati podesavanja
-    const { data: settingsRow } = await supabase
-      .from('reminder_settings')
-      .select('*')
-      .limit(1)
-      .maybeSingle();
-
-    const settings = settingsRow as ReminderSettings | null;
-
+// deno-lint-ignore no-explicit-any
+async function obradiKliniku(supabase: any, settings: ReminderSettings): Promise<Record<string, unknown>> {
+    const klinika = settings.klinika_id || 'moa';
     if (!settings?.enabled) {
-      return new Response(
-        JSON.stringify({ message: 'Podsjetnici nisu aktivni', sent: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-      );
+      return { message: 'Podsjetnici nisu aktivni', sent: 0 };
     }
 
     const channelMode: ChannelMode = settings.channel_mode || 'sms';
@@ -191,22 +178,13 @@ Deno.serve(async (req) => {
 
     // Validacija po kanalu
     if (channelMode === 'sms' && !hasSms) {
-      return new Response(
-        JSON.stringify({ message: 'SMS kredencijali nisu konfigurisani', sent: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-      );
+      return { message: 'SMS kredencijali nisu konfigurisani', sent: 0 };
     }
     if (channelMode === 'viber' && !hasOmni) {
-      return new Response(
-        JSON.stringify({ message: 'Omni kredencijali nisu konfigurisani', sent: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-      );
+      return { message: 'Omni kredencijali nisu konfigurisani', sent: 0 };
     }
     if (channelMode === 'viber_then_sms' && (!hasOmni || !hasSms)) {
-      return new Response(
-        JSON.stringify({ message: 'Potrebni su i Omni i SMS kredencijali za viber_then_sms', sent: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-      );
+      return { message: 'Potrebni su i Omni i SMS kredencijali za viber_then_sms', sent: 0 };
     }
 
     const now = new Date();
@@ -221,13 +199,11 @@ Deno.serve(async (req) => {
         .select('id, patient_id, doctor_id, pocetak, status, confirm_token, patient:patients(ime, prezime, telefon)')
         .gte('pocetak', windowStart.toISOString())
         .lte('pocetak', windowEnd.toISOString())
-        .in('status', ['zakazan', 'potvrdjen']);
+        .in('status', ['zakazan', 'potvrdjen'])
+        .eq('klinika_id', klinika);
 
       if (!appointments || appointments.length === 0) {
-        return new Response(
-          JSON.stringify({ message: 'Nema termina u prozoru sat prije', sent: 0 }),
-          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-        );
+        return { message: 'Nema termina u prozoru sat prije', sent: 0 };
       }
 
       const ids = (appointments as AppointmentRow[]).map((a) => a.id);
@@ -235,6 +211,7 @@ Deno.serve(async (req) => {
         .from('notifications')
         .select('appointment_id')
         .eq('tip', 'podsjetnik')
+        .eq('klinika_id', klinika)
         .in('appointment_id', ids);
       const alreadySent = new Set((sent || []).map((r: any) => r.appointment_id));
       toSend = (appointments as AppointmentRow[]).filter((a) => !alreadySent.has(a.id));
@@ -245,10 +222,7 @@ Deno.serve(async (req) => {
         now.getHours() < targetH ||
         (now.getHours() === targetH && now.getMinutes() < targetM)
       ) {
-        return new Response(
-          JSON.stringify({ message: `Jos nije vrijeme za slanje (${settings.vrijeme})`, sent: 0 }),
-          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-        );
+        return { message: `Jos nije vrijeme za slanje (${settings.vrijeme})`, sent: 0 };
       }
 
       const targetDate = new Date(now);
@@ -263,13 +237,11 @@ Deno.serve(async (req) => {
         .select('id, patient_id, doctor_id, pocetak, status, confirm_token, patient:patients(ime, prezime, telefon)')
         .gte('pocetak', `${dateStr}T00:00:00`)
         .lte('pocetak', `${dateStr}T23:59:59`)
-        .in('status', ['zakazan', 'potvrdjen']);
+        .in('status', ['zakazan', 'potvrdjen'])
+        .eq('klinika_id', klinika);
 
       if (!appointments || appointments.length === 0) {
-        return new Response(
-          JSON.stringify({ message: 'Nema termina za slanje podsjetnika', sent: 0 }),
-          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-        );
+        return { message: 'Nema termina za slanje podsjetnika', sent: 0 };
       }
 
       const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -277,6 +249,7 @@ Deno.serve(async (req) => {
         .from('notifications')
         .select('appointment_id')
         .eq('tip', 'podsjetnik')
+        .eq('klinika_id', klinika)
         .gte('datum_slanja', `${todayStr}T00:00:00`)
         .lte('datum_slanja', `${todayStr}T23:59:59`);
 
@@ -294,7 +267,7 @@ Deno.serve(async (req) => {
       if (!patient?.telefon) continue;
 
       const imeIPrezime = `${patient.ime} ${patient.prezime}`;
-      const text = buildReminderText(imeIPrezime, apt.pocetak, apt.confirm_token);
+      const text = buildReminderText(imeIPrezime, apt.pocetak, apt.confirm_token, appUrl(klinika));
 
       let success = false;
       let errorMsg: string | null = null;
@@ -358,6 +331,7 @@ Deno.serve(async (req) => {
       }
 
       await supabase.from('notifications').insert({
+        klinika_id: klinika,
         patient_id: apt.patient_id,
         appointment_id: apt.id,
         kanal: channelUsed,
@@ -379,8 +353,7 @@ Deno.serve(async (req) => {
       else failedCount++;
     }
 
-    return new Response(
-      JSON.stringify({
+    return {
         message: `Podsjetnici poslani: ${sentCount} uspjesno, ${failedCount} neuspjesno`,
         timing: settings.timing,
         channel_mode: channelMode,
@@ -389,7 +362,33 @@ Deno.serve(async (req) => {
         sent_sms: channelSms,
         failed: failedCount,
         evaluated: toSend.length,
-      }),
+      };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
+  }
+
+  try {
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+    // Podesavanja svake klinike posebno (klinika_id); termini i obavjestenja samo te klinike.
+    const { data: redovi } = await supabase.from('reminder_settings').select('*');
+    const klinike: Record<string, unknown> = {};
+    for (const settings of (redovi || []) as ReminderSettings[]) {
+      try {
+        klinike[settings.klinika_id || 'moa'] = await obradiKliniku(supabase, settings);
+      } catch (e: any) {
+        klinike[settings.klinika_id || 'moa'] = { error: e.message };
+      }
+    }
+    // Zbirno polje "sent" ostaje radi kompatibilnosti sa ranijim pozivima.
+    const sent = Object.values(klinike).reduce((s: number, r: any) => s + (Number(r?.sent) || 0), 0);
+    return new Response(
+      JSON.stringify({ sent, klinike }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
   } catch (error: any) {

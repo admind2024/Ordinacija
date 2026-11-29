@@ -191,6 +191,7 @@ Deno.serve(async (req) => {
     const { data: settings } = await supabase
       .from('reminder_settings')
       .select('omni_user_id, omni_auth_key, sms_api_key, sms_sender_name, sms_email')
+      .eq('klinika_id', campaign.klinika_id || 'moa') // kredencijali klinike kojoj kampanja pripada
       .limit(1)
       .maybeSingle();
 

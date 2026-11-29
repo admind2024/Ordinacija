@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { KLINIKA } from './brend';
 
 /**
  * Omni Messaging servis — tanak wrapper nad Edge Function-ima.
@@ -110,7 +111,7 @@ export async function testOmniConnection(): Promise<{
   account_status?: string;
 }> {
   const { data, error } = await supabase.functions.invoke('omni-test', {
-    body: { action: 'account' },
+    body: { action: 'account', klinika: KLINIKA },
   });
   if (error) return { success: false, error: error.message };
   if (data?.success) {
@@ -131,7 +132,7 @@ export async function sendTestOmniMessage(
   channel: 'viber' | 'sms' = 'viber',
 ): Promise<{ success: boolean; error?: string; sending_id?: string; cost_estimation?: number }> {
   const { data, error } = await supabase.functions.invoke('omni-test', {
-    body: { action: 'send', phone, text, channel },
+    body: { action: 'send', phone, text, channel, klinika: KLINIKA },
   });
   if (error) return { success: false, error: error.message };
   if (data?.success) {

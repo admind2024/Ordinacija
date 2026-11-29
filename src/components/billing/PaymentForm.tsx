@@ -9,7 +9,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { iskoristiVaucer } from '../../lib/payments';
 import VoucherField from './VoucherField';
 import { usePatients } from '../../contexts/PatientsContext';
-import { VALUTA, iznosSaKodom } from '../../lib/brend';
+import { BREND, VALUTA, iznosSaKodom } from '../../lib/brend';
 
 interface PaymentFormProps {
   isOpen: boolean;
@@ -70,7 +70,8 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
   const willCreateDebt = remaining > 0.01;
 
   // Vaucer i prenos na racun se ne fiskalizuju na ovom mjestu.
-  const mozeFiskal = nacinPlacanja === 'gotovina' || nacinPlacanja === 'kartica';
+  // Fiskalizacija je crnogorska (EFI); klinika bez nje (Doran, Srbija) ne vidi prekidač.
+  const mozeFiskal = BREND.fiskalizacija && (nacinPlacanja === 'gotovina' || nacinPlacanja === 'kartica');
 
   function getPaymentMethod(): PaymentMethod {
     if (nacinPlacanja === 'bon' || nacinPlacanja === 'transfer') return nacinPlacanja;

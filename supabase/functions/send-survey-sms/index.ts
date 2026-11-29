@@ -22,28 +22,23 @@ function stripDiacritics(text: string): string {
   return text.replace(/đ/g, 'dz').replace(/Đ/g, 'Dz').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+// Klinike (MOA, Doran) dijele bazu: svaka ima svoj red u reminder_settings (klinika_id), svoj red cekanja i domen.
+const NAZIV_KLINIKE: Record<string, string> = { moa: 'MOA klinici', doran: 'Doran Clinic' };
+function appUrlKlinike(klinika: string): string {
+  if (klinika === 'moa') return Deno.env.get('APP_URL') || 'https://ordinacija-rademilosevic87-3335s-projects.vercel.app';
+  return Deno.env.get(`APP_URL_${klinika.toUpperCase()}`) || '';
+}
 
-  try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, serviceRoleKey);
-
-    // 1. SMS kredencijali i sablon iz reminder_settings
-    const { data: settings } = await supabase
-      .from('reminder_settings')
-      .select('sms_api_key, sms_sender_name, sms_email, message_templates')
-      .limit(1)
-      .maybeSingle();
-
+// deno-lint-ignore no-explicit-any
+async function obradiKliniku(supabase: any, settings: any): Promise<Record<string, unknown>> {
+    const klinika: string = settings.klinika_id || 'moa';
     if (!settings?.sms_api_key || !settings?.sms_sender_name) {
-      return new Response(JSON.stringify({ success: false, error: 'SMS nije konfigurisan' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return { success: false, error: 'SMS nije konfigurisan' };
     }
+    const appUrl = appUrlKlinike(klinika);
+    if (!appUrl) return { success: false, error: `Nije postavljen APP_URL_${klinika.toUpperCase()}` };
 
-    const DEFAULT_SMS_TEMPLATE = 'Hvala na posjeti MOA klinici! Molimo ocijenite vase iskustvo (30 sek): {link}';
+    const DEFAULT_SMS_TEMPLATE = `Hvala na posjeti ${NAZIV_KLINIKE[klinika] || 'nasoj klinici'}! Molimo ocijenite vase iskustvo (30 sek): {link}`;
     // Prvo nova lokacija (sms.anketa iz Podesavanja/Sabloni), pa fallback na stari survey_sms
     const smsTemplate: string =
       settings?.message_templates?.sms?.anketa
@@ -55,14 +50,13 @@ Deno.serve(async (req) => {
       .from('survey_sms_queue')
       .select('*, survey:surveys(id, naziv, aktivan)')
       .eq('status', 'pending')
+      .eq('klinika_id', klinika)
       .lte('scheduled_at', new Date().toISOString())
       .order('scheduled_at', { ascending: true })
       .limit(20);
 
     if (!queue || queue.length === 0) {
-      return new Response(JSON.stringify({ success: true, sent: 0, message: 'Nema zakazanih anketa' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return { success: true, sent: 0, message: 'Nema zakazanih anketa' };
     }
 
     let sent = 0;
@@ -76,7 +70,6 @@ Deno.serve(async (req) => {
       }
 
       // Generiši link sa jednokratnim tokenom (zakljucava se nakon submita)
-      const appUrl = Deno.env.get('APP_URL') || 'https://ordinacija-rademilosevic87-3335s-projects.vercel.app';
       // item.token postoji od migracije 20260416_survey_token.sql (auto-gen UUID),
       // fallback na survey_id za stare redove bez tokena
       const linkParam = item.token || item.survey_id;
@@ -107,6 +100,7 @@ Deno.serve(async (req) => {
 
           // Log u notifications
           await supabase.from('notifications').insert({
+            klinika_id: klinika,
             patient_id: item.patient_id,
             appointment_id: item.appointment_id,
             kanal: 'sms',
@@ -136,7 +130,27 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ success: true, sent, failed, total: queue.length }), {
+    return { success: true, sent, failed, total: queue.length };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  try {
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+    const { data: redovi } = await supabase
+      .from('reminder_settings')
+      .select('klinika_id, sms_api_key, sms_sender_name, sms_email, message_templates');
+    const klinike: Record<string, unknown> = {};
+    for (const settings of redovi || []) {
+      klinike[settings.klinika_id || 'moa'] = await obradiKliniku(supabase, settings);
+    }
+    // deno-lint-ignore no-explicit-any
+    const sent = Object.values(klinike).reduce((n: number, r: any) => n + (Number(r?.sent) || 0), 0);
+    return new Response(JSON.stringify({ success: true, sent, klinike }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error: any) {

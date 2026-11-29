@@ -44,10 +44,14 @@ Deno.serve(async (req) => {
     const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, serviceRoleKey);
 
+    // Klinika (MOA / Doran) dolazi iz tijela poziva; svaka ima svoje kredencijale.
+    const klinika: string = (await req.clone().json().catch(() => ({})))?.klinika || 'moa';
+
     // Dohvati Omni kredencijale iz reminder_settings
     const { data: settings, error: settingsError } = await supabase
       .from('reminder_settings')
       .select('omni_user_id, omni_auth_key')
+      .eq('klinika_id', klinika)
       .limit(1)
       .maybeSingle();
 
@@ -159,6 +163,7 @@ Deno.serve(async (req) => {
       if (!res.ok || data?.status !== 'success') {
         // Upisi i neuspjesan pokusaj u log
         await supabase.from('notifications').insert({
+          klinika_id: klinika,
           tip: 'test',
           kanal: channel,
           status: 'failed',
@@ -182,6 +187,7 @@ Deno.serve(async (req) => {
 
       // Log uspjesan test u notifications da bude vidljivo u Marketing > Izvjestaj
       await supabase.from('notifications').insert({
+          klinika_id: klinika,
         tip: 'test',
         kanal: channel,
         status: 'sent',

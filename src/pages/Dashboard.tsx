@@ -16,7 +16,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { iskoristiVaucer } from '../lib/payments';
 import VoucherField from '../components/billing/VoucherField';
 import type { Examination, Patient, Doctor, Establishment } from '../types';
-import { VALUTA, iznos, iznosSaKodom } from '../lib/brend';
+import { BREND, VALUTA, iznos, iznosSaKodom } from '../lib/brend';
 
 function isLocalToday(isoStr: string): boolean {
   const d = new Date(isoStr);
@@ -177,7 +177,7 @@ export default function Dashboard() {
   const [payVaucer, setPayVaucer] = useState<Vaucer | null>(null);
   const { user } = useAuth();
   // Vaucer i prenos na racun se ne fiskalizuju pri naplati.
-  const payMozeFiskal = payMethod === 'gotovina' || payMethod === 'kartica';
+  const payMozeFiskal = BREND.fiskalizacija && (payMethod === 'gotovina' || payMethod === 'kartica');
   const [payFiskalizuj, setPayFiskalizuj] = useState(false);
   const [payNapomena, setPayNapomena] = useState('');
   const [paySaving, setPaySaving] = useState(false);

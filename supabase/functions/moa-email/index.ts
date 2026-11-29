@@ -15,12 +15,17 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
-const APP_URL = Deno.env.get('APP_URL') || 'https://www.moa-app.me';
+// Klinike (MOA, Doran) dijele bazu: podešavanja (reminder_settings), termini i obavještenja nose klinika_id.
+// Klijent šalje "klinika" u tijelu poziva; cron (podsjetnici) prolazi kroz sve klinike.
+function appUrl(klinika: string): string {
+  if (klinika === 'moa') return Deno.env.get('APP_URL') || 'https://www.moa-app.me';
+  return Deno.env.get(`APP_URL_${klinika.toUpperCase()}`) || '';
+}
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
-interface Podesavanja { email_podsjetnik: boolean; email_posiljalac: string | null; email_odgovor: string | null; email_potpis: string | null; timing: string; vrijeme: string; enabled: boolean }
+interface Podesavanja { klinika_id: string; email_podsjetnik: boolean; email_posiljalac: string | null; email_odgovor: string | null; email_potpis: string | null; timing: string; vrijeme: string; enabled: boolean }
 
 function okvir(sadrzaj: string, potpis: string | null) {
   return `<!doctype html><html><body style="margin:0;background:#f7fafa;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
@@ -51,16 +56,71 @@ function lokalnoSada(): Date {
 const datumSr = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}.`;
 const vrijemeSr = (iso: string) => iso.slice(11, 16);
 
+// deno-lint-ignore no-explicit-any
+async function podsjetnici(supabase: any, s: Podesavanja): Promise<Record<string, unknown>> {
+      const klinika = s.klinika_id || 'moa';
+      if (!s.email_posiljalac) return ({ success: false, poruka: 'Nije upisan pošiljalac', poslato: 0 });
+      const osnova = { from: s.email_posiljalac, ...(s.email_odgovor ? { reply_to: s.email_odgovor } : {}) };
+      const url = appUrl(klinika);
+      if (!s.enabled || !s.email_podsjetnik) return ({ success: true, poruka: 'Email podsjetnici nisu uključeni', poslato: 0 });
+      const sada = lokalnoSada();
+      let od: Date, doK: Date;
+      if (s.timing === 'sat_prije') {
+        od = new Date(sada.getTime() + 45 * 60000); doK = new Date(sada.getTime() + 80 * 60000);
+      } else {
+        const [h, m] = String(s.vrijeme || '09:00').split(':').map(Number);
+        if (sada.getUTCHours() < h || (sada.getUTCHours() === h && sada.getUTCMinutes() < m)) return ({ success: true, poruka: `Još nije vrijeme (${s.vrijeme})`, poslato: 0 });
+        const dan = new Date(sada);
+        if (s.timing === 'dan_prije') dan.setUTCDate(dan.getUTCDate() + 1);
+        const d = dan.toISOString().slice(0, 10);
+        od = new Date(`${d}T00:00:00Z`); doK = new Date(`${d}T23:59:59Z`);
+      }
+      const { data: termini } = await supabase.from('appointments')
+        .select('id, patient_id, pocetak, confirm_token, patient:patients(ime, prezime, email)')
+        .gte('pocetak', od.toISOString()).lte('pocetak', doK.toISOString()).in('status', ['zakazan', 'potvrdjen']).eq('klinika_id', klinika);
+      const saEmailom = (termini || []).filter((t: { patient?: { email?: string } }) => t.patient?.email);
+      if (!saEmailom.length) return ({ success: true, poslato: 0 });
+      const { data: vec } = await supabase.from('notifications').select('appointment_id').eq('tip', 'podsjetnik_email').eq('klinika_id', klinika).in('appointment_id', saEmailom.map((t: { id: string }) => t.id));
+      const poslati = new Set((vec || []).map((x: { appointment_id: string }) => x.appointment_id));
+      let poslato = 0;
+      for (const t of saEmailom as { id: string; patient_id: string; pocetak: string; confirm_token: string | null; patient: { ime: string; prezime: string; email: string } }[]) {
+        if (poslati.has(t.id)) continue;
+        const sadrzaj = `<p>Poštovani/a ${esc(t.patient.ime)},</p>
+<p>podsjećamo Vas da imate zakazan termin <b>${datumSr(t.pocetak)} u ${vrijemeSr(t.pocetak)}h</b>.</p>
+${t.confirm_token && url ? `<p><a href="${url}/p/${t.confirm_token}" style="display:inline-block;background:#238A8A;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px">Potvrdite dolazak</a></p>` : ''}
+<p>Ako ne možete doći, molimo Vas da nas obavijestite na vrijeme.</p>`;
+        const r = await resend({ ...osnova, to: t.patient.email, subject: `Podsjetnik: termin ${datumSr(t.pocetak)} u ${vrijemeSr(t.pocetak)}h`, html: okvir(sadrzaj, s.email_potpis) });
+        await supabase.from('notifications').insert({
+          klinika_id: klinika, patient_id: t.patient_id, appointment_id: t.id, kanal: 'email', tip: 'podsjetnik_email', status: r.ok ? 'sent' : 'failed',
+          naslov: 'Podsjetnik za termin', sadrzaj: `Podsjetnik ${datumSr(t.pocetak)} ${vrijemeSr(t.pocetak)}`, email: t.patient.email,
+          patient_ime: `${t.patient.ime} ${t.patient.prezime}`, error: r.ok ? null : r.greska, resend_id: r.ok ? r.podaci?.id : null,
+          datum_slanja: new Date().toISOString(), channel_used: 'email',
+        });
+        if (r.ok) poslato++;
+      }
+      return ({ success: true, poslato });
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
   try {
     const b = await req.json().catch(() => ({}));
-    const { data: pod } = await supabase.from('reminder_settings').select('*').limit(1).maybeSingle();
-    const s = pod as Podesavanja | null;
     if (!RESEND_API_KEY) return json({ success: false, error: 'Email nije podešen: nedostaje RESEND_API_KEY u Supabase tajnama.' });
-    if (!s?.email_posiljalac) return json({ success: false, error: 'Upišite pošiljaoca u Podešavanja → Email (npr. MOA Klinika <termini@vas-domen.me>).' });
+
+    // ---------- podsjetnici (cron) — sve klinike redom ----------
+    if (b.akcija === 'podsjetnici') {
+      const { data: redovi } = await supabase.from('reminder_settings').select('*');
+      const klinike: Record<string, unknown> = {};
+      for (const red of (redovi || []) as Podesavanja[]) klinike[red.klinika_id || 'moa'] = await podsjetnici(supabase, red);
+      return json({ success: true, klinike });
+    }
+
+    const klinika = typeof b.klinika === 'string' ? b.klinika : 'moa';
+    const { data: pod } = await supabase.from('reminder_settings').select('*').eq('klinika_id', klinika).limit(1).maybeSingle();
+    const s = pod as Podesavanja | null;
+    if (!s?.email_posiljalac) return json({ success: false, error: 'Upišite pošiljaoca u Podešavanja → Email (npr. Klinika <termini@vas-domen.me>).' });
     const osnova = { from: s.email_posiljalac, ...(s.email_odgovor ? { reply_to: s.email_odgovor } : {}) };
 
     // ---------- jedan mejl ----------
@@ -69,7 +129,7 @@ Deno.serve(async (req) => {
       // cijeliDokument: gotov HTML dokument (izvještaj, karton) ide bez okvira
       const r = await resend({ ...osnova, to: b.to, subject: b.subject, html: b.cijeliDokument ? b.html : okvir(b.html, s.email_potpis), attachments: b.attachments });
       await supabase.from('notifications').insert({
-        patient_id: b.patient_id || null, appointment_id: b.appointment_id || null, kanal: 'email', tip: b.tip || 'email',
+        klinika_id: klinika, patient_id: b.patient_id || null, appointment_id: b.appointment_id || null, kanal: 'email', tip: b.tip || 'email',
         status: r.ok ? 'sent' : 'failed', sadrzaj: String(b.html).replace(/<[^>]+>/g, ' ').slice(0, 2000), naslov: b.subject,
         email: Array.isArray(b.to) ? b.to.join(', ') : b.to, error: r.ok ? null : r.greska, resend_id: r.ok ? r.podaci?.id : null,
         datum_slanja: new Date().toISOString(), channel_used: 'email',
@@ -88,54 +148,13 @@ Deno.serve(async (req) => {
           ...osnova, to: p.email, subject: b.subject, html: okvir(String(b.html).replaceAll('{ime}', esc(p.ime || '')), s.email_potpis),
         })), true);
         await supabase.from('notifications').insert(paket.map((p) => ({
-          patient_id: p.patient_id || null, kanal: 'email', tip: 'kampanja', status: r.ok ? 'sent' : 'failed', naslov: b.subject,
+          klinika_id: klinika, patient_id: p.patient_id || null, kanal: 'email', tip: 'kampanja', status: r.ok ? 'sent' : 'failed', naslov: b.subject,
           sadrzaj: String(b.html).replace(/<[^>]+>/g, ' ').slice(0, 2000), email: p.email, patient_ime: p.ime || null,
           error: r.ok ? null : r.greska, datum_slanja: new Date().toISOString(), channel_used: 'email',
         })));
         if (r.ok) poslato += paket.length; else neuspjelo += paket.length;
       }
       return json({ success: true, poslato, neuspjelo });
-    }
-
-    // ---------- podsjetnici (cron) ----------
-    if (b.akcija === 'podsjetnici') {
-      if (!s.enabled || !s.email_podsjetnik) return json({ success: true, poruka: 'Email podsjetnici nisu uključeni', poslato: 0 });
-      const sada = lokalnoSada();
-      let od: Date, doK: Date;
-      if (s.timing === 'sat_prije') {
-        od = new Date(sada.getTime() + 45 * 60000); doK = new Date(sada.getTime() + 80 * 60000);
-      } else {
-        const [h, m] = String(s.vrijeme || '09:00').split(':').map(Number);
-        if (sada.getUTCHours() < h || (sada.getUTCHours() === h && sada.getUTCMinutes() < m)) return json({ success: true, poruka: `Još nije vrijeme (${s.vrijeme})`, poslato: 0 });
-        const dan = new Date(sada);
-        if (s.timing === 'dan_prije') dan.setUTCDate(dan.getUTCDate() + 1);
-        const d = dan.toISOString().slice(0, 10);
-        od = new Date(`${d}T00:00:00Z`); doK = new Date(`${d}T23:59:59Z`);
-      }
-      const { data: termini } = await supabase.from('appointments')
-        .select('id, patient_id, pocetak, confirm_token, patient:patients(ime, prezime, email)')
-        .gte('pocetak', od.toISOString()).lte('pocetak', doK.toISOString()).in('status', ['zakazan', 'potvrdjen']);
-      const saEmailom = (termini || []).filter((t: { patient?: { email?: string } }) => t.patient?.email);
-      if (!saEmailom.length) return json({ success: true, poslato: 0 });
-      const { data: vec } = await supabase.from('notifications').select('appointment_id').eq('tip', 'podsjetnik_email').in('appointment_id', saEmailom.map((t: { id: string }) => t.id));
-      const poslati = new Set((vec || []).map((x: { appointment_id: string }) => x.appointment_id));
-      let poslato = 0;
-      for (const t of saEmailom as { id: string; patient_id: string; pocetak: string; confirm_token: string | null; patient: { ime: string; prezime: string; email: string } }[]) {
-        if (poslati.has(t.id)) continue;
-        const sadrzaj = `<p>Poštovani/a ${esc(t.patient.ime)},</p>
-<p>podsjećamo Vas da imate zakazan termin <b>${datumSr(t.pocetak)} u ${vrijemeSr(t.pocetak)}h</b>.</p>
-${t.confirm_token ? `<p><a href="${APP_URL}/p/${t.confirm_token}" style="display:inline-block;background:#238A8A;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px">Potvrdite dolazak</a></p>` : ''}
-<p>Ako ne možete doći, molimo Vas da nas obavijestite na vrijeme.</p>`;
-        const r = await resend({ ...osnova, to: t.patient.email, subject: `Podsjetnik: termin ${datumSr(t.pocetak)} u ${vrijemeSr(t.pocetak)}h`, html: okvir(sadrzaj, s.email_potpis) });
-        await supabase.from('notifications').insert({
-          patient_id: t.patient_id, appointment_id: t.id, kanal: 'email', tip: 'podsjetnik_email', status: r.ok ? 'sent' : 'failed',
-          naslov: 'Podsjetnik za termin', sadrzaj: `Podsjetnik ${datumSr(t.pocetak)} ${vrijemeSr(t.pocetak)}`, email: t.patient.email,
-          patient_ime: `${t.patient.ime} ${t.patient.prezime}`, error: r.ok ? null : r.greska, resend_id: r.ok ? r.podaci?.id : null,
-          datum_slanja: new Date().toISOString(), channel_used: 'email',
-        });
-        if (r.ok) poslato++;
-      }
-      return json({ success: true, poslato });
     }
 
     return json({ success: false, error: 'Nepoznata akcija' }, 400);

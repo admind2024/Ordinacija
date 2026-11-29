@@ -1,5 +1,6 @@
 // Email preko Resenda (edge funkcija moa-email).
 import { supabase } from './supabase';
+import { KLINIKA } from './brend';
 
 export interface EmailPodesavanja { email_podsjetnik: boolean; email_posiljalac: string; email_odgovor: string; email_potpis: string }
 
@@ -23,7 +24,7 @@ export async function sacuvajEmailPodesavanja(id: string | null, p: EmailPodesav
 }
 
 async function pozovi(tijelo: Record<string, unknown>) {
-  const { data, error } = await supabase.functions.invoke('moa-email', { body: tijelo });
+  const { data, error } = await supabase.functions.invoke('moa-email', { body: { ...tijelo, klinika: KLINIKA } });
   if (error) throw new Error('Email servis nije dostupan.');
   if (!data?.success) throw new Error(data?.error || 'Email nije poslat.');
   return data;

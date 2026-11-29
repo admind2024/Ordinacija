@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Modal from '../ui/Modal';
 import Button from '../ui/Button';
 import { ocistiPib, sacuvajDobavljaca, type Dobavljac } from '../../lib/nabavka';
+import { VALUTA } from '../../lib/brend';
 
 interface Props {
   isOpen: boolean;
@@ -87,7 +88,7 @@ export default function DobavljacForma({ isOpen, onClose, dobavljac, onSacuvano 
             <p className="text-xs text-gray-500">Dug prema dobavljaču prenesen iz ranijeg perioda ili starog programa, ako ga ima.</p>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            {polje('pocetno_stanje', 'Dugujemo (€)', { inputMode: 'decimal', placeholder: '0,00' })}
+            {polje('pocetno_stanje', `Dugujemo (${VALUTA})`, { inputMode: 'decimal', placeholder: '0,00' })}
             {polje('pocetno_stanje_datum', 'Na dan', { type: 'date' })}
           </div>
         </div>

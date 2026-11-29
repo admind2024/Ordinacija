@@ -1,4 +1,5 @@
 import type { Examination, Doctor, Patient, Establishment, AppointmentService } from '../../types';
+import { BREND } from '../../lib/brend';
 
 export interface FiscalPrintData {
   fic?: string;
@@ -40,7 +41,7 @@ export function napraviIzvjestajHtml({ examination, patient, doctor, establishme
   const doctorFullName = `${doctor.titula || 'Dr'} ${doctor.ime} ${doctor.prezime}`.trim();
   const spec = doctor.specijalizacija ? `spec. ${doctor.specijalizacija}` : '';
 
-  const clinicName = establishment?.naziv || 'PZU Poliklinika "Ministry of Aesthetics - MOA"';
+  const clinicName = establishment?.naziv || BREND.punNaziv;
   const clinicAddress = establishment?.adresa || 'Ul Seika Zaida, The Capital Plaza';
   const clinicCity = establishment?.grad || 'Podgorica';
   const clinicPib = establishment?.pib || '03706273';
@@ -147,7 +148,7 @@ export function napraviIzvjestajHtml({ examination, patient, doctor, establishme
   <div class="page">
     <!-- Header: MOA logo + info u KCCG stilu -->
     <div class="header">
-      <img src="/logo.png" alt="MOA" />
+      <img src="${BREND.logo}" alt="${BREND.kratkiNaziv}" />
       <table class="header-table">
         <tr>
           <td class="label">Ustanova</td>

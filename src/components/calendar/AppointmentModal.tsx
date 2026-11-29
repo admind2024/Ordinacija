@@ -11,6 +11,7 @@ import { loadRaspored, provjeriDostupnost, type RasporedPodaci } from '../../lib
 import { loadNorme, type Norma } from '../../lib/lager';
 import { blokadaOrdinacije } from '../../lib/events';
 import type { Appointment, AppointmentService } from '../../types';
+import { iznosSaKodom } from '../../lib/brend';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -454,7 +455,7 @@ export default function AppointmentModal({
                       className="w-full text-left px-3 py-2 text-sm hover:bg-primary-50 flex items-center justify-between gap-2"
                     >
                       <span className="font-medium text-gray-800">{s.naziv}</span>
-                      <span className="text-xs text-gray-400 shrink-0">{s.cijena} EUR · {s.trajanje} min</span>
+                      <span className="text-xs text-gray-400 shrink-0">{iznosSaKodom(s.cijena)} · {s.trajanje} min</span>
                     </button>
                   ))
                 ) : (
@@ -482,7 +483,7 @@ export default function AppointmentModal({
                       />
                       <span className="text-xs text-gray-400">%</span>
                     </div>
-                    <span className="text-sm font-medium w-20 text-right">{svc.ukupno.toFixed(2)} EUR</span>
+                    <span className="text-sm font-medium w-20 text-right">{iznosSaKodom(svc.ukupno, 2)}</span>
                     <button
                       type="button"
                       onClick={() => removeService(svc.service_id)}
@@ -496,7 +497,7 @@ export default function AppointmentModal({
                 </div>
               ))}
               <div className="flex justify-end pt-2 border-t border-border">
-                <span className="text-sm font-semibold">Ukupno: {ukupnaCijena.toFixed(2)} EUR</span>
+                <span className="text-sm font-semibold">Ukupno: {iznosSaKodom(ukupnaCijena, 2)}</span>
               </div>
             </div>
           )}

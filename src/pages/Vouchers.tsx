@@ -11,6 +11,7 @@ import { useCalendar } from '../contexts/CalendarContext';
 import { eur, METODA_LABELS } from '../lib/payments';
 import { exportToExcel } from '../lib/exportReport';
 import type { Vaucer } from '../types';
+import { BREND, VALUTA } from '../lib/brend';
 
 interface Promjena {
   id: string;
@@ -62,7 +63,7 @@ function stampaj(v: Vaucer, ustanova: { naziv?: string; adresa?: string; telefon
   .iznos { margin-top: auto; font-size: 54px; font-weight: 800; color: #238A8A; }
   .foot { display: flex; justify-content: space-between; font-size: 11px; color: #456; margin-top: 6mm; }
 </style></head><body><div class="v">
-  <div class="top"><div class="brand">${esc(ustanova.naziv || 'MOA')}</div><div class="broj">${esc(v.broj)}</div></div>
+  <div class="top"><div class="brand">${esc(ustanova.naziv || BREND.kratkiNaziv)}</div><div class="broj">${esc(v.broj)}</div></div>
   <h1>Poklon vaučer</h1>
   <div class="za">${v.primalac ? 'Za: ' + esc(v.primalac) : ''}</div>
   <div class="iznos">${esc(eur(v.iznos))}</div>
@@ -319,7 +320,7 @@ export default function Vouchers() {
           </fieldset>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="nv-iznos" className="block text-sm font-medium text-gray-700 mb-1">Iznos (EUR) *</label>
+              <label htmlFor="nv-iznos" className="block text-sm font-medium text-gray-700 mb-1">Iznos ({VALUTA}) *</label>
               <input id="nv-iznos" inputMode="decimal" value={f.iznos} onChange={(e) => setF({ ...f, iznos: e.target.value })} className={inp} />
             </div>
             {f.tip === 'placeni' && (

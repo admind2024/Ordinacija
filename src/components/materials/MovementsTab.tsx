@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabase';
 import { exportToExcel } from '../../lib/exportReport';
 import { kol, TIP_KRETANJA, type Kretanje, type TipKretanja } from '../../lib/lager';
 import type { Material } from '../../types';
+import { iznos } from '../../lib/brend';
 
 // Istorija svih kretanja zaliha (ulaz/izlaz) sa filterima.
 export default function MovementsTab({ materials }: { materials: Material[] }) {
@@ -126,7 +127,7 @@ export default function MovementsTab({ materials }: { materials: Material[] }) {
                     {r.kolicina > 0 ? '+' : ''}{kol(r.kolicina)} <span className="text-xs font-normal text-gray-400">{mat(r.material_id)?.jedinica_mjere}</span>
                   </td>
                   <td className="px-4 py-2 text-xs text-gray-500">
-                    {[r.faktura && `faktura ${r.faktura}`, r.dobavljac, r.nabavna_cijena != null && `${Number(r.nabavna_cijena).toFixed(2)} €/jed.`, r.napomena].filter(Boolean).join(' · ')}
+                    {[r.faktura && `faktura ${r.faktura}`, r.dobavljac, r.nabavna_cijena != null && `${iznos(Number(r.nabavna_cijena), 2)}/jed.`, r.napomena].filter(Boolean).join(' · ')}
                   </td>
                 </tr>
               ))}

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { BREND } from '../lib/brend';
 
 /**
  * Public survey — pixel-perfect copy of survey-preview.html
@@ -291,11 +292,11 @@ function Header() {
   return (
     <div style={S.header}>
       <img
-        src="https://pedgschrivtpbzcoqniu.supabase.co/storage/v1/object/public/Razno/MOA%20LOGO%201.png"
-        alt="MOA"
+        src={BREND.logoMeni}
+        alt={BREND.kratkiNaziv}
         style={{ height: 64, objectFit: 'contain', display: 'block', margin: '0 auto 10px' }}
       />
-      <p style={S.headerSub}>Ministry of Aesthetics</p>
+      <p style={S.headerSub}>{BREND.naziv}</p>
     </div>
   );
 }

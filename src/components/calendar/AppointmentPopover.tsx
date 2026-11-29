@@ -6,6 +6,7 @@ import { usePatients } from '../../contexts/PatientsContext';
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS, type AppointmentStatus, type Appointment } from '../../types';
 import Button from '../ui/Button';
 import PaymentForm from '../billing/PaymentForm';
+import { iznosSaKodom } from '../../lib/brend';
 
 interface AppointmentPopoverProps {
   appointment: Appointment;
@@ -109,7 +110,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
               {appointment.services.map((svc) => (
                 <div key={svc.id} className="flex justify-between mt-1">
                   <span>{svc.naziv}</span>
-                  <span className="font-medium">{svc.ukupno} EUR</span>
+                  <span className="font-medium">{iznosSaKodom(svc.ukupno)}</span>
                 </div>
               ))}
             </div>

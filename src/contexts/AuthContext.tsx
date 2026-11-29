@@ -3,6 +3,7 @@ import { supabase, postaviKorisnikaZaLog } from '../lib/supabase';
 import { loadSmsConfigFromDb } from '../lib/smsService';
 import { loadReminderSettingsFromDb, setReminderSettings } from '../lib/reminderSettings';
 import type { User, UserRole } from '../types';
+import { KLINIKA } from '../lib/brend';
 
 interface AuthContextType {
   user: User | null;
@@ -27,12 +28,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        // Sesija korisnika druge klinike (MOA / Doran) ne važi u ovoj aplikaciji.
+        if (parsed?.klinika_id && parsed.klinika_id !== KLINIKA) throw new Error('druga klinika');
         postaviKorisnikaZaLog(parsed);
         setUser(parsed);
         // Ako je korisnik vec ulogovan, odmah povuci SMS config
         // i reminder settings iz Supabase — ne cekamo otvaranje stranica.
         void bootstrapUserConfig();
-      } catch {}
+      } catch {
+        localStorage.removeItem(LS_USER_KEY);
+      }
     }
     setLoading(false);
   }, []);

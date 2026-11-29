@@ -8,6 +8,7 @@ import {
   periodIzDatuma, r2, sacuvajFakturu,
   type Dobavljac, type KategorijaTroska, type NovaFaktura, type StavkaFakture, type UlaznaFaktura,
 } from '../../lib/nabavka';
+import { VALUTA } from '../../lib/brend';
 
 // Unos ulazne fakture. Koristi se za ručni unos i za provjeru podataka pročitanih skeniranjem
 // (QR / AI) — tada dolazi popunjena preko `pocetni`.
@@ -154,7 +155,7 @@ export default function FakturaForma({ dobavljaci, kategorije, fakture, pocetni,
         fic: pocetni?.fic || null,
         qr_url: pocetni?.qr_url || null,
         ino: false,
-        valuta: 'EUR',
+        valuta: VALUTA,
         kurs: null,
         iznos_u_valuti: null,
         izvor: pocetni?.izvor || 'rucno',

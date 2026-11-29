@@ -3,6 +3,7 @@ import { CheckCircle, Send } from 'lucide-react';
 import Card from '../ui/Card';
 import Button from '../ui/Button';
 import { posaljiEmail, sacuvajEmailPodesavanja, ucitajEmailPodesavanja, type EmailPodesavanja } from '../../lib/email';
+import { BREND } from '../../lib/brend';
 
 // Podešavanja → Email: pošiljalac (domen potvrđen u Resendu), reply-to, potpis, email podsjetnici i test.
 const POLJE = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
@@ -51,7 +52,7 @@ export default function EmailPodesavanjaPanel() {
           <label className="block text-sm"><span className="block text-gray-700 font-medium mb-1">Odgovori stižu na (reply-to)</span>
             <input type="email" value={p.email_odgovor} onChange={(e) => setP({ ...p, email_odgovor: e.target.value })} placeholder="info@vas-domen.me" className={POLJE} /></label>
           <label className="block text-sm"><span className="block text-gray-700 font-medium mb-1">Potpis na dnu svakog mejla</span>
-            <textarea rows={3} value={p.email_potpis} onChange={(e) => setP({ ...p, email_potpis: e.target.value })} placeholder={'MOA — Ministry of Aesthetics\nPodgorica · +382 …'} className={POLJE} /></label>
+            <textarea rows={3} value={p.email_potpis} onChange={(e) => setP({ ...p, email_potpis: e.target.value })} placeholder={`${BREND.kratkiNaziv} — ${BREND.naziv}\nTelefon: ${BREND.pozivni} …`} className={POLJE} /></label>
           <label className="flex items-start gap-2 text-sm text-gray-700">
             <input type="checkbox" checked={p.email_podsjetnik} onChange={(e) => setP({ ...p, email_podsjetnik: e.target.checked })} className="w-4 h-4 mt-0.5 accent-primary-600" />
             <span>Šalji podsjetnik za termin i emailom (pacijentima koji imaju email), u isto vrijeme kao SMS/Viber podsjetnik. Podsjetnici moraju biti uključeni u kartici Podsjetnici.</span>

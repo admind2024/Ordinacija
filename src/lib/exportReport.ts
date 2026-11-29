@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { BREND, iznosSaKodom } from './brend';
 
 /**
  * Export utilities za izvjestaje — Excel (.xlsx) i print/PDF preko print window-a.
@@ -81,7 +82,7 @@ function formatCell(value: any, format?: 'number' | 'currency' | 'percent' | 'da
   if (value == null || value === '') return '—';
   if (format === 'currency') {
     const n = Number(value);
-    return isNaN(n) ? escapeHtml(value) : `${n.toFixed(2)} EUR`;
+    return isNaN(n) ? escapeHtml(value) : iznosSaKodom(n);
   }
   if (format === 'number') {
     const n = Number(value);
@@ -226,7 +227,7 @@ export function printToPdf(report: ReportExport) {
     <div class="datestamp">Generisano: ${escapeHtml(dateStr)}</div>
   </header>
   ${sheetsHtml}
-  <footer>Ministry of Aesthetics — izvjestaj</footer>
+  <footer>${BREND.naziv} — izvjestaj</footer>
   <script>
     window.onload = function() {
       setTimeout(function() { window.print(); }, 200);

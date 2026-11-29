@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
+import { BREND } from '../lib/brend';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -32,8 +33,8 @@ export default function Login() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <img src="/logo.png" alt="Ministry of Aesthetics" className="w-24 h-24 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900">Ministry of Aesthetics</h1>
+          <img src={BREND.logo} alt={BREND.naziv} className="w-24 h-24 mx-auto mb-4 object-contain" />
+          <h1 className="text-2xl font-bold text-gray-900">{BREND.naziv}</h1>
           <p className="text-sm text-gray-500 mt-1">Prijavite se na svoj nalog</p>
         </div>
 
@@ -68,7 +69,7 @@ export default function Login() {
         </form>
 
         <p className="text-center text-xs text-gray-400 mt-6">
-          Ministry of Aesthetics v1.0
+          {BREND.naziv} v1.0
         </p>
       </div>
     </div>

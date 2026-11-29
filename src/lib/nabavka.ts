@@ -3,6 +3,7 @@
 // Funkcionalno preslikano iz B2B modula ConcertPOS-a (ulazne fakture, kartice dobavljaca),
 // uz dodate kategorije troskova i rok placanja.
 import { supabase, jedinicaZaUpiteId } from './supabase';
+import { iznosLokalno } from './brend';
 
 export const STOPE_PDV = [21, 15, 7, 0] as const;
 export const NACINI_PLACANJA_FAKTURE = ['Virman', 'Gotovina', 'Kartica', 'Ostalo'] as const;
@@ -102,8 +103,7 @@ export interface AvansDobavljaca {
 
 // ---------- pomoćne ----------
 export const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
-export const eur = (n: number) =>
-  `${(Number(n) || 0).toLocaleString('sr-Latn-ME', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+export const eur = (n: number) => iznosLokalno(n);
 export const otvoreno = (f: Pick<UlaznaFaktura, 'ukupno' | 'placeno'>) => r2(Number(f.ukupno) - Number(f.placeno));
 
 export type StatusPlacanja = 'placena' | 'djelimicno' | 'neplacena';

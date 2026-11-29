@@ -11,6 +11,7 @@ import {
   izracunajZbir, nenaplaceniTermini, pocetakSmjene, smjeneZaDan, zakljucenjeDana,
   type Smjena, type Zbir, type ZakljucenjeDana,
 } from '../../lib/zakljucenja';
+import { VALUTA } from '../../lib/brend';
 
 interface Korisnik { id: string; ime: string; prezime: string }
 
@@ -199,7 +200,7 @@ export default function ShiftClosing() {
                 <p className="text-xl font-bold text-primary-800 tabular-nums">{eur(moj.gotovinaOcekivana)}</p>
               </div>
               <div>
-                <label htmlFor="sm-pre" className="block text-sm font-medium text-gray-700 mb-1">Prebrojana gotovina (€)</label>
+                <label htmlFor="sm-pre" className="block text-sm font-medium text-gray-700 mb-1">Prebrojana gotovina ({VALUTA})</label>
                 <input id="sm-pre" inputMode="decimal" value={prebrojano} onChange={(e) => setPrebrojano(e.target.value)} className={inp} />
                 {razlikaSmjena !== null && (
                   <p className={`mt-1 text-sm font-medium ${Math.abs(razlikaSmjena) < 0.01 ? 'text-success' : 'text-danger'}`}>
@@ -293,7 +294,7 @@ export default function ShiftClosing() {
                   <p className="text-xl font-bold text-primary-800 tabular-nums">{eur(dan.gotovinaOcekivana)}</p>
                 </div>
                 <div>
-                  <label htmlFor="dan-pre" className="block text-sm font-medium text-gray-700 mb-1">Ukupno prebrojana gotovina (€)</label>
+                  <label htmlFor="dan-pre" className="block text-sm font-medium text-gray-700 mb-1">Ukupno prebrojana gotovina ({VALUTA})</label>
                   <input id="dan-pre" inputMode="decimal" value={danPrebrojano} onChange={(e) => setDanPrebrojano(e.target.value)} className={inp} />
                   <p className="mt-1 text-xs text-gray-400">Predloženo kao zbir prebrojanog iz zatvorenih smjena.</p>
                 </div>

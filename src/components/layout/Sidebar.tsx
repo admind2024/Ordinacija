@@ -22,6 +22,7 @@ import {
   Briefcase,
   X,
 } from 'lucide-react';
+import { BREND } from '../../lib/brend';
 
 export const navigation = [
   { name: 'Dashboard', path: '/', icon: LayoutDashboard, roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
@@ -82,11 +83,11 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
         <div className={`flex items-center h-16 border-b border-white/10 shrink-0 ${collapsed ? 'md:justify-center md:px-2' : 'px-4'} justify-between gap-3 px-4`}>
           <div className={`flex items-center ${collapsed ? 'md:gap-0' : 'gap-3'} gap-3 min-w-0`}>
             <img
-              src="https://pedgschrivtpbzcoqniu.supabase.co/storage/v1/object/public/Razno/MOA%20LOGO%201.png"
-              alt="MOA"
+              src={BREND.logoMeni}
+              alt={BREND.kratkiNaziv}
               className={`object-contain shrink-0 ${collapsed ? 'md:h-9' : 'h-11'} h-11`}
             />
-            <span className={`font-semibold text-sm truncate ${collapsed ? 'md:hidden' : ''}`}>MOA</span>
+            <span className={`font-semibold text-sm truncate ${collapsed ? 'md:hidden' : ''}`}>{BREND.kratkiNaziv}</span>
           </div>
           {/* Mobile close button */}
           <button

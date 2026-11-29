@@ -2,6 +2,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { LogOut, User, Menu, PanelLeftClose, PanelLeftOpen, Building2 } from 'lucide-react';
 import RadnoVrijemeDugme from './RadnoVrijemeDugme';
+import { BREND } from '../../lib/brend';
 
 interface HeaderProps {
   sectionName?: string;
@@ -10,7 +11,7 @@ interface HeaderProps {
   onToggleCollapsed?: () => void;
 }
 
-export default function Header({ sectionName = 'MOA', onOpenMenu, collapsed, onToggleCollapsed }: HeaderProps) {
+export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, collapsed, onToggleCollapsed }: HeaderProps) {
   const { user, signOut } = useAuth();
   const { establishments, aktivnaJedinicaId, aktivnaJedinica, mozeBiratiJedinicu, setAktivnaJedinica } = useCalendar();
 

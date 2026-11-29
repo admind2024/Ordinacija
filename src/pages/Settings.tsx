@@ -16,6 +16,7 @@ import {
   type MessageTemplates, type MessageTip, type MessageKanal,
 } from '../lib/messageTemplates';
 import { useAuth } from '../contexts/AuthContext';
+import { BREND } from '../lib/brend';
 
 type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
 
@@ -246,7 +247,7 @@ export default function Settings() {
               <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS API</h3>
               <div className="space-y-4 max-w-md">
                 <Input label="API kljuc *" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="API kljuc" />
-                <Input label="Sender Name *" value={senderName} onChange={(e) => setSenderName(e.target.value)} placeholder="MOA" />
+                <Input label="Sender Name *" value={senderName} onChange={(e) => setSenderName(e.target.value)} placeholder={BREND.kratkiNaziv} />
                 <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <div className="flex gap-2">
                   <Button onClick={handleSaveConfig} disabled={!apiKey || !senderName}>Sacuvaj</Button>

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar, { navigation } from './Sidebar';
 import Header from './Header';
 import BottomNav from './BottomNav';
+import { BREND } from '../../lib/brend';
 
 export default function Layout() {
   const [collapsed, setCollapsed] = useState(false);
@@ -20,7 +21,7 @@ export default function Layout() {
       ? location.pathname === '/'
       : location.pathname.startsWith(n.path)
   );
-  const sectionName = currentNav?.name || 'MOA';
+  const sectionName = currentNav?.name || BREND.kratkiNaziv;
 
   return (
     <div className="min-h-screen bg-background">

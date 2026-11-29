@@ -16,6 +16,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { iskoristiVaucer } from '../lib/payments';
 import VoucherField from '../components/billing/VoucherField';
 import type { Examination, Patient, Doctor, Establishment } from '../types';
+import { VALUTA, iznos, iznosSaKodom } from '../lib/brend';
 
 function isLocalToday(isoStr: string): boolean {
   const d = new Date(isoStr);
@@ -218,7 +219,7 @@ export default function Dashboard() {
     if (payMethod === 'bon') {
       if (!payVaucer) { alert('Provjerite broj vaučera prije naplate.'); return; }
       if (payAmount > payVaucer.preostalo + 0.001) {
-        alert(`Na vaučeru je ostalo ${payVaucer.preostalo.toFixed(2)} EUR. Ostatak naplatite drugim načinom.`);
+        alert(`Na vaučeru je ostalo ${iznosSaKodom(payVaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
         return;
       }
     }
@@ -439,7 +440,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         <KpiCard icon={<CalendarDays size={22} />} label="Termini danas" value={todayAppointments.length} bg="bg-primary-50" iconColor="text-primary-600" />
         <KpiCard icon={<Users size={22} />} label="Pacijenata" value={todayUniquePatients} bg="bg-primary-50" iconColor="text-primary-600" />
-        <KpiCard icon={<CreditCard size={22} />} label="Prihod danas" value={`${(todayRevenue || todayExamsTotal).toFixed(0)} €`} bg="bg-accent-50" iconColor="text-accent-600" />
+        <KpiCard icon={<CreditCard size={22} />} label="Prihod danas" value={`${iznos((todayRevenue || todayExamsTotal), 0)}`} bg="bg-accent-50" iconColor="text-accent-600" />
         <KpiCard icon={<TrendingUp size={22} />} label="Realizacija" value={`${realizationRate}%`} bg="bg-primary-50" iconColor="text-primary-600" />
       </div>
 
@@ -484,7 +485,7 @@ export default function Dashboard() {
                       </div>
                       {/* Status + amount */}
                       <div className="flex items-center gap-2 shrink-0">
-                        {svcTotal > 0 && <span className="text-xs font-semibold text-gray-600">{svcTotal.toFixed(0)} €</span>}
+                        {svcTotal > 0 && <span className="text-xs font-semibold text-gray-600">{iznos(svcTotal, 0)}</span>}
                         {apt.status === 'potvrdjen' && (
                           <span
                             title="Potvrđen"
@@ -590,7 +591,7 @@ export default function Dashboard() {
                 <h3 className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-wider truncate">Zavrseni pregledi danas</h3>
               </div>
               <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm shrink-0">
-                <span className="font-semibold text-gray-900">{todayExamsTotal.toFixed(2)} EUR</span>
+                <span className="font-semibold text-gray-900">{iznosSaKodom(todayExamsTotal, 2)}</span>
                 <span className="text-gray-400">{todayExams.length} pr.</span>
               </div>
             </div>
@@ -641,12 +642,12 @@ export default function Dashboard() {
                           {isPartial ? (
                             <>
                               <span className="inline-flex items-baseline gap-1 text-xs md:text-sm font-bold px-2 py-1 rounded bg-orange-50 border border-orange-200">
-                                <span className="text-green-700">{paidAmt.toFixed(2)} €</span>
+                                <span className="text-green-700">{iznos(paidAmt, 2)}</span>
                                 <span className="text-gray-400 font-normal">/</span>
-                                <span className="text-gray-600">{total.toFixed(2)} €</span>
+                                <span className="text-gray-600">{iznos(total, 2)}</span>
                               </span>
                               <p className="text-[9px] text-orange-600 font-semibold mt-0.5 uppercase tracking-wider">
-                                Dug {remainingDebt.toFixed(2)} €
+                                Dug {iznos(remainingDebt, 2)}
                               </p>
                             </>
                           ) : (
@@ -654,7 +655,7 @@ export default function Dashboard() {
                               <span className={`text-xs md:text-sm font-bold px-2 py-1 rounded ${
                                 isFullyPaid ? 'text-green-700 bg-green-50' : 'text-amber-800 bg-amber-100'
                               }`}>
-                                {total.toFixed(2)} €
+                                {iznos(total, 2)}
                               </span>
                               {!isFullyPaid && (
                                 <p className="text-[9px] text-amber-600 font-semibold mt-0.5 uppercase tracking-wider">Nije naplaceno</p>
@@ -749,7 +750,7 @@ export default function Dashboard() {
                   {d.titula ? `${d.titula} ` : ''}{d.ime} {d.prezime.charAt(0)}.
                 </p>
                 <p className="text-xs text-gray-500">{d.aptCount} termina</p>
-                {d.revenue > 0 && <p className="text-xs text-primary-700 font-semibold mt-0.5">{d.revenue.toFixed(0)} €</p>}
+                {d.revenue > 0 && <p className="text-xs text-primary-700 font-semibold mt-0.5">{iznos(d.revenue, 0)}</p>}
               </div>
             ))}
           </div>
@@ -810,7 +811,7 @@ export default function Dashboard() {
                 {payExam.appointmentServices?.map((svc: any) => (
                   <div key={svc.id} className="flex justify-between text-gray-600">
                     <span className="truncate pr-2">{svc.naziv} {svc.kolicina > 1 ? `x${svc.kolicina}` : ''}</span>
-                    <span className="tabular-nums shrink-0">{(Number(svc.cijena) * (Number(svc.kolicina) || 1)).toFixed(2)} EUR</span>
+                    <span className="tabular-nums shrink-0">{iznosSaKodom((Number(svc.cijena) * (Number(svc.kolicina) || 1)), 2)}</span>
                   </div>
                 ))}
               </div>
@@ -818,7 +819,7 @@ export default function Dashboard() {
               {/* Osnovica */}
               <div className="px-4 py-2 flex justify-between text-sm text-gray-600">
                 <span>Osnovica</span>
-                <span className="tabular-nums">{payBruto.toFixed(2)} EUR</span>
+                <span className="tabular-nums">{iznosSaKodom(payBruto, 2)}</span>
               </div>
 
               {/* Popust row — subtilan inline input */}
@@ -857,14 +858,14 @@ export default function Dashboard() {
                   )}
                 </div>
                 <span className={`tabular-nums ${payPopust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-400'}`}>
-                  {payPopust > 0 ? `−${payPopustIznos.toFixed(2)} EUR` : '—'}
+                  {payPopust > 0 ? `−${iznosSaKodom(payPopustIznos)}` : '—'}
                 </span>
               </div>
 
               {/* Za naplatu */}
               <div className="px-4 py-3 flex justify-between items-center bg-white rounded-b-xl">
                 <span className="text-sm font-semibold text-gray-700">Za naplatu</span>
-                <span className="text-lg font-bold text-gray-900 tabular-nums">{payZaNaplatu.toFixed(2)} EUR</span>
+                <span className="text-lg font-bold text-gray-900 tabular-nums">{iznosSaKodom(payZaNaplatu, 2)}</span>
               </div>
             </div>
 
@@ -880,7 +881,7 @@ export default function Dashboard() {
                   onChange={(e) => setPayAmount(Number(e.target.value))}
                   className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">EUR</span>
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">{VALUTA}</span>
               </div>
             </div>
 
@@ -950,7 +951,7 @@ export default function Dashboard() {
                 <AlertTriangle size={16} className="text-red-500 shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-red-700">
-                    Preostaje dug: {(payZaNaplatu - payAmount).toFixed(2)} EUR
+                    Preostaje dug: {iznosSaKodom((payZaNaplatu - payAmount), 2)}
                   </p>
                   <p className="text-[11px] text-red-600 mt-0.5">
                     Kreirace se dugovanje za {payExam.patient?.ime} {payExam.patient?.prezime}.
@@ -975,7 +976,7 @@ export default function Dashboard() {
             <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
               <Button variant="secondary" onClick={() => setPayExam(null)}>Otkazi</Button>
               <Button onClick={handlePaySubmit} disabled={paySaving || payAmount <= 0}>
-                {paySaving ? 'Obrada...' : `Naplati ${payAmount.toFixed(2)} EUR`}
+                {paySaving ? 'Obrada...' : `Naplati ${iznosSaKodom(payAmount)}`}
               </Button>
             </div>
           </div>
@@ -1003,12 +1004,12 @@ export default function Dashboard() {
                 {viewExam.appointmentServices.map((svc: any) => (
                   <div key={svc.id} className="flex justify-between text-sm">
                     <span className="text-blue-800">{svc.naziv} {svc.kolicina > 1 ? `x${svc.kolicina}` : ''}</span>
-                    <span className="font-medium text-blue-900">{Number(svc.ukupno).toFixed(2)} EUR</span>
+                    <span className="font-medium text-blue-900">{iznosSaKodom(Number(svc.ukupno), 2)}</span>
                   </div>
                 ))}
                 <div className="flex justify-between font-bold border-t border-blue-200 pt-1 mt-2 text-sm">
                   <span className="text-blue-800">Ukupno za naplatu</span>
-                  <span className="text-blue-900">{viewExam.appointmentTotal?.toFixed(2)} EUR</span>
+                  <span className="text-blue-900">{iznosSaKodom(viewExam.appointmentTotal, 2)}</span>
                 </div>
               </div>
             )}

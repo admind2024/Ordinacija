@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { KLINIKA } from './brend';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -89,8 +90,40 @@ function dodajKorisnika(input: RequestInfo | URL, init?: RequestInit): RequestIn
   return { ...init, headers: zaglavlja };
 }
 
+// ---------------------------------------------------------------------------------
+// Klinika (brend): MOA ili Doran dijele istu bazu, a svaka aplikacija vidi samo svoje redove.
+//   - svaki REST upit nosi zaglavlje x-moa-klinika; okidac u bazi (postavi_kliniku) iz njega
+//     upisuje klinika_id u svaki novi red — i za upise iz RPC funkcija i drugih okidaca
+//   - citanje, izmjena i brisanje tabela aplikacije dobijaju filter klinika_id = klinika
+// Ovo vazi i za upite koji namjerno traze "sve jedinice" — one su uvijek samo jedinice te klinike.
+// ---------------------------------------------------------------------------------
+const TABELE_PO_KLINICI = new Set([
+  'establishments', 'users', 'patients',
+  'reminder_settings', 'payments', 'dugovanja', 'appointments', 'examinations', 'doctor_schedules',
+  'appointment_services', 'surveys', 'material_usage', 'campaigns', 'ulazne_fakture', 'radno_vrijeme_evidencija',
+  'notifications', 'contacts', 'vauceri', 'planirani_tretmani', 'contact_groups', 'vaucer_promjene', 'oglasna_tabla',
+  'materials', 'kalendar_dogadjaji', 'doctors', 'zakljucenja_smjene', 'uplate_duga', 'smjene', 'services',
+  'service_categories', 'rooms', 'pregled_sabloni', 'pacijent_dokumenti', 'lista_cekanja', 'survey_sms_queue',
+  'survey_responses', 'service_materials', 'popis_stavke', 'pacijent_rizici', 'pacijent_dijagnoze', 'odsustva',
+  'kategorije_troskova', 'dobavljaci', 'zakljucenja_dana', 'popisi', 'pacijenti_nisu_duplikati', 'pacijent_alergije',
+  'material_kretanja', 'contact_group_members', 'campaign_recipients', 'procedure_log', 'placanja_dobavljacima',
+  'korisnicke_akcije', 'avansi_dobavljaca',
+]);
+
+function dodajKliniku(input: string, init?: RequestInit): [string, RequestInit] {
+  const zaglavlja = new Headers(init?.headers);
+  zaglavlja.set('x-moa-klinika', KLINIKA);
+  const tabela = input.slice(REST_PREFIX.length).split('?')[0];
+  const metoda = (init?.method || 'GET').toUpperCase();
+  if (TABELE_PO_KLINICI.has(tabela) && metoda !== 'POST' && metoda !== 'PUT' && !/[?&]klinika_id=/.test(input)) {
+    input = `${input}${input.includes('?') ? '&' : '?'}klinika_id=eq.${KLINIKA}`;
+  }
+  return [input, { ...init, headers: zaglavlja }];
+}
+
 const fetchSaJedinicom: typeof fetch = (input, init) => {
   init = dodajKorisnika(input, init);
+  if (typeof input === 'string' && input.startsWith(REST_PREFIX)) [input, init] = dodajKliniku(input, init);
   try {
     if (jedinicaZaUpite && typeof input === 'string' && input.startsWith(REST_PREFIX)) {
       const ostatak = input.slice(REST_PREFIX.length);

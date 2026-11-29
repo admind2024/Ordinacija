@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, Clock } from 'lucide-react';
 import { useCalendar } from '../../contexts/CalendarContext';
 import Card from '../ui/Card';
+import { iznosSaKodom } from '../../lib/brend';
 
 export default function ServiceCatalog() {
   const { services, serviceCategories } = useCalendar();
@@ -63,7 +64,7 @@ export default function ServiceCatalog() {
                           {service.trajanje} min
                         </span>
                         <span className="font-medium text-gray-900 w-20 text-right">
-                          {service.cijena.toFixed(2)} EUR
+                          {iznosSaKodom(service.cijena, 2)}
                         </span>
                       </div>
                     </div>

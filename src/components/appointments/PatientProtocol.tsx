@@ -5,6 +5,7 @@ import Button from '../ui/Button';
 import { supabase } from '../../lib/supabase';
 import { exportToExcel, printToPdf, type ReportExport } from '../../lib/exportReport';
 import { useCalendar } from '../../contexts/CalendarContext';
+import { iznos } from '../../lib/brend';
 
 interface Red {
   rb: number;
@@ -187,7 +188,7 @@ export default function PatientProtocol() {
                   <td className="px-3 py-2 text-gray-700 max-w-[12rem]">{r.dijagnoza || '—'}</td>
                   <td className="px-3 py-2 text-gray-700 max-w-[14rem]"><span className="line-clamp-3">{r.terapija || '—'}</span></td>
                   <td className="px-3 py-2 text-gray-600">{r.kontrola || '—'}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{r.cijena ? `${r.cijena.toFixed(2)} €` : '—'}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{r.cijena ? `${iznos(r.cijena, 2)}` : '—'}</td>
                   <td className="px-3 py-2 text-gray-600 whitespace-nowrap">{r.ljekar}</td>
                 </tr>
               ))}

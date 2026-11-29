@@ -3,6 +3,7 @@ import { Search, Plus, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 
 import { usePatients } from '../../contexts/PatientsContext';
 import Button from '../ui/Button';
 import type { Patient } from '../../types';
+import { iznos } from '../../lib/brend';
 
 interface PatientListProps {
   onSelect: (patient: Patient) => void;
@@ -91,7 +92,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                   </p>
                   {dug > 0 && (
                     <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-[10px]">
-                      {dug.toFixed(0)}€
+                      {iznos(dug, 0)}
                     </span>
                   )}
                 </div>
@@ -175,7 +176,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                     <td className="px-4 py-3">
                       {dug > 0 ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-xs">
-                          {dug.toFixed(2)} €
+                          {iznos(dug, 2)}
                         </span>
                       ) : (
                         <span className="text-xs text-gray-300">—</span>

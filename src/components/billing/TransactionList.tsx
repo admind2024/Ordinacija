@@ -4,6 +4,7 @@ import { FileText, CreditCard, Receipt, ReceiptText, Wallet, TrendingUp } from '
 import Card from '../ui/Card';
 import { supabase } from '../../lib/supabase';
 import { METODA_LABELS } from '../../lib/payments';
+import { iznos, iznosSaKodom } from '../../lib/brend';
 
 interface ExamWithServices {
   id: string;
@@ -168,7 +169,7 @@ export default function TransactionList() {
             <FileText size={14} className="text-gray-400" />
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
           </div>
-          <p className="fluid-h2 font-bold text-gray-900 leading-tight">{totalFakturisano.toFixed(0)} €</p>
+          <p className="fluid-h2 font-bold text-gray-900 leading-tight">{iznos(totalFakturisano, 0)}</p>
           <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{examCount} pregleda</p>
         </div>
 
@@ -178,7 +179,7 @@ export default function TransactionList() {
             <CreditCard size={14} className="text-green-500" />
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
           </div>
-          <p className="fluid-h2 font-bold text-green-600 leading-tight">{totalNaplaceno.toFixed(0)} €</p>
+          <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(totalNaplaceno, 0)}</p>
           <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentCount} uplata</p>
         </div>
 
@@ -188,7 +189,7 @@ export default function TransactionList() {
             <Receipt size={14} className="text-emerald-600" />
             <p className="text-[10px] xs:text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
           </div>
-          <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{totalFiskal.toFixed(0)} €</p>
+          <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(totalFiskal, 0)}</p>
           <p className="text-[10px] xs:text-xs text-emerald-600/70 mt-0.5">{fiskalPayments.length} uplata</p>
         </div>
 
@@ -198,7 +199,7 @@ export default function TransactionList() {
             <ReceiptText size={14} className="text-amber-600" />
             <p className="text-[10px] xs:text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
           </div>
-          <p className="fluid-h2 font-bold text-amber-700 leading-tight">{totalNeFiskal.toFixed(0)} €</p>
+          <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(totalNeFiskal, 0)}</p>
           <p className="text-[10px] xs:text-xs text-amber-600/70 mt-0.5">{neFiskalPayments.length} uplata</p>
         </div>
 
@@ -208,7 +209,7 @@ export default function TransactionList() {
             <Wallet size={14} className="text-red-500" />
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Dug</p>
           </div>
-          <p className="fluid-h2 font-bold text-red-600 leading-tight">{debtSummary.totalDug.toFixed(0)} €</p>
+          <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(debtSummary.totalDug, 0)}</p>
           <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
         </div>
 
@@ -219,7 +220,7 @@ export default function TransactionList() {
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>
           </div>
           <p className="fluid-h2 font-bold text-gray-900 leading-tight">
-            {examCount > 0 ? (totalFakturisano / examCount).toFixed(0) : '0'} €
+            {iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)}
           </p>
           <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">po pregledu</p>
         </div>
@@ -268,9 +269,9 @@ export default function TransactionList() {
                 </div>
                 <div className="text-right shrink-0">
                   {exam.total > 0 ? (
-                    <p className="text-sm font-semibold text-green-600">{exam.total.toFixed(2)} EUR</p>
+                    <p className="text-sm font-semibold text-green-600">{iznosSaKodom(exam.total, 2)}</p>
                   ) : (
-                    <p className="text-sm text-gray-400">0 EUR</p>
+                    <p className="text-sm text-gray-400">{iznosSaKodom(0, 0)}</p>
                   )}
                   <p className="text-xs text-gray-400">{exam.datum}</p>
                 </div>
@@ -286,7 +287,7 @@ export default function TransactionList() {
           <div className="flex items-center justify-between mb-2 md:mb-3 flex-wrap gap-2">
             <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Uplate</h3>
             <span className="text-xs text-gray-400">
-              {filteredPayments.length} uplata · {filteredPayments.reduce((s, p) => s + p.iznos, 0).toFixed(2)} €
+              {filteredPayments.length} uplata · {iznos(filteredPayments.reduce((s, p) => s + p.iznos, 0), 2)}
             </span>
           </div>
           <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit">
@@ -340,7 +341,7 @@ export default function TransactionList() {
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className={`text-sm font-bold ${p.fiskalizovano ? 'text-emerald-700' : 'text-amber-700'}`}>{p.iznos.toFixed(2)} €</p>
+                  <p className={`text-sm font-bold ${p.fiskalizovano ? 'text-emerald-700' : 'text-amber-700'}`}>{iznos(p.iznos, 2)}</p>
                   <p className="text-[10px] md:text-xs text-gray-400">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
                 </div>
               </div>

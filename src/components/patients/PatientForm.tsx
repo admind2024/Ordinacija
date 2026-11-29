@@ -4,6 +4,7 @@ import Button from '../ui/Button';
 import Input from '../ui/Input';
 import { usePatients } from '../../contexts/PatientsContext';
 import type { Patient } from '../../types';
+import { VALUTA } from '../../lib/brend';
 
 interface PatientFormProps {
   isOpen: boolean;
@@ -143,7 +144,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
             <Input label="Detalji preporuke" value={form.detalji_preporuke} onChange={(e) => update('detalji_preporuke', e.target.value)} placeholder="Npr. ime osobe, naziv posta..." />
             <Input label="Osiguranje" value={form.osiguranje} onChange={(e) => update('osiguranje', e.target.value)} />
             {!isEdit && (
-              <Input label="Pocetno stanje (EUR)" type="number" value={form.pocetno_stanje} onChange={(e) => update('pocetno_stanje', Number(e.target.value))} />
+              <Input label={`Pocetno stanje (${VALUTA})`} type="number" value={form.pocetno_stanje} onChange={(e) => update('pocetno_stanje', Number(e.target.value))} />
             )}
           </div>
 

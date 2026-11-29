@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Copy, DatabaseBackup, FileText, History, PieChart, Tr
 import Header from '../layout/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import type { UserRole } from '../../types';
+import { BREND } from '../../lib/brend';
 
 // Backoffice je poseban dio aplikacije za administraciju i finansije:
 // nabavka i troškovi (ulazne fakture, dobavljači...) i kontrola (log akcija, izvoz, duplikati...).
@@ -71,7 +72,7 @@ export default function BackofficeLayout() {
       >
         <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-white/55">MOA</p>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-white/55">{BREND.kratkiNaziv}</p>
             <p className="font-semibold text-sm truncate">Backoffice</p>
           </div>
           <button

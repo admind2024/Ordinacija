@@ -6,11 +6,12 @@ import {
   eur, nadjiIliNapraviDobavljaca, periodIzDatuma, r2, sacuvajFakturu,
   type Dobavljac, type KategorijaTroska, type UlaznaFaktura,
 } from '../../lib/nabavka';
+import { SIMBOL, VALUTA } from '../../lib/brend';
 
 // Ino (strana) faktura — kao u ConcertPOS-u: valuta i kurs, sve se preračunava u EUR.
 // PDV za odbitak je podrazumijevano isključen (uvozni PDV se plaća na carini).
 
-const VALUTE = ['EUR', 'USD', 'GBP', 'CHF', 'RSD', 'BAM', 'CNY', 'TRY', 'JPY', 'SEK', 'NOK', 'PLN', 'CZK', 'HUF'];
+const VALUTE = [VALUTA, ...['EUR', 'USD', 'GBP', 'CHF', 'RSD', 'BAM', 'CNY', 'TRY', 'JPY', 'SEK', 'NOK', 'PLN', 'CZK', 'HUF'].filter((v) => v !== VALUTA)];
 const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
 
 interface Props {
@@ -32,7 +33,7 @@ export default function InoFakturaForma({ dobavljaci, kategorije, onSacuvano, on
   const [rok, setRok] = useState('');
   const [period, setPeriod] = useState(periodIzDatuma(danas));
   const [kategorijaId, setKategorijaId] = useState('');
-  const [valuta, setValuta] = useState('EUR');
+  const [valuta, setValuta] = useState<string>(VALUTA);
   const [kurs, setKurs] = useState('1');
   const [osnovica, setOsnovica] = useState('');
   const [stopa, setStopa] = useState('0');
@@ -44,7 +45,7 @@ export default function InoFakturaForma({ dobavljaci, kategorije, onSacuvano, on
   const [greska, setGreska] = useState('');
 
   const n = (s: string) => Number(String(s).replace(/\s/g, '').replace(',', '.')) || 0;
-  const k = valuta === 'EUR' ? 1 : n(kurs);
+  const k = valuta === VALUTA ? 1 : n(kurs);
   const iznos = useMemo(() => {
     const o = n(osnovica);
     const p = r2((o * n(stopa)) / 100);
@@ -56,7 +57,7 @@ export default function InoFakturaForma({ dobavljaci, kategorije, onSacuvano, on
     if (!naziv.trim()) return setGreska('Upišite naziv dobavljača.');
     if (!drzava.trim()) return setGreska('Upišite državu dobavljača.');
     if (!broj.trim() || !datum) return setGreska('Upišite broj i datum fakture.');
-    if (valuta !== 'EUR' && k <= 0) return setGreska(`Upišite kurs: koliko eura vrijedi 1 ${valuta}.`);
+    if (valuta !== VALUTA && k <= 0) return setGreska(`Upišite kurs: koliko ${VALUTA} vrijedi 1 ${valuta}.`);
     if (iznos.ukupnoEur <= 0) return setGreska('Upišite iznos.');
     setCuva(true);
     try {
@@ -66,7 +67,7 @@ export default function InoFakturaForma({ dobavljaci, kategorije, onSacuvano, on
         obracunski_period: period, iznos_bez_pdv: iznos.osnovicaEur, pdv: iznos.pdvEur, ukupno: iznos.ukupnoEur,
         pdv_stavke: [{ stopa: n(stopa), osnovica: iznos.osnovicaEur, pdv: iznos.pdvEur }], stavke: [],
         za_odbitak_pdv: zaOdbitak, nacin_placanja: nacin, iic: null, fic: null, qr_url: null,
-        ino: true, valuta, kurs: valuta === 'EUR' ? 1 : k, iznos_u_valuti: iznos.uValuti, izvor: 'ino',
+        ino: true, valuta, kurs: valuta === VALUTA ? 1 : k, iznos_u_valuti: iznos.uValuti, izvor: 'ino',
         napomena: [poreski && `Poreski broj: ${poreski}`, napomena].filter(Boolean).join(' · ') || null,
         sirovi_podaci: null, prilog, unio_user_id: user?.id || null,
       });
@@ -127,11 +128,11 @@ export default function InoFakturaForma({ dobavljaci, kategorije, onSacuvano, on
         <h3 className="text-sm font-semibold text-gray-900">Iznos i valuta</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <label className="text-sm"><span className="block text-gray-700 font-medium mb-1">Valuta</span>
-            <select value={valuta} onChange={(e) => { setValuta(e.target.value); if (e.target.value === 'EUR') setKurs('1'); }} className={POLJE}>
+            <select value={valuta} onChange={(e) => { setValuta(e.target.value); if (e.target.value === VALUTA) setKurs('1'); }} className={POLJE}>
               {VALUTE.map((v) => <option key={v}>{v}</option>)}
             </select></label>
-          <label className="text-sm"><span className="block text-gray-700 font-medium mb-1">Kurs (1 {valuta} = € )</span>
-            <input inputMode="decimal" value={kurs} disabled={valuta === 'EUR'} onChange={(e) => setKurs(e.target.value)} className={`${POLJE} tabular-nums`} /></label>
+          <label className="text-sm"><span className="block text-gray-700 font-medium mb-1">Kurs (1 {valuta} = {SIMBOL})</span>
+            <input inputMode="decimal" value={kurs} disabled={valuta === VALUTA} onChange={(e) => setKurs(e.target.value)} className={`${POLJE} tabular-nums`} /></label>
           <label className="text-sm"><span className="block text-gray-700 font-medium mb-1">Iznos bez PDV-a ({valuta})</span>
             <input inputMode="decimal" value={osnovica} onChange={(e) => setOsnovica(e.target.value)} className={`${POLJE} tabular-nums`} /></label>
           <label className="text-sm"><span className="block text-gray-700 font-medium mb-1">PDV na fakturi (%)</span>

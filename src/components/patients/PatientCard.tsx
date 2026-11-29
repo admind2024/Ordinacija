@@ -21,6 +21,7 @@ import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../../types';
 import { supabase } from '../../lib/supabase';
+import { iznos } from '../../lib/brend';
 
 interface PatientCardProps {
   patient: Patient;
@@ -226,7 +227,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             </div>
             <div>
               <p className="text-xs text-gray-500">Ukupno usluga</p>
-              <p className="text-xl font-bold text-gray-900">{totalUsluga.toFixed(0)} €</p>
+              <p className="text-xl font-bold text-gray-900">{iznos(totalUsluga, 0)}</p>
             </div>
           </div>
         </Card>
@@ -237,7 +238,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             </div>
             <div>
               <p className="text-xs text-gray-500">Uplaceno</p>
-              <p className="text-xl font-bold text-green-700">{ukupnoPlaceno.toFixed(0)} €</p>
+              <p className="text-xl font-bold text-green-700">{iznos(ukupnoPlaceno, 0)}</p>
             </div>
           </div>
         </Card>
@@ -249,7 +250,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             <div>
               <p className="text-xs text-gray-500">Dugovanje</p>
               <p className={`text-xl font-bold ${ukupnoDug > 0 ? 'text-red-700' : 'text-gray-900'}`}>
-                {ukupnoDug.toFixed(0)} €
+                {iznos(ukupnoDug, 0)}
               </p>
             </div>
           </div>
@@ -394,7 +395,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                         <MapPin size={10} /> {jedinicaNaziv(apt.establishment_id)}
                       </span>
                       {total > 0 && (
-                        <span className="ml-auto font-semibold text-gray-700">{total.toFixed(2)} €</span>
+                        <span className="ml-auto font-semibold text-gray-700">{iznos(total, 2)}</span>
                       )}
                     </div>
                     {apt.services && apt.services.length > 0 && (
@@ -465,7 +466,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             <div>
               <h3 className="text-sm font-semibold text-gray-700">Dugovanja pacijenta</h3>
               <p className="text-xs text-gray-400 mt-0.5">
-                Ukupno aktivno: <strong className="text-red-700">{ukupnoDug.toFixed(2)} €</strong>
+                Ukupno aktivno: <strong className="text-red-700">{iznos(ukupnoDug, 2)}</strong>
               </p>
             </div>
           </div>
@@ -490,9 +491,9 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                     </div>
                     <div className="text-right">
                       <p className={`text-sm font-semibold ${isActive ? 'text-red-700' : 'text-gray-500'}`}>
-                        {Number(d.preostalo).toFixed(2)} €
+                        {iznos(Number(d.preostalo), 2)}
                       </p>
-                      <p className="text-[10px] text-gray-400">od {Number(d.iznos).toFixed(2)} €</p>
+                      <p className="text-[10px] text-gray-400">od {iznos(Number(d.iznos), 2)}</p>
                     </div>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
                       {isActive ? 'Aktivan' : 'Placen'}
@@ -547,7 +548,7 @@ function FinRow({ label, value, colorPositive, colorNegative }: { label: string;
   return (
     <div className="flex items-center justify-between">
       <span className="text-sm text-gray-600">{label}</span>
-      <span className={`text-sm font-semibold ${color}`}>{value.toFixed(2)} €</span>
+      <span className={`text-sm font-semibold ${color}`}>{iznos(value, 2)}</span>
     </div>
   );
 }

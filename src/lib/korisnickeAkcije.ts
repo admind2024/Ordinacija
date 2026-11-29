@@ -1,6 +1,7 @@
 // Log korisnickih akcija: citanje i opis zapisa iz tabele korisnicke_akcije.
 // Zapise upisuje baza (trigger zabiljezi_akciju), vidi supabase/migrations/20261129_korisnicke_akcije.sql.
 import { supabase } from './supabase';
+import { SIMBOL } from './brend';
 
 export type VrstaAkcije = 'kreirano' | 'izmijenjeno' | 'obrisano' | 'dogadjaj';
 
@@ -105,7 +106,7 @@ export function opisZapisa(a: KorisnickaAkcija): string {
   if (r.razlog_dolaska && !dijelovi.length) dijelovi.push(String(r.razlog_dolaska).slice(0, 60));
   if (r.opis && !dijelovi.length) dijelovi.push(String(r.opis).slice(0, 60));
   const iznos = r.ukupno ?? r.iznos ?? r.cijena;
-  if (iznos !== undefined && iznos !== null) dijelovi.push(`${prikaziVrijednost(Number(iznos))} €`);
+  if (iznos !== undefined && iznos !== null) dijelovi.push(`${prikaziVrijednost(Number(iznos))} ${SIMBOL}`);
   if (a.akcija === 'izmijenjeno' && a.promijenjena_polja?.length) {
     dijelovi.push(`promijenjeno: ${a.promijenjena_polja.map(nazivPolja).join(', ')}`);
   }

@@ -6,6 +6,7 @@ import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
 import { useCalendar } from '../contexts/CalendarContext';
 import type { Service, ServiceCategory } from '../types';
+import { VALUTA, iznosSaKodom } from '../lib/brend';
 
 export default function Services() {
   const {
@@ -163,7 +164,7 @@ export default function Services() {
         <Card>
           <p className="text-sm text-gray-500">Prosjecna cijena</p>
           <p className="text-2xl font-bold text-primary-600">
-            {services.length > 0 ? (services.reduce((s, svc) => s + svc.cijena, 0) / services.length).toFixed(0) : 0} EUR
+            {iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
           </p>
         </Card>
       </div>
@@ -201,7 +202,7 @@ export default function Services() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-gray-900">{svc.cijena.toFixed(2)} EUR</span>
+                    <span className="text-sm font-semibold text-gray-900">{iznosSaKodom(svc.cijena, 2)}</span>
                     <div className="flex gap-1 shrink-0">
                       <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg">
                         <Edit size={14} />
@@ -226,7 +227,7 @@ export default function Services() {
               {uncategorized.map((svc) => (
                 <div key={svc.id} className="px-6 py-3 flex items-center gap-4">
                   <div className="flex-1"><p className="text-sm font-medium text-gray-900">{svc.naziv}</p></div>
-                  <span className="text-sm font-semibold">{svc.cijena.toFixed(2)} EUR</span>
+                  <span className="text-sm font-semibold">{iznosSaKodom(svc.cijena, 2)}</span>
                   <div className="flex gap-1 shrink-0">
                     <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-400 hover:text-primary-600 rounded-lg"><Edit size={14} /></button>
                     <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
@@ -243,7 +244,7 @@ export default function Services() {
         <form onSubmit={handleSaveSvc} className="space-y-4">
           <Input label="Naziv usluge *" value={svcNaziv} onChange={(e) => setSvcNaziv(e.target.value)} required />
           <div className="grid grid-cols-2 gap-4">
-            <Input label="Cijena (EUR) *" type="number" value={svcCijena} onChange={(e) => setSvcCijena(e.target.value)} required />
+            <Input label={`Cijena (${VALUTA}) *`} type="number" value={svcCijena} onChange={(e) => setSvcCijena(e.target.value)} required />
             <Input label="Trajanje (min)" type="number" value={svcTrajanje} onChange={(e) => setSvcTrajanje(e.target.value)} />
           </div>
           <div>

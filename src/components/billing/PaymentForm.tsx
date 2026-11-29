@@ -9,6 +9,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { iskoristiVaucer } from '../../lib/payments';
 import VoucherField from './VoucherField';
 import { usePatients } from '../../contexts/PatientsContext';
+import { VALUTA, iznosSaKodom } from '../../lib/brend';
 
 interface PaymentFormProps {
   isOpen: boolean;
@@ -85,7 +86,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
     if (nacinPlacanja === 'bon') {
       if (!vaucer) { alert('Provjerite broj vaučera prije naplate.'); return; }
       if (iznos > vaucer.preostalo + 0.001) {
-        alert(`Na vaučeru je ostalo ${vaucer.preostalo.toFixed(2)} EUR. Ostatak naplatite drugim načinom.`);
+        alert(`Na vaučeru je ostalo ${iznosSaKodom(vaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
         return;
       }
     }
@@ -213,7 +214,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               {appointment.services.map((svc) => (
                 <div key={svc.id} className="flex justify-between text-gray-600">
                   <span className="truncate pr-2">{svc.naziv} {svc.kolicina > 1 ? `x${svc.kolicina}` : ''}</span>
-                  <span className="tabular-nums shrink-0">{(svc.cijena * (svc.kolicina || 1)).toFixed(2)} EUR</span>
+                  <span className="tabular-nums shrink-0">{iznosSaKodom((svc.cijena * (svc.kolicina || 1)), 2)}</span>
                 </div>
               ))}
             </div>
@@ -222,7 +223,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
           {/* Osnovica */}
           <div className="px-4 py-2 flex justify-between text-sm text-gray-600">
             <span>Osnovica</span>
-            <span className="tabular-nums">{bruto.toFixed(2)} EUR</span>
+            <span className="tabular-nums">{iznosSaKodom(bruto, 2)}</span>
           </div>
 
           {/* Popust — inline suptilan input */}
@@ -265,7 +266,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               )}
             </div>
             <span className={`tabular-nums ${popust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-400'}`}>
-              {popust > 0 ? `−${popustIznos.toFixed(2)} EUR` : '—'}
+              {popust > 0 ? `−${iznosSaKodom(popustIznos)}` : '—'}
             </span>
           </div>
 
@@ -273,14 +274,14 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
           {balance.paid > 0 && (
             <div className="px-4 py-2 flex justify-between text-sm text-green-600">
               <span>Vec placeno</span>
-              <span className="tabular-nums">−{balance.paid.toFixed(2)} EUR</span>
+              <span className="tabular-nums">−{iznosSaKodom(balance.paid, 2)}</span>
             </div>
           )}
 
           {/* Za naplatu */}
           <div className="px-4 py-3 flex justify-between items-center bg-white rounded-b-xl">
             <span className="text-sm font-semibold text-gray-700">Za naplatu</span>
-            <span className="text-lg font-bold text-gray-900 tabular-nums">{preostaloZaNaplatu.toFixed(2)} EUR</span>
+            <span className="text-lg font-bold text-gray-900 tabular-nums">{iznosSaKodom(preostaloZaNaplatu, 2)}</span>
           </div>
         </div>
 
@@ -297,7 +298,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               required
               className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">EUR</span>
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">{VALUTA}</span>
           </div>
         </div>
 
@@ -364,16 +365,16 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
             <AlertTriangle size={18} className="text-red-500 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-red-700">
-                Preostaje dug: {remaining.toFixed(2)} EUR
+                Preostaje dug: {iznosSaKodom(remaining, 2)}
               </p>
               {existingDebt !== null && existingDebt > 0 ? (
                 <p className="text-xs text-red-600 mt-0.5">
-                  {patient?.ime} {patient?.prezime} vec ima aktivan dug <strong>{existingDebt.toFixed(2)} EUR</strong> —
-                  nadovezuje se na njega (novi ukupan: <strong>{(existingDebt + remaining).toFixed(2)} EUR</strong>).
+                  {patient?.ime} {patient?.prezime} vec ima aktivan dug <strong>{iznosSaKodom(existingDebt, 2)}</strong> —
+                  nadovezuje se na njega (novi ukupan: <strong>{iznosSaKodom((existingDebt + remaining), 2)}</strong>).
                 </p>
               ) : (
                 <p className="text-xs text-red-600 mt-0.5">
-                  Kreirace se novo dugovanje za {patient?.ime} {patient?.prezime} u iznosu od {remaining.toFixed(2)} EUR.
+                  Kreirace se novo dugovanje za {patient?.ime} {patient?.prezime} u iznosu od {iznosSaKodom(remaining, 2)}.
                 </p>
               )}
             </div>
@@ -396,7 +397,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="secondary" type="button" onClick={onClose}>Otkazi</Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Obrada...' : `Naplati ${iznos.toFixed(2)} EUR`}
+            {saving ? 'Obrada...' : `Naplati ${iznosSaKodom(iznos)}`}
           </Button>
         </div>
       </form>

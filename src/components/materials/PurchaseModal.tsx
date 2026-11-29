@@ -7,6 +7,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { unesiNabavku } from '../../lib/lager';
 import { eur } from '../../lib/payments';
 import type { Material } from '../../types';
+import { SIMBOL } from '../../lib/brend';
 
 interface Red { material_id: string; kolicina: string; cijena: string }
 
@@ -91,7 +92,7 @@ export default function PurchaseModal({ isOpen, onClose, materials, preselectId,
                   <input aria-label="Količina" inputMode="decimal" value={r.kolicina} onChange={(e) => upd(i, { kolicina: e.target.value })}
                     placeholder={m?.jedinica_mjere || 'kol.'} className={inp} />
                   <input aria-label="Nabavna cijena po jedinici" inputMode="decimal" value={r.cijena} onChange={(e) => upd(i, { cijena: e.target.value })}
-                    placeholder={m?.nabavna_cijena ? String(m.nabavna_cijena) : '€'} className={inp} />
+                    placeholder={m?.nabavna_cijena ? String(m.nabavna_cijena) : SIMBOL} className={inp} />
                   <span className="text-sm text-right tabular-nums text-gray-700">{eur((broj(r.kolicina) || 0) * (broj(r.cijena) || 0))}</span>
                   <button type="button" onClick={() => setRedovi((rs) => rs.filter((_, x) => x !== i))} disabled={redovi.length === 1}
                     className="p-1.5 text-gray-400 hover:text-danger rounded disabled:opacity-30" aria-label="Ukloni stavku"><Trash2 size={14} /></button>

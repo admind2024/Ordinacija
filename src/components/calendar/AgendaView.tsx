@@ -6,6 +6,7 @@ import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../../types';
 import type { Appointment } from '../../types';
+import { iznos } from '../../lib/brend';
 
 interface AgendaViewProps {
   onAppointmentClick: (appointment: Appointment, e: React.MouseEvent) => void;
@@ -124,7 +125,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                       {apt.services && apt.services.length > 0 && (
                         <div className="text-right shrink-0">
                           <p className="text-xs md:text-sm font-semibold text-gray-900">
-                            {apt.services.reduce((sum, s) => sum + s.ukupno, 0).toFixed(0)} €
+                            {iznos(apt.services.reduce((sum, s) => sum + s.ukupno, 0), 0)}
                           </p>
                         </div>
                       )}

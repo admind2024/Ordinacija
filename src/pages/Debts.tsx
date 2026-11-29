@@ -6,6 +6,7 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import { supabase } from '../lib/supabase';
 import type { Dugovanje, UplataDuga } from '../types';
+import { BREND, VALUTA, iznos, iznosSaKodom } from '../lib/brend';
 
 interface DebtWithPatient extends Omit<Dugovanje, 'patient'> {
   patient?: { ime: string; prezime: string; telefon: string };
@@ -230,7 +231,7 @@ export default function Debts() {
       <div className="mb-6 flex items-center justify-end flex-wrap gap-4">
         <div className="flex items-center gap-3">
           <div className="text-center px-4 py-2 bg-red-50 rounded-xl border border-red-100">
-            <p className="text-2xl font-bold text-red-700">{totalDug.toFixed(0)}<span className="text-sm font-medium ml-0.5">EUR</span></p>
+            <p className="text-2xl font-bold text-red-700">{BREND.valuta === 'RSD' ? Math.round(totalDug).toLocaleString(BREND.locale) : totalDug.toFixed(0)}<span className="text-sm font-medium ml-0.5">{VALUTA}</span></p>
             <p className="text-[10px] uppercase tracking-wider text-red-500 font-medium">Ukupan dug</p>
           </div>
           <div className="text-center px-4 py-2 bg-amber-50 rounded-xl border border-amber-100">
@@ -322,7 +323,7 @@ export default function Debts() {
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Iznos (EUR)</label>
+              <label className="block text-xs font-medium text-gray-600 mb-1">Iznos ({VALUTA})</label>
               <input
                 type="number"
                 value={newAmount}
@@ -400,10 +401,10 @@ export default function Debts() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className={`text-lg font-bold tabular-nums ${debt.status === 'placen' ? 'text-green-600' : 'text-gray-900'}`}>
-                      {debt.preostalo.toFixed(2)} <span className="text-xs font-medium text-gray-400">EUR</span>
+                      {BREND.valuta === 'RSD' ? Math.round(debt.preostalo).toLocaleString(BREND.locale) : debt.preostalo.toFixed(2)} <span className="text-xs font-medium text-gray-400">{VALUTA}</span>
                     </p>
                     {debt.preostalo !== debt.iznos && (
-                      <p className="text-xs text-gray-400 tabular-nums">od {debt.iznos.toFixed(2)} EUR</p>
+                      <p className="text-xs text-gray-400 tabular-nums">od {iznosSaKodom(debt.iznos, 2)}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -473,8 +474,8 @@ export default function Debts() {
                     tip: 'nastao',
                     title: 'Dug nastao',
                     subtitle: inicijalIznos > 0
-                      ? `Placeno ${inicijalIznos.toFixed(2)} € od ${debt.iznos.toFixed(2)} €`
-                      : `Ukupan iznos ${debt.iznos.toFixed(2)} €`,
+                      ? `Placeno ${iznos(inicijalIznos, 2)} od ${iznos(debt.iznos, 2)}`
+                      : `Ukupan iznos ${iznos(debt.iznos, 2)}`,
                   });
 
                   // 3) Inicijalna uplata
@@ -511,7 +512,7 @@ export default function Debts() {
                       datum: debtUplate[0]?.datum || debt.datum_nastanka,
                       tip: 'zatvoren',
                       title: 'Dug zatvoren',
-                      subtitle: `Ukupno uplaceno ${placeno.toFixed(2)} €`,
+                      subtitle: `Ukupno uplaceno ${iznos(placeno, 2)}`,
                     });
                   }
 
@@ -526,9 +527,9 @@ export default function Debts() {
                       {/* Progress bar — cistiji, bez srednjeg "od X" */}
                       <div className="mt-4 mb-4">
                         <div className="flex items-center justify-between text-xs mb-1.5 tabular-nums">
-                          <span className="text-green-700 font-medium">Placeno {placeno.toFixed(2)} €</span>
+                          <span className="text-green-700 font-medium">Placeno {iznos(placeno, 2)}</span>
                           <span className={debt.status === 'placen' ? 'text-green-700 font-semibold' : 'text-red-600 font-semibold'}>
-                            {debt.status === 'placen' ? 'Izmiren' : `Preostalo ${debt.preostalo.toFixed(2)} €`}
+                            {debt.status === 'placen' ? 'Izmiren' : `Preostalo ${iznos(debt.preostalo, 2)}`}
                           </span>
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
@@ -578,7 +579,7 @@ export default function Debts() {
                                       )}
                                     </div>
                                     {isPayment && ev.iznos ? (
-                                      <span className="text-sm font-bold text-green-700 tabular-nums shrink-0">+{ev.iznos.toFixed(2)} €</span>
+                                      <span className="text-sm font-bold text-green-700 tabular-nums shrink-0">+{iznos(ev.iznos, 2)}</span>
                                     ) : null}
                                   </div>
                                 </li>
@@ -597,12 +598,12 @@ export default function Debts() {
                                 {det.services.map((s) => (
                                   <div key={s.id} className="flex justify-between text-sm">
                                     <span className="text-gray-700">{s.naziv}{s.kolicina > 1 ? ` × ${s.kolicina}` : ''}</span>
-                                    <span className="text-gray-900 tabular-nums">{s.ukupno.toFixed(2)} €</span>
+                                    <span className="text-gray-900 tabular-nums">{iznos(s.ukupno, 2)}</span>
                                   </div>
                                 ))}
                                 <div className="flex justify-between text-sm font-bold pt-1 mt-1 border-t border-gray-100">
                                   <span className="text-gray-800">Ukupno</span>
-                                  <span className="text-gray-900 tabular-nums">{debt.iznos.toFixed(2)} €</span>
+                                  <span className="text-gray-900 tabular-nums">{iznos(debt.iznos, 2)}</span>
                                 </div>
                               </div>
                             </div>
@@ -627,7 +628,7 @@ export default function Debts() {
                                   type="number"
                                   value={payAmount}
                                   onChange={(e) => setPayAmount(e.target.value)}
-                                  placeholder={`Ostatak ${debt.preostalo.toFixed(2)} EUR`}
+                                  placeholder={`Ostatak ${iznosSaKodom(debt.preostalo)}`}
                                   className="flex-1 min-w-[140px] px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 bg-white"
                                 />
                                 <select

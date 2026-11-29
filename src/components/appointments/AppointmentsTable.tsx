@@ -7,10 +7,11 @@ import { usePatients } from '../../contexts/PatientsContext';
 import { supabase } from '../../lib/supabase';
 import { exportToExcel } from '../../lib/exportReport';
 import { APPOINTMENT_STATUS_COLORS, APPOINTMENT_STATUS_LABELS, type AppointmentStatus } from '../../types';
+import { iznosZarez } from '../../lib/brend';
 
 type Naplata = '' | 'placeno' | 'djelimicno' | 'neplaceno';
 
-const eur = (n: number) => `${n.toFixed(2).replace('.', ',')} €`;
+const eur = (n: number) => iznosZarez(n);
 
 // Tabela svih termina u periodu, sa filterima i izvozom u Excel.
 export default function AppointmentsTable() {

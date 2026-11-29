@@ -6,6 +6,7 @@ import {
   NACINI_PLACANJA, eur, otvoreno, platiDobavljacu, platiFakturu, r2,
   type Dobavljac, type RezultatPausalnog, type UlaznaFaktura,
 } from '../../lib/nabavka';
+import { VALUTA } from '../../lib/brend';
 
 // Plaćanje dobavljaču, dva načina (kao u ConcertPOS-u):
 //  - jedna faktura: iznos ne smije preći otvoreni dug te fakture
@@ -91,7 +92,7 @@ export default function PlacanjeDialog({ isOpen, onClose, onPlaceno, faktura, do
 
         <div className="grid grid-cols-2 gap-3">
           <label className="text-sm col-span-2 sm:col-span-1">
-            <span className="block text-gray-700 font-medium mb-1">Iznos (€)</span>
+            <span className="block text-gray-700 font-medium mb-1">Iznos ({VALUTA})</span>
             <input inputMode="decimal" value={iznos} onChange={(e) => setIznos(e.target.value)} autoFocus
               className="w-full px-3 py-2 border border-border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-500" />
           </label>

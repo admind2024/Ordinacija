@@ -2,6 +2,7 @@
 import { format } from 'date-fns';
 import { supabase } from './supabase';
 import type { Vaucer } from '../types';
+import { iznosZarez } from './brend';
 
 export const METODA_LABELS: Record<string, string> = {
   gotovina: 'Gotovina',
@@ -15,7 +16,7 @@ export const METODA_LABELS: Record<string, string> = {
   online: 'Online',
 };
 
-export const eur = (n: number) => `${n.toFixed(2).replace('.', ',')} €`;
+export const eur = (n: number) => iznosZarez(n);
 
 export type VaucerProvjera =
   | { ok: true; vaucer: Vaucer }

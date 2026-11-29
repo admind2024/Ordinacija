@@ -13,6 +13,7 @@ import { usePatients } from '../contexts/PatientsContext';
 import { supabase } from '../lib/supabase';
 import { exportToExcel, printToPdf, type ReportExport } from '../lib/exportReport';
 import type { Material } from '../types';
+import { VALUTA } from '../lib/brend';
 
 type MatTab = 'lager' | 'katalog' | 'kretanja' | 'popis' | 'norme' | 'izvjestaj';
 
@@ -160,7 +161,7 @@ export default function Materials() {
             { key: 'naziv',      label: 'Materijal' },
             { key: 'total',      label: 'Kolicina', format: 'number' },
             { key: 'jedinica',   label: 'Jedinica' },
-            { key: 'vrijednost', label: 'Vrijednost (EUR)', format: 'currency' },
+            { key: 'vrijednost', label: `Vrijednost (${VALUTA})`, format: 'currency' },
           ],
           rows: [
             ...usageSummary.map((s) => ({
@@ -375,7 +376,7 @@ export default function Materials() {
             <Input label="Šifra" value={sifra} onChange={(e) => setSifra(e.target.value)} />
             <Input label="Kategorija" value={kategorija} onChange={(e) => setKategorija(e.target.value)} placeholder="npr. Fileri" />
             <Input label="Brend" value={brend} onChange={(e) => setBrend(e.target.value)} />
-            <Input label="Nabavna cijena (€)" inputMode="decimal" value={nabavna} onChange={(e) => setNabavna(e.target.value)} />
+            <Input label={`Nabavna cijena (${VALUTA})`} inputMode="decimal" value={nabavna} onChange={(e) => setNabavna(e.target.value)} />
           </div>
           <Input label="Upozori kad stanje padne na" inputMode="decimal" value={prag} onChange={(e) => setPrag(e.target.value)} placeholder="npr. 5" />
           <div className="flex justify-end gap-2 pt-2">

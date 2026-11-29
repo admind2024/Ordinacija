@@ -17,6 +17,7 @@ import { exportToExcel, printToPdf, type ReportExport } from '../lib/exportRepor
 import Tabs from '../components/ui/Tabs';
 import StatistikaPacijenata from '../components/reports/StatistikaPacijenata';
 import Rodjendani from '../components/reports/Rodjendani';
+import { BREND, VALUTA, iznos } from '../lib/brend';
 
 // Brand boje za grafikone
 const CHART_COLORS = {
@@ -259,7 +260,7 @@ function IzvjestajPoslovanja() {
     const subtitle = `Period: ${dateFrom} — ${dateTo}  |  Ljekar: ${doctorLabel}`;
 
     return {
-      title: 'Izvjestaj — Ministry of Aesthetics',
+      title: `Izvjestaj — ${BREND.naziv}`,
       subtitle,
       sheets: [
         // 1. Sumarni pregled
@@ -274,14 +275,14 @@ function IzvjestajPoslovanja() {
             { metric: 'Realizovano (zavrseno)',      value: stats.completed },
             { metric: 'Otkazano',                    value: stats.cancelled },
             { metric: 'No-show',                     value: stats.noShow },
-            { metric: 'Prihod (realizovano) EUR',    value: Number(stats.revenue.toFixed(2)) },
-            { metric: 'Ukupno zakazano EUR',         value: Number(stats.allRevenue.toFixed(2)) },
+            { metric: `Prihod (realizovano) ${VALUTA}`,    value: Number(stats.revenue.toFixed(2)) },
+            { metric: `Ukupno zakazano ${VALUTA}`,         value: Number(stats.allRevenue.toFixed(2)) },
             { metric: 'Jedinstvenih pacijenata',     value: stats.uniquePatients },
             { metric: 'Pregleda (examinations)',     value: examCount },
             { metric: 'Stopa realizacije %',         value: Number(stats.realizationRate) },
-            { metric: 'Prosjecna vrijednost termina EUR', value: Number(stats.avgValue) },
+            { metric: `Prosjecna vrijednost termina ${VALUTA}`, value: Number(stats.avgValue) },
             { metric: 'Materijali (broj stavki)',    value: materialTotals.ukupnoStavki },
-            { metric: 'Materijali (vrijednost EUR)', value: Number(materialTotals.ukupnoVrijednost.toFixed(2)) },
+            { metric: `Materijali (vrijednost ${VALUTA})`, value: Number(materialTotals.ukupnoVrijednost.toFixed(2)) },
           ],
         },
         // 2. Top usluge
@@ -291,7 +292,7 @@ function IzvjestajPoslovanja() {
             { key: 'rank',    label: '#' },
             { key: 'naziv',   label: 'Usluga' },
             { key: 'count',   label: 'Kolicina', format: 'number' },
-            { key: 'revenue', label: 'Prihod (EUR)', format: 'currency' },
+            { key: 'revenue', label: `Prihod (${VALUTA})`, format: 'currency' },
           ],
           rows: topServices.map((s, i) => ({
             rank: i + 1,
@@ -307,9 +308,9 @@ function IzvjestajPoslovanja() {
             { key: 'ime',          label: 'Ljekar' },
             { key: 'total',        label: 'Termini', format: 'number' },
             { key: 'completed',    label: 'Realizovano', format: 'number' },
-            { key: 'revenue',      label: 'Prihod (EUR)', format: 'currency' },
-            { key: 'allRevenue',   label: 'Zakazano (EUR)', format: 'currency' },
-            { key: 'avgValue',     label: 'Prosjek (EUR)', format: 'currency' },
+            { key: 'revenue',      label: `Prihod (${VALUTA})`, format: 'currency' },
+            { key: 'allRevenue',   label: `Zakazano (${VALUTA})`, format: 'currency' },
+            { key: 'avgValue',     label: `Prosjek (${VALUTA})`, format: 'currency' },
             { key: 'realization',  label: 'Realizacija %', format: 'percent' },
             { key: 'cancelled',    label: 'Otkazano', format: 'number' },
             { key: 'noShow',       label: 'No-show', format: 'number' },
@@ -336,7 +337,7 @@ function IzvjestajPoslovanja() {
             { key: 'kolicina',   label: 'Kolicina', format: 'number' },
             { key: 'jedinica',   label: 'Jedinica' },
             { key: 'cijena',     label: 'Nabavna cijena', format: 'currency' },
-            { key: 'vrijednost', label: 'Vrijednost (EUR)', format: 'currency' },
+            { key: 'vrijednost', label: `Vrijednost (${VALUTA})`, format: 'currency' },
           ],
           rows: materialStats.map((m) => ({
             naziv: m.naziv,
@@ -356,7 +357,7 @@ function IzvjestajPoslovanja() {
             { key: 'ljekar',   label: 'Ljekar' },
             { key: 'usluge',   label: 'Usluge' },
             { key: 'status',   label: 'Status' },
-            { key: 'iznos',    label: 'Iznos (EUR)', format: 'currency' },
+            { key: 'iznos',    label: `Iznos (${VALUTA})`, format: 'currency' },
           ],
           rows: filtered.map((a) => {
             const d = new Date(a.pocetak);
@@ -423,8 +424,8 @@ function IzvjestajPoslovanja() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
         <KpiTile icon={<Calendar size={18} />}   label="Termini"         value={stats.total}                              variant="primary" />
         <KpiTile icon={<TrendingUp size={18} />} label="Realizovano"     value={stats.completed}                          variant="primary" />
-        <KpiTile icon={<CreditCard size={18} />} label="Prihod"          value={`${stats.revenue.toFixed(0)} €`}          variant="accent"  />
-        <KpiTile icon={<Calendar size={18} />}   label="Ukupno zakazano" value={`${stats.allRevenue.toFixed(0)} €`}       variant="primary" />
+        <KpiTile icon={<CreditCard size={18} />} label="Prihod"          value={`${iznos(stats.revenue, 0)}`}          variant="accent"  />
+        <KpiTile icon={<Calendar size={18} />}   label="Ukupno zakazano" value={`${iznos(stats.allRevenue, 0)}`}       variant="primary" />
         <KpiTile icon={<Users size={18} />}      label="Pacijenata"      value={stats.uniquePatients}                     variant="primary" />
         <KpiTile icon={<FileText size={18} />}   label="Pregleda"        value={examCount}                                variant="primary" />
       </div>
@@ -442,7 +443,7 @@ function IzvjestajPoslovanja() {
         </Card>
         <Card>
           <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Prosj. vrijednost termina</p>
-          <p className="text-2xl font-bold text-primary-700">{stats.avgValue} €</p>
+          <p className="text-2xl font-bold text-primary-700">{iznos(stats.avgValue)}</p>
         </Card>
         <Card>
           <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Otkazano / No-show</p>
@@ -452,7 +453,7 @@ function IzvjestajPoslovanja() {
         </Card>
         <Card>
           <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Materijali (vrijednost)</p>
-          <p className="text-2xl font-bold text-accent-600">{materialTotals.ukupnoVrijednost.toFixed(0)} €</p>
+          <p className="text-2xl font-bold text-accent-600">{iznos(materialTotals.ukupnoVrijednost, 0)}</p>
           <p className="text-[11px] text-gray-400 mt-1">{materialTotals.ukupnoStavki} stavki</p>
         </Card>
       </div>
@@ -467,7 +468,7 @@ function IzvjestajPoslovanja() {
               <CreditCard size={14} className="text-green-500" />
               <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
             </div>
-            <p className="fluid-h2 font-bold text-green-600 leading-tight">{paymentsAgg.total.toFixed(0)} €</p>
+            <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(paymentsAgg.total, 0)}</p>
             <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentsAgg.count} uplata</p>
           </div>
 
@@ -477,7 +478,7 @@ function IzvjestajPoslovanja() {
               <Receipt size={14} className="text-emerald-600" />
               <p className="text-[10px] xs:text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
             </div>
-            <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{paymentsAgg.fiskalTotal.toFixed(0)} €</p>
+            <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(paymentsAgg.fiskalTotal, 0)}</p>
             <p className="text-[10px] xs:text-xs text-emerald-600/70 mt-0.5">{paymentsAgg.fiskalCount} uplata</p>
           </div>
 
@@ -487,7 +488,7 @@ function IzvjestajPoslovanja() {
               <ReceiptText size={14} className="text-amber-600" />
               <p className="text-[10px] xs:text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
             </div>
-            <p className="fluid-h2 font-bold text-amber-700 leading-tight">{paymentsAgg.neFiskalTotal.toFixed(0)} €</p>
+            <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(paymentsAgg.neFiskalTotal, 0)}</p>
             <p className="text-[10px] xs:text-xs text-amber-600/70 mt-0.5">{paymentsAgg.neFiskalCount} uplata</p>
           </div>
 
@@ -497,7 +498,7 @@ function IzvjestajPoslovanja() {
               <Wallet size={14} className="text-red-500" />
               <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Dug (aktuelni)</p>
             </div>
-            <p className="fluid-h2 font-bold text-red-600 leading-tight">{paymentsAgg.dug.toFixed(0)} €</p>
+            <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(paymentsAgg.dug, 0)}</p>
             <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentsAgg.duznika} duznika</p>
           </div>
         </div>
@@ -567,7 +568,7 @@ function IzvjestajPoslovanja() {
               <BarChart data={doctorBarData} layout="vertical" margin={{ left: 0, right: 10, top: 0, bottom: 0 }}>
                 <XAxis type="number" tick={{ fontSize: 10, fill: '#999' }} axisLine={false} tickLine={false} />
                 <YAxis type="category" dataKey="ime" tick={{ fontSize: 11, fill: '#555' }} width={90} axisLine={false} tickLine={false} />
-                <Tooltip formatter={(value) => [`${value} €`, '']} />
+                <Tooltip formatter={(value) => [`${iznos(Number(value), 0)}`, '']} />
                 <Bar dataKey="prihod" fill={CHART_COLORS.primary} radius={[0, 4, 4, 0]} barSize={16} name="Realizovano" />
                 <Bar dataKey="zakazano" fill={CHART_COLORS.primaryLight} radius={[0, 4, 4, 0]} barSize={16} opacity={0.4} name="Zakazano" />
               </BarChart>
@@ -579,7 +580,7 @@ function IzvjestajPoslovanja() {
 
         {/* Area: Dnevni prihod */}
         <Card>
-          <h4 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-3">Dnevni prihod (EUR)</h4>
+          <h4 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
           {dailyRevenueData.length > 1 ? (
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={dailyRevenueData} margin={{ left: 0, right: 10, top: 5, bottom: 0 }}>
@@ -592,14 +593,14 @@ function IzvjestajPoslovanja() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="datum" tick={{ fontSize: 10, fill: '#999' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 10, fill: '#999' }} axisLine={false} tickLine={false} width={40} />
-                <Tooltip formatter={(value) => [`${value} €`, 'Prihod']} />
+                <Tooltip formatter={(value) => [`${iznos(Number(value), 0)}`, 'Prihod']} />
                 <Area type="monotone" dataKey="prihod" stroke={CHART_COLORS.primary} fill="url(#areaGrad)" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           ) : dailyRevenueData.length === 1 ? (
             <div className="h-[200px] flex items-center justify-center">
               <div className="text-center">
-                <p className="text-3xl font-bold text-primary-700">{dailyRevenueData[0].prihod} €</p>
+                <p className="text-3xl font-bold text-primary-700">{iznos(dailyRevenueData[0].prihod, 0)}</p>
                 <p className="text-xs text-gray-500 mt-1">{dailyRevenueData[0].datum}</p>
               </div>
             </div>
@@ -621,7 +622,7 @@ function IzvjestajPoslovanja() {
                 <span className={`text-xs font-bold w-6 ${i < 3 ? 'text-primary-600' : 'text-gray-400'}`}>{i + 1}.</span>
                 <span className="text-sm font-medium text-gray-900 flex-1 truncate">{svc.naziv}</span>
                 <span className="text-xs text-gray-500 whitespace-nowrap">{svc.count}x</span>
-                <span className="text-sm font-bold text-primary-700 whitespace-nowrap tabular-nums">{svc.revenue.toFixed(0)} €</span>
+                <span className="text-sm font-bold text-primary-700 whitespace-nowrap tabular-nums">{iznos(svc.revenue, 0)}</span>
               </div>
             ))}
           </div>
@@ -636,7 +637,7 @@ function IzvjestajPoslovanja() {
             <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-wider">Utroseni materijali</h3>
           </div>
           <span className="text-xs text-gray-500">
-            Ukupno: <strong className="text-accent-700">{materialTotals.ukupnoVrijednost.toFixed(2)} €</strong> · {materialTotals.ukupnoStavki} stavki
+            Ukupno: <strong className="text-accent-700">{iznos(materialTotals.ukupnoVrijednost, 2)}</strong> · {materialTotals.ukupnoStavki} stavki
           </span>
         </div>
         {materialLoading ? (
@@ -653,8 +654,8 @@ function IzvjestajPoslovanja() {
                   <th className="px-4 py-3 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Materijal</th>
                   <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Kolicina</th>
                   <th className="px-4 py-3 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Jedinica</th>
-                  <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Cijena (EUR)</th>
-                  <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Vrijednost (EUR)</th>
+                  <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Cijena ({VALUTA})</th>
+                  <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Vrijednost ({VALUTA})</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -691,9 +692,9 @@ function IzvjestajPoslovanja() {
                 <th className="px-4 py-3 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Ljekar</th>
                 <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Termini</th>
                 <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Realizovano</th>
-                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Prihod (EUR)</th>
-                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Zakazano (EUR)</th>
-                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Prosjek (EUR)</th>
+                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Prihod ({VALUTA})</th>
+                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Zakazano ({VALUTA})</th>
+                <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Prosjek ({VALUTA})</th>
                 <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Realizacija</th>
                 <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Otkazano</th>
                 <th className="px-4 py-3 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider">No-show</th>

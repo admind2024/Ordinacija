@@ -2,8 +2,8 @@ import { useState, useEffect, useMemo } from 'react';
 import {
   Megaphone, Users, Tags, Plus, Send, Trash2, Edit, Upload,
   CheckCircle, XCircle, Loader2, ChevronRight, BarChart3, Eye, MousePointer,
-  Type as TypeIcon, Square, Image as ImageIcon, Video, Layers,
-} from 'lucide-react';
+  Type as TypeIcon, Square, Image as ImageIcon, Video, Layers, Mail } from 'lucide-react';
+import EmailKampanja from '../components/marketing/EmailKampanja';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -16,7 +16,7 @@ import {
 // ============================================================
 // Tipovi
 // ============================================================
-type MarketingTab = 'kontakti' | 'grupe' | 'nova_kampanja' | 'kampanje' | 'izvjestaj';
+type MarketingTab = 'kontakti' | 'grupe' | 'nova_kampanja' | 'kampanje' | 'izvjestaj' | 'email';
 
 interface Contact {
   id: string;
@@ -133,6 +133,7 @@ export default function Marketing() {
           { key: 'kampanje' as const, label: 'Kampanje', icon: Megaphone },
           { key: 'nova_kampanja' as const, label: 'Nova kampanja', icon: Plus },
           { key: 'izvjestaj' as const, label: 'Izvjestaj', icon: BarChart3 },
+          { key: 'email' as const, label: 'Email', icon: Mail },
           { key: 'kontakti' as const, label: 'Kontakti', icon: Users },
           { key: 'grupe' as const, label: 'Grupe', icon: Tags },
         ].map((t) => (
@@ -153,6 +154,7 @@ export default function Marketing() {
       {tab === 'nova_kampanja' && <NovaKampanjaTab onDone={() => setTab('kampanje')} />}
       {tab === 'kampanje' && <KampanjeTab />}
       {tab === 'izvjestaj' && <IzvjestajTab />}
+      {tab === 'email' && <EmailKampanja />}
     </div>
   );
 }

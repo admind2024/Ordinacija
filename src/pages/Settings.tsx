@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { CheckCircle, Loader2, Send, XCircle, Settings as SettingsIcon, MessageSquare, Bell, User as UserIcon, Smartphone, FileText } from 'lucide-react';
+import { CheckCircle, Loader2, Send, XCircle, Settings as SettingsIcon, MessageSquare, Bell, User as UserIcon, Smartphone, FileText, Mail } from 'lucide-react';
+import EmailPodesavanjaPanel from '../components/settings/EmailPodesavanjaPanel';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -16,7 +17,7 @@ import {
 } from '../lib/messageTemplates';
 import { useAuth } from '../contexts/AuthContext';
 
-type SettingsTab = 'sms' | 'viber' | 'podsjetnici' | 'sabloni' | 'korisnik';
+type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
 
 export default function Settings() {
   const { user } = useAuth();
@@ -212,6 +213,7 @@ export default function Settings() {
           {([
             { key: 'sms' as const,         label: 'SMS (rakunat)', icon: Smartphone },
             { key: 'viber' as const,       label: 'Viber (Omni)',  icon: MessageSquare },
+            { key: 'email' as const,       label: 'Email',         icon: Mail },
             { key: 'podsjetnici' as const, label: 'Podsjetnici',   icon: Bell },
             { key: 'sabloni' as const,     label: 'Sabloni poruka', icon: FileText },
             { key: 'korisnik' as const,    label: 'Korisnik',      icon: UserIcon },
@@ -224,6 +226,8 @@ export default function Settings() {
             </button>
           ))}
         </div>
+
+        {tab === 'email' && <EmailPodesavanjaPanel />}
 
         {tab === 'sms' && (
           <div className="space-y-6">

@@ -8,6 +8,7 @@ import {
   ListChecks,
 } from 'lucide-react';
 import PlanTretmana from './PlanTretmana';
+import KartonAkcije from './KartonAkcije';
 import HealthAlert from './HealthAlert';
 import HealthPanel from './HealthPanel';
 import DocumentsPanel from './DocumentsPanel';
@@ -136,6 +137,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             <ArrowLeft size={20} />
           </button>
           <div className="flex gap-2 md:absolute md:top-4 md:right-4">
+            <KartonAkcije patient={patient} />
             <Button variant="secondary" size="sm" onClick={onEdit}>
               <Edit size={14} /> <span className="hidden sm:inline">Izmijeni</span>
             </Button>

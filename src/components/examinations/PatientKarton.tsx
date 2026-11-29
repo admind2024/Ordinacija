@@ -40,6 +40,7 @@ interface PatientKartonProps {
   onSelectAppointment: (apt: Appointment) => void;
   onSaveExam: (data: Partial<Examination>, finish: boolean, print?: boolean) => Promise<void>;
   onPrintExam: (exam: Examination) => void;
+  onEmailExam?: (exam: Examination) => Promise<void>;
   onAddMaterial: (materialId: string, kolicina: number) => void;
   onRemoveMaterial: (usageId: string) => void;
 }
@@ -69,7 +70,7 @@ export default function PatientKarton(props: PatientKartonProps) {
   const {
     patient, loggedDoctor, allDoctors, materials, appointments, exams,
     selectedAppointment, currentExam, usedMaterials, saving,
-    onBack, onSelectAppointment, onSaveExam, onPrintExam, onAddMaterial, onRemoveMaterial,
+    onBack, onSelectAppointment, onSaveExam, onPrintExam, onEmailExam, onAddMaterial, onRemoveMaterial,
   } = props;
 
   const { jedinicaNaziv } = useCalendar();
@@ -278,6 +279,9 @@ export default function PatientKarton(props: PatientKartonProps) {
               <Button variant="secondary" size="sm" onClick={() => onPrintExam(currentExam)}>
                 <Printer size={13} /> Štampaj izvještaj
               </Button>
+            )}
+            {nav === 'pregled' && currentExam && onEmailExam && (
+              <SlanjeNalaza email={patient.email} onPosalji={() => onEmailExam(currentExam)} />
             )}
           </div>
         </div>
@@ -927,5 +931,31 @@ function EmptyState({ icon, label }: { icon: React.ReactNode; label: string }) {
       <div className="mb-3">{icon}</div>
       <p className="text-sm text-gray-400 max-w-md text-center px-6">{label}</p>
     </div>
+  );
+}
+
+/** "Pošalji mejlom" sa potvrdom u liniji (bez iskačućeg prozora). */
+function SlanjeNalaza({ email, onPosalji }: { email?: string | null; onPosalji: () => Promise<void> }) {
+  const [stanje, setStanje] = useState<'' | 'potvrda' | 'salje' | 'poslato'>('');
+  const [greska, setGreska] = useState('');
+  if (!email) return <span className="text-xs text-gray-400 self-center" title="Upišite email u karton pacijenta">Nema emaila</span>;
+  if (stanje === 'poslato') return <span className="text-xs text-emerald-700 self-center">Poslato na {email}</span>;
+  if (stanje === 'potvrda' || stanje === 'salje') {
+    return (
+      <span className="inline-flex items-center gap-2 text-xs">
+        <span className="text-gray-600">Poslati na {email}?</span>
+        <Button size="sm" loading={stanje === 'salje'} onClick={async () => {
+          setStanje('salje'); setGreska('');
+          try { await onPosalji(); setStanje('poslato'); } catch (e) { setGreska(e instanceof Error ? e.message : 'Nije poslato'); setStanje(''); }
+        }}>Pošalji</Button>
+        <Button size="sm" variant="ghost" onClick={() => setStanje('')}>Ne</Button>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-2">
+      <Button variant="secondary" size="sm" onClick={() => setStanje('potvrda')}><Mail size={13} /> Pošalji mejlom</Button>
+      {greska && <span className="text-xs text-danger">{greska}</span>}
+    </span>
   );
 }

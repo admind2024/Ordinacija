@@ -4,7 +4,8 @@ import { format } from 'date-fns';
 import { Phone, Search, Users, Clock } from 'lucide-react';
 import DoctorLogin from '../components/ui/DoctorLogin';
 import PatientKarton from '../components/examinations/PatientKarton';
-import { openPrintReport } from '../components/examinations/PrintReport';
+import { openPrintReport, napraviIzvjestajHtml } from '../components/examinations/PrintReport';
+import { posaljiEmail } from '../lib/email';
 import { useCalendar } from '../contexts/CalendarContext';
 import { usePatients } from '../contexts/PatientsContext';
 import { supabase } from '../lib/supabase';
@@ -355,6 +356,21 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
     setSaving(false);
   }
 
+  async function handleEmail(exam: Examination) {
+    if (!patient?.email) throw new Error('Pacijent nema email u kartonu.');
+    const doc = doctors.find((d) => d.id === exam.doctor_id);
+    if (!doc) throw new Error('Ljekar nije pronađen.');
+    const html = napraviIzvjestajHtml({
+      examination: exam, patient, doctor: doc, establishment,
+      services: selectedAppointment?.services?.length ? selectedAppointment.services : undefined,
+    });
+    const datum = exam.datum ? exam.datum.slice(0, 10).split('-').reverse().join('.') : '';
+    await posaljiEmail({
+      to: patient.email, subject: `Specijalistički izvještaj${datum ? ` od ${datum}.` : ''}`,
+      html, cijeliDokument: true, patient_id: patient.id, appointment_id: exam.appointment_id || undefined, tip: 'nalaz',
+    });
+  }
+
   function handlePrint(exam: Examination) {
     if (!patient || !establishment) return;
     const doc = doctors.find((d) => d.id === exam.doctor_id);
@@ -607,6 +623,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
           onSelectAppointment={selectAppointmentForExam}
           onSaveExam={handleSave}
           onPrintExam={handlePrint}
+          onEmailExam={handleEmail}
           onAddMaterial={addMaterialFromKarton}
           onRemoveMaterial={handleRemoveMaterial}
         />

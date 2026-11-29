@@ -33,7 +33,8 @@ function esc(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export function openPrintReport({ examination, patient, doctor, establishment, services, fiscal }: PrintReportProps) {
+/** HTML specijalističkog izvještaja (za štampu i za slanje emailom). */
+export function napraviIzvjestajHtml({ examination, patient, doctor, establishment, services, fiscal }: PrintReportProps): string {
   const datumStr = examination.datum ? fmtDate(examination.datum) : '';
   const godinaRodjenja = patient.datum_rodjenja ? new Date(patient.datum_rodjenja).getFullYear().toString() : '';
   const doctorFullName = `${doctor.titula || 'Dr'} ${doctor.ime} ${doctor.prezime}`.trim();
@@ -224,6 +225,11 @@ export function openPrintReport({ examination, patient, doctor, establishment, s
 </body>
 </html>`;
 
+  return html;
+}
+
+export function openPrintReport(props: PrintReportProps) {
+  const html = napraviIzvjestajHtml(props);
   const iframe = document.createElement('iframe');
   iframe.style.position = 'fixed';
   iframe.style.right = '0';

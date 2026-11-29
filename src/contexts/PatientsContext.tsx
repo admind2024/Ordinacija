@@ -36,10 +36,20 @@ export function PatientsProvider({ children }: { children: ReactNode }) {
 
   const fetchPatients = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('patients')
-      .select('*')
-      .order('created_at', { ascending: false });
+    // Supabase vraca najvise 1000 redova po upitu — ucitavamo u stranama da niko ne ispadne
+    let data: unknown[] = [];
+    let error: unknown = null;
+    for (let od = 0; ; od += 1000) {
+      const r = await supabase
+        .from('patients')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .order('id')
+        .range(od, od + 999);
+      if (r.error) { error = r.error; break; }
+      data = data.concat(r.data || []);
+      if (!r.data || r.data.length < 1000) break;
+    }
 
     if (error) {
       console.error('Greska pri ucitavanju pacijenata:', error);

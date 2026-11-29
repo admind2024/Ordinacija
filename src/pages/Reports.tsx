@@ -14,6 +14,9 @@ import {
 import { supabase } from '../lib/supabase';
 import { APPOINTMENT_STATUS_LABELS } from '../types';
 import { exportToExcel, printToPdf, type ReportExport } from '../lib/exportReport';
+import Tabs from '../components/ui/Tabs';
+import StatistikaPacijenata from '../components/reports/StatistikaPacijenata';
+import Rodjendani from '../components/reports/Rodjendani';
 
 // Brand boje za grafikone
 const CHART_COLORS = {
@@ -41,7 +44,7 @@ interface MaterialStat {
   vrijednost: number; // kolicina * cijena
 }
 
-export default function Reports() {
+function IzvjestajPoslovanja() {
   const { appointments, doctors } = useCalendar();
 
   const [selectedDoctor, setSelectedDoctor] = useState<string>('all');
@@ -763,6 +766,25 @@ function KpiTile({ icon, label, value, variant = 'primary' }: {
         <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold truncate">{label}</p>
         <p className={`text-xl font-bold ${styles.valueText} truncate`}>{value}</p>
       </div>
+    </div>
+  );
+}
+
+type KarticaIzvjestaja = 'poslovanje' | 'pacijenti' | 'rodjendani';
+
+export default function Reports() {
+  const [kartica, setKartica] = useState<KarticaIzvjestaja>('poslovanje');
+  return (
+    <div>
+      <Tabs<KarticaIzvjestaja>
+        label="Izvještaji"
+        active={kartica}
+        onChange={setKartica}
+        tabs={[{ id: 'poslovanje', label: 'Poslovanje' }, { id: 'pacijenti', label: 'Pacijenti' }, { id: 'rodjendani', label: 'Rođendani' }]}
+      />
+      {kartica === 'poslovanje' && <IzvjestajPoslovanja />}
+      {kartica === 'pacijenti' && <StatistikaPacijenata />}
+      {kartica === 'rodjendani' && <Rodjendani />}
     </div>
   );
 }

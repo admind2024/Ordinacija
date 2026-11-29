@@ -5,16 +5,18 @@ import { Download, FileStack, Search, Tags } from 'lucide-react';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Tabs from '../../components/ui/Tabs';
-import FakturaForma, { type PocetniPodaci } from '../../components/backoffice/FakturaForma';
+import FakturaForma from '../../components/backoffice/FakturaForma';
 import FakturaDetalj, { StatusBedz } from '../../components/backoffice/FakturaDetalj';
 import KategorijeModal from '../../components/backoffice/KategorijeModal';
+import SkenerFakture from '../../components/backoffice/SkenerFakture';
+import InoFakturaForma from '../../components/backoffice/InoFakturaForma';
 import Poruka from '../../components/backoffice/Poruka';
 import {
   NAZIV_STATUSA, eur, kasni, nazivPerioda, ocistiPib, otvoreno, r2, statusPlacanja, ucitajDobavljace, ucitajFakture, ucitajKategorije,
   type Dobavljac, type KategorijaTroska, type UlaznaFaktura,
 } from '../../lib/nabavka';
 
-type Tab = 'lista' | 'unos';
+type Tab = 'lista' | 'skeniraj' | 'unos' | 'ino';
 type FilterStatusa = '' | 'neplacene' | 'kasni' | 'placene';
 
 const datumSr = (d: string | null) => (d ? format(new Date(`${d}T12:00:00`), 'dd.MM.yyyy.') : '—');
@@ -31,7 +33,6 @@ export default function UlazneFakture() {
   const [statusF, setStatusF] = useState<FilterStatusa>('');
   const [izabranaId, setIzabranaId] = useState<string | null>(null);
   const [kategorijeOtvorene, setKategorijeOtvorene] = useState(false);
-  const [pocetni, setPocetni] = useState<PocetniPodaci | null>(null);
   const [poruka, setPoruka] = useState('');
   const [ucitava, setUcitava] = useState(true);
   const [greska, setGreska] = useState('');
@@ -85,6 +86,13 @@ export default function UlazneFakture() {
     kasni: filtrirane.filter((f) => kasni(f)).length,
   }), [filtrirane]);
 
+  function posleCuvanja(f: UlaznaFaktura) {
+    setPoruka(`Faktura ${f.broj_fakture} (${eur(f.ukupno)}) je sačuvana${f.kategorija_id ? '' : ' — nedostaje kategorija troška'}.`);
+    setPeriod(f.obracunski_period);
+    setTab('lista');
+    void ucitaj();
+  }
+
   const izabrana = sveFakture.find((f) => f.id === izabranaId) || fakture.find((f) => f.id === izabranaId) || null;
 
   function izvozUExcel() {
@@ -121,8 +129,8 @@ export default function UlazneFakture() {
         <Tabs<Tab>
           label="Ulazne fakture"
           active={tab}
-          onChange={(t) => { setTab(t); if (t === 'unos') setPocetni(null); }}
-          tabs={[{ id: 'lista', label: 'Lista', count: fakture.length }, { id: 'unos', label: 'Nova faktura' }]}
+          onChange={setTab}
+          tabs={[{ id: 'lista', label: 'Lista', count: fakture.length }, { id: 'skeniraj', label: 'Skeniraj' }, { id: 'unos', label: 'Ručni unos' }, { id: 'ino', label: 'Ino faktura' }]}
         />
         <Button variant="secondary" size="sm" onClick={() => setKategorijeOtvorene(true)}><Tags size={15} /> Kategorije troškova</Button>
       </div>
@@ -130,19 +138,32 @@ export default function UlazneFakture() {
       <Poruka tekst={poruka} onZatvori={() => setPoruka('')} />
       {greska && <Card className="mb-4 border-red-200 bg-red-50 text-red-700 text-sm">{greska}</Card>}
 
+      {tab === 'skeniraj' && (
+        <Card>
+          <SkenerFakture
+            dobavljaci={dobavljaci}
+            kategorije={kategorije}
+            fakture={sveFakture}
+            onSacuvano={posleCuvanja}
+            onDuplikat={(f) => setIzabranaId(f.id)}
+            onRucno={() => setTab('unos')}
+          />
+        </Card>
+      )}
+
+      {tab === 'ino' && (
+        <Card>
+          <InoFakturaForma dobavljaci={dobavljaci} kategorije={kategorije} onSacuvano={posleCuvanja} onDuplikat={(f) => setIzabranaId(f.id)} />
+        </Card>
+      )}
+
       {tab === 'unos' && (
         <Card>
           <FakturaForma
             dobavljaci={dobavljaci}
             kategorije={kategorije}
             fakture={sveFakture}
-            pocetni={pocetni}
-            onSacuvano={(f) => {
-              setPoruka(`Faktura ${f.broj_fakture} (${eur(f.ukupno)}) je sačuvana.`);
-              setPeriod(f.obracunski_period);
-              setTab('lista');
-              void ucitaj();
-            }}
+            onSacuvano={posleCuvanja}
             onDuplikat={(f) => setIzabranaId(f.id)}
             onOdustani={() => setTab('lista')}
           />
@@ -243,7 +264,7 @@ export default function UlazneFakture() {
               <div className="py-14 text-center text-gray-500">
                 <FileStack className="mx-auto mb-2 text-gray-300" size={32} />
                 <p>{fakture.length ? 'Nijedna faktura ne odgovara filterima.' : `Nema ulaznih faktura${period ? ` za ${nazivPerioda(period)}` : ''}.`}</p>
-                {!fakture.length && <Button className="mt-4" onClick={() => setTab('unos')}>Unesi fakturu</Button>}
+                {!fakture.length && <Button className="mt-4" onClick={() => setTab('skeniraj')}>Skeniraj ili unesi fakturu</Button>}
               </div>
             )}
             {ucitava && <div className="py-6 text-center text-gray-500">Učitavanje…</div>}

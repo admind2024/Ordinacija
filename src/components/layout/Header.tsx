@@ -1,6 +1,7 @@
 import { useAuth } from '../../contexts/AuthContext';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { LogOut, User, Menu, PanelLeftClose, PanelLeftOpen, Building2 } from 'lucide-react';
+import RadnoVrijemeDugme from './RadnoVrijemeDugme';
 
 interface HeaderProps {
   sectionName?: string;
@@ -72,6 +73,8 @@ export default function Header({ sectionName = 'MOA', onOpenMenu, collapsed, onT
             </span>
           )
         )}
+
+        <RadnoVrijemeDugme />
 
         {/* Desktop: puno ime + uloga */}
         <div className="hidden md:flex items-center gap-2 text-sm">

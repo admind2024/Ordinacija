@@ -1,5 +1,5 @@
 // Cijeli karton pacijenta: štampa (PDF), ZIP sa svim dokumentima i slanje emailom.
-// Pregledi se čitaju iz SVIH poslovnih jedinica (karton je zajednički).
+// Jedinice se ne miješaju: pregledi su samo iz aktivne poslovne jedinice.
 import JSZip from 'jszip';
 import { supabase } from './supabase';
 import { BUCKET, RIZICI, TEZINA_LABELS, loadZdravlje, type Dokument } from './karton';
@@ -20,7 +20,7 @@ async function podaci(patientId: string) {
     loadZdravlje(patientId),
     supabase.from('examinations')
       .select('datum, razlog_dolaska, nalaz, rezultati, terapija, preporuke, kontrolni_pregled, doctor:doctors(ime, prezime, titula), establishment:establishments(kratki_naziv, naziv)')
-      .eq('patient_id', patientId).not('establishment_id', 'is', null).order('datum', { ascending: false }),
+      .eq('patient_id', patientId).order('datum', { ascending: false }), // filter jedinice dodaje supabase omotac
     supabase.from('pacijent_dokumenti').select('*').eq('patient_id', patientId).order('datum', { ascending: false }),
     supabase.from('planirani_tretmani').select('naziv, planirano_za, status, broj_tretmana, uradjeno').eq('patient_id', patientId).in('status', ['planiran', 'zakazan']),
   ]);

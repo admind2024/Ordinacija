@@ -52,8 +52,9 @@ interface ExamRow {
 }
 
 export default function PatientCard({ patient, appointments, onBack, onEdit, onDelete }: PatientCardProps) {
-  // Karton je zajednicki za sve jedinice: istorija koristi termine, ljekare i ordinacije SVIH jedinica.
-  const { sviLjekari: doctors, sveOrdinacije: rooms, sviTermini, jedinicaNaziv } = useCalendar();
+  // Jedinice se ne mijesaju: istorija (termini i pregledi) je samo iz aktivne jedinice.
+  // Ljekari i ordinacije svih jedinica sluze samo za prikaz imena.
+  const { sviLjekari: doctors, sveOrdinacije: rooms, jedinicaNaziv, aktivnaJedinicaId } = useCalendar();
   const { debtsByPatient, paidByPatient } = usePatients();
   const [tab, setTab] = useState<TabKey>('info');
   // Alergije/rizici/dijagnoze — ucitavamo odmah zbog upozorenja na vrhu kartona
@@ -71,10 +72,10 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
   const [exams, setExams] = useState<ExamRow[]>([]);
 
   const patientAppointments = useMemo(() =>
-    (sviTermini.length ? sviTermini : appointments)
+    appointments
       .filter((a) => a.patient_id === patient.id)
       .sort((a, b) => parseISO(b.pocetak).getTime() - parseISO(a.pocetak).getTime()),
-    [sviTermini, appointments, patient.id],
+    [appointments, patient.id],
   );
 
   const totalUsluga = useMemo(() =>
@@ -111,12 +112,18 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       supabase
         .from('examinations')
         .select('id, datum, doctor_id, dijagnoza, terapija, appointment_id')
-        .eq('patient_id', patient.id)
-        .not('establishment_id', 'is', null) // istorija: sve jedinice
+        .eq('patient_id', patient.id) // filter aktivne jedinice dodaje supabase omotac
         .order('datum', { ascending: false })
         .then(({ data }) => setExams((data || []) as ExamRow[]));
     }
   }, [tab, patient.id, debts.length, exams.length]);
+
+  // Promjena jedinice: pregledi se ponovo ucitavaju za novu jedinicu.
+  const [jedinicaPregleda, setJedinicaPregleda] = useState(aktivnaJedinicaId);
+  if (jedinicaPregleda !== aktivnaJedinicaId) {
+    setJedinicaPregleda(aktivnaJedinicaId);
+    setExams([]);
+  }
 
   const tagColors: Record<string, string> = {
     VIP: 'bg-amber-100 text-amber-700 border-amber-200',

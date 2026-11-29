@@ -56,7 +56,7 @@ export default function Examinations() {
 }
 
 function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
-  const { appointments, doctors, materials, updateAppointmentStatus, sviTermini, sviLjekari, aktivnaJedinica } = useCalendar();
+  const { appointments, doctors, materials, updateAppointmentStatus, sviLjekari, aktivnaJedinica } = useCalendar();
   // Zaglavlje stampanog nalaza = aktivna poslovna jedinica
   useEffect(() => { if (aktivnaJedinica) setEstablishment(aktivnaJedinica); }, [aktivnaJedinica]);
   const { patients: allPatients } = usePatients();
@@ -219,13 +219,12 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
     const { data: exams } = await supabase
       .from('examinations')
       .select('*')
-      .eq('patient_id', patientId)
-      .not('establishment_id', 'is', null) // istorija: sve jedinice
+      .eq('patient_id', patientId) // samo aktivna jedinica (filter dodaje supabase omotac)
       .order('datum', { ascending: false });
     setPatientExams((exams || []) as Examination[]);
 
-    // Istorija je kompletna: svi termini ovog pacijenta, kod svih ljekara i u svim jedinicama (bez otkazanih)
-    const aptList = sviTermini.filter(
+    // Istorija: svi termini ovog pacijenta u aktivnoj jedinici, kod svih ljekara (bez otkazanih)
+    const aptList = appointments.filter(
       (a) => a.patient_id === patientId && a.status !== 'otkazan'
     ).sort((a, b) => b.pocetak.localeCompare(a.pocetak));
     setPatientAppointments(aptList);
@@ -248,7 +247,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         })));
       }
     }
-  }, [sviTermini, loggedDoctor.id]);
+  }, [appointments, loggedDoctor.id]);
 
   async function handleSave(data: Partial<Examination>, finish: boolean, print: boolean = false) {
     if (!selectedAppointment || !patient) return;

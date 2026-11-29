@@ -32,6 +32,7 @@ import UlazneFakture from './pages/backoffice/UlazneFakture';
 import Dobavljaci from './pages/backoffice/Dobavljaci';
 import KarticaDobavljaca from './pages/backoffice/KarticaDobavljaca';
 import TroskoviIZarada from './pages/backoffice/TroskoviIZarada';
+import DuplikatiPacijenata from './pages/backoffice/DuplikatiPacijenata';
 
 function AppRoutes() {
   const { user } = useAuth();
@@ -159,6 +160,7 @@ function AppRoutes() {
         <Route path="dobavljaci" element={<Dobavljaci />} />
         <Route path="dobavljaci/:id" element={<KarticaDobavljaca />} />
         <Route path="akcije" element={<KorisnickeAkcije />} />
+        <Route path="duplikati" element={<DuplikatiPacijenata />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

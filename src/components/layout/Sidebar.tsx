@@ -19,6 +19,7 @@ import {
   CalendarRange,
   StickyNote,
   Ticket,
+  Briefcase,
   X,
 } from 'lucide-react';
 
@@ -39,6 +40,7 @@ export const navigation = [
   { name: 'Oglasna tabla', path: '/oglasna-tabla', icon: StickyNote, roles: ['admin', 'menadzer', 'recepcija', 'ljekar', 'marketing'] },
   { name: 'Ankete', path: '/ankete', icon: ClipboardCheck, roles: ['admin', 'menadzer', 'recepcija'] },
   { name: 'Marketing', path: '/marketing', icon: Megaphone, roles: ['admin', 'menadzer', 'marketing'] },
+  { name: 'Backoffice', path: '/backoffice', icon: Briefcase, roles: ['admin', 'menadzer'] },
   { name: 'Ustanova', path: '/ustanova', icon: Building2, roles: ['admin'] },
   { name: 'Podesavanja', path: '/podesavanja', icon: Settings, roles: ['admin'] },
 ];

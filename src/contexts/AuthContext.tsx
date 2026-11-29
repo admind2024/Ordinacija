@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase, postaviKorisnikaZaLog } from '../lib/supabase';
 import { loadSmsConfigFromDb } from '../lib/smsService';
 import { loadReminderSettingsFromDb, setReminderSettings } from '../lib/reminderSettings';
 import type { User, UserRole } from '../types';
@@ -27,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        postaviKorisnikaZaLog(parsed);
         setUser(parsed);
         // Ako je korisnik vec ulogovan, odmah povuci SMS config
         // i reminder settings iz Supabase — ne cekamo otvaranje stranica.
@@ -67,14 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: 'Nalog je deaktiviran' };
     }
 
+    postaviKorisnikaZaLog(userData);
     setUser(userData);
     localStorage.setItem(LS_USER_KEY, JSON.stringify(userData));
+    void supabase.rpc('zabiljezi_dogadjaj', { p_opis: 'Prijava u aplikaciju', p_tabela: 'prijava' });
     // Odmah nakon login-a povuci SMS config iz baze (kljucno za nove uredjaje)
     void bootstrapUserConfig();
     return { error: null };
   }
 
   async function signOut() {
+    await supabase.rpc('zabiljezi_dogadjaj', { p_opis: 'Odjava iz aplikacije', p_tabela: 'prijava' });
+    postaviKorisnikaZaLog(null);
     setUser(null);
     localStorage.removeItem(LS_USER_KEY);
   }

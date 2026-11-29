@@ -57,7 +57,38 @@ function dodajJedinicu(red: unknown): unknown {
   return red;
 }
 
+// ---------------------------------------------------------------------------------
+// Log korisnickih akcija
+//
+// Baza (trigger zabiljezi_akciju) upisuje svaku izmjenu vaznih tabela u korisnicke_akcije.
+// Da bi znala KO je izmjenu napravio, uz svaki REST upit saljemo prijavljenog korisnika:
+//   x-moa-korisnik = id korisnika, x-moa-ime = ime kao hex UTF-8 (zaglavlje ne smije imati c, s...).
+// Postavlja ga AuthContext pri prijavi i pri vracanju sesije.
+// ---------------------------------------------------------------------------------
+let korisnikZaLog: { id: string; imeHex: string } | null = null;
+
+function uHex(tekst: string): string {
+  return Array.from(new TextEncoder().encode(tekst))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export function postaviKorisnikaZaLog(korisnik: { id: string; ime?: string | null; prezime?: string | null } | null) {
+  korisnikZaLog = korisnik
+    ? { id: korisnik.id, imeHex: uHex(`${korisnik.ime || ''} ${korisnik.prezime || ''}`.trim()) }
+    : null;
+}
+
+function dodajKorisnika(input: RequestInfo | URL, init?: RequestInit): RequestInit | undefined {
+  if (!korisnikZaLog || typeof input !== 'string' || !input.startsWith(REST_PREFIX)) return init;
+  const zaglavlja = new Headers(init?.headers);
+  zaglavlja.set('x-moa-korisnik', korisnikZaLog.id);
+  zaglavlja.set('x-moa-ime', korisnikZaLog.imeHex);
+  return { ...init, headers: zaglavlja };
+}
+
 const fetchSaJedinicom: typeof fetch = (input, init) => {
+  init = dodajKorisnika(input, init);
   try {
     if (jedinicaZaUpite && typeof input === 'string' && input.startsWith(REST_PREFIX)) {
       const ostatak = input.slice(REST_PREFIX.length);

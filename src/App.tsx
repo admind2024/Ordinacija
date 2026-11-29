@@ -26,6 +26,8 @@ import Schedule from './pages/Schedule';
 import Appointments from './pages/Appointments';
 import NoticeBoard from './pages/NoticeBoard';
 import Vouchers from './pages/Vouchers';
+import BackofficeLayout from './components/backoffice/BackofficeLayout';
+import KorisnickeAkcije from './pages/backoffice/KorisnickeAkcije';
 
 function AppRoutes() {
   const { user } = useAuth();
@@ -136,6 +138,19 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
+      </Route>
+
+      {/* Backoffice: poseban dio sa svojim menijem (nabavka, troskovi, kontrola) */}
+      <Route
+        path="/backoffice"
+        element={
+          <ProtectedRoute roles={['admin', 'menadzer']}>
+            <BackofficeLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="/backoffice/akcije" replace />} />
+        <Route path="akcije" element={<KorisnickeAkcije />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

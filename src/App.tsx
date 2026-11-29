@@ -31,6 +31,7 @@ import KorisnickeAkcije from './pages/backoffice/KorisnickeAkcije';
 import UlazneFakture from './pages/backoffice/UlazneFakture';
 import Dobavljaci from './pages/backoffice/Dobavljaci';
 import KarticaDobavljaca from './pages/backoffice/KarticaDobavljaca';
+import TroskoviIZarada from './pages/backoffice/TroskoviIZarada';
 
 function AppRoutes() {
   const { user } = useAuth();
@@ -152,7 +153,8 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to="/backoffice/ulazne-fakture" replace />} />
+        <Route index element={<Navigate to="/backoffice/troskovi" replace />} />
+        <Route path="troskovi" element={<TroskoviIZarada />} />
         <Route path="ulazne-fakture" element={<UlazneFakture />} />
         <Route path="dobavljaci" element={<Dobavljaci />} />
         <Route path="dobavljaci/:id" element={<KarticaDobavljaca />} />

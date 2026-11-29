@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowLeft, FileText, History, Truck, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, FileText, History, PieChart, Truck, X, type LucideIcon } from 'lucide-react';
 import Header from '../layout/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import type { UserRole } from '../../types';
@@ -25,6 +25,7 @@ const backofficeMeni: GrupaMenija[] = [
   {
     naziv: 'Nabavka i troškovi',
     stavke: [
+      { naziv: 'Troškovi i zarada', putanja: '/backoffice/troskovi', ikona: PieChart, uloge: ['admin', 'menadzer'] },
       { naziv: 'Ulazne fakture', putanja: '/backoffice/ulazne-fakture', ikona: FileText, uloge: ['admin', 'menadzer'] },
       { naziv: 'Dobavljači', putanja: '/backoffice/dobavljaci', ikona: Truck, uloge: ['admin', 'menadzer'] },
     ],

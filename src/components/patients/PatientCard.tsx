@@ -5,7 +5,9 @@ import {
   ArrowLeft, Edit, Trash2, Phone, Mail, MapPin, Calendar,
   Tag, Clock, User, FileText, Wallet, CreditCard, Stethoscope,
   Info, AlertCircle, HeartPulse, FolderOpen, MessageSquare,
+  ListChecks,
 } from 'lucide-react';
+import PlanTretmana from './PlanTretmana';
 import HealthAlert from './HealthAlert';
 import HealthPanel from './HealthPanel';
 import DocumentsPanel from './DocumentsPanel';
@@ -27,7 +29,7 @@ interface PatientCardProps {
   onDelete: () => void;
 }
 
-type TabKey = 'info' | 'zdravlje' | 'istorija' | 'dokumenta' | 'poruke' | 'finansije' | 'dugovanja' | 'napomene';
+type TabKey = 'info' | 'zdravlje' | 'istorija' | 'plan' | 'dokumenta' | 'poruke' | 'finansije' | 'dugovanja' | 'napomene';
 
 interface DebtRow {
   id: string;
@@ -252,6 +254,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             { key: 'info' as const,       label: 'Osnovno',   icon: Info },
             { key: 'zdravlje' as const,   label: 'Zdravlje',  icon: HeartPulse },
             { key: 'istorija' as const,   label: 'Istorija',  icon: Stethoscope },
+            { key: 'plan' as const,       label: 'Plan tretmana', icon: ListChecks },
             { key: 'dokumenta' as const,  label: 'Dokumenta', icon: FolderOpen },
             { key: 'poruke' as const,     label: 'Poruke',    icon: MessageSquare },
             { key: 'finansije' as const,  label: 'Finansije', icon: CreditCard },
@@ -496,6 +499,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {tab === 'zdravlje' && (
         <HealthPanel patientId={patient.id} data={zdravlje} error={zdravljeError} onChanged={() => setZdravljeVer((v) => v + 1)} />
       )}
+      {tab === 'plan' && <Card><PlanTretmana patientId={patient.id} /></Card>}
       {tab === 'dokumenta' && <DocumentsPanel patientId={patient.id} />}
       {tab === 'poruke' && <MessagesPanel patientId={patient.id} />}
 

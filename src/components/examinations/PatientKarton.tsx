@@ -5,7 +5,9 @@ import {
   ArrowLeft, Phone, Mail, MapPin, Calendar, Clock, FileText,
   AlertCircle, Printer, Plus, Trash2, Pill, ClipboardList, History,
   Package, Stethoscope, Check,
+  ListChecks,
 } from 'lucide-react';
+import PlanTretmana from '../patients/PlanTretmana';
 import type { Patient, Appointment, Doctor, Examination, Material } from '../../types';
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../../types';
 import { supabase } from '../../lib/supabase';
@@ -51,11 +53,12 @@ interface RanijaProcedura {
   napomena: string | null;
 }
 
-type NavKey = 'pregled' | 'istorija' | 'dijagnoze' | 'terapija' | 'materijali' | 'napomene';
+type NavKey = 'pregled' | 'istorija' | 'plan' | 'dijagnoze' | 'terapija' | 'materijali' | 'napomene';
 
 const NAV_ITEMS: { id: NavKey; label: string; icon: typeof History; dot: string }[] = [
   { id: 'pregled',    label: 'Trenutni pregled', icon: Stethoscope,   dot: 'bg-primary-500' },
   { id: 'istorija',   label: 'Istorija posjeta', icon: History,       dot: 'bg-blue-400' },
+  { id: 'plan',       label: 'Plan tretmana',    icon: ListChecks,    dot: 'bg-emerald-400' },
   { id: 'dijagnoze',  label: 'Dijagnoze',        icon: ClipboardList, dot: 'bg-indigo-400' },
   { id: 'terapija',   label: 'Terapija',         icon: Pill,          dot: 'bg-amber-400' },
   { id: 'materijali', label: 'Materijali',       icon: Package,       dot: 'bg-purple-400' },
@@ -266,6 +269,7 @@ export default function PatientKarton(props: PatientKartonProps) {
               {nav === 'dijagnoze' && `${exams.filter((e) => e.nalaz).length} dijagnoza`}
               {nav === 'terapija' && `${exams.filter((e) => e.terapija).length} terapija`}
               {nav === 'materijali' && `${usedMaterials.length} utrosenih`}
+              {nav === 'plan' && 'Šta pacijent treba da uradi sljedeće'}
               {nav === 'napomene' && (patient.napomena ? '1 napomena' : 'Nema napomena')}
             </p>
           </div>
@@ -339,6 +343,7 @@ export default function PatientKarton(props: PatientKartonProps) {
             />
           )}
 
+          {nav === 'plan' && <PlanTretmana patientId={patient.id} defaultDoctorId={loggedDoctor?.id} />}
           {nav === 'napomene' && <NapomeneView napomena={patient.napomena ?? null} />}
         </div>
       </main>

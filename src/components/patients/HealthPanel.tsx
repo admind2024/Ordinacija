@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { Plus, Trash2, HeartPulse, ShieldAlert, ClipboardList } from 'lucide-react';
 import Button from '../ui/Button';
@@ -9,6 +9,7 @@ import {
   MKB_CESTE, RIZICI, TEZINA_LABELS,
   type Alergija, type ZdravstveniPodaci,
 } from '../../lib/karton';
+import { pretraziMkb, ucitajMkb, type MkbStavka } from '../../lib/mkb10';
 
 interface Props {
   patientId: string;
@@ -56,11 +57,25 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
   const [dDatum, setDDatum] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [dNapomena, setDNapomena] = useState('');
 
+  // Kompletan MKB-10 šifarnik se učitava tek kad se otvori forma za dijagnozu.
+  const [mkb, setMkb] = useState<MkbStavka[] | null>(null);
+  const [mkbGreska, setMkbGreska] = useState('');
+  useEffect(() => {
+    if (forma !== 'dijagnoza' || mkb) return;
+    let alive = true;
+    ucitajMkb()
+      .then((l) => { if (alive) setMkb(l); })
+      .catch(() => { if (alive) setMkbGreska('MKB-10 šifarnik nije učitan. Prikazane su samo česte šifre.'); });
+    return () => { alive = false; };
+  }, [forma, mkb]);
+
+  const mkbUpit = (dSifra || dNaziv).trim();
   const mkbPredlozi = useMemo(() => {
-    const q = (dSifra || dNaziv).trim().toLowerCase();
-    if (!q) return MKB_CESTE.slice(0, 8);
+    if (!mkbUpit) return MKB_CESTE.slice(0, 8);
+    if (mkb) return pretraziMkb(mkb, mkbUpit);
+    const q = mkbUpit.toLowerCase();
     return MKB_CESTE.filter((m) => m.sifra.toLowerCase().startsWith(q) || m.naziv.toLowerCase().includes(q)).slice(0, 8);
-  }, [dSifra, dNaziv]);
+  }, [mkbUpit, mkb]);
 
   function otvori(f: Forma) {
     setFormError('');
@@ -224,19 +239,26 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                   <input id="dg-naziv" value={dNaziv} onChange={(e) => setDNaziv(e.target.value)} className={inp} />
                 </div>
               </div>
-              {mkbPredlozi.length > 0 && (
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Česte šifre:</p>
+              <div>
+                <p className="text-xs text-gray-500 mb-1">
+                  {!mkbUpit ? 'Česte šifre (upišite šifru ili riječ iz naziva za pretragu cijelog MKB-10):' : mkb ? 'MKB-10 šifarnik:' : 'Česte šifre:'}
+                </p>
+                {mkbPredlozi.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {mkbPredlozi.map((m) => (
                       <button key={m.sifra} type="button" onClick={() => { setDSifra(m.sifra); setDNaziv(m.naziv); }}
-                        className="text-xs px-2 py-1 rounded-md border border-border hover:bg-primary-50 hover:border-primary-200">
+                        title={(m as Partial<MkbStavka>).lat || undefined}
+                        className="text-xs text-start px-2 py-1 rounded-md border border-border hover:bg-primary-50 hover:border-primary-200">
                         <span className="font-mono text-primary-700">{m.sifra}</span> {m.naziv}
                       </button>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
+                <p role="status" className="text-xs text-gray-500 mt-1">
+                  {mkbUpit && mkb && (mkbPredlozi.length ? '' : 'Nema šifre za taj upit. Možete upisati šifru i naziv ručno.')}
+                  {mkbGreska}
+                </p>
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="dg-tip" className="block text-sm font-medium text-gray-700 mb-1">Vrsta</label>

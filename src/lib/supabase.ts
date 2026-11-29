@@ -35,6 +35,8 @@ const TABELE_PO_JEDINICI = new Set([
   'vauceri', 'oglasna_tabla', 'lista_cekanja', 'kalendar_dogadjaji',
   'zakljucenja_smjene', 'zakljucenja_dana', 'smjene',
   'examinations',
+  // Backoffice — nabavka (dobavljaci i kategorije troskova su zajednicki, pa nisu ovdje)
+  'ulazne_fakture', 'placanja_dobavljacima', 'avansi_dobavljaca',
 ]);
 
 let jedinicaZaUpite = '';

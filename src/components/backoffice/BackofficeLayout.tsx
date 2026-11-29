@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowLeft, History, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, FileText, History, Truck, X, type LucideIcon } from 'lucide-react';
 import Header from '../layout/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import type { UserRole } from '../../types';
@@ -21,7 +21,14 @@ interface GrupaMenija {
   stavke: StavkaMenija[];
 }
 
-export const backofficeMeni: GrupaMenija[] = [
+const backofficeMeni: GrupaMenija[] = [
+  {
+    naziv: 'Nabavka i troškovi',
+    stavke: [
+      { naziv: 'Ulazne fakture', putanja: '/backoffice/ulazne-fakture', ikona: FileText, uloge: ['admin', 'menadzer'] },
+      { naziv: 'Dobavljači', putanja: '/backoffice/dobavljaci', ikona: Truck, uloge: ['admin', 'menadzer'] },
+    ],
+  },
   {
     naziv: 'Kontrola',
     stavke: [
@@ -53,7 +60,7 @@ export default function BackofficeLayout() {
       )}
 
       <aside
-        className={`fixed left-0 top-0 h-full w-[85vw] max-w-[280px] md:w-60 bg-sidebar text-white z-50 flex flex-col
+        className={`print:hidden fixed left-0 top-0 h-full w-[85vw] max-w-[280px] md:w-60 bg-sidebar text-white z-50 flex flex-col
           transition-transform duration-300 safe-top safe-bottom
           ${mobilniOtvoren ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}
         aria-label="Backoffice meni"
@@ -112,8 +119,10 @@ export default function BackofficeLayout() {
         </nav>
       </aside>
 
-      <div className="md:ml-60">
+      <div className="md:ml-60 print:ml-0">
+        <div className="print:hidden">
         <Header sectionName={`Backoffice · ${trenutna?.naziv || ''}`.replace(/ · $/, '')} onOpenMenu={() => setMobilniOtvoren(true)} />
+        </div>
         <main className="p-3 md:p-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
           <Outlet />
         </main>

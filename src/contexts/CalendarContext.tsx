@@ -102,6 +102,24 @@ interface CalendarContextType {
 
 const CalendarContext = createContext<CalendarContextType | undefined>(undefined);
 
+// Supabase vraća najviše 1000 redova po upitu — termine učitavamo u stranama da nijedan ne ispadne
+// (Doran ima hiljade termina iz starog softvera; bez ovoga bi stizali samo najstariji).
+const TERMIN_SELECT = '*, appointment_services(*), patient:patients(ime, prezime, telefon)';
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function ucitajSveTermine(): Promise<{ data: any[] | null; error: unknown }> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const svi: any[] = [];
+  for (let od = 0; ; od += 1000) {
+    const r = await supabase.from('appointments').select(TERMIN_SELECT)
+      .order('pocetak', { ascending: true }).order('id', { ascending: true })
+      .range(od, od + 999);
+    if (r.error) return { data: od === 0 ? null : svi, error: r.error };
+    svi.push(...(r.data || []));
+    if (!r.data || r.data.length < 1000) break;
+  }
+  return { data: svi, error: null };
+}
+
 export function CalendarProvider({ children }: { children: ReactNode }) {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [view, setView] = useState<CalendarView>('week');
@@ -172,7 +190,7 @@ export function CalendarProvider({ children }: { children: ReactNode }) {
       supabase.from('rooms').select('*').eq('aktivan', true),
       supabase.from('services').select('*').eq('aktivan', true),
       supabase.from('service_categories').select('*').order('redoslijed'),
-      supabase.from('appointments').select('*, appointment_services(*), patient:patients(ime, prezime, telefon)').order('pocetak', { ascending: true }),
+      ucitajSveTermine(),
       supabase.from('notifications').select('*').order('datum_slanja', { ascending: false }).limit(500),
       supabase.from('materials').select('*').eq('aktivan', true).order('naziv'),
       supabase.from('establishments').select('*').order('created_at', { ascending: true }),
@@ -254,10 +272,7 @@ export function CalendarProvider({ children }: { children: ReactNode }) {
 
     async function pollAppointments() {
       if (document.hidden) return;
-      const { data } = await supabase
-        .from('appointments')
-        .select('*, appointment_services(*), patient:patients(ime, prezime, telefon)')
-        .order('pocetak', { ascending: true });
+      const { data } = await ucitajSveTermine();
       if (cancelled || !data) return;
       const mapped = data.map((apt: any) => ({
         ...apt,

@@ -203,14 +203,38 @@ for r in nalazi:
                       'status': 'zavrsen', 'establishment_id': EST, 'klinika_id': KLINIKA, 'uvoz_id': f"nalaz:{r['id']}"})
 
 # ---------------- tretmani -> ranije procedure ----------------
+# U starom softveru 'employee' kod intervencije je osoba koja je stavku UPISALA, ne ko je radio
+# (npr. Tamara Stojiljković na pultu upisuje naplatu za doktore; provjereno u programu 3.12.2026).
+# Ljekar je onaj ko je tog dana pacijentu potpisao nalaz; bez nalaza ostaje onaj ko je upisao.
+nalaz_dan = defaultdict(set)
+for r in nalazi:
+    d, p, ime = datum(r['date']), pid(r['patientId']), cist(r['employee'])
+    if d and p and ime:
+        nalaz_dan[(p, d.date())].add(ime)
+
+
+def ljekar_tretmana(p, d, upisao):
+    n = nalaz_dan.get((p, d.date()), set()) if d and p else set()
+    if len(n) == 1:
+        return next(iter(n))
+    if upisao in n or not n:
+        return upisao
+    return sorted(n)[0]
+
+
 proc_rows = []
 for r in intervencije:
     d = datum(r['dateTreatment'])
     kol = iznos(r['quantity']) or 1
-    proc_rows.append({'id': U('intervencija', r['id']), 'patient_id': pid(r['patientId']), 'doctor_name': cist(r['employee']) or None,
+    upisao = cist(r['employee'])
+    ljekar = ljekar_tretmana(pid(r['patientId']), d, upisao)
+    nap = [f'Količina: {kol:g}'] if kol != 1 else []
+    if upisao and upisao != ljekar:
+        nap.append(f'Upisao/la: {upisao}')
+    proc_rows.append({'id': U('intervencija', r['id']), 'patient_id': pid(r['patientId']), 'doctor_name': ljekar or None,
                       'datum': d.strftime('%Y-%m-%d') if d else None, 'procedura': cist(r['note']) or 'Tretman',
                       'cijena': round(iznos(r['price']) * kol, 2),
-                      'napomena': f'Količina: {kol:g}' if kol != 1 else None, 'izvor': 'Doran Clinic (stari softver)',
+                      'napomena': ' · '.join(nap) or None, 'izvor': 'Doran Clinic (stari softver)',
                       'klinika_id': KLINIKA, 'uvoz_id': f"intervencija:{r['id']}"})
 
 # ---------------- prodati paketi -> plan tretmana ----------------

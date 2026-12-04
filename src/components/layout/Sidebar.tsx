@@ -24,26 +24,28 @@ import {
 } from 'lucide-react';
 import { BREND } from '../../lib/brend';
 
+// Redoslijed prati cjeline: svakodnevni rad s pacijentima, pa novac, organizacija, marketing i uprava.
+// `grupa` je naslov cjeline u meniju; prazna grupa (Početna) stoji bez naslova.
 export const navigation = [
-  { name: 'Dashboard', path: '/', icon: LayoutDashboard, roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
-  { name: 'Kalendar', path: '/kalendar', icon: CalendarDays, roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
-  { name: 'Termini', path: '/termini', icon: CalendarRange, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Pacijenti', path: '/pacijenti', icon: Users, roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
-  { name: 'Pregled', path: '/pregled', icon: ClipboardList, roles: ['admin', 'menadzer', 'ljekar'] },
-  { name: 'Naplata', path: '/naplata', icon: CreditCard, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Cjenovnik', path: '/cjenovnik', icon: ListOrdered, roles: ['admin', 'menadzer'] },
-  { name: 'Izvjestaji', path: '/izvjestaji', icon: BarChart3, roles: ['admin', 'menadzer'] },
-  { name: 'Raspored', path: '/raspored', icon: CalendarClock, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Osoblje', path: '/ljekari', icon: Stethoscope, roles: ['admin', 'menadzer'] },
-  { name: 'Materijali', path: '/materijali', icon: Package, roles: ['admin', 'menadzer', 'ljekar'] },
-  { name: 'Vaučeri', path: '/vauceri', icon: Ticket, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Dugovanja', path: '/dugovanja', icon: Wallet, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Oglasna tabla', path: '/oglasna-tabla', icon: StickyNote, roles: ['admin', 'menadzer', 'recepcija', 'ljekar', 'marketing'] },
-  { name: 'Ankete', path: '/ankete', icon: ClipboardCheck, roles: ['admin', 'menadzer', 'recepcija'] },
-  { name: 'Marketing', path: '/marketing', icon: Megaphone, roles: ['admin', 'menadzer', 'marketing'] },
-  { name: 'Backoffice', path: '/backoffice', icon: Briefcase, roles: ['admin', 'menadzer'] },
-  { name: 'Ustanova', path: '/ustanova', icon: Building2, roles: ['admin'] },
-  { name: 'Podesavanja', path: '/podesavanja', icon: Settings, roles: ['admin'] },
+  { name: 'Početna', path: '/', icon: LayoutDashboard, grupa: '', roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
+  { name: 'Kalendar', path: '/kalendar', icon: CalendarDays, grupa: 'Ordinacija', roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
+  { name: 'Termini', path: '/termini', icon: CalendarRange, grupa: 'Ordinacija', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Pacijenti', path: '/pacijenti', icon: Users, grupa: 'Ordinacija', roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
+  { name: 'Pregled', path: '/pregled', icon: ClipboardList, grupa: 'Ordinacija', roles: ['admin', 'menadzer', 'ljekar'] },
+  { name: 'Naplata', path: '/naplata', icon: CreditCard, grupa: 'Finansije', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Cjenovnik', path: '/cjenovnik', icon: ListOrdered, grupa: 'Finansije', roles: ['admin', 'menadzer'] },
+  { name: 'Vaučeri', path: '/vauceri', icon: Ticket, grupa: 'Finansije', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Dugovanja', path: '/dugovanja', icon: Wallet, grupa: 'Finansije', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Izvještaji', path: '/izvjestaji', icon: BarChart3, grupa: 'Finansije', roles: ['admin', 'menadzer'] },
+  { name: 'Raspored', path: '/raspored', icon: CalendarClock, grupa: 'Organizacija', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Osoblje', path: '/ljekari', icon: Stethoscope, grupa: 'Organizacija', roles: ['admin', 'menadzer'] },
+  { name: 'Materijali', path: '/materijali', icon: Package, grupa: 'Organizacija', roles: ['admin', 'menadzer', 'ljekar'] },
+  { name: 'Oglasna tabla', path: '/oglasna-tabla', icon: StickyNote, grupa: 'Organizacija', roles: ['admin', 'menadzer', 'recepcija', 'ljekar', 'marketing'] },
+  { name: 'Ankete', path: '/ankete', icon: ClipboardCheck, grupa: 'Komunikacija', roles: ['admin', 'menadzer', 'recepcija'] },
+  { name: 'Marketing', path: '/marketing', icon: Megaphone, grupa: 'Komunikacija', roles: ['admin', 'menadzer', 'marketing'] },
+  { name: 'Backoffice', path: '/backoffice', icon: Briefcase, grupa: 'Uprava', roles: ['admin', 'menadzer'] },
+  { name: 'Ustanova', path: '/ustanova', icon: Building2, grupa: 'Uprava', roles: ['admin'] },
+  { name: 'Podešavanja', path: '/podesavanja', icon: Settings, grupa: 'Uprava', roles: ['admin'] },
 ];
 
 interface SidebarProps {
@@ -59,6 +61,14 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
   const visibleNav = navigation.filter(
     (item) => user && item.roles.includes(user.uloga)
   );
+
+  // Stavke po cjelinama, redom kojim su navedene; cjelina bez vidljivih stavki se ne prikazuje.
+  const grupe: { naziv: string; stavke: typeof visibleNav }[] = [];
+  for (const item of visibleNav) {
+    const g = grupe.find((x) => x.naziv === item.grupa);
+    if (g) g.stavke.push(item);
+    else grupe.push({ naziv: item.grupa, stavke: [item] });
+  }
 
   return (
     <>
@@ -100,29 +110,42 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
         </div>
 
         {/* Navigacija */}
-        <nav className="flex-1 py-4 overflow-y-auto">
-          <ul className="space-y-1 px-2">
-            {visibleNav.map((item) => (
-              <li key={item.path}>
-                <NavLink
-                  to={item.path}
-                  end={item.path === '/'}
-                  onClick={onMobileClose}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
-                    ${isActive
-                      ? 'bg-primary-700 text-white'
-                      : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
-                    }`
-                  }
-                  title={collapsed ? item.name : undefined}
-                >
-                  <item.icon size={20} className="shrink-0" />
-                  <span className={collapsed ? 'md:hidden' : ''}>{item.name}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
+        <nav className="flex-1 py-4 overflow-y-auto overscroll-contain" aria-label="Glavni meni">
+          {grupe.map((g, i) => (
+            <div key={g.naziv || 'pocetna'} className={i > 0 ? 'mt-4' : ''}>
+              {g.naziv && (
+                <>
+                  <p className={`px-5 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/60 ${collapsed ? 'md:hidden' : ''}`}>
+                    {g.naziv}
+                  </p>
+                  {/* Skupljen meni: umjesto naslova tanka linija razdvaja cjeline */}
+                  <div className={`hidden mx-3 mb-2 border-t border-white/15 ${collapsed ? 'md:block' : ''}`} aria-hidden="true" />
+                </>
+              )}
+              <ul className="space-y-1 px-2" aria-label={g.naziv || undefined}>
+                {g.stavke.map((item) => (
+                  <li key={item.path}>
+                    <NavLink
+                      to={item.path}
+                      end={item.path === '/'}
+                      onClick={onMobileClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                        ${isActive
+                          ? 'bg-primary-700 text-white'
+                          : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                        }`
+                      }
+                      title={collapsed ? item.name : undefined}
+                    >
+                      <item.icon size={20} className="shrink-0" />
+                      <span className={collapsed ? 'md:hidden' : ''}>{item.name}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
 
       </aside>

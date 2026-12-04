@@ -100,7 +100,7 @@ export default function BackofficeLayout() {
             if (!vidljive.length) return null;
             return (
               <div key={grupa.naziv} className="px-2 mb-5">
-                <p className="px-3 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/45">{grupa.naziv}</p>
+                <p className="px-3 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/60">{grupa.naziv}</p>
                 <ul className="space-y-1">
                   {vidljive.map((s) => (
                     <li key={s.putanja}>

@@ -22,7 +22,7 @@ export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, ti
   return (
     <header
       className={`sticky top-0 z-20 h-14 bg-background/85 backdrop-blur-sm flex items-center justify-between gap-2 px-2 xs:px-3 safe-top safe-left safe-right
-        md:static md:h-auto md:bg-transparent md:backdrop-blur-none md:items-end md:gap-5 md:ps-[18px] md:pe-8 ${tihNaslov ? 'md:pt-4 md:pb-1' : 'md:pt-6 md:pb-4'}`}
+        md:static md:h-auto md:bg-transparent md:backdrop-blur-none md:items-end md:gap-5 md:ps-[18px] md:pe-8 ${tihNaslov ? 'md:mt-4 md:mb-1' : 'md:mt-6 md:mb-4'}`}
     >
       <div className="flex items-center gap-2 xs:gap-3 min-w-0 flex-1">
         {/* Hamburger — samo na mobilnom */}

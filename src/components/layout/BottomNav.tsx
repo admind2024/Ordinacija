@@ -31,7 +31,7 @@ export default function BottomNav() {
   if (visible.length === 0) return null;
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-border safe-bottom safe-left safe-right">
+    <nav data-donja-navigacija className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-border safe-bottom safe-left safe-right">
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${visible.length}, minmax(0, 1fr))` }}>
         {visible.map((tab) => (
           <li key={tab.path} className="min-w-0">

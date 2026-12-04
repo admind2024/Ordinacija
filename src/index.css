@@ -107,6 +107,8 @@ select:not([multiple]):not([size]):disabled {
 /* Safe-area insets — iPhone notch / home indicator */
 .safe-top { padding-top: max(env(safe-area-inset-top), 0px); }
 .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+/* Donja navigacija (telefon) zauzima dno ekrana; plutajuća obavještenja staju iznad nje. */
+body:has([data-donja-navigacija]) { --donja-navigacija: 3.5rem; }
 .safe-left { padding-left: max(env(safe-area-inset-left), 0px); }
 .safe-right { padding-right: max(env(safe-area-inset-right), 0px); }
 

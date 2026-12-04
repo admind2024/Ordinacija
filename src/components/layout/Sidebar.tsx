@@ -20,6 +20,9 @@ import {
   StickyNote,
   Ticket,
   Briefcase,
+  LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
   X,
 } from 'lucide-react';
 import { BREND } from '../../lib/brend';
@@ -55,8 +58,16 @@ interface SidebarProps {
   onMobileClose: () => void;
 }
 
-export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: SidebarProps) {
-  const { user } = useAuth();
+const ULOGE: Record<string, string> = {
+  admin: 'Administrator',
+  menadzer: 'Menadžer',
+  recepcija: 'Recepcija',
+  ljekar: 'Ljekar',
+  marketing: 'Marketing',
+};
+
+export default function Sidebar({ collapsed, setCollapsed, mobileOpen, onMobileClose }: SidebarProps) {
+  const { user, signOut } = useAuth();
 
   const visibleNav = navigation.filter(
     (item) => user && item.roles.includes(user.uloga)
@@ -70,6 +81,8 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
     else grupe.push({ naziv: item.grupa, stavke: [item] });
   }
 
+  const skriveno = collapsed ? 'md:hidden' : '';
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -81,48 +94,53 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
         />
       )}
 
+      {/* Meni stoji na podlozi stranice, bez svoje boje; na mobilnom je fioka sa sjenkom */}
       <aside
         className={`
-          fixed left-0 top-0 h-full bg-sidebar text-white z-50 flex flex-col motion-safe:transition-transform duration-300 safe-top safe-bottom
-          ${collapsed ? 'md:w-16' : 'md:w-60'}
+          fixed left-0 top-0 h-full bg-background text-gray-900 z-50 flex flex-col motion-safe:transition-transform duration-300 safe-top safe-bottom
+          max-md:shadow-xl
+          ${collapsed ? 'md:w-16' : 'md:w-[232px]'}
           w-[85vw] max-w-[280px]
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         {/* Logo + mobile close */}
-        <div className={`flex items-center h-16 border-b border-white/10 shrink-0 ${collapsed ? 'md:justify-center md:px-2' : 'px-4'} justify-between gap-3 px-4`}>
-          <div className={`flex items-center ${collapsed ? 'md:gap-0' : 'gap-3'} gap-3 min-w-0`}>
-            <img
-              src={BREND.logoMeni}
-              alt={BREND.kratkiNaziv}
-              className={`object-contain shrink-0 ${collapsed ? 'md:h-9' : 'h-11'} h-11`}
-            />
-            <span className={`font-semibold text-sm truncate ${collapsed ? 'md:hidden' : ''}`}>{BREND.kratkiNaziv}</span>
+        <div className={`flex items-center justify-between gap-2 shrink-0 pt-5 pb-4 ${collapsed ? 'ps-6 pe-3.5 md:px-0 md:flex-col md:justify-center md:gap-3' : 'ps-6 pe-3.5'}`}>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src={BREND.logo} alt="" className="h-7 w-7 object-contain shrink-0" />
+            <span className={`text-base font-semibold tracking-tight truncate ${skriveno}`}>{BREND.kratkiNaziv}</span>
           </div>
-          {/* Mobile close button */}
           <button
             onClick={onMobileClose}
-            className="md:hidden p-2 -mr-2 text-white/70 hover:text-white"
+            className="md:hidden p-2 -me-2 text-gray-600 hover:text-gray-900 rounded-lg"
             aria-label="Zatvori meni"
           >
             <X size={20} />
           </button>
+          <button
+            onClick={() => setCollapsed(!collapsed)}
+            className="hidden md:inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-[10px] text-gray-600 transition-colors hover:bg-border/50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            aria-label={collapsed ? 'Proširi meni' : 'Suzi meni'}
+            title={collapsed ? 'Proširi meni' : 'Suzi meni'}
+          >
+            {collapsed ? <PanelLeftOpen size={17} aria-hidden="true" /> : <PanelLeftClose size={17} aria-hidden="true" />}
+          </button>
         </div>
 
         {/* Navigacija */}
-        <nav className="flex-1 py-4 overflow-y-auto overscroll-contain" aria-label="Glavni meni">
-          {grupe.map((g, i) => (
-            <div key={g.naziv || 'pocetna'} className={i > 0 ? 'mt-4' : ''}>
+        <nav className={`flex-1 pb-2 overflow-y-auto overscroll-contain ${collapsed ? 'px-3.5 md:px-2' : 'px-3.5'}`} aria-label="Glavni meni">
+          {grupe.map((g) => (
+            <div key={g.naziv || 'pocetna'}>
               {g.naziv && (
                 <>
-                  <p className={`px-5 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/60 ${collapsed ? 'md:hidden' : ''}`}>
+                  <p className={`px-2.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 ${skriveno}`}>
                     {g.naziv}
                   </p>
                   {/* Skupljen meni: umjesto naslova tanka linija razdvaja cjeline */}
-                  <div className={`hidden mx-3 mb-2 border-t border-white/15 ${collapsed ? 'md:block' : ''}`} aria-hidden="true" />
+                  <div className={`hidden mx-2 my-2 border-t border-border ${collapsed ? 'md:block' : ''}`} aria-hidden="true" />
                 </>
               )}
-              <ul className="space-y-1 px-2" aria-label={g.naziv || undefined}>
+              <ul className="flex flex-col gap-px" aria-label={g.naziv || undefined}>
                 {g.stavke.map((item) => (
                   <li key={item.path}>
                     <NavLink
@@ -130,16 +148,18 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
                       end={item.path === '/'}
                       onClick={onMobileClose}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                        `flex items-center gap-2.5 h-11 md:h-8 px-2.5 rounded-[10px] text-[13.5px] transition-colors
+                        focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
+                        ${collapsed ? 'md:justify-center md:px-0 md:h-9' : ''}
                         ${isActive
-                          ? 'bg-primary-700 text-white'
-                          : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                          ? 'bg-border/70 text-gray-900 font-semibold'
+                          : 'text-gray-600 hover:bg-border/40 hover:text-gray-900'
                         }`
                       }
                       title={collapsed ? item.name : undefined}
                     >
-                      <item.icon size={20} className="shrink-0" />
-                      <span className={collapsed ? 'md:hidden' : ''}>{item.name}</span>
+                      <item.icon size={17} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+                      <span className={skriveno}>{item.name}</span>
                     </NavLink>
                   </li>
                 ))}
@@ -148,6 +168,28 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
           ))}
         </nav>
 
+        {/* Prijavljeni korisnik i odjava */}
+        {user && (
+          <div className={`shrink-0 pb-4 pt-2 ${collapsed ? 'px-3.5 md:px-2' : 'px-3.5'}`}>
+            <div className={`flex items-center gap-2.5 rounded-[14px] bg-white border border-border p-2.5 ${collapsed ? 'md:flex-col md:p-1.5 md:gap-1' : ''}`}>
+              <span aria-hidden="true" className="w-8 h-8 rounded-full shrink-0 bg-primary-100 text-primary-800 flex items-center justify-center text-xs font-semibold">
+                {user.ime?.charAt(0)}{user.prezime?.charAt(0)}
+              </span>
+              <div className={`min-w-0 flex-1 leading-tight ${skriveno}`}>
+                <p className="text-[13.5px] font-semibold text-gray-900 truncate">{user.ime} {user.prezime}</p>
+                <p className="text-xs text-gray-600 truncate">{ULOGE[user.uloga] || user.uloga}</p>
+              </div>
+              <button
+                onClick={signOut}
+                className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                title="Odjavi se"
+                aria-label="Odjavi se"
+              >
+                <LogOut size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
       </aside>
     </>
   );

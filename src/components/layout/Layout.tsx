@@ -33,16 +33,15 @@ export default function Layout() {
       />
 
       {/* Main content — na mobilnom full-width, na desktopu offset za sidebar */}
-      <div className={`motion-safe:transition-[margin] duration-300 ${collapsed ? 'md:ml-16' : 'md:ml-60'}`}>
+      <div className={`motion-safe:transition-[margin] duration-300 ${collapsed ? 'md:ml-16' : 'md:ml-[232px]'}`}>
         <Header
           sectionName={sectionName}
           onOpenMenu={() => setMobileOpen(true)}
-          collapsed={collapsed}
-          onToggleCollapsed={() => setCollapsed(!collapsed)}
+          tihNaslov={location.pathname === '/'}
         />
 
         {/* Donji padding = BottomNav visina + safe-area na mobilnom; obicno na desktopu */}
-        <main className="p-3 md:p-6 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6">
+        <main className="p-3 md:ps-[18px] md:pe-8 md:pt-0 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-7">
           <Outlet />
         </main>
       </div>

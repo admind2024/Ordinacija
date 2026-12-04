@@ -69,6 +69,18 @@
    U sloju components, pa je pomocne klase (border-*, bg-*, rounded-*) i dalje mogu nadjacati.
    Providna ivica ostaje da rezim forsiranih boja ima sta da nacrta. */
 @layer components {
+  /* Naslov stranice u novom stilu: krupan, zbijen, na podlozi stranice. */
+  .naslov-stranice {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--color-gray-900);
+  }
+  @media (min-width: 48rem) {
+    .naslov-stranice { font-size: 2.125rem; }
+  }
+
   .kartica {
     background-color: var(--color-surface);
     border: 1px solid transparent;

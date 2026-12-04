@@ -19,6 +19,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { BREND } from '../lib/brend';
 import { obavijesti } from '../components/ui/dijalozi';
 import Select from '../components/ui/Select';
+import PageHeader from '../components/ui/PageHeader';
 
 type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
 
@@ -207,10 +208,7 @@ export default function Settings() {
   return (
     <PinGate title="Podešavanja">
       <div>
-        <div className="mb-4">
-          <h2 className="text-2xl font-bold text-gray-900">Podešavanja</h2>
-          <p className="text-sm text-gray-500 mt-1">SMS, podsjetnici i sistemska konfiguracija</p>
-        </div>
+        <PageHeader title="Podešavanja" subtitle="SMS, podsjetnici i sistemska konfiguracija" className="mb-4" />
 
         <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit mb-6 flex-wrap">
           {([

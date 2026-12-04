@@ -9,6 +9,7 @@ import type { Service, ServiceCategory } from '../types';
 import { VALUTA, iznosSaKodom } from '../lib/brend';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 import Select from '../components/ui/Select';
+import PageHeader from '../components/ui/PageHeader';
 
 export default function Services() {
   const {
@@ -126,20 +127,20 @@ export default function Services() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">Artikli i cjenovnik</h2>
-          <p className="text-sm text-gray-500 mt-1">Usluge, kategorije i cijene</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => openCatForm()}>
-            <Plus size={16} /> Nova kategorija
-          </Button>
-          <Button onClick={() => openSvcForm()}>
-            <Plus size={16} /> Nova usluga
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Artikli i cjenovnik"
+        subtitle="Usluge, kategorije i cijene"
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => openCatForm()}>
+              <Plus size={16} /> Nova kategorija
+            </Button>
+            <Button onClick={() => openSvcForm()}>
+              <Plus size={16} /> Nova usluga
+            </Button>
+          </>
+        }
+      />
 
       {/* Pretraga */}
       <div className="relative max-w-md mb-6">

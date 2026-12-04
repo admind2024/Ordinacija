@@ -17,6 +17,7 @@ import Badge from '../components/ui/Badge';
 import { obavijesti } from '../components/ui/dijalozi';
 import Select from '../components/ui/Select';
 import Textarea from '../components/ui/Textarea';
+import PageHeader from '../components/ui/PageHeader';
 
 type NotifyTab = 'reminders' | 'config' | 'templates' | 'log' | 'izvjestaj';
 
@@ -255,10 +256,7 @@ export default function Notifications() {
 
   return (
     <div>
-      <div className="mb-4">
-        <h2 className="text-2xl font-bold text-gray-900">Notifikacije</h2>
-        <p className="text-sm text-gray-500 mt-1">SMS/Viber log i izvještaj poruka</p>
-      </div>
+      <PageHeader title="Notifikacije" subtitle="SMS/Viber log i izvještaj poruka" className="mb-4" />
 
       {/* Banner: podesavanja su premjestena u Settings */}
       <div className="bg-primary-50 border border-primary-200 rounded-xl p-4 mb-6 flex items-center justify-between gap-4 flex-wrap">

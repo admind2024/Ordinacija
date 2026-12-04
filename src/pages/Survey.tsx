@@ -263,15 +263,15 @@ export default function SurveyPage() {
       </div>
 
       {/* Tabovi */}
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit mb-6">
+      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit max-w-full overflow-x-auto mb-6">
         {([
           { key: 'liste' as const, label: 'Ankete', icon: ClipboardCheck },
           { key: 'odgovori' as const, label: 'Odgovori', icon: BarChart3 },
           { key: 'postavke' as const, label: 'Postavke', icon: Settings },
         ]).map((t) => (
           <button key={t.key} onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2
-              ${tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
+            className={`px-3 sm:px-4 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 whitespace-nowrap
+              ${tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>
             <t.icon size={14} /> {t.label}
             {t.key === 'odgovori' && responses.length > 0 && (
               <span className="text-xs px-1.5 py-0.5 bg-primary-100 text-primary-700 rounded-full font-semibold">{responses.length}</span>

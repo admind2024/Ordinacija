@@ -91,7 +91,7 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Prijavljeni ljekar</p>
               <p className="text-sm font-semibold text-gray-900 truncate">
                 {loggedDoctor.titula} {loggedDoctor.ime} {loggedDoctor.prezime}
-                {loggedDoctor.specijalizacija && <span className="font-normal text-gray-600"> · {loggedDoctor.specijalizacija}</span>}
+                {loggedDoctor.specijalizacija && <span className="hidden sm:inline font-normal text-gray-600"> · {loggedDoctor.specijalizacija}</span>}
               </p>
             </div>
           </div>

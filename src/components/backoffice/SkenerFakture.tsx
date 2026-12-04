@@ -146,7 +146,7 @@ export default function SkenerFakture({ dobavljaci, kategorije, fakture, onSacuv
           <span className="flex gap-2">
             <input value={qrTekst} onChange={(e) => setQrTekst(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void obradiQrTekst(); } }}
               placeholder="https://mapr.tax.gov.me/ic/#/verify?iic=…" disabled={!!rad}
-              className="flex-1 min-w-0 px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+              className="flex-1 min-w-0 px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
             <Button onClick={() => void obradiQrTekst()} disabled={!qrTekst.trim() || !!rad}>Preuzmi</Button>
           </span>
         </label>

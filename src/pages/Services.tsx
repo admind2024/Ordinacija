@@ -8,6 +8,7 @@ import { useCalendar } from '../contexts/CalendarContext';
 import type { Service, ServiceCategory } from '../types';
 import { VALUTA, iznosSaKodom } from '../lib/brend';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
+import Select from '../components/ui/Select';
 
 export default function Services() {
   const {
@@ -148,7 +149,7 @@ export default function Services() {
           placeholder="Pretrazi usluge..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+          className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
         />
       </div>
 
@@ -249,17 +250,15 @@ export default function Services() {
             <Input label="Trajanje (min)" type="number" value={svcTrajanje} onChange={(e) => setSvcTrajanje(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Kategorija</label>
-            <select
+            <Select label="Kategorija"
               value={svcKategorija}
               onChange={(e) => setSvcKategorija(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               <option value="">Bez kategorije</option>
               {serviceCategories.map((c) => (
                 <option key={c.id} value={c.id}>{c.naziv}</option>
               ))}
-            </select>
+            </Select>
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="secondary" type="button" onClick={() => setSvcFormOpen(false)}>Otkazi</Button>

@@ -64,7 +64,7 @@ export default function KategorijeModal({ isOpen, onClose, kategorije, onPromjen
         </ul>
         <div className="flex gap-2">
           <input value={novi} onChange={(e) => setNovi(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void dodaj()}
-            placeholder="Nova kategorija" className="flex-1 px-3 py-2 border border-border rounded-lg" />
+            placeholder="Nova kategorija" className="flex-1 px-3 py-2 border border-control rounded-lg" />
           <Button onClick={() => void dodaj()} disabled={!novi.trim()}>Dodaj</Button>
         </div>
         <p className="text-xs text-gray-500">Kategorija se ne briše, nego isključuje — stare fakture ostaju u njoj, a pri unosu se više ne nudi.</p>

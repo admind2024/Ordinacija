@@ -229,7 +229,7 @@ export default function ShiftClosing() {
           <div>
             <label htmlFor="dan-datum" className="block text-xs font-medium text-gray-500 mb-1">Datum</label>
             <input id="dan-datum" type="date" value={datum} max={format(new Date(), 'yyyy-MM-dd')} onChange={(e) => setDatum(e.target.value)}
-              className="px-3 py-2 border border-border rounded-lg text-sm" />
+              className="px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
         </div>
 

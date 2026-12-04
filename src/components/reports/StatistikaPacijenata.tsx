@@ -117,7 +117,7 @@ export default function StatistikaPacijenata() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <select value={godina} onChange={(e) => setGodina(Number(e.target.value))} aria-label="Godina" className="px-3 py-2 border border-border rounded-lg bg-white text-sm">
+        <select value={godina} onChange={(e) => setGodina(Number(e.target.value))} aria-label="Godina" className="px-3 py-2 border border-control rounded-lg bg-white text-sm">
           {godine.map((g) => <option key={g} value={g}>{g}.</option>)}
         </select>
         {ucitava && <span className="text-sm text-gray-500">Učitavanje posjeta…</span>}

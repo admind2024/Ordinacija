@@ -55,6 +55,9 @@
   --color-neutral-ink: #4A5565;
 
   /* Prsten fokusa: 4,14:1 na bijeloj (primary-500 je bio 2,99:1, ispod trazenih 3:1). */
+  /* Okvir polja za unos: 3,32:1 na bijeloj, 3,16:1 na pozadini strane (WCAG 1.4.11 trazi 3:1).
+     --color-border (1,2:1) ostaje za kartice i razdjelnike. */
+  --color-control: #739393;
   --color-focus: #238A8A;
 }
 

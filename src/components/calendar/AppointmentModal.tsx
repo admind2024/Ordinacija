@@ -13,6 +13,8 @@ import { blokadaOrdinacije } from '../../lib/events';
 import type { Appointment, AppointmentService } from '../../types';
 import { iznosSaKodom } from '../../lib/brend';
 import { potvrdi, obavijesti } from '../ui/dijalozi';
+import Select from '../ui/Select';
+import Textarea from '../ui/Textarea';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -337,7 +339,7 @@ export default function AppointmentModal({
                   setShowPatientList(true);
                 }}
                 onFocus={() => setShowPatientList(true)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
               />
               {showPatientList && (
                 <div className="absolute z-10 w-full mt-1 bg-surface border border-border rounded-lg shadow-lg max-h-48 overflow-y-auto">
@@ -368,32 +370,28 @@ export default function AppointmentModal({
         {/* Doktor i Ordinacija */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Doktor *</label>
-            <select
+            <Select label="Doktor *"
               value={doctorId}
               onChange={(e) => setDoctorId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>
                   {d.titula} {d.ime} {d.prezime}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Ordinacija / Oprema *</label>
-            <select
+            <Select label="Ordinacija / Oprema *"
               value={roomId}
               onChange={(e) => setRoomId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.naziv}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
 
@@ -414,16 +412,14 @@ export default function AppointmentModal({
             required
           />
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Trajanje *</label>
-            <select
+            <Select label="Trajanje *"
               value={trajanje}
               onChange={(e) => setTrajanje(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {durations.map((d) => (
                 <option key={d} value={d}>{d} min</option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
 
@@ -439,7 +435,7 @@ export default function AppointmentModal({
               onFocus={() => setShowServiceList(true)}
               onBlur={() => setTimeout(() => setShowServiceList(false), 150)}
               placeholder="Pretraži uslugu..."
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             />
             {showServiceList && (
               <div className="absolute z-50 left-0 right-0 bottom-full mb-1 bg-white border border-border rounded-lg shadow-lg max-h-52 overflow-y-auto">
@@ -479,7 +475,7 @@ export default function AppointmentModal({
                         max={100}
                         value={svc.popust}
                         onChange={(e) => updateServiceDiscount(svc.service_id, Number(e.target.value))}
-                        className="w-14 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
+                        className="w-14 px-1.5 py-1 border border-control rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
                         title="Popust %"
                       />
                       <span className="text-xs text-gray-500">%</span>
@@ -506,20 +502,18 @@ export default function AppointmentModal({
 
         {/* Materijali */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Utroseni materijali</label>
-          <select
+          <Select label="Utroseni materijali"
             onChange={(e) => {
               if (e.target.value) addMaterial(e.target.value);
               e.target.value = '';
             }}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             defaultValue=""
           >
             <option value="">+ Dodaj materijal...</option>
             {materials.map((m) => (
               <option key={m.id} value={m.id}>{m.naziv} ({m.jedinica_mjere})</option>
             ))}
-          </select>
+          </Select>
 
           {selectedMaterials.length > 0 && (
             <div className="mt-2 space-y-1">
@@ -533,7 +527,7 @@ export default function AppointmentModal({
                       step={0.1}
                       value={mat.kolicina}
                       onChange={(e) => updateMaterialQty(mat.material_id, Number(e.target.value))}
-                      className="w-16 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
+                      className="w-16 px-1.5 py-1 border border-control rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
                     />
                     <span className="text-xs text-purple-600">{mat.jedinica}</span>
                     <button
@@ -554,12 +548,10 @@ export default function AppointmentModal({
 
         {/* Napomena */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
-          <textarea
+          <Textarea label="Napomena"
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
-            rows={2}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
+            rows={2} className="resize-none"
             placeholder="Interna biljeska..."
           />
         </div>

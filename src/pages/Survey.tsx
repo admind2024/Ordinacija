@@ -6,6 +6,7 @@ import Modal from '../components/ui/Modal';
 import Input from '../components/ui/Input';
 import { supabase } from '../lib/supabase';
 import { potvrdi } from '../components/ui/dijalozi';
+import Textarea from '../components/ui/Textarea';
 
 /**
  * Anketa (Survey) modul — kreiranje i pregled anketa za pacijente.
@@ -294,7 +295,7 @@ export default function SurveyPage() {
               value={smsTemplate}
               onChange={(e) => setSmsTemplate(e.target.value)}
               rows={4}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none font-mono"
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none font-mono"
             />
             <div className="mt-2 text-xs text-gray-500">
               Pregled: <span className="text-gray-600 italic">
@@ -380,7 +381,7 @@ export default function SurveyPage() {
           {/* Filter */}
           <div className="flex items-center gap-3">
             <select value={selectedSurveyId} onChange={(e) => setSelectedSurveyId(e.target.value)}
-              className="px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus">
+              className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus">
               <option value="all">Sve ankete</option>
               {surveys.map((s) => <option key={s.id} value={s.id}>{s.naziv}</option>)}
             </select>
@@ -518,9 +519,7 @@ export default function SurveyPage() {
         <div className="space-y-4">
           <Input label="Naziv ankete *" value={formNaziv} onChange={(e) => setFormNaziv(e.target.value)} placeholder="npr. Anketa zadovoljstva" />
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Opis (opciono)</label>
-            <textarea value={formOpis} onChange={(e) => setFormOpis(e.target.value)} rows={2}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
+            <Textarea label="Opis (opciono)" value={formOpis} onChange={(e) => setFormOpis(e.target.value)} rows={2} className="resize-none"
               placeholder="Kratki opis ankete..." />
           </div>
 
@@ -539,7 +538,7 @@ export default function SurveyPage() {
                   <span className="text-xs font-bold text-gray-500 mt-2 w-5 shrink-0">{i + 1}.</span>
                   <div className="flex-1 min-w-0">
                     <input value={q.text} onChange={(e) => updateQuestion(q.id, e.target.value)}
-                      className="w-full px-2 py-1.5 bg-white border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-focus" />
+                      className="w-full px-2 py-1.5 bg-white border border-control rounded text-sm focus:outline-none focus:ring-1 focus:ring-focus" />
                     <span className="text-xs text-gray-500 mt-0.5 inline-block">{typeLabels[q.type]}</span>
                   </div>
                   <button onClick={() => removeQuestion(q.id)} className="text-gray-500 hover:text-red-500 mt-1.5 shrink-0">
@@ -583,7 +582,7 @@ export default function SurveyPage() {
                   </div>
                 )}
                 {q.type === 'text' && (
-                  <textarea disabled rows={2} placeholder="Odgovor pacijenta..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white" />
+                  <textarea disabled rows={2} placeholder="Odgovor pacijenta..." className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white" />
                 )}
               </div>
             ))}

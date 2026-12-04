@@ -196,7 +196,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             value={kontrolniPregled}
             onChange={(e) => setKontrolniPregled(e.target.value)}
             placeholder="npr. za 2 nedjelje"
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+            className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
           />
           <label className={`${sectionLabel} mt-3`}>
             Interna napomena <span className="text-gray-500 font-normal normal-case">(ne stampa se)</span>

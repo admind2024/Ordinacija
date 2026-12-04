@@ -40,7 +40,7 @@ export default function DuplikatiPacijenata() {
             <p className="text-sm text-gray-600">Pronađeno <b className="text-gray-900">{grupe.length}</b> grupa sa ukupno <b className="text-gray-900">{grupe.reduce((s, g) => s + g.pacijenti.length, 0)}</b> kartona.</p>
             <p className="text-xs text-gray-500">Spajanjem sve (termini, pregledi, dugovi, dokumenti, plan) prelazi na glavni karton, a duplikati se brišu. Ne može se poništiti.</p>
           </div>
-          <select value={filter} onChange={(e) => setFilter(e.target.value as '' | Razlog)} aria-label="Razlog" className="px-3 py-2 border border-border rounded-lg bg-white text-sm">
+          <select value={filter} onChange={(e) => setFilter(e.target.value as '' | Razlog)} aria-label="Razlog" className="px-3 py-2 border border-control rounded-lg bg-white text-sm">
             <option value="">Svi razlozi</option>
             {(Object.keys(NAZIV_RAZLOGA) as Razlog[]).map((r) => <option key={r} value={r}>{NAZIV_RAZLOGA[r]}</option>)}
           </select>

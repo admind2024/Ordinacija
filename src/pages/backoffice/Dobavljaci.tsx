@@ -113,14 +113,14 @@ export default function Dobavljaci() {
               <button key={k} onClick={() => izaberi(k)} className={`px-3 py-1.5 text-sm rounded-md ${preset === k ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{n}</button>
             ))}
           </div>
-          <input type="date" value={od} onChange={(e) => { setOd(e.target.value); setPreset('rucno'); }} aria-label="Od" className="px-3 py-1.5 border border-border rounded-lg text-sm" />
-          <input type="date" value={doD} onChange={(e) => { setDoD(e.target.value); setPreset('rucno'); }} aria-label="Do" className="px-3 py-1.5 border border-border rounded-lg text-sm" />
+          <input type="date" value={od} onChange={(e) => { setOd(e.target.value); setPreset('rucno'); }} aria-label="Od" className="px-3 py-1.5 border border-control rounded-lg text-sm" />
+          <input type="date" value={doD} onChange={(e) => { setDoD(e.target.value); setPreset('rucno'); }} aria-label="Do" className="px-3 py-1.5 border border-control rounded-lg text-sm" />
           <label className="relative flex-1 min-w-[12rem]">
             <span className="sr-only">Pretraga</span>
             <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden="true" />
-            <input value={pretraga} onChange={(e) => setPretraga(e.target.value)} placeholder="Naziv ili PIB" className="w-full ps-9 pe-3 py-1.5 border border-border rounded-lg text-sm" />
+            <input value={pretraga} onChange={(e) => setPretraga(e.target.value)} placeholder="Naziv ili PIB" className="w-full ps-9 pe-3 py-1.5 border border-control rounded-lg text-sm" />
           </label>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Redosled" className="px-3 py-1.5 border border-border rounded-lg bg-white text-sm">
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Redosled" className="px-3 py-1.5 border border-control rounded-lg bg-white text-sm">
             <option value="dug">Najveći dug</option>
             <option value="nabavljeno">Najviše nabavljeno</option>
             <option value="naziv">Abecedno</option>

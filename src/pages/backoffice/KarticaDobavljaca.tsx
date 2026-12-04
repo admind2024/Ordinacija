@@ -171,7 +171,7 @@ export default function KarticaDobavljaca() {
         <Card padding={false} className="overflow-hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border">
             <h3 className="font-semibold text-gray-900">Kartica</h3>
-            <select value={godina} onChange={(e) => setGodina(e.target.value)} aria-label="Godina" className="px-3 py-1.5 border border-border rounded-lg bg-white text-sm">
+            <select value={godina} onChange={(e) => setGodina(e.target.value)} aria-label="Godina" className="px-3 py-1.5 border border-control rounded-lg bg-white text-sm">
               {godine.map((g) => <option key={g} value={g}>{g}.</option>)}
               <option value="sve">Sve godine</option>
             </select>

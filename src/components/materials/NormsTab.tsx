@@ -52,7 +52,7 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
         <div className="relative p-2">
           <Search size={14} className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500" />
           <input aria-label="Pretraga usluga" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pretraga usluga"
-            className="w-full pl-8 pr-3 py-2 border border-border rounded-lg text-sm" />
+            className="w-full pl-8 pr-3 py-2 border border-control rounded-lg text-sm" />
         </div>
         <ul className="max-h-[60vh] overflow-y-auto">
           {usluge.map((s) => (
@@ -98,7 +98,7 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
             <div className="flex flex-wrap items-end gap-2">
               <div className="flex-1 min-w-[12rem]">
                 <label htmlFor="norma-mat" className="block text-xs font-medium text-gray-500 mb-1">Materijal</label>
-                <select id="norma-mat" value={noviMat} onChange={(e) => setNoviMat(e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+                <select id="norma-mat" value={noviMat} onChange={(e) => setNoviMat(e.target.value)} className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
                   <option value="">Izaberite…</option>
                   {materials.map((m) => <option key={m.id} value={m.id}>{m.naziv}</option>)}
                 </select>
@@ -106,7 +106,7 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
               <div>
                 <label htmlFor="norma-kol" className="block text-xs font-medium text-gray-500 mb-1">Količina</label>
                 <input id="norma-kol" inputMode="decimal" value={novaKol} onChange={(e) => setNovaKol(e.target.value)}
-                  placeholder={mat(noviMat)?.jedinica_mjere || ''} className="w-28 px-3 py-2 border border-border rounded-lg text-sm" />
+                  placeholder={mat(noviMat)?.jedinica_mjere || ''} className="w-28 px-3 py-2 border border-control rounded-lg text-sm" />
               </div>
               <Button onClick={dodaj}><Plus size={14} /> Dodaj</Button>
             </div>

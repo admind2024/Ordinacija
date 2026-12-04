@@ -101,7 +101,7 @@ export default function TroskoviIZarada() {
   return (
     <div className="max-w-7xl space-y-4">
       <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <select value={godina} onChange={(e) => setGodina(Number(e.target.value))} aria-label="Godina" className="px-3 py-1.5 border border-border rounded-lg bg-white text-sm">
+        <select value={godina} onChange={(e) => setGodina(Number(e.target.value))} aria-label="Godina" className="px-3 py-1.5 border border-control rounded-lg bg-white text-sm">
           {godine.map((g) => <option key={g} value={g}>{g}.</option>)}
         </select>
         <div className="flex flex-wrap gap-1 bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Mjesec">

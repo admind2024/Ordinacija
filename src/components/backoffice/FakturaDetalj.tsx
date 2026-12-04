@@ -109,7 +109,7 @@ export default function FakturaDetalj({ faktura, kategorije, onClose, onPromjena
           <label className="col-span-2">
             <span className="block text-gray-500 mb-0.5">Kategorija troška</span>
             <select value={f.kategorija_id || ''} onChange={(e) => void promijeni({ kategorija_id: e.target.value || null }, 'Kategorija je promijenjena.')}
-              className="w-full px-3 py-1.5 border border-border rounded-lg bg-white">
+              className="w-full px-3 py-1.5 border border-control rounded-lg bg-white">
               <option value="">— bez kategorije —</option>
               {kategorije.map((k) => <option key={k.id} value={k.id}>{k.naziv}</option>)}
             </select>
@@ -117,7 +117,7 @@ export default function FakturaDetalj({ faktura, kategorije, onClose, onPromjena
           <label className="col-span-2 sm:col-span-1">
             <span className="block text-gray-500 mb-0.5">Knjiži se u mjesec</span>
             <input type="month" value={f.obracunski_period} onChange={(e) => e.target.value && void promijeni({ obracunski_period: e.target.value }, `Faktura se knjiži u ${nazivPerioda(e.target.value)}`)}
-              className="w-full px-3 py-1.5 border border-border rounded-lg bg-white" />
+              className="w-full px-3 py-1.5 border border-control rounded-lg bg-white" />
           </label>
           <label className="col-span-2 sm:col-span-1 flex items-end gap-2 pb-1.5">
             <input type="checkbox" checked={f.za_odbitak_pdv} onChange={(e) => void promijeni({ za_odbitak_pdv: e.target.checked }, 'Izmjena je sačuvana.')} className="w-4 h-4 accent-primary-600" />

@@ -105,7 +105,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <select aria-label="Vrsta dokumenta" value={tipFilter} onChange={(e) => setTipFilter(e.target.value as Dokument['tip'] | '')}
-          className="px-3 py-2 border border-border rounded-lg text-sm bg-white">
+          className="px-3 py-2 border border-control rounded-lg text-sm bg-white">
           <option value="">Sva dokumenta ({docs.length})</option>
           {Object.entries(DOKUMENT_TIPOVI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
@@ -186,25 +186,25 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
             <div>
               <label htmlFor="dok-naziv" className="block text-sm font-medium text-gray-700 mb-1">Naziv *</label>
               <input id="dok-naziv" value={naziv} onChange={(e) => setNaziv(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
             <div>
               <label htmlFor="dok-tip" className="block text-sm font-medium text-gray-700 mb-1">Vrsta</label>
               <select id="dok-tip" value={tip} onChange={(e) => setTip(e.target.value as Dokument['tip'])}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
                 {Object.entries(DOKUMENT_TIPOVI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="dok-datum" className="block text-sm font-medium text-gray-700 mb-1">Datum</label>
               <input id="dok-datum" type="date" value={datum} onChange={(e) => setDatum(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
           </div>
           <div>
             <label htmlFor="dok-opis" className="block text-sm font-medium text-gray-700 mb-1">Opis</label>
             <textarea id="dok-opis" rows={2} value={opis} onChange={(e) => setOpis(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           {formError && <p className="text-sm text-danger">{formError}</p>}
           <div className="flex justify-end gap-2 pt-2">

@@ -108,7 +108,7 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
               type="date"
               value={datum}
               onChange={(e) => setDatum(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             />
           </div>
           <fieldset className="flex gap-4 text-sm">
@@ -125,12 +125,12 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
               <div>
                 <label htmlFor="izuzetak-od" className="block text-sm font-medium text-gray-700 mb-1">Od</label>
                 <input id="izuzetak-od" type="time" value={pocetak} onChange={(e) => setPocetak(e.target.value)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                  className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
               </div>
               <div>
                 <label htmlFor="izuzetak-do" className="block text-sm font-medium text-gray-700 mb-1">Do</label>
                 <input id="izuzetak-do" type="time" value={kraj} onChange={(e) => setKraj(e.target.value)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                  className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
               </div>
             </div>
           )}
@@ -138,7 +138,7 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
             <label htmlFor="izuzetak-napomena" className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
             <input id="izuzetak-napomena" value={napomena} onChange={(e) => setNapomena(e.target.value)}
               placeholder="npr. kongres, druga smjena"
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           {error && <p className="text-sm text-danger">{error}</p>}
           <div className="flex justify-end gap-2 pt-2">

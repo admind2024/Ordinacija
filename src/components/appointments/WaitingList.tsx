@@ -211,7 +211,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
               <>
                 <input id="lc-pacijent" value={patientQuery} onChange={(e) => setPatientQuery(e.target.value)}
                   placeholder="Pretraga po imenu ili telefonu"
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                  className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 {patientMatches.length > 0 && (
                   <ul className="absolute z-10 mt-1 w-full bg-white border border-border rounded-lg shadow-lg max-h-56 overflow-y-auto">
                     {patientMatches.map((p) => (
@@ -234,12 +234,12 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
               <div>
                 <label htmlFor="lc-ime" className="block text-sm font-medium text-gray-700 mb-1">Ime i prezime</label>
                 <input id="lc-ime" value={f.imePrezime} onChange={(e) => setF({ ...f, imePrezime: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white" />
+                  className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white" />
               </div>
               <div>
                 <label htmlFor="lc-tel" className="block text-sm font-medium text-gray-700 mb-1">Telefon</label>
                 <input id="lc-tel" type="tel" value={f.telefon} onChange={(e) => setF({ ...f, telefon: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white" />
+                  className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white" />
               </div>
             </div>
           )}
@@ -248,7 +248,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
             <div>
               <label htmlFor="lc-usluga" className="block text-sm font-medium text-gray-700 mb-1">Usluga</label>
               <select id="lc-usluga" value={f.serviceId} onChange={(e) => setF({ ...f, serviceId: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
                 <option value="">Bilo koja</option>
                 {services.map((s) => <option key={s.id} value={s.id}>{s.naziv}</option>)}
               </select>
@@ -256,7 +256,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
             <div>
               <label htmlFor="lc-ljekar" className="block text-sm font-medium text-gray-700 mb-1">Ljekar</label>
               <select id="lc-ljekar" value={f.doctorId} onChange={(e) => setF({ ...f, doctorId: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
                 <option value="">Bilo ko</option>
                 {doctors.map((d) => <option key={d.id} value={d.id}>{d.ime} {d.prezime}</option>)}
               </select>
@@ -264,24 +264,24 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
             <div>
               <label htmlFor="lc-od" className="block text-sm font-medium text-gray-700 mb-1">Može od</label>
               <input id="lc-od" type="date" value={f.od} onChange={(e) => setF({ ...f, od: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
             <div>
               <label htmlFor="lc-do" className="block text-sm font-medium text-gray-700 mb-1">Može do</label>
               <input id="lc-do" type="date" value={f.doDatum} min={f.od || undefined} onChange={(e) => setF({ ...f, doDatum: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
           </div>
           <div>
             <label htmlFor="lc-vrijeme" className="block text-sm font-medium text-gray-700 mb-1">Kada mu odgovara</label>
             <input id="lc-vrijeme" value={f.vrijeme} onChange={(e) => setF({ ...f, vrijeme: e.target.value })}
               placeholder="npr. radnim danima poslije 16h"
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           <div>
             <label htmlFor="lc-napomena" className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
             <textarea id="lc-napomena" rows={2} value={f.napomena} onChange={(e) => setF({ ...f, napomena: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           {formError && <p className="text-sm text-danger">{formError}</p>}
           <div className="flex justify-end gap-2 pt-2">

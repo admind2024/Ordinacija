@@ -247,7 +247,7 @@ export default function Materials() {
           <div className="relative max-w-md">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input type="text" placeholder="Pretrazi materijale..." value={search} onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+              className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
           </div>
           <Card padding={false}>
             <div className="px-6 py-3 border-b border-border bg-gray-50 flex items-center justify-between">
@@ -284,22 +284,22 @@ export default function Materials() {
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">Od</label>
                   <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)}
-                    className="px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                    className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">Do</label>
                   <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)}
-                    className="px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                    className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">Materijal</label>
                   <input type="text" placeholder="Svi" value={filterMaterial} onChange={(e) => setFilterMaterial(e.target.value)}
-                    className="px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                    className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">Ljekar</label>
                   <input type="text" placeholder="Svi" value={filterDoctor} onChange={(e) => setFilterDoctor(e.target.value)}
-                    className="px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                    className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 </div>
               </div>
               <div className="flex gap-2">

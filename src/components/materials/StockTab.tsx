@@ -53,7 +53,7 @@ export default function StockTab() {
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input aria-label="Pretraga materijala" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Naziv, šifra, brend"
-              className="pl-8 pr-3 py-2 border border-border rounded-lg text-sm w-64 max-w-full" />
+              className="pl-8 pr-3 py-2 border border-control rounded-lg text-sm w-64 max-w-full" />
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={samoPriKraju} onChange={(e) => setSamoPriKraju(e.target.checked)} className="w-4 h-4 accent-primary-600" />

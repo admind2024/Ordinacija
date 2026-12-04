@@ -180,7 +180,7 @@ export default function UlazneFakture() {
               </button>
             ))}
             <input type="month" value={period} onChange={(e) => setPeriod(e.target.value)} aria-label="Drugi mjesec"
-              className="px-3 py-1.5 border border-border rounded-full text-sm bg-white" />
+              className="px-3 py-1.5 border border-control rounded-full text-sm bg-white" />
             <button onClick={() => setPeriod('')}
               className={`px-3 py-1.5 rounded-full text-sm border ${!period ? 'bg-primary-700 border-primary-700 text-white' : 'bg-white border-border text-gray-700 hover:bg-gray-50'}`}>
               Sve
@@ -202,15 +202,15 @@ export default function UlazneFakture() {
                 <span className="relative block">
                   <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden="true" />
                   <input value={pretraga} onChange={(e) => setPretraga(e.target.value)} placeholder="Dobavljač, broj fakture ili PIB"
-                    className="w-full ps-9 pe-3 py-2 border border-border rounded-lg bg-white" />
+                    className="w-full ps-9 pe-3 py-2 border border-control rounded-lg bg-white" />
                 </span>
               </label>
-              <select value={kategorijaF} onChange={(e) => setKategorijaF(e.target.value)} aria-label="Kategorija" className="px-3 py-2 border border-border rounded-lg bg-white text-sm">
+              <select value={kategorijaF} onChange={(e) => setKategorijaF(e.target.value)} aria-label="Kategorija" className="px-3 py-2 border border-control rounded-lg bg-white text-sm">
                 <option value="">Sve kategorije</option>
                 <option value="bez">Bez kategorije</option>
                 {kategorije.map((k) => <option key={k.id} value={k.id}>{k.naziv}</option>)}
               </select>
-              <select value={statusF} onChange={(e) => setStatusF(e.target.value as FilterStatusa)} aria-label="Plaćanje" className="px-3 py-2 border border-border rounded-lg bg-white text-sm">
+              <select value={statusF} onChange={(e) => setStatusF(e.target.value as FilterStatusa)} aria-label="Plaćanje" className="px-3 py-2 border border-control rounded-lg bg-white text-sm">
                 <option value="">Plaćene i neplaćene</option>
                 <option value="neplacene">Neplaćene</option>
                 <option value="kasni">Kasni plaćanje</option>

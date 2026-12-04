@@ -136,7 +136,7 @@ export default function NoticeBoard() {
           </label>
           {sveOznake.length > 0 && (
             <select aria-label="Filter po oznaci" value={oznakaFilter} onChange={(e) => setOznakaFilter(e.target.value)}
-              className="px-3 py-1.5 border border-border rounded-lg bg-white">
+              className="px-3 py-1.5 border border-control rounded-lg bg-white">
               <option value="">Sve oznake</option>
               {sveOznake.map((o) => <option key={o} value={o}>#{o}</option>)}
             </select>
@@ -198,18 +198,18 @@ export default function NoticeBoard() {
           <div>
             <label htmlFor="ot-naslov" className="block text-sm font-medium text-gray-700 mb-1">Naslov *</label>
             <input id="ot-naslov" value={f.naslov} onChange={(e) => setF({ ...f, naslov: e.target.value })} maxLength={120}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
           </div>
           <div>
             <label htmlFor="ot-tekst" className="block text-sm font-medium text-gray-700 mb-1">Poruka</label>
             <textarea id="ot-tekst" rows={4} value={f.tekst} onChange={(e) => setF({ ...f, tekst: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="ot-za" className="block text-sm font-medium text-gray-700 mb-1">Za koga</label>
               <select id="ot-za" value={f.dodijeljeno} onChange={(e) => setF({ ...f, dodijeljeno: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
                 <option value="">Cijeli tim</option>
                 {users.map((u) => <option key={u.id} value={u.id}>{u.ime} {u.prezime}</option>)}
               </select>
@@ -239,7 +239,7 @@ export default function NoticeBoard() {
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); dodajOznaku(); } }}
               onBlur={dodajOznaku}
               list="ot-oznake" placeholder="npr. nabavka, kontrola — Enter za dodavanje"
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             <datalist id="ot-oznake">{sveOznake.map((o) => <option key={o} value={o} />)}</datalist>
           </div>
           <label className="flex items-center gap-2 text-sm">

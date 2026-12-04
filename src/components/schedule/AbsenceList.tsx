@@ -87,14 +87,14 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
           <div>
             <label htmlFor="ods-godina" className="block text-xs font-medium text-gray-500 mb-1">Godina</label>
             <select id="ods-godina" value={godina} onChange={(e) => setGodina(Number(e.target.value))}
-              className="px-3 py-2 border border-border rounded-lg text-sm bg-white">
+              className="px-3 py-2 border border-control rounded-lg text-sm bg-white">
               {[thisYear - 1, thisYear, thisYear + 1].map((g) => <option key={g} value={g}>{g}</option>)}
             </select>
           </div>
           <div>
             <label htmlFor="ods-osoba" className="block text-xs font-medium text-gray-500 mb-1">Osoba</label>
             <select id="ods-osoba" value={doctorFilter} onChange={(e) => setDoctorFilter(e.target.value)}
-              className="px-3 py-2 border border-border rounded-lg text-sm bg-white max-w-[16rem]">
+              className="px-3 py-2 border border-control rounded-lg text-sm bg-white max-w-[16rem]">
               <option value="">Svi</option>
               {doctors.map((d) => <option key={d.id} value={d.id}>{d.ime} {d.prezime}</option>)}
             </select>
@@ -151,7 +151,7 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
           <div>
             <label htmlFor="novo-ods-osoba" className="block text-sm font-medium text-gray-700 mb-1">Osoba</label>
             <select id="novo-ods-osoba" value={doctorId} onChange={(e) => setDoctorId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
               {doctors.map((d) => <option key={d.id} value={d.id}>{d.ime} {d.prezime}</option>)}
             </select>
           </div>
@@ -160,25 +160,25 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
               <label htmlFor="novo-ods-od" className="block text-sm font-medium text-gray-700 mb-1">Od</label>
               <input id="novo-ods-od" type="date" value={od}
                 onChange={(e) => { setOd(e.target.value); if (doDatum < e.target.value) setDoDatum(e.target.value); }}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
             <div>
               <label htmlFor="novo-ods-do" className="block text-sm font-medium text-gray-700 mb-1">Do (uključivo)</label>
               <input id="novo-ods-do" type="date" value={doDatum} min={od} onChange={(e) => setDoDatum(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
             </div>
           </div>
           <div>
             <label htmlFor="novo-ods-razlog" className="block text-sm font-medium text-gray-700 mb-1">Razlog</label>
             <select id="novo-ods-razlog" value={razlog} onChange={(e) => setRazlog(e.target.value as RazlogOdsustva)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm bg-white">
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm bg-white">
               {Object.entries(RAZLOZI_ODSUSTVA).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
           <div>
             <label htmlFor="novo-ods-napomena" className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
             <textarea id="novo-ods-napomena" value={napomena} onChange={(e) => setNapomena(e.target.value)} rows={2}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm" />
           </div>
           {error && <p className="text-sm text-danger">{error}</p>}
           <div className="flex justify-end gap-2 pt-2">

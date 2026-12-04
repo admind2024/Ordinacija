@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { BREND } from '../lib/brend';
 import { obavijesti } from '../components/ui/dijalozi';
+import Select from '../components/ui/Select';
 
 type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
 
@@ -288,19 +289,15 @@ export default function Settings() {
                 </button>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Kada slati</label>
-                <select value={reminderTiming} onChange={(e) => setReminderTiming(e.target.value as ReminderTiming)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus">
+                <Select label="Kada slati" value={reminderTiming} onChange={(e) => setReminderTiming(e.target.value as ReminderTiming)}>
                   <option value="dan_termina">Na dan termina</option>
                   <option value="dan_prije">Dan prije termina</option>
                   <option value="sat_prije">Sat prije termina</option>
-                </select>
+                </Select>
               </div>
               {reminderTiming !== 'sat_prije' && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Vrijeme slanja</label>
-                  <input type="time" value={reminderVrijeme} onChange={(e) => setReminderVrijeme(e.target.value)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
+                  <Input label="Vrijeme slanja" type="time" value={reminderVrijeme} onChange={(e) => setReminderVrijeme(e.target.value)} />
                 </div>
               )}
               {reminderTiming === 'sat_prije' && (
@@ -333,16 +330,14 @@ export default function Settings() {
                 <Input label="User ID *" value={omniUserId} onChange={(e) => setOmniUserId(e.target.value)} placeholder="Omni User ID" />
                 <Input label="Auth Key *" type="password" value={omniAuthKey} onChange={(e) => setOmniAuthKey(e.target.value)} placeholder="Auth Key" />
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Kanal za kampanje i podsjetnike</label>
-                  <select
+                  <Select label="Kanal za kampanje i podsjetnike"
                     value={omniChannelMode}
                     onChange={(e) => setOmniChannelMode(e.target.value as ChannelMode)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sms">Samo SMS (rakunat)</option>
                     <option value="viber">Samo Viber (Omni)</option>
                     <option value="viber_then_sms">Viber + SMS fallback (preporuceno)</option>
-                  </select>
+                  </Select>
                 </div>
                 <div className="flex gap-2">
                   <Button onClick={handleSaveOmniConfig} disabled={!omniUserId || !omniAuthKey}>Sacuvaj</Button>
@@ -444,7 +439,7 @@ export default function Settings() {
                         value={value}
                         onChange={(e) => updateTemplate(activeTemplateKanal, tip, e.target.value)}
                         rows={3}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus font-mono"
+                        className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus font-mono"
                       />
                       <p className="text-xs text-gray-500 mt-0.5">{value.length} karaktera</p>
                     </div>

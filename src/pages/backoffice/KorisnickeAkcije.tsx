@@ -117,17 +117,17 @@ export default function KorisnickeAkcije() {
           <label className="text-sm">
             <span className="block text-gray-600 mb-1">Od</span>
             <input type="date" value={filter.od} max={filter.do} onChange={(e) => postavi({ od: e.target.value })}
-              className="px-3 py-2 border border-border rounded-lg bg-white" />
+              className="px-3 py-2 border border-control rounded-lg bg-white" />
           </label>
           <label className="text-sm">
             <span className="block text-gray-600 mb-1">Do</span>
             <input type="date" value={filter.do} min={filter.od} onChange={(e) => postavi({ do: e.target.value })}
-              className="px-3 py-2 border border-border rounded-lg bg-white" />
+              className="px-3 py-2 border border-control rounded-lg bg-white" />
           </label>
           <label className="text-sm">
             <span className="block text-gray-600 mb-1">Vrsta</span>
             <select value={filter.akcija} onChange={(e) => postavi({ akcija: e.target.value as VrstaAkcije | '' })}
-              className="px-3 py-2 border border-border rounded-lg bg-white">
+              className="px-3 py-2 border border-control rounded-lg bg-white">
               <option value="">Sve</option>
               {(Object.keys(NAZIVI_AKCIJA) as VrstaAkcije[]).map((k) => <option key={k} value={k}>{NAZIVI_AKCIJA[k]}</option>)}
             </select>
@@ -135,7 +135,7 @@ export default function KorisnickeAkcije() {
           <label className="text-sm">
             <span className="block text-gray-600 mb-1">Tip</span>
             <select value={filter.tabela} onChange={(e) => postavi({ tabela: e.target.value })}
-              className="px-3 py-2 border border-border rounded-lg bg-white">
+              className="px-3 py-2 border border-control rounded-lg bg-white">
               <option value="">Sve</option>
               {Object.entries(NAZIVI_TABELA).sort((a, b) => a[1].localeCompare(b[1], 'sr')).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
@@ -143,7 +143,7 @@ export default function KorisnickeAkcije() {
           <label className="text-sm">
             <span className="block text-gray-600 mb-1">Korisnik</span>
             <select value={filter.korisnikId} onChange={(e) => postavi({ korisnikId: e.target.value })}
-              className="px-3 py-2 border border-border rounded-lg bg-white">
+              className="px-3 py-2 border border-control rounded-lg bg-white">
               <option value="">Svi</option>
               {korisnici.map((k) => <option key={k.id} value={k.id}>{k.ime} {k.prezime}</option>)}
             </select>
@@ -157,7 +157,7 @@ export default function KorisnickeAkcije() {
               </button>
             ) : (
               <input value={pretragaPacijenta} onChange={(e) => setPretragaPacijenta(e.target.value)} placeholder="Ime ili prezime"
-                className="px-3 py-2 border border-border rounded-lg bg-white w-48" />
+                className="px-3 py-2 border border-control rounded-lg bg-white w-48" />
             )}
             {predloziPacijenata.length > 0 && !filter.patientId && (
               <ul className="absolute z-10 mt-1 w-64 bg-white border border-border rounded-lg shadow-lg max-h-64 overflow-auto">

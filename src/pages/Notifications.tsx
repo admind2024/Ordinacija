@@ -15,6 +15,8 @@ import {
 import { useCalendar } from '../contexts/CalendarContext';
 import Badge from '../components/ui/Badge';
 import { obavijesti } from '../components/ui/dijalozi';
+import Select from '../components/ui/Select';
+import Textarea from '../components/ui/Textarea';
 
 type NotifyTab = 'reminders' | 'config' | 'templates' | 'log' | 'izvjestaj';
 
@@ -371,12 +373,10 @@ export default function Notifications() {
                 placeholder="+38269123456"
               />
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Tekst poruke</label>
-                <textarea
+                <Textarea label="Tekst poruke"
                   value={testText}
                   onChange={(e) => setTestText(e.target.value)}
-                  rows={2}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
+                  rows={2} className="resize-none"
                 />
               </div>
               <Button onClick={handleSendTestSms} disabled={!testPhone || !configured || sendingTest}>
@@ -420,16 +420,14 @@ export default function Notifications() {
                 placeholder="Omni Auth Key"
               />
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Kanal za kampanje i podsjetnike</label>
-                <select
+                <Select label="Kanal za kampanje i podsjetnike"
                   value={omniChannelMode}
                   onChange={(e) => setOmniChannelMode(e.target.value as ChannelMode)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                 >
                   <option value="sms">Samo SMS (rakunat)</option>
                   <option value="viber">Samo Viber (Omni)</option>
                   <option value="viber_then_sms">Viber + SMS fallback (preporuceno)</option>
-                </select>
+                </Select>
                 <p className="text-xs text-gray-500 mt-1">
                   {omniChannelMode === 'viber_then_sms'
                     ? 'Prvo se salje Viber. Ako ne stigne u 5 min ili primalac nije Viber korisnik, automatski SMS preko rakunat.'
@@ -474,13 +472,11 @@ export default function Notifications() {
                 placeholder="+38267123456"
               />
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Tekst poruke (max 1000 char)</label>
-                <textarea
+                <Textarea label="Tekst poruke (max 1000 char)"
                   value={omniTestText}
                   onChange={(e) => setOmniTestText(e.target.value)}
                   rows={3}
-                  maxLength={1000}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
+                  maxLength={1000} className="resize-none"
                 />
                 <p className="text-xs text-gray-500 mt-1">{omniTestText.length} / 1000</p>
               </div>
@@ -559,27 +555,23 @@ export default function Notifications() {
 
               {/* Timing */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Kada slati podsjetnik</label>
-                <select
+                <Select label="Kada slati podsjetnik"
                   value={reminderTiming}
                   onChange={(e) => setReminderTiming(e.target.value as ReminderTiming)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                 >
                   <option value="dan_termina">Na dan termina</option>
                   <option value="dan_prije">Dan prije termina</option>
                   <option value="sat_prije">Sat prije termina</option>
-                </select>
+                </Select>
               </div>
 
               {/* Vrijeme — samo za dan_termina / dan_prije */}
               {reminderTiming !== 'sat_prije' && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Vrijeme slanja</label>
-                  <input
+                  <Input label="Vrijeme slanja"
                     type="time"
                     value={reminderVrijeme}
                     onChange={(e) => setReminderVrijeme(e.target.value)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                   />
                   <p className="text-xs text-gray-500 mt-1">
                     {reminderTiming === 'dan_termina'
@@ -778,7 +770,7 @@ export default function Notifications() {
                     type="date"
                     value={izvjestajDateFrom}
                     onChange={(e) => setIzvjestajDateFrom(e.target.value)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
+                    className="px-3 py-1.5 border border-control rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                     title="Od datuma"
                   />
                   <span className="text-xs text-gray-500">–</span>
@@ -786,13 +778,13 @@ export default function Notifications() {
                     type="date"
                     value={izvjestajDateTo}
                     onChange={(e) => setIzvjestajDateTo(e.target.value)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
+                    className="px-3 py-1.5 border border-control rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                     title="Do datuma"
                   />
                   <select
                     value={izvjestajFilter}
                     onChange={(e) => setIzvjestajFilter(e.target.value as any)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
+                    className="px-3 py-1.5 border border-control rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sve">Svi statusi</option>
                     <option value="sent">Poslano</option>
@@ -801,7 +793,7 @@ export default function Notifications() {
                   <select
                     value={izvjestajTip}
                     onChange={(e) => setIzvjestajTip(e.target.value as any)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
+                    className="px-3 py-1.5 border border-control rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sve">Svi tipovi</option>
                     <option value="potvrda">Potvrda</option>

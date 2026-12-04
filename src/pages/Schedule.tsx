@@ -77,7 +77,7 @@ export default function Schedule() {
           <div className="lg:hidden">
             <label htmlFor="raspored-osoba" className="block text-xs font-medium text-gray-500 mb-1">Osoba</label>
             <select id="raspored-osoba" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}
-              className="w-full px-3 py-2.5 border border-border rounded-lg text-sm bg-white">
+              className="w-full px-3 py-2.5 border border-control rounded-lg text-sm bg-white">
               {doctors.map((d) => <option key={d.id} value={d.id}>{d.titula ? `${d.titula} ` : ''}{d.ime} {d.prezime}</option>)}
             </select>
           </div>

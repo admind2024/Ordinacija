@@ -232,13 +232,13 @@ export default function Establishment() {
                 onKeyDown={(e) => { if (e.key === 'Enter') dodajOrdinaciju(); }}
                 placeholder="npr. Ordinacija 1"
                 aria-label="Naziv nove ordinacije"
-                className="flex-1 min-w-[10rem] px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+                className="flex-1 min-w-[10rem] px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
               />
               <select
                 value={noviTip}
                 onChange={(e) => setNoviTip(e.target.value as 'ordinacija' | 'oprema')}
                 aria-label="Tip"
-                className="px-3 py-2 border border-border rounded-lg text-sm bg-white"
+                className="px-3 py-2 border border-control rounded-lg text-sm bg-white"
               >
                 <option value="ordinacija">Ordinacija</option>
                 <option value="oprema">Oprema</option>

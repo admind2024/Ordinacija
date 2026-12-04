@@ -135,7 +135,7 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
                   ? 'border-red-300 bg-red-50 text-red-700 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                   : digit
                     ? 'border-primary-400 bg-primary-50 text-primary-700 focus:border-primary-500 focus:ring-2 focus:ring-primary-200'
-                    : 'border-gray-200 bg-white text-gray-900 focus:border-primary-500 focus:ring-2 focus:ring-primary-200'
+                    : 'border-control bg-white text-gray-900 focus:border-primary-500 focus:ring-2 focus:ring-primary-200'
                 }`}
             />
           ))}

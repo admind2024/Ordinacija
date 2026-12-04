@@ -14,6 +14,7 @@ import {
   loadOmniConfigFromDb, type ChannelMode,
 } from '../lib/omniService';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
+import Textarea from '../components/ui/Textarea';
 
 // ============================================================
 // Tipovi
@@ -390,9 +391,9 @@ function IzvjestajTab() {
           <h3 className="text-sm font-semibold text-gray-600">Izvjestaj Viber/SMS kampanja</h3>
           <div className="flex items-center gap-2 ml-auto">
             <label className="text-xs text-gray-500">Od</label>
-            <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="px-2 py-1 border border-border rounded text-xs" />
+            <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="px-2 py-1 border border-control rounded text-xs" />
             <label className="text-xs text-gray-500">Do</label>
-            <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="px-2 py-1 border border-border rounded text-xs" />
+            <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="px-2 py-1 border border-control rounded text-xs" />
             <Button variant="secondary" onClick={load}>Osvjezi</Button>
           </div>
         </div>
@@ -485,7 +486,7 @@ function IzvjestajTab() {
                 <select
                   value={sourceFilter}
                   onChange={(e) => setSourceFilter(e.target.value as any)}
-                  className="flex-1 md:flex-initial px-2 py-1.5 border border-border rounded text-xs"
+                  className="flex-1 md:flex-initial px-2 py-1.5 border border-control rounded text-xs"
                 >
                   <option value="sve">Svi tipovi</option>
                   <option value="kampanja">Kampanje</option>
@@ -496,7 +497,7 @@ function IzvjestajTab() {
                 <select
                   value={channelFilter}
                   onChange={(e) => setChannelFilter(e.target.value as any)}
-                  className="flex-1 md:flex-initial px-2 py-1.5 border border-border rounded text-xs"
+                  className="flex-1 md:flex-initial px-2 py-1.5 border border-control rounded text-xs"
                 >
                   <option value="sve">Svi kanali</option>
                   <option value="viber">Viber</option>
@@ -952,12 +953,10 @@ function ContactForm({ contact, onClose, onSaved }: { contact: Contact | null; o
         <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Input label="Tagovi (odvojeni zarezima)" value={tagsStr} onChange={(e) => setTagsStr(e.target.value)} />
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
-          <textarea
+          <Textarea label="Napomena"
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm"
           />
         </div>
         <div className="flex gap-2 justify-end pt-2">
@@ -1200,8 +1199,7 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
         )}
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
-          <textarea value={napomena} onChange={(e) => setNapomena(e.target.value)} rows={2} className="w-full px-3 py-2 border border-border rounded-lg text-sm" />
+          <Textarea label="Napomena" value={napomena} onChange={(e) => setNapomena(e.target.value)} rows={2} />
         </div>
 
         <div className="flex gap-2 justify-end">
@@ -1581,13 +1579,11 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                     <>
                       {cfg.needsText && (
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Viber tekst *</label>
-                          <textarea
+                          <Textarea label="Viber tekst *"
                             value={viberText}
                             onChange={(e) => setViberText(e.target.value)}
                             rows={4}
                             maxLength={1000}
-                            className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                             placeholder="Postovani/a {ime}, pozivamo vas..."
                           />
                           <p className="text-xs text-gray-500 mt-1">{viberText.length} / 1000</p>
@@ -1637,7 +1633,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                 value={smsText}
                 onChange={(e) => setSmsText(e.target.value)}
                 rows={3}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm"
+                className="w-full px-3 py-2 border border-control rounded-lg text-sm"
                 placeholder="Postovani/a {ime}, ..."
               />
               <p className="text-xs text-gray-500 mt-1">
@@ -1679,7 +1675,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
             <select
               value={targetGroupId}
               onChange={(e) => setTargetGroupId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-control rounded-lg text-sm"
             >
               <option value="">-- izaberi grupu --</option>
               {groups.map((g) => (
@@ -1736,7 +1732,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(p.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-xs border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
+                              className="px-1 py-0.5 text-xs border border-control rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>
@@ -1780,7 +1776,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(c.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-xs border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
+                              className="px-1 py-0.5 text-xs border border-control rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>
@@ -1841,7 +1837,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
             type="datetime-local"
             value={scheduledAt}
             onChange={(e) => setScheduledAt(e.target.value)}
-            className="px-3 py-2 border border-border rounded-lg text-sm"
+            className="px-3 py-2 border border-control rounded-lg text-sm"
           />
         )}
       </Card>

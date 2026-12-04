@@ -127,7 +127,7 @@ export default function CountTab() {
                             onChange={(e) => setUnos({ ...unos, [s.id]: e.target.value })}
                             onBlur={() => sacuvajUnos(s)}
                             onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                            className="w-24 px-2 py-1 border border-border rounded-md text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-focus" />
+                            className="w-24 px-2 py-1 border border-control rounded-md text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-focus" />
                         )}
                       </td>
                       <td className={`px-4 py-2 text-right tabular-nums font-medium ${raz == null || raz === 0 ? 'text-gray-500' : raz < 0 ? 'text-danger' : 'text-success'}`}>

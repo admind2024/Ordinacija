@@ -81,9 +81,9 @@ export default function RadnoVrijeme() {
               <button key={k} onClick={() => izaberi(k)} className={`px-3 py-1.5 text-sm rounded-md ${preset === k ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{n}</button>
             ))}
           </div>
-          <input type="date" value={od} onChange={(e) => { setOd(e.target.value); setPreset('rucno'); }} aria-label="Od" className="px-3 py-1.5 border border-border rounded-lg text-sm" />
-          <input type="date" value={doD} onChange={(e) => { setDoD(e.target.value); setPreset('rucno'); }} aria-label="Do" className="px-3 py-1.5 border border-border rounded-lg text-sm" />
-          <select value={korisnikF} onChange={(e) => setKorisnikF(e.target.value)} aria-label="Radnik" className="px-3 py-1.5 border border-border rounded-lg bg-white text-sm">
+          <input type="date" value={od} onChange={(e) => { setOd(e.target.value); setPreset('rucno'); }} aria-label="Od" className="px-3 py-1.5 border border-control rounded-lg text-sm" />
+          <input type="date" value={doD} onChange={(e) => { setDoD(e.target.value); setPreset('rucno'); }} aria-label="Do" className="px-3 py-1.5 border border-control rounded-lg text-sm" />
+          <select value={korisnikF} onChange={(e) => setKorisnikF(e.target.value)} aria-label="Radnik" className="px-3 py-1.5 border border-control rounded-lg bg-white text-sm">
             <option value="">Svi radnici</option>
             {korisnici.map((k) => <option key={k.id} value={k.id}>{k.ime} {k.prezime}</option>)}
           </select>
@@ -172,15 +172,15 @@ function UnosModal({ unos, korisnici, onClose, onSacuvano }: { unos: Partial<Uno
     <Modal isOpen={!!unos} onClose={onClose} title={unos?.id ? 'Izmjena unosa' : 'Ručni unos rada'} size="sm">
       <div className="space-y-3 text-sm">
         <label className="block"><span className="block text-gray-700 font-medium mb-1">Radnik</span>
-          <select value={userId} onChange={(e) => setUserId(e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg bg-white">
+          <select value={userId} onChange={(e) => setUserId(e.target.value)} className="w-full px-3 py-2 border border-control rounded-lg bg-white">
             {korisnici.map((k) => <option key={k.id} value={k.id}>{k.ime} {k.prezime}</option>)}
           </select></label>
         <label className="block"><span className="block text-gray-700 font-medium mb-1">Početak</span>
-          <input type="datetime-local" value={pocetak} onChange={(e) => setPocetak(e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg" /></label>
+          <input type="datetime-local" value={pocetak} onChange={(e) => setPocetak(e.target.value)} className="w-full px-3 py-2 border border-control rounded-lg" /></label>
         <label className="block"><span className="block text-gray-700 font-medium mb-1">Kraj</span>
-          <input type="datetime-local" value={kraj} min={pocetak} onChange={(e) => setKraj(e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg" /></label>
+          <input type="datetime-local" value={kraj} min={pocetak} onChange={(e) => setKraj(e.target.value)} className="w-full px-3 py-2 border border-control rounded-lg" /></label>
         <label className="block"><span className="block text-gray-700 font-medium mb-1">Napomena</span>
-          <input value={napomena} onChange={(e) => setNapomena(e.target.value)} placeholder="npr. zaboravila da klikne Završi" className="w-full px-3 py-2 border border-border rounded-lg" /></label>
+          <input value={napomena} onChange={(e) => setNapomena(e.target.value)} placeholder="npr. zaboravila da klikne Završi" className="w-full px-3 py-2 border border-control rounded-lg" /></label>
         {greska && <p className="text-danger" role="alert">{greska}</p>}
         <div className="flex justify-end gap-2 pt-1">
           <Button variant="secondary" onClick={onClose}>Odustani</Button>

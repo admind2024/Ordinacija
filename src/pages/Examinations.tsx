@@ -448,7 +448,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Pretraži sve pacijente po imenu ili telefonu..."
-            className="w-full pl-9 pr-3 py-2.5 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
+            className="w-full pl-9 pr-3 py-2.5 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
           />
         </div>
         <div className="flex items-center gap-3 ml-auto">

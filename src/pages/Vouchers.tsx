@@ -240,7 +240,7 @@ export default function Vouchers() {
           <div>
             <label htmlFor="v-status" className="block text-xs font-medium text-gray-500 mb-1">Status</label>
             <select id="v-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="px-3 py-2 border border-border rounded-lg text-sm bg-white">
+              className="px-3 py-2 border border-control rounded-lg text-sm bg-white">
               <option value="">Svi</option>
               {Object.entries(STATUS_STIL).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}
             </select>
@@ -250,7 +250,7 @@ export default function Vouchers() {
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
               <input id="v-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Broj, kupac, za koga"
-                className="pl-8 pr-3 py-2 border border-border rounded-lg text-sm w-64 max-w-full" />
+                className="pl-8 pr-3 py-2 border border-control rounded-lg text-sm w-64 max-w-full" />
             </div>
           </div>
         </div>

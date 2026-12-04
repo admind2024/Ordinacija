@@ -271,6 +271,18 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
   });
   const pogledi = RED_POGLEDA.filter((p) => (p === 'naprijed' || p === 'nazad') && stavke.some((s) => s.zona.pogled === p));
 
+  // Prave figure (kad crtez glave nije dovoljan): najvise dva pogleda, prvo oni sa danasnjim zonama.
+  const imaVrat = stavke.some((s) => s.zona.pogled === 'liceVrat');
+  const pogledStavke = (s: Oznacena): Pogled => (naGlavi(s) ? (imaVrat ? 'liceVrat' : 'lice') : s.zona.pogled);
+  const prikazani: Pogled[] = [];
+  for (const s of stavke) {
+    const p = pogledStavke(s);
+    if (!prikazani.includes(p) && prikazani.length < 2) prikazani.push(p);
+  }
+  // Zajednicka visina tako da figure zajedno stanu u 300 px sirine.
+  const zbirOdnosa = prikazani.reduce((n, p) => n + POGLEDI[figura][p].isjecak[2] / POGLEDI[figura][p].isjecak[3], 0);
+  const visinaFigura = Math.round(Math.min(340, (300 - 12 * (prikazani.length - 1)) / (zbirOdnosa || 1)));
+
   // Natpisi pored tacaka staju samo kad je sve na glavi, kad ih je malo i kad su rijeci kratke.
   const saNatpisima = stavke.length > 0 && stavke.length <= 4 && pogledi.length === 0
     && stavke.every((s) => s.zona.naziv.split(' ').every((r) => r.length <= 11));
@@ -380,17 +392,17 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
         </div>
       ) : (
         <>
-          <div className="flex items-end justify-center gap-3 mt-2">
-            {glava.length > 0 && <div className={pogledi.length ? 'w-[150px]' : 'w-[300px] max-w-full'}>{crtezGlave}</div>}
-            {pogledi.slice(0, glava.length ? 1 : 2).map((p) => {
+          {/* Vise zona ili zone na tijelu: samo prave figure, bez crteza, sto vece u sirini kartice */}
+          <div className="flex items-end justify-center gap-3 mt-2.5">
+            {prikazani.map((p) => {
               const opis = POGLEDI[figura][p];
               const [ix, iy, iw, ih] = opis.isjecak;
               return (
                 <div
                   key={p}
                   aria-hidden="true"
-                  className="relative h-[226px] overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
-                  style={{ aspectRatio: `${iw} / ${ih}` }}
+                  className="relative shrink-0 overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+                  style={{ height: visinaFigura, aspectRatio: `${iw} / ${ih}` }}
                 >
                   <img
                     src={SLIKE[figura][opis.slika]}
@@ -400,12 +412,12 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
                     className="absolute max-w-none select-none"
                     style={{ width: `${(opis.sirinaSlike / iw) * 100}%`, left: `${(-ix / iw) * 100}%`, top: `${(-iy / ih) * 100}%` }}
                   />
-                  {stavke.filter((s) => s.zona.pogled === p).flatMap((s) => (s.zona.t[figura] || []).map((t, i) => (
+                  {stavke.filter((s) => pogledStavke(s) === p).flatMap((s) => (s.zona.t[figura] || []).map((t, i) => (
                     <span
                       key={`${s.oznaka}-${i}`}
                       style={polozajTacke(opis, t)}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 ${
-                        s.danas ? 'w-3.5 h-3.5 bg-primary-700 border-white shadow' : 'w-3 h-3 bg-white border-primary-700'
+                        s.danas ? 'w-4 h-4 bg-primary-700 border-white shadow' : 'w-3 h-3 bg-white border-primary-700'
                       }`}
                     />
                   )))}

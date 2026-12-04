@@ -45,6 +45,7 @@ const backofficeMeni: GrupaMenija[] = [
 export default function BackofficeLayout() {
   const { user } = useAuth();
   const [mobilniOtvoren, setMobilniOtvoren] = useState(false);
+  const [akcijeCilj, setAkcijeCilj] = useState<HTMLElement | null>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -64,55 +65,60 @@ export default function BackofficeLayout() {
         />
       )}
 
+      {/* Meni stoji na podlozi stranice, kao glavni meni; na telefonu je fioka sa sjenkom */}
       <aside
-        className={`print:hidden fixed left-0 top-0 h-full w-[85vw] max-w-[280px] md:w-60 bg-sidebar text-white z-50 flex flex-col
-          motion-safe:transition-transform duration-300 safe-top safe-bottom
+        className={`print:hidden fixed left-0 top-0 h-full w-[85vw] max-w-[280px] md:w-[232px] bg-background text-gray-900 z-50 flex flex-col
+          max-md:shadow-xl motion-safe:transition-transform duration-300 safe-top safe-bottom
           ${mobilniOtvoren ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}
         aria-label="Backoffice meni"
       >
-        <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
-          <div className="min-w-0">
-            <p className="text-xs uppercase tracking-[0.14em] text-white/55">{BREND.kratkiNaziv}</p>
-            <p className="font-semibold text-sm truncate">Backoffice</p>
+        <div className="flex items-center justify-between gap-2 shrink-0 pt-5 pb-3 ps-6 pe-3.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src={BREND.logo} alt="" className="h-7 w-7 object-contain shrink-0" />
+            <div className="min-w-0 leading-tight">
+              <p className="text-base font-semibold tracking-tight truncate">Backoffice</p>
+              <p className="text-xs text-gray-600 truncate">{BREND.kratkiNaziv}</p>
+            </div>
           </div>
           <button
             onClick={() => setMobilniOtvoren(false)}
-            className="md:hidden p-2 -mr-2 text-white/70 hover:text-white"
+            className="md:hidden p-2 -me-2 text-gray-600 hover:text-gray-900 rounded-lg"
             aria-label="Zatvori meni"
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="px-2 pt-3">
+        <div className="px-3.5 pb-1">
           <NavLink
             to="/"
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-sidebar-hover hover:text-white transition-colors"
+            className="flex items-center gap-2.5 h-11 md:h-9 px-2.5 rounded-[10px] text-[13.5px] font-medium text-gray-900 bg-white border border-border hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
-            <ArrowLeft size={18} className="shrink-0" />
+            <ArrowLeft size={17} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
             Nazad u ordinaciju
           </NavLink>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-3">
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-3.5 pb-3" aria-label="Backoffice">
           {backofficeMeni.map((grupa) => {
             const vidljive = grupa.stavke.filter((s) => user && s.uloge.includes(user.uloga));
             if (!vidljive.length) return null;
             return (
-              <div key={grupa.naziv} className="px-2 mb-5">
-                <p className="px-3 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/60">{grupa.naziv}</p>
-                <ul className="space-y-1">
+              <div key={grupa.naziv}>
+                <p className="px-2.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">{grupa.naziv}</p>
+                <ul className="flex flex-col gap-px" aria-label={grupa.naziv}>
                   {vidljive.map((s) => (
                     <li key={s.putanja}>
                       <NavLink
                         to={s.putanja}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
-                            isActive ? 'bg-primary-700 text-white' : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                          `flex items-center gap-2.5 h-11 md:h-8 px-2.5 rounded-[10px] text-[13.5px] transition-colors
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
+                            isActive ? 'bg-border/70 text-gray-900 font-semibold' : 'text-gray-600 hover:bg-border/40 hover:text-gray-900'
                           }`
                         }
                       >
-                        <s.ikona size={18} className="shrink-0" />
+                        <s.ikona size={17} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
                         <span className="truncate">{s.naziv}</span>
                       </NavLink>
                     </li>
@@ -124,12 +130,12 @@ export default function BackofficeLayout() {
         </nav>
       </aside>
 
-      <div className="md:ml-60 print:ml-0">
+      <div className="md:ml-[232px] print:ml-0">
         <div className="print:hidden">
-        <Header sectionName={`Backoffice · ${trenutna?.naziv || ''}`.replace(/ · $/, '')} onOpenMenu={() => setMobilniOtvoren(true)} />
+        <Header sectionName={trenutna?.naziv || 'Backoffice'} onOpenMenu={() => setMobilniOtvoren(true)} akcijeRef={setAkcijeCilj} />
         </div>
-        <main className="p-3 md:p-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-          <Outlet />
+        <main className="p-3 md:ps-[18px] md:pe-8 md:pt-0 pb-[calc(2rem+env(safe-area-inset-bottom))] md:pb-7">
+          <Outlet context={{ akcijeCilj }} />
         </main>
       </div>
     </div>

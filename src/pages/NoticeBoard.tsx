@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import EmptyState from '../components/ui/EmptyState';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 
 interface Biljeska {
   id: string;
@@ -142,7 +143,7 @@ export default function NoticeBoard() {
             </select>
           )}
         </div>
-        <Button onClick={openNew}><Plus size={16} /> Nova bilješka</Button>
+        <GlavnaRadnja><Button onClick={openNew}><Plus size={16} aria-hidden="true" /> Nova bilješka</Button></GlavnaRadnja>
       </div>
 
       {error && <div role="alert" className="mb-4 px-4 py-3 rounded-lg bg-red-50 text-sm text-red-700">{error}</div>}

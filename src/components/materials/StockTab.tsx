@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Search, PackagePlus, AlertTriangle, Boxes } from 'lucide-react';
+import { PackagePlus, Boxes } from 'lucide-react';
 import Button from '../ui/Button';
-import Card from '../ui/Card';
+import Stat from '../ui/Stat';
+import Pretraga from '../ui/Pretraga';
+import GlavnaRadnja from '../layout/GlavnaRadnja';
 import PurchaseModal from './PurchaseModal';
 import { kol, loadMaterijali, STANJE_STIL, stanjeStatus } from '../../lib/lager';
 import { eur } from '../../lib/payments';
@@ -37,30 +39,21 @@ export default function StockTab() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3">
-        <Card padding={false} className="p-4">
-          <p className="text-xs text-gray-500">Vrijednost zaliha (nabavna)</p>
-          <p className="text-2xl font-bold text-gray-900 tabular-nums">{eur(vrijednost)}</p>
-        </Card>
-        <Card padding={false} className={`p-4 ${priKraju ? 'border-amber-200 bg-amber-50' : ''}`}>
-          <p className="text-xs text-gray-500 flex items-center gap-1">{priKraju > 0 && <AlertTriangle size={12} className="text-warning" />}Pri kraju ili u minusu</p>
-          <p className={`text-2xl font-bold tabular-nums ${priKraju ? 'text-amber-700' : 'text-gray-900'}`}>{priKraju}</p>
-        </Card>
+      <GlavnaRadnja>
+        <Button onClick={() => setNabavka({ open: true })}><PackagePlus size={16} aria-hidden="true" /> Nabavka</Button>
+      </GlavnaRadnja>
+
+      <div className="grid grid-cols-2 gap-3 max-w-xl">
+        <Stat naslov="Vrijednost zaliha" vrijednost={eur(vrijednost)} opis="Po nabavnoj cijeni" />
+        <Stat naslov="Treba naručiti" vrijednost={priKraju} opis={priKraju > 0 ? 'Pri kraju ili u minusu' : 'Sve je na stanju'} ton={priKraju > 0 ? 'zuta' : 'bez'} />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-            <input aria-label="Pretraga materijala" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Naziv, šifra, brend"
-              className="pl-8 pr-3 py-2 border border-control rounded-lg text-sm w-64 max-w-full" />
-          </div>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={samoPriKraju} onChange={(e) => setSamoPriKraju(e.target.checked)} className="w-4 h-4 accent-primary-600" />
-            Samo ono što treba naručiti
-          </label>
-        </div>
-        <Button onClick={() => setNabavka({ open: true })}><PackagePlus size={16} /> Nabavka</Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Pretraga value={q} onChange={setQ} placeholder="Naziv, šifra, brend" oznaka="Pretraga materijala" className="w-64 max-w-full" />
+        <label className="flex items-center gap-2 text-sm text-gray-900">
+          <input type="checkbox" checked={samoPriKraju} onChange={(e) => setSamoPriKraju(e.target.checked)} className="w-4 h-4 accent-primary-600" />
+          Samo ono što treba naručiti
+        </label>
       </div>
 
       {error && <div role="alert" className="px-4 py-3 rounded-lg bg-red-50 text-sm text-red-700">{error}</div>}

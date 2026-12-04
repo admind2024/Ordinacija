@@ -8,6 +8,7 @@ import Button from '../components/ui/Button';
 import type { Doctor } from '../types';
 import { useCalendar } from '../contexts/CalendarContext';
 import { potvrdi } from '../components/ui/dijalozi';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 
 export default function Doctors() {
   const { rooms, createDoctor, updateDoctor, deleteDoctor } = useCalendar();
@@ -128,11 +129,11 @@ export default function Doctors() {
 
   return (
     <div>
-      <div className="flex items-center justify-end mb-6">
+      <GlavnaRadnja className="mb-4">
         <Button onClick={handleAdd}>
-          <Plus size={16} /> Dodaj osobu
+          <Plus size={16} aria-hidden="true" /> Dodaj osobu
         </Button>
-      </div>
+      </GlavnaRadnja>
       <DoctorList onSelect={setSelected} />
 
       <DoctorForm

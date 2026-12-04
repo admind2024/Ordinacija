@@ -7,6 +7,7 @@ import Input from '../components/ui/Input';
 import { supabase } from '../lib/supabase';
 import { potvrdi } from '../components/ui/dijalozi';
 import Textarea from '../components/ui/Textarea';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 
 /**
  * Anketa (Survey) modul — kreiranje i pregled anketa za pacijente.
@@ -258,9 +259,9 @@ export default function SurveyPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-end mb-6">
-        <Button onClick={openCreate}><Plus size={16} /> Nova anketa</Button>
-      </div>
+      <GlavnaRadnja className="mb-4">
+        <Button onClick={openCreate}><Plus size={16} aria-hidden="true" /> Nova anketa</Button>
+      </GlavnaRadnja>
 
       {/* Tabovi */}
       <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-fit max-w-full overflow-x-auto mb-6">
@@ -320,9 +321,9 @@ export default function SurveyPage() {
         /* ====== LISTE ANKETA ====== */
         surveys.length === 0 ? (
           <div className="text-center py-20">
-            <ClipboardCheck size={48} className="mx-auto mb-4 text-gray-200" />
-            <p className="text-gray-500 font-medium">Nema kreiranih anketa</p>
-            <p className="text-sm text-gray-500 mt-1">Kliknite "Nova anketa" da kreirate prvu</p>
+            <ClipboardCheck size={32} className="mx-auto mb-3 text-control" aria-hidden="true" />
+            <p className="text-gray-900 font-medium">Još nema anketa</p>
+            <p className="text-sm text-gray-600 mt-1">Dugme „Nova anketa” pravi prvu.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

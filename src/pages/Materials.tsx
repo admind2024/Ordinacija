@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Plus, Edit, Trash2, Package, BarChart3, Search, Loader2, Save, Printer, Download, Boxes, History, ClipboardCheck, FlaskConical } from 'lucide-react';
+import { Plus, Edit, Trash2, Package, BarChart3, Loader2, Save, Printer, Download, Boxes, History, ClipboardCheck, FlaskConical } from 'lucide-react';
 import StockTab from '../components/materials/StockTab';
 import MovementsTab from '../components/materials/MovementsTab';
 import CountTab from '../components/materials/CountTab';
@@ -15,6 +15,8 @@ import { exportToExcel, printToPdf, type ReportExport } from '../lib/exportRepor
 import type { Material } from '../types';
 import { VALUTA } from '../lib/brend';
 import { potvrdi } from '../components/ui/dijalozi';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
+import Pretraga from '../components/ui/Pretraga';
 
 type MatTab = 'lager' | 'katalog' | 'kretanja' | 'popis' | 'norme' | 'izvjestaj';
 
@@ -213,9 +215,9 @@ export default function Materials() {
   return (
     <div>
       {tab === 'katalog' && (
-        <div className="flex items-center justify-end mb-4">
-          <Button onClick={() => openForm()}><Plus size={16} /> Dodaj materijal</Button>
-        </div>
+        <GlavnaRadnja className="mb-4">
+          <Button onClick={() => openForm()}><Plus size={16} aria-hidden="true" /> Dodaj materijal</Button>
+        </GlavnaRadnja>
       )}
 
       <div className="-mx-3 md:mx-0 px-3 md:px-0 overflow-x-auto mb-6">
@@ -230,8 +232,8 @@ export default function Materials() {
         ]).map((t) => (
           <button key={t.key} onClick={() => setTab(t.key)}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 whitespace-nowrap
-              ${tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
-            <t.icon size={16} /> {t.label}
+              ${tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>
+            <t.icon size={16} aria-hidden="true" /> {t.label}
           </button>
         ))}
       </div>
@@ -244,19 +246,15 @@ export default function Materials() {
 
       {tab === 'katalog' && (
         <div className="space-y-4">
-          <div className="relative max-w-md">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-            <input type="text" placeholder="Pretraži materijale..." value={search} onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
-          </div>
+          <Pretraga value={search} onChange={setSearch} placeholder="Naziv, šifra ili brend" oznaka="Pretraga materijala" className="max-w-sm" />
           <Card padding={false}>
-            <div className="px-6 py-3 border-b border-border bg-gray-50 flex items-center justify-between">
-              <span className="text-xs font-semibold text-gray-500 uppercase">Naziv</span>
-              <span className="text-xs font-semibold text-gray-500 uppercase">Jedinica</span>
+            <div className="px-[18px] md:px-6 py-3 border-b border-border flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em]">Naziv</span>
+              <span className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em]">Jedinica</span>
             </div>
             <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
               {filteredMaterials.map((mat) => (
-                <div key={mat.id} className="px-6 py-3 flex items-center justify-between hover:bg-gray-50">
+                <div key={mat.id} className="px-[18px] md:px-6 py-3 flex items-center justify-between hover:bg-background">
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-gray-900">{mat.naziv}</span>
                     {(mat.sifra || mat.kategorija || mat.brend) && (

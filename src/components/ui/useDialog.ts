@@ -4,6 +4,17 @@ import { useEffect, useRef } from 'react';
 // pa Escape zatvara gornji prozor, a ne sve odjednom.
 const otvoreni: symbol[] = [];
 
+// Posljednjih nekoliko fokusiranih elemenata. Polje sa autoFocus dobije fokus prije nego što se
+// efekat ispod pokrene, pa se element koji je otvorio prozor mora naći u ovoj istoriji.
+const istorijaFokusa: HTMLElement[] = [];
+if (typeof document !== 'undefined') {
+  document.addEventListener('focusin', (e) => {
+    if (!(e.target instanceof HTMLElement)) return;
+    istorijaFokusa.push(e.target);
+    if (istorijaFokusa.length > 8) istorijaFokusa.shift();
+  });
+}
+
 const FOKUSABILNO =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), ' +
   'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -30,7 +41,12 @@ export function useDialog<T extends HTMLElement>(open: boolean, onClose?: () => 
     if (!panel) return;
 
     const id = Symbol('dijalog');
-    const prethodniFokus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const aktivan = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Ako je fokus već u prozoru (autoFocus), vraćamo ga na posljednji element izvan prozora.
+    const prethodniFokus =
+      aktivan && panel.contains(aktivan)
+        ? [...istorijaFokusa].reverse().find((el) => !panel.contains(el)) ?? null
+        : aktivan;
     otvoreni.push(id);
     document.body.style.overflow = 'hidden';
 

@@ -275,10 +275,11 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
   const saNatpisima = stavke.length > 0 && stavke.length <= 4 && pogledi.length === 0
     && stavke.every((s) => s.zona.naziv.split(' ').every((r) => r.length <= 11));
 
-  // Strana natpisa: tacke desno od ose idu desno, one na osi naizmjenicno, od gore nadolje.
-  let naOsi = 0;
+  // Strana natpisa: tacke desno od ose idu desno, one na osi na stranu na kojoj je manje natpisa.
+  const naStrani = { lijevo: 0, desno: 0 };
   const natpisi = [...glava].sort((a, b) => a.sidro[1] - b.sidro[1]).map((s) => {
-    const desno = s.sidro[0] > 142 ? true : naOsi++ % 2 === 1;
+    const desno = s.sidro[0] > 142 || naStrani.desno < naStrani.lijevo;
+    naStrani[desno ? 'desno' : 'lijevo']++;
     return { ...s, desno, vrh: s.sidro[1] - 18, visina: 18 + Math.ceil(s.zona.naziv.length / 11) * 18 };
   });
   for (const strana of [false, true]) {
@@ -366,10 +367,10 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
           {saNatpisima && natpisi.map((n) => (
             <div
               key={n.oznaka}
-              className={`absolute w-[86px] leading-tight ${n.desno ? 'end-0' : 'start-0'}`}
-              style={{ top: n.vrh }}
+              className="absolute w-[86px] leading-tight"
+              style={{ top: n.vrh, left: n.desno ? 214 : 0 }}
             >
-              <p className={`text-xs ${n.danas ? 'font-semibold text-primary-700' : 'text-gray-600'}`}>{n.kada}</p>
+              <p className={`text-xs whitespace-nowrap ${n.danas ? 'font-semibold text-primary-700' : 'text-gray-600'}`}>{n.kada}</p>
               <p className="text-[15px] font-semibold text-gray-900">{n.zona.naziv}</p>
             </div>
           ))}

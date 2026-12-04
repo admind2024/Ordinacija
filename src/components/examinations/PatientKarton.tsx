@@ -393,12 +393,12 @@ export default function PatientKarton(props: PatientKartonProps) {
 
       {/* ================= MAIN ================= */}
       <main className="flex flex-col overflow-hidden">
-        <div className="ps-3 pe-8 pt-6 pb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3 shrink-0">
-          <div className="min-w-0">
-            <p className="text-sm text-gray-600 first-letter:uppercase">{podnaslov}</p>
+        <div className="ps-3 pe-8 pt-6 pb-5 flex items-end justify-between gap-5 shrink-0">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-gray-600 first-letter:uppercase truncate" title={podnaslov}>{podnaslov}</p>
             <h3 className="text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-gray-900 mt-0.5">{activeNavLabel}</h3>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {currentExam && currentExam.status === 'zavrsen' && (
               <button
                 type="button"
@@ -506,7 +506,6 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
   const n = services.length;
   const broj = services.filter((s, i) => jeUradjeno(idOf(s, i))).length;
   // Sljedeci korak = prva usluga koja jos nije uradjena
-  const sljedeciIdx = services.findIndex((s, i) => !jeUradjeno(idOf(s, i)));
 
   return (
     <div className="rounded-2xl px-4 pt-3 pb-2.5 bg-[radial-gradient(120%_140%_at_100%_100%,var(--color-primary-100),var(--color-primary-50)_50%,var(--color-background))]">
@@ -521,7 +520,6 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
           {services.map((s, i) => {
             const id = idOf(s, i);
             const done = jeUradjeno(id);
-            const sljedeci = !done && i === sljedeciIdx;
             return (
               <li key={id}>
                 <button
@@ -540,7 +538,7 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
                   >
                     {done && <Check size={13} strokeWidth={3} />}
                   </span>
-                  <span className={done ? 'text-gray-600 line-through' : sljedeci ? 'font-semibold text-gray-900' : 'text-gray-900'}>
+                  <span className={done ? 'text-gray-600 line-through' : 'text-gray-900'}>
                     {s.naziv}{s.kolicina > 1 ? ` × ${s.kolicina}` : ''}
                   </span>
                 </button>

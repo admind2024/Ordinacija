@@ -13,6 +13,7 @@ import { exportToExcel } from '../lib/exportReport';
 import type { Vaucer } from '../types';
 import { BREND, VALUTA } from '../lib/brend';
 import EmptyState from '../components/ui/EmptyState';
+import Badge, { type BadgeTon } from '../components/ui/Badge';
 
 interface Promjena {
   id: string;
@@ -27,11 +28,11 @@ type StatusFilter = '' | 'aktivan' | 'iskoristen' | 'istekao' | 'storniran';
 const danas = () => format(new Date(), 'yyyy-MM-dd');
 const istekao = (v: Vaucer) => v.status === 'aktivan' && !!v.vazi_do && v.vazi_do < danas();
 
-const STATUS_STIL: Record<string, [string, string]> = {
-  aktivan: ['Aktivan', 'bg-primary-50 text-primary-700'],
-  iskoristen: ['Iskorišćen', 'bg-gray-100 text-gray-600'],
-  istekao: ['Istekao', 'bg-amber-50 text-amber-700'],
-  storniran: ['Storniran', 'bg-red-50 text-red-700'],
+const STATUS_STIL: Record<string, [string, BadgeTon]> = {
+  aktivan: ['Aktivan', 'brand'],
+  iskoristen: ['Iskorišćen', 'neutral'],
+  istekao: ['Istekao', 'warning'],
+  storniran: ['Storniran', 'danger'],
 };
 
 const PRAZAN = {
@@ -281,7 +282,7 @@ export default function Vouchers() {
             </thead>
             <tbody className="divide-y divide-border">
               {shown.map((v) => {
-                const [lbl, cls] = STATUS_STIL[statusOf(v)];
+                const [lbl, ton] = STATUS_STIL[statusOf(v)];
                 return (
                   <tr key={v.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openDetail(v)}>
                     <td className="px-4 py-2">
@@ -294,7 +295,7 @@ export default function Vouchers() {
                     </td>
                     <td className="px-4 py-2 text-right tabular-nums">{eur(v.iznos)}</td>
                     <td className="px-4 py-2 text-right tabular-nums font-semibold">{eur(v.preostalo)}</td>
-                    <td className="px-4 py-2"><span className={`text-xs px-2 py-0.5 rounded-full ${cls}`}>{lbl}</span></td>
+                    <td className="px-4 py-2"><Badge ton={ton}>{lbl}</Badge></td>
                     <td className="px-4 py-2 text-gray-600 whitespace-nowrap">{v.vazi_do ? format(parseISO(v.vazi_do), 'dd.MM.yyyy.') : 'bez roka'}</td>
                   </tr>
                 );

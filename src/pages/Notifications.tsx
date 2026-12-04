@@ -13,6 +13,7 @@ import {
   loadReminderSettingsFromDb, type ReminderTiming,
 } from '../lib/reminderSettings';
 import { useCalendar } from '../contexts/CalendarContext';
+import Badge from '../components/ui/Badge';
 
 type NotifyTab = 'reminders' | 'config' | 'templates' | 'log' | 'izvjestaj';
 
@@ -521,9 +522,7 @@ export default function Notifications() {
                       <p className="text-xs text-gray-500">{item.kanal}</p>
                     </div>
                   </div>
-                  <span className={`text-xs font-medium px-2 py-1 rounded-full ${item.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-                    {item.active ? 'Aktivan' : 'Neaktivan'}
-                  </span>
+                  <Badge ton={item.active ? 'success' : 'neutral'}>{item.active ? 'Aktivan' : 'Neaktivan'}</Badge>
                 </div>
               ))}
             </div>
@@ -695,9 +694,7 @@ export default function Notifications() {
                     <div className="text-right shrink-0">
                       <div className="flex items-center gap-2">
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sColor}`}>{sLabel}</span>
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-medium">
-                          {tipLabels[entry.tip] || entry.tip}
-                        </span>
+                        <Badge ton="info">{tipLabels[entry.tip] || entry.tip}</Badge>
                       </div>
                       <p className="text-xs text-gray-500 mt-1">{entry.datum.replace('T', ' ').slice(0, 16)}</p>
                     </div>
@@ -747,9 +744,9 @@ export default function Notifications() {
                     <p className="text-xs text-gray-500">Ukupno: {data.total}</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">{data.sent} poslano</span>
+                    <Badge ton="success">{data.sent} poslano</Badge>
                     {data.failed > 0 && (
-                      <span className="text-xs px-2 py-1 rounded-full bg-red-100 text-red-700">{data.failed} neuspjelo</span>
+                      <Badge ton="danger">{data.failed} neuspjelo</Badge>
                     )}
                     {/* Progress bar */}
                     <div className="w-24 bg-gray-200 rounded-full h-2">
@@ -854,9 +851,7 @@ export default function Notifications() {
                           {entry.error && <p className="text-xs text-red-700 mt-0.5">{entry.error}</p>}
                         </div>
                         <div className="w-24 text-center shrink-0">
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-medium">
-                            {tipLabels[entry.tip] || entry.tip}
-                          </span>
+                          <Badge ton="info">{tipLabels[entry.tip] || entry.tip}</Badge>
                         </div>
                         <div className="w-20 text-center shrink-0">
                           <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sColor}`}>{sLabel}</span>

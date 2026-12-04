@@ -5,6 +5,8 @@ import Input from '../ui/Input';
 import { usePatients } from '../../contexts/PatientsContext';
 import type { Patient } from '../../types';
 import { VALUTA } from '../../lib/brend';
+import Select from '../ui/Select';
+import Textarea from '../ui/Textarea';
 
 interface PatientFormProps {
   isOpen: boolean;
@@ -96,18 +98,11 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
             <Input label="Ime *" value={form.ime} onChange={(e) => update('ime', e.target.value)} required />
             <Input label="Prezime *" value={form.prezime} onChange={(e) => update('prezime', e.target.value)} required />
             <Input label="Datum rodjenja" type="date" value={form.datum_rodjenja} onChange={(e) => update('datum_rodjenja', e.target.value)} />
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Pol</label>
-              <select
-                value={form.pol}
-                onChange={(e) => update('pol', e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
-              >
-                {polOptions.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </div>
+            <Select label="Pol" value={form.pol} onChange={(e) => update('pol', e.target.value)}>
+              {polOptions.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </Select>
             <Input label="Ime roditelja / staratelja" value={form.ime_roditelja} onChange={(e) => update('ime_roditelja', e.target.value)} />
             <Input label="JMBG" value={form.jmbg} onChange={(e) => update('jmbg', e.target.value)} />
           </div>
@@ -128,19 +123,12 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
         <fieldset>
           <legend className="text-sm font-semibold text-gray-700 mb-3">Ostale informacije</legend>
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Izvor preporuke</label>
-              <select
-                value={form.izvor_preporuke}
-                onChange={(e) => update('izvor_preporuke', e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
-              >
-                <option value="">Izaberite...</option>
-                {izvorOptions.map((o) => (
-                  <option key={o} value={o}>{o}</option>
-                ))}
-              </select>
-            </div>
+            <Select label="Izvor preporuke" value={form.izvor_preporuke} onChange={(e) => update('izvor_preporuke', e.target.value)}>
+              <option value="">Izaberite...</option>
+              {izvorOptions.map((o) => (
+                <option key={o} value={o}>{o}</option>
+              ))}
+            </Select>
             <Input label="Detalji preporuke" value={form.detalji_preporuke} onChange={(e) => update('detalji_preporuke', e.target.value)} placeholder="Npr. ime osobe, naziv posta..." />
             <Input label="Osiguranje" value={form.osiguranje} onChange={(e) => update('osiguranje', e.target.value)} />
             {!isEdit && (
@@ -165,12 +153,12 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
           </div>
 
           <div className="mt-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>
-            <textarea
+            <Textarea
+              label="Napomena"
               value={form.napomena}
               onChange={(e) => update('napomena', e.target.value)}
               rows={2}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
+              className="resize-none"
               placeholder="Interna biljeska..."
             />
           </div>

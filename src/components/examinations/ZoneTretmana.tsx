@@ -60,7 +60,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
           onClick={() => setOtvoreno((v) => !v)}
           aria-expanded={otvoreno}
           aria-controls={otvoreno ? `${id}-sadrzaj` : undefined}
-          className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <span className="text-sm font-bold text-gray-900 uppercase tracking-wider">Zone tretmana</span>
           <span className="flex items-center gap-2 text-xs text-gray-600">
@@ -75,7 +75,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
       )}
 
       {otvoreno && (
-        <div id={`${id}-sadrzaj`} className="px-4 pb-4 pt-3 border-t border-border space-y-4">
+        <div id={`${id}-sadrzaj`} className="@container px-4 pb-4 pt-3 border-t border-border space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Grupa tretmana">
               {GRUPE_ZONA.map((g) => {
@@ -91,7 +91,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       ${aktivna ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
                   >
                     {g.naziv}
-                    {n > 0 && <span className="ml-1.5 tabular-nums">{n}</span>}
+                    {n > 0 && <span className="ms-1.5 tabular-nums">{n}</span>}
                   </button>
                 );
               })}
@@ -112,16 +112,16 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col @2xl:flex-row gap-4">
+            <div className="flex flex-wrap gap-3 @2xl:max-w-[calc(100%-15rem)]">
               {pogledi.map((p) => {
                 const opis = POGLEDI[figura][p];
                 const [ix, iy, iw, ih] = opis.isjecak;
                 const tijelo = opis.slika === 'tijelo';
                 return (
-                  <figure key={p} className={tijelo ? 'w-[min(100%,210px)]' : 'w-[min(100%,280px)]'}>
+                  <figure key={p} className={`max-w-full ${tijelo ? 'w-[210px]' : 'w-[320px]'}`}>
                     <div
-                      className="relative overflow-hidden rounded-xl bg-white outline outline-1 -outline-offset-1 outline-black/10"
+                      className="relative overflow-hidden rounded-lg bg-white outline outline-1 -outline-offset-1 outline-black/10"
                       style={{ aspectRatio: `${iw} / ${ih}` }}
                     >
                       <img
@@ -141,7 +141,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                             tabIndex={-1}
                             onClick={() => prebaci(v.oznaka)}
                             aria-pressed={v.izabrana}
-                            aria-label={v.zona.naziv}
+                            aria-label={`${v.broj}, ${v.zona.naziv}`}
                             style={polozajTacke(opis, tacka)}
                             className={`absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-2 flex items-center justify-center
                               text-xs font-semibold tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
@@ -158,7 +158,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               })}
             </div>
 
-            <div className="flex-1 min-w-0 md:min-w-[14rem]">
+            <div className="flex-1 min-w-0">
               <ul className="space-y-1.5" aria-label={`Zone, ${grupa.naziv}`}>
                 {vidljive.map((v) => (
                   <li key={v.oznaka}>
@@ -166,7 +166,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       type="button"
                       onClick={() => prebaci(v.oznaka)}
                       aria-pressed={v.izabrana}
-                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-sm text-left transition-colors
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-sm text-start transition-colors
                         focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
                         ${v.izabrana ? 'border-primary-700 bg-primary-50 text-primary-900 font-medium' : 'border-control bg-white text-gray-800 hover:bg-gray-50'}`}
                     >
@@ -179,7 +179,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       </span>
                       <span className="flex-1 min-w-0">
                         {v.zona.naziv}
-                        {(v.zona.t[figura]?.length || 0) > 1 && <span className="ml-1.5 text-xs font-normal text-gray-600">obje strane</span>}
+                        {(v.zona.t[figura]?.length || 0) > 1 && <span className="ms-1.5 text-xs font-normal text-gray-600">obje strane</span>}
                       </span>
                       {v.izabrana && <Check size={16} aria-hidden="true" className="shrink-0 text-primary-700" />}
                     </button>
@@ -198,9 +198,9 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               <div className="space-y-2">
                 {poGrupama.map((g) => (
                   <div key={g.grupa} className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-bold text-gray-700 uppercase tracking-wider mr-1">{g.grupa}</span>
+                    <span className="text-xs font-bold text-gray-700 uppercase tracking-wider me-1">{g.grupa}</span>
                     {g.zone.map((z) => (
-                      <span key={z.oznaka} className="inline-flex items-center pl-2.5 rounded-full border border-primary-200 bg-primary-50 text-xs text-primary-900">
+                      <span key={z.oznaka} className="inline-flex items-center ps-2.5 rounded-full border border-primary-200 bg-primary-50 text-xs text-primary-900">
                         {z.naziv}
                         <button
                           type="button"

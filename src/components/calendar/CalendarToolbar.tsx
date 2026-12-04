@@ -3,6 +3,8 @@ import { srLatn as sr } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight, Plus, Filter, CalendarOff } from 'lucide-react';
 import { useCalendar, type CalendarView } from '../../contexts/CalendarContext';
 import Button from '../ui/Button';
+import Segmenti from '../ui/Segmenti';
+import GlavnaRadnja from '../layout/GlavnaRadnja';
 
 const viewLabels: Record<CalendarView, string> = {
   day: 'Dan',
@@ -42,77 +44,61 @@ export default function CalendarToolbar({ onNewAppointment, onNewEvent, onToggle
     }
   }
 
-  return (
-    <div className="mb-4 space-y-2 md:space-y-0">
-      {/* Red 1: navigacija + datum */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 md:gap-2 min-w-0">
-          <Button variant="secondary" size="sm" onClick={goToToday}>
-            Danas
-          </Button>
-          <div className="flex items-center">
-            <button
-              onClick={goBack}
-              className="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
-              aria-label="Prethodno"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={goForward}
-              className="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
-              aria-label="Sljedeće"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-          <h3 className="text-sm md:text-lg font-semibold text-gray-900 truncate md:whitespace-nowrap">
-            {getDateLabel()}
-          </h3>
-        </div>
+  const strelica = 'inline-flex items-center justify-center size-10 md:size-9 rounded-lg text-gray-600 hover:bg-border/50 hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus';
 
-        {/* Novi termin — vidljiv i na mobilnom i na desktopu */}
-        <div className="flex items-center gap-2 shrink-0">
-          {onNewEvent && (
-            <Button size="sm" variant="secondary" onClick={onNewEvent} title="Sastanak, edukacija, servis aparata">
-              <CalendarOff size={16} />
-              <span className="hidden sm:inline">Događaj</span>
-            </Button>
-          )}
-          <Button size="sm" onClick={onNewAppointment}>
-            <Plus size={16} />
-            <span className="hidden xs:inline">Novi termin</span>
-            <span className="xs:hidden">Novi</span>
-          </Button>
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+      {/* Navigacija kroz datume */}
+      <div className="flex items-center gap-1 md:gap-1.5 min-w-0 flex-1 basis-56">
+        <Button variant="secondary" size="sm" onClick={goToToday} className="min-h-10 md:min-h-9">
+          Danas
+        </Button>
+        <div className="flex items-center">
+          <button onClick={goBack} className={strelica} aria-label="Prethodni period">
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button onClick={goForward} className={strelica} aria-label="Sljedeći period">
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
         </div>
+        <h2 className="text-[15px] md:text-xl font-semibold tracking-[-0.01em] text-gray-900 truncate first-letter:uppercase" aria-live="polite">
+          {getDateLabel()}
+        </h2>
       </div>
 
-      {/* Red 2: view toggle + filter */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex bg-border/60 rounded-xl p-1 overflow-x-auto">
-          {(Object.keys(viewLabels) as CalendarView[]).map((v) => (
-            <button
-              key={v}
-              onClick={() => setView(v)}
-              className={`px-2.5 md:px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-colors whitespace-nowrap
-                ${view === v
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-                }`}
-            >
-              {viewLabels[v]}
-            </button>
-          ))}
-        </div>
-
-        <Button
-          variant={filtersOpen ? 'primary' : 'secondary'}
-          size="sm"
-          onClick={onToggleFilters}
-        >
-          <Filter size={16} />
-          <span className="hidden sm:inline">Filteri</span>
+      {/* Glavne radnje: na računaru u zaglavlju aplikacije, na telefonu ovdje */}
+      <GlavnaRadnja className="shrink-0">
+        {onNewEvent && (
+          <Button variant="secondary" onClick={onNewEvent} title="Sastanak, edukacija, servis aparata" aria-label="Novi događaj">
+            <CalendarOff size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Događaj</span>
+          </Button>
+        )}
+        <Button onClick={onNewAppointment}>
+          <Plus size={16} aria-hidden="true" />
+          Novi termin
         </Button>
+      </GlavnaRadnja>
+
+      {/* Prikaz i filteri */}
+      <div className="flex items-center justify-between gap-2 w-full md:w-auto">
+        <Segmenti
+          label="Prikaz kalendara"
+          value={view}
+          onChange={setView}
+          opcije={(Object.keys(viewLabels) as CalendarView[]).map((v) => ({ id: v, label: viewLabels[v] }))}
+        />
+        <button
+          type="button"
+          onClick={onToggleFilters}
+          aria-expanded={filtersOpen}
+          className={`inline-flex items-center justify-center gap-2 min-h-10 px-3.5 text-sm font-medium rounded-xl border transition-colors
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2
+            ${filtersOpen ? 'bg-primary-50 border-primary-200 text-primary-800' : 'bg-white border-border text-gray-900 hover:bg-gray-50'}`}
+        >
+          <Filter size={16} aria-hidden="true" />
+          Filteri
+        </button>
       </div>
     </div>
   );

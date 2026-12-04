@@ -19,20 +19,19 @@ const ITEMS: LegendItem[] = [
 export default function StatusLegend() {
   return (
     <div
-      className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2
-                 bg-surface border border-border rounded-lg text-xs"
+      className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-[13px]"
+      role="group"
       aria-label="Legenda statusa termina"
     >
-      <span className="text-gray-500 font-medium mr-1">Legenda:</span>
       {ITEMS.map(({ status, icon: Icon }) => (
         <span key={status} className="flex items-center gap-1.5 whitespace-nowrap">
           <span
             className="inline-flex items-center justify-center w-4 h-4 rounded-full text-white"
             style={{ backgroundColor: APPOINTMENT_STATUS_COLORS[status] }}
           >
-            <Icon size={10} strokeWidth={3} />
+            <Icon size={10} strokeWidth={3} aria-hidden="true" />
           </span>
-          <span className="text-gray-700">{APPOINTMENT_STATUS_LABELS[status]}</span>
+          <span className="text-gray-600">{APPOINTMENT_STATUS_LABELS[status]}</span>
         </span>
       ))}
     </div>

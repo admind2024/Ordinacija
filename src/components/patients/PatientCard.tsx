@@ -209,7 +209,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           <Button variant="secondary" onClick={onEdit}>
             <Edit size={15} aria-hidden="true" /> Izmijeni
           </Button>
-          <Button variant="secondary" onClick={onDelete} className="text-danger-ink hover:bg-danger-surface">
+          <Button variant="dangerQuiet" onClick={onDelete}>
             <Trash2 size={15} aria-hidden="true" /> Obriši
           </Button>
         </div>

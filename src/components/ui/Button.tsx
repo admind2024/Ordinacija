@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'danger' | 'dangerQuiet' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
   loading?: boolean;
@@ -11,6 +11,8 @@ const variants = {
   primary: 'bg-primary-700 text-white hover:bg-primary-800 focus-visible:ring-focus',
   secondary: 'bg-white text-gray-900 border border-border hover:bg-gray-50 focus-visible:ring-focus',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500',
+  // Opasna radnja koja nije glavna na ekranu: tiho dugme sa crvenim tekstom.
+  dangerQuiet: 'bg-white text-danger-ink border border-border hover:bg-danger-surface focus-visible:ring-red-500',
   ghost: 'text-gray-600 hover:bg-gray-100 focus-visible:ring-gray-500',
 };
 

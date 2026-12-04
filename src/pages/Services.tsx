@@ -176,7 +176,7 @@ export default function Services() {
                 <button onClick={() => openCatForm(cat)} className={IKONA_DUGME} aria-label={`Izmijeni kategoriju ${cat.naziv}`} title="Izmijeni kategoriju">
                   <Edit size={15} aria-hidden="true" />
                 </button>
-                <button onClick={() => handleDeleteCat(cat)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši kategoriju ${cat.naziv}`} title="Obriši kategoriju">
+                <button onClick={() => handleDeleteCat(cat)} className={IKONA_BRISI} aria-label={`Obriši kategoriju ${cat.naziv}`} title="Obriši kategoriju">
                   <Trash2 size={15} aria-hidden="true" />
                 </button>
               </div>
@@ -200,7 +200,7 @@ export default function Services() {
                       <button onClick={() => openSvcForm(svc)} className={IKONA_DUGME} aria-label={`Izmijeni uslugu ${svc.naziv}`} title="Izmijeni">
                         <Edit size={15} aria-hidden="true" />
                       </button>
-                      <button onClick={() => handleDeleteSvc(svc)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši">
+                      <button onClick={() => handleDeleteSvc(svc)} className={IKONA_BRISI} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši">
                         <Trash2 size={15} aria-hidden="true" />
                       </button>
                     </div>
@@ -223,7 +223,7 @@ export default function Services() {
                   <span className="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">{iznosSaKodom(svc.cijena, 2)}</span>
                   <div className="flex gap-0.5 shrink-0">
                     <button onClick={() => openSvcForm(svc)} className={IKONA_DUGME} aria-label={`Izmijeni uslugu ${svc.naziv}`} title="Izmijeni"><Edit size={15} aria-hidden="true" /></button>
-                    <button onClick={() => handleDeleteSvc(svc)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši"><Trash2 size={15} aria-hidden="true" /></button>
+                    <button onClick={() => handleDeleteSvc(svc)} className={IKONA_BRISI} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši"><Trash2 size={15} aria-hidden="true" /></button>
                   </div>
                 </div>
               ))}
@@ -278,4 +278,6 @@ export default function Services() {
   );
 }
 
-const IKONA_DUGME = 'inline-flex items-center justify-center size-9 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+const IKONA_OSNOVA = 'inline-flex items-center justify-center size-9 rounded-lg text-gray-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+const IKONA_DUGME = `${IKONA_OSNOVA} hover:text-gray-900 hover:bg-background`;
+const IKONA_BRISI = `${IKONA_OSNOVA} hover:text-danger-ink hover:bg-danger-surface`;

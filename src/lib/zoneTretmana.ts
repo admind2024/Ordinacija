@@ -182,6 +182,14 @@ export function oznakaZone(grupaId: string, zonaId: string): string {
   return `${grupaId}.${zonaId}`;
 }
 
+// Grupa i zona za upisanu oznaku ("botoks.celo"); null ako je spisak vise ne poznaje.
+export function nadjiZonu(oznaka: string): { grupa: GrupaZona; zona: Zona } | null {
+  const i = oznaka.indexOf('.');
+  const grupa = GRUPE_ZONA.find((g) => g.id === oznaka.slice(0, i));
+  const zona = grupa?.zone.find((z) => z.id === oznaka.slice(i + 1));
+  return grupa && zona ? { grupa, zona } : null;
+}
+
 // Tacka izvorne slike kao procenat isjecka koji se prikazuje.
 export function polozajTacke(pogled: OpisPogleda, [x, y]: Tacka): { left: string; top: string } {
   const [ix, iy, iw, ih] = pogled.isjecak;

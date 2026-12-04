@@ -621,6 +621,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
           currentExam={currentExam}
           usedMaterials={usedMaterials}
           saving={saving}
+          nazadNatpis="Pregledi"
           onBack={() => {
             setSelectedPatientId(null);
             setSelectedAppointment(null);

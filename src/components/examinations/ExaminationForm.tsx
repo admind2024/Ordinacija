@@ -1,11 +1,13 @@
 import { useId, useState, type ReactNode } from 'react';
-import { Save, CheckCircle, Loader2, ShoppingBag, Printer, X, Copy, Plus } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Check, CheckCircle, Loader2, ShoppingBag, Printer, X, Copy, Plus } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
+import { srLatn as sr } from 'date-fns/locale';
 import TemplatePicker from './TemplatePicker';
-import ZoneTretmana from './ZoneTretmana';
+import ZoneTretmana, { ZoneKartica, type ZoneIzPosjete } from './ZoneTretmana';
 import Button from '../ui/Button';
+import Modal from '../ui/Modal';
 import { useDialog } from '../ui/useDialog';
-import { opisZona } from '../../lib/zoneTretmana';
 import type { Examination, AppointmentService } from '../../types';
 
 interface ExaminationFormProps {
@@ -20,9 +22,15 @@ interface ExaminationFormProps {
   predlozeneGrupeZona?: string[]; // grupe zona koje odgovaraju zakazanim uslugama
   vrh?: ReactNode; // sadrzaj na vrhu kartice nalaza (dnevni red termina)
   bocno?: ReactNode; // dodatne kartice u koloni sa strane
+  zoneRanije?: ZoneIzPosjete[]; // zone iz ranijih posjeta, za karticu sa figurom
+  onSvePosjete?: () => void; // otvara istoriju posjeta
+  brojPosjeta?: number;
+  // Mjesto u zaglavlju kartona za dugmad Sacuvaj / Zavrsi pregled. Bez njega dugmad stoje na dnu forme;
+  // null znaci da zaglavlje jos nije spremno.
+  akcijeCilj?: HTMLElement | null;
 }
 
-export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam, pol, predlozeneGrupeZona, vrh, bocno }: ExaminationFormProps) {
+export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam, pol, predlozeneGrupeZona, vrh, bocno, zoneRanije, onSvePosjete, brojPosjeta, akcijeCilj }: ExaminationFormProps) {
   const uid = useId();
   const [confirmFinish, setConfirmFinish] = useState(false);
   const potvrdaPanel = useDialog<HTMLDivElement>(confirmFinish, () => { if (!saving) setConfirmFinish(false); });
@@ -38,6 +46,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
   const [prikaziRezultate, setPrikaziRezultate] = useState(!!initialData?.rezultati);
   const [prikaziNapomenu, setPrikaziNapomenu] = useState(!!initialData?.napomena);
   const [otvorenoKlikom, setOtvorenoKlikom] = useState<'' | 'rezultati' | 'napomena'>('');
+  const [biranjeZona, setBiranjeZona] = useState(false);
   const redNatpisa = 'flex items-center justify-between gap-2 min-h-7 mb-1';
 
   function getData(): Partial<Examination> {
@@ -58,20 +67,43 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
   const polje = 'w-full px-3 py-2.5 border border-control rounded-xl text-sm leading-relaxed bg-white focus:outline-none focus:ring-2 focus:ring-focus';
   const dodaj = 'flex items-center gap-2.5 w-full min-h-10 px-3 py-2 rounded-xl border border-dashed border-control text-sm font-medium text-gray-600 text-start transition-colors hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus';
 
-  const prethodnaPolja: { key: keyof Examination; label: string; set: (v: string) => void; cur: string }[] = [
-    { key: 'razlog_dolaska', label: 'Anamneza', set: setRazlogDolaska, cur: razlogDolaska },
-    { key: 'nalaz', label: 'Klinički nalaz', set: setNalaz, cur: nalaz },
-    { key: 'rezultati', label: 'Rezultati', set: (v) => { setRezultati(v); setPrikaziRezultate(true); }, cur: rezultati },
+  const prethodnaPolja: { key: 'nalaz' | 'terapija' | 'preporuke'; label: string; set: (v: string) => void; cur: string }[] = [
+    { key: 'nalaz', label: 'Nalaz', set: setNalaz, cur: nalaz },
     { key: 'terapija', label: 'Terapija', set: setTerapija, cur: terapija },
     { key: 'preporuke', label: 'Preporuke', set: setPreporuke, cur: preporuke },
   ];
   const prethodnaPopunjena = previousExam ? prethodnaPolja.filter((f) => previousExam[f.key]) : [];
-  const prethodneZone = previousExam ? opisZona(previousExam.zone_tretmana) : '';
+  // Prepisuje se samo u prazna polja, da se vec upisani tekst ne dira.
+  const zaPrepis = prethodnaPopunjena.filter((f) => !f.cur.trim());
+
+  const dugmeZaglavlja = 'inline-flex items-center gap-2 h-10 rounded-xl text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed';
+  const akcije = (
+    <>
+      <button
+        type="button"
+        onClick={() => onSave(getData(), false)}
+        disabled={saving}
+        className={`${dugmeZaglavlja} px-3.5 border border-border bg-white font-medium text-gray-900 hover:bg-gray-50`}
+      >
+        {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+        Sačuvaj
+      </button>
+      <button
+        type="button"
+        onClick={() => setConfirmFinish(true)}
+        disabled={saving}
+        className={`${dugmeZaglavlja} px-[18px] border border-transparent bg-primary-700 font-semibold text-white hover:bg-primary-800`}
+      >
+        <Check size={16} strokeWidth={2.25} aria-hidden="true" />
+        Završi pregled
+      </button>
+    </>
+  );
 
   return (
     <div className="flex flex-col xl:flex-row gap-5 items-start">
       {/* ================= Nalaz ================= */}
-      <section aria-label="Nalaz" className="kartica flex-1 min-w-0 w-full p-5 lg:p-6 space-y-5">
+      <section aria-label="Nalaz" className="kartica flex-1 min-w-0 w-full px-5 lg:px-6 pt-[22px] pb-6 space-y-[18px]">
         {vrh}
 
         {/* Usluge iz termina */}
@@ -144,8 +176,6 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           />
         </div>
 
-        <ZoneTretmana vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
-
         <div className="grid grid-cols-1 md:grid-cols-[1.7fr_1fr] gap-4 items-start">
           <div>
             <div className={redNatpisa}>
@@ -156,7 +186,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
               id={`${uid}-preporuke`}
               value={preporuke}
               onChange={(e) => setPreporuke(e.target.value)}
-              rows={3}
+              rows={2}
               placeholder="Preporuke za pacijenta, njega…"
               className={`${polje} resize-none`}
             />
@@ -223,66 +253,71 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           )}
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-1">
-          <Button onClick={() => onSave(getData(), false)} disabled={saving}>
-            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-            Sačuvaj
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => setConfirmFinish(true)}
-            disabled={saving}
-          >
-            <CheckCircle size={16} />
-            Završi pregled
-          </Button>
-        </div>
+        {akcijeCilj === undefined && <div className="flex flex-wrap gap-2 pt-1">{akcije}</div>}
       </section>
 
-      {/* ================= Sa strane: prethodna posjeta i dodaci iz kartona ================= */}
-      {(previousExam || bocno) && (
-        <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 xl:sticky xl:top-1 flex flex-col gap-4">
-          {previousExam && (
-            <section aria-labelledby={`${uid}-prethodna`} className="kartica p-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <h4 id={`${uid}-prethodna`} className="text-sm font-semibold text-gray-900">Prethodna posjeta</h4>
-                {previousExam.datum && (
-                  <span className="text-xs text-gray-600 tabular-nums">{format(parseISO(previousExam.datum), 'dd.MM.yyyy.')}</span>
-                )}
-              </div>
-              {prethodnaPopunjena.length === 0 && !prethodneZone ? (
-                <p className="mt-3 text-sm text-gray-600">Prethodni pregled nema upisanih podataka.</p>
-              ) : (
-                <dl className="mt-3 space-y-3 text-sm">
-                  {prethodnaPopunjena.map((f) => (
-                    <div key={f.key}>
-                      <dt className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-gray-600">{f.label}</span>
-                        <button
-                          type="button"
-                          aria-label={`Prepiši u nalaz: ${f.label}`}
-                          onClick={() => { const t = String(previousExam[f.key]); f.set(f.cur.trim() ? `${f.cur.trimEnd()}\n${t}` : t); }}
-                          className="inline-flex items-center gap-1 min-h-6 px-1.5 -me-1.5 rounded-md text-xs font-medium text-primary-700 transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        >
-                          <Copy size={12} aria-hidden="true" /> Prepiši
-                        </button>
-                      </dt>
-                      <dd className="mt-0.5 text-gray-900 whitespace-pre-wrap">{String(previousExam[f.key])}</dd>
-                    </div>
-                  ))}
-                  {prethodneZone && (
-                    <div>
-                      <dt className="text-xs font-semibold text-gray-600">Zone tretmana</dt>
-                      <dd className="mt-0.5 text-gray-900">{prethodneZone}</dd>
-                    </div>
-                  )}
-                </dl>
+      {/* ================= Sa strane: zone, prethodna posjeta i dodaci iz kartona ================= */}
+      <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 xl:sticky xl:top-1 flex flex-col gap-4">
+        <ZoneKartica danas={zone} ranije={zoneRanije} pol={pol} onIzmijeni={() => setBiranjeZona(true)} />
+
+        {previousExam && (
+          <section aria-labelledby={`${uid}-prethodna`} className="kartica px-5 py-[18px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <h4 id={`${uid}-prethodna`} className="text-sm font-semibold text-gray-900">Prethodna posjeta</h4>
+              {previousExam.datum && (
+                <span className="text-[13px] text-gray-600">
+                  {format(parseISO(previousExam.datum), 'd. MMMM', { locale: sr })}
+                  {previousExam.doctor?.prezime ? ` · dr ${previousExam.doctor.prezime}` : ''}
+                </span>
               )}
-            </section>
-          )}
-          {bocno}
-        </aside>
-      )}
+            </div>
+            {prethodnaPopunjena.length === 0 ? (
+              <p className="mt-3 text-[13px] text-gray-600">Prethodni pregled nema upisan nalaz.</p>
+            ) : (
+              <dl className="mt-3 flex flex-col gap-2.5 text-[13px] leading-snug">
+                {prethodnaPopunjena.map((f) => (
+                  <div key={f.key}>
+                    <dt className="text-xs font-semibold text-gray-600">{f.label}</dt>
+                    <dd className="mt-px text-gray-900 whitespace-pre-wrap">{String(previousExam[f.key])}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="flex items-center justify-between gap-3 mt-3.5">
+              {prethodnaPopunjena.length > 0 && (
+                <button
+                  type="button"
+                  disabled={zaPrepis.length === 0}
+                  title={zaPrepis.length === 0 ? 'Polja nalaza su već popunjena' : 'Popunjava prazna polja nalaza'}
+                  onClick={() => zaPrepis.forEach((f) => f.set(String(previousExam[f.key])))}
+                  className="inline-flex items-center gap-2 h-9 px-3 rounded-[10px] border border-border bg-white text-sm font-medium text-gray-900 whitespace-nowrap transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <Copy size={15} aria-hidden="true" /> Prepiši u nalaz
+                </button>
+              )}
+              {onSvePosjete && (
+                <button
+                  type="button"
+                  onClick={onSvePosjete}
+                  className="ms-auto min-h-6 px-1.5 -me-1.5 rounded-md text-[13px] font-medium text-primary-700 whitespace-nowrap transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                >
+                  Sve posjete{brojPosjeta ? ` (${brojPosjeta})` : ''}
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+        {bocno}
+      </aside>
+
+      {akcijeCilj && createPortal(akcije, akcijeCilj)}
+
+      <Modal isOpen={biranjeZona} onClose={() => setBiranjeZona(false)} title="Zone tretmana" size="xl">
+        <ZoneTretmana bezOkvira vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
+        <div className="flex justify-end pt-4">
+          <Button onClick={() => setBiranjeZona(false)}>Gotovo</Button>
+        </div>
+      </Modal>
 
       {/* Confirm dialog — zavrsi + opcija stampe */}
       {confirmFinish && (

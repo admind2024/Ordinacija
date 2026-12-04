@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookmarkPlus, ChevronDown, Trash2 } from 'lucide-react';
+import { BookmarkPlus, FileText, Trash2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { potvrdi, obavijesti } from '../ui/dijalozi';
 
@@ -59,8 +59,8 @@ export default function TemplatePicker({ polje, doctorId, value, onInsert }: Pro
   return (
     <div ref={ref} className="relative inline-flex items-center gap-1">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="inline-flex items-center gap-0.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-1.5 py-0.5 rounded">
-        Šabloni <ChevronDown size={12} />
+        className="inline-flex items-center gap-1.5 min-h-6 px-2 rounded-lg text-[13px] font-medium text-primary-700 transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <FileText size={14} aria-hidden="true" /> Šablon
       </button>
       <button type="button" onClick={sacuvaj} title="Sačuvaj tekst kao šablon" aria-label="Sačuvaj tekst kao šablon"
         className="p-0.5 text-gray-500 hover:text-primary-700 rounded">

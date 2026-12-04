@@ -17,8 +17,8 @@ interface PatientFormProps {
 const izvorOptions = ['Instagram', 'Facebook', 'Google', 'Preporuka prijatelja', 'Prolaznik', 'Ostalo'];
 const polOptions = [
   { value: '', label: 'Izaberite...' },
-  { value: 'muski', label: 'Muski' },
-  { value: 'zenski', label: 'Zenski' },
+  { value: 'muski', label: 'Muški' },
+  { value: 'zenski', label: 'Ženski' },
   { value: 'ostalo', label: 'Ostalo' },
 ];
 const tagOptions = ['VIP', 'Redovan', 'Djeca', 'Problematican'];
@@ -93,11 +93,11 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Licni podaci */}
         <fieldset>
-          <legend className="text-sm font-semibold text-gray-700 mb-3">Licni podaci</legend>
+          <legend className="text-sm font-semibold text-gray-700 mb-3">Lični podaci</legend>
           <div className="grid grid-cols-2 gap-4">
             <Input label="Ime *" value={form.ime} onChange={(e) => update('ime', e.target.value)} required />
             <Input label="Prezime *" value={form.prezime} onChange={(e) => update('prezime', e.target.value)} required />
-            <Input label="Datum rodjenja" type="date" value={form.datum_rodjenja} onChange={(e) => update('datum_rodjenja', e.target.value)} />
+            <Input label="Datum rođenja" type="date" value={form.datum_rodjenja} onChange={(e) => update('datum_rodjenja', e.target.value)} />
             <Select label="Pol" value={form.pol} onChange={(e) => update('pol', e.target.value)}>
               {polOptions.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -132,7 +132,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
             <Input label="Detalji preporuke" value={form.detalji_preporuke} onChange={(e) => update('detalji_preporuke', e.target.value)} placeholder="Npr. ime osobe, naziv posta..." />
             <Input label="Osiguranje" value={form.osiguranje} onChange={(e) => update('osiguranje', e.target.value)} />
             {!isEdit && (
-              <Input label={`Pocetno stanje (${VALUTA})`} type="number" value={form.pocetno_stanje} onChange={(e) => update('pocetno_stanje', Number(e.target.value))} />
+              <Input label={`Početno stanje (${VALUTA})`} type="number" value={form.pocetno_stanje} onChange={(e) => update('pocetno_stanje', Number(e.target.value))} />
             )}
           </div>
 
@@ -159,7 +159,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
               onChange={(e) => update('napomena', e.target.value)}
               rows={2}
               className="resize-none"
-              placeholder="Interna biljeska..."
+              placeholder="Interna bilješka..."
             />
           </div>
 
@@ -200,8 +200,8 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
 
         {/* Dugmad */}
         <div className="flex justify-end gap-2 pt-2 border-t border-border">
-          <Button variant="secondary" type="button" onClick={onClose}>Otkazi</Button>
-          <Button type="submit">{isEdit ? 'Sacuvaj izmjene' : 'Kreiraj pacijenta'}</Button>
+          <Button variant="secondary" type="button" onClick={onClose}>Otkaži</Button>
+          <Button type="submit">{isEdit ? 'Sačuvaj izmjene' : 'Kreiraj pacijenta'}</Button>
         </div>
       </form>
     </Modal>

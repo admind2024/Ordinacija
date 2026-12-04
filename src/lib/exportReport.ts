@@ -99,7 +99,7 @@ function formatCell(value: any, format?: 'number' | 'currency' | 'percent' | 'da
 export function printToPdf(report: ReportExport) {
   const win = window.open('', '_blank', 'width=1100,height=800');
   if (!win) {
-    void obavijesti('Ne mogu otvoriti prozor za stampanje. Provjerite popup blocker.');
+    void obavijesti('Ne mogu otvoriti prozor za štampanje. Provjerite popup blocker.');
     return;
   }
 

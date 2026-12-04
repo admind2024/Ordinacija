@@ -126,7 +126,7 @@ export default function SurveyPublic() {
 
   // ── Loading ──
   if (exists === null) {
-    return <Body><p style={S.loading}>Ucitavanje...</p></Body>;
+    return <Body><p style={S.loading}>Učitavanje...</p></Body>;
   }
 
   // ── Token potrosen (server-side) ili vec popunjeno u ovom browseru ──
@@ -140,9 +140,9 @@ export default function SurveyPublic() {
               <path d="M20 6L9 17l-5-5" />
             </svg>
           </div>
-          <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10 }}>Vec ste popunili anketu</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10 }}>Već ste popunili anketu</h2>
           <p style={{ fontSize: 14, color: '#6B7280', lineHeight: 1.6 }}>
-            Hvala vam na odgovorima!<br />Anketa se moze popuniti samo jednom.
+            Hvala vam na odgovorima!<br />Anketa se može popuniti samo jednom.
           </p>
         </div>
       </Body>
@@ -175,7 +175,7 @@ export default function SurveyPublic() {
           </div>
           <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10 }}>Hvala vam!</h2>
           <p style={{ fontSize: 14, color: '#6B7280', lineHeight: 1.6 }}>
-            Vasi odgovori su anonimni i pomazu nam<br />da svaki dan budemo bolji.<br /><br />Vidimo se na sljedecoj posjeti!
+            Vaši odgovori su anonimni i pomažu nam<br />da svaki dan budemo bolji.<br /><br />Vidimo se na sljedećoj posjeti!
           </p>
         </div>
       </Body>
@@ -192,7 +192,7 @@ export default function SurveyPublic() {
         <div style={S.introCard}>
           <h1 style={S.introH1}>Kratka anketa o posjeti</h1>
           <p style={S.introP}>
-            Vasi odgovori su <strong>anonimni</strong> — ne prikupljamo ime ni kontakt.<br />Traje oko 60 sekundi.
+            Vaši odgovori su <strong>anonimni</strong> — ne prikupljamo ime ni kontakt.<br />Traje oko 60 sekundi.
           </p>
         </div>
 
@@ -204,7 +204,7 @@ export default function SurveyPublic() {
 
         {/* Q2: Waiting */}
         <QCard>
-          <div style={S.qLabel}>Kako ste cekali na termin?</div>
+          <div style={S.qLabel}>Kako ste čekali na termin?</div>
           <div style={S.choices}>
             {['Bez cekanja', 'Kratko', 'Dugo cekanje'].map((opt) => (
               <button
@@ -226,13 +226,13 @@ export default function SurveyPublic() {
 
         {/* Q4: Cleanliness */}
         <QCard>
-          <div style={S.qLabel}>Cistoca i udobnost ordinacije</div>
+          <div style={S.qLabel}>Čistoća i udobnost ordinacije</div>
           <Stars value={starsQ4} hover={hoverQ4} onHover={setHoverQ4} onSelect={setStarsQ4} />
         </QCard>
 
         {/* Q5: NPS */}
         <QCard>
-          <div style={S.qLabel}>Biste li nas preporucili prijatelju ili clanu porodice? <span style={S.req}>*</span></div>
+          <div style={S.qLabel}>Biste li nas preporučili prijatelju ili članu porodice? <span style={S.req}>*</span></div>
           <div style={S.npsWrap}>
             <div style={S.npsButtons}>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -258,7 +258,7 @@ export default function SurveyPublic() {
           <textarea
             style={S.textarea}
             rows={3}
-            placeholder="Mozete napisati sta vam se posebno svidjelo ili sta bismo mogli poboljsati..."
+            placeholder="Možete napisati šta vam se posebno svidjelo ili šta bismo mogli poboljšati..."
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             onFocus={(e) => { e.currentTarget.style.borderColor = '#3FBDBD'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(43,165,165,.12)'; }}
@@ -274,10 +274,10 @@ export default function SurveyPublic() {
           onMouseEnter={(e) => { (e.target as HTMLButtonElement).style.background = '#238A8A'; }}
           onMouseLeave={(e) => { (e.target as HTMLButtonElement).style.background = '#2BA5A5'; }}
         >
-          {submitting ? 'Slanje...' : 'Posalji odgovore'}
+          {submitting ? 'Slanje...' : 'Pošalji odgovore'}
         </button>
 
-        <p style={S.anonNote}>Vasi odgovori su anonimni i koriste se iskljucivo za unaprijedjenje usluge.</p>
+        <p style={S.anonNote}>Vaši odgovori su anonimni i koriste se isključivo za unapređenje usluge.</p>
       </div>
     </Body>
   );

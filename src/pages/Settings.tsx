@@ -116,7 +116,7 @@ export default function Settings() {
     const cfg = { userId: omniUserId, authKey: omniAuthKey, channelMode: omniChannelMode };
     setOmniConfig(cfg);
     const result = await syncOmniConfigToDb(cfg);
-    if (!result.success) { void obavijesti('Greska: ' + (result.error || 'nepoznato')); return; }
+    if (!result.success) { void obavijesti('Greška: ' + (result.error || 'nepoznato')); return; }
     setOmniSaved(true);
     setTimeout(() => setOmniSaved(false), 3000);
   }
@@ -151,7 +151,7 @@ export default function Settings() {
       });
     });
     const result = await saveTemplatesToDb(merged);
-    if (!result.success) { void obavijesti('Greska pri snimanju sablona: ' + (result.error || 'nepoznato')); return; }
+    if (!result.success) { void obavijesti('Greška pri snimanju šablona: ' + (result.error || 'nepoznato')); return; }
     setTemplates(merged);
     setInitialTemplates(merged);
     setTemplatesSaved(true);
@@ -176,7 +176,7 @@ export default function Settings() {
     setSmsConfig(apiKey, senderName, email);
     const result = await syncSmsConfigToDb(apiKey, senderName, email);
     if (!result.success) {
-      void obavijesti('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greška pri snimanju u bazu: ' + (result.error || 'nepoznato'));
       return;
     }
     setConfigSaved(true);
@@ -205,10 +205,10 @@ export default function Settings() {
   }
 
   return (
-    <PinGate title="Podesavanja">
+    <PinGate title="Podešavanja">
       <div>
         <div className="mb-4">
-          <h2 className="text-2xl font-bold text-gray-900">Podesavanja</h2>
+          <h2 className="text-2xl font-bold text-gray-900">Podešavanja</h2>
           <p className="text-sm text-gray-500 mt-1">SMS, podsjetnici i sistemska konfiguracija</p>
         </div>
 
@@ -218,7 +218,7 @@ export default function Settings() {
             { key: 'viber' as const,       label: 'Viber (Omni)',  icon: MessageSquare },
             { key: 'email' as const,       label: 'Email',         icon: Mail },
             { key: 'podsjetnici' as const, label: 'Podsjetnici',   icon: Bell },
-            { key: 'sabloni' as const,     label: 'Sabloni poruka', icon: FileText },
+            { key: 'sabloni' as const,     label: 'Šabloni poruka', icon: FileText },
             { key: 'korisnik' as const,    label: 'Korisnik',      icon: UserIcon },
           ]).map((t) => (
             <button key={t.key} onClick={() => setTab(t.key)}
@@ -248,16 +248,16 @@ export default function Settings() {
             <Card>
               <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS API</h3>
               <div className="space-y-4 max-w-md">
-                <Input label="API kljuc *" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="API kljuc" />
+                <Input label="API ključ *" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="API ključ" />
                 <Input label="Sender Name *" value={senderName} onChange={(e) => setSenderName(e.target.value)} placeholder={BREND.kratkiNaziv} />
                 <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <div className="flex gap-2">
-                  <Button onClick={handleSaveConfig} disabled={!apiKey || !senderName}>Sacuvaj</Button>
+                  <Button onClick={handleSaveConfig} disabled={!apiKey || !senderName}>Sačuvaj</Button>
                   <Button variant="secondary" onClick={handleTestConnection} disabled={!apiKey || testing}>
                     {testing ? <Loader2 size={16} className="animate-spin" /> : 'Test konekcije'}
                   </Button>
                 </div>
-                {configSaved && <div className="flex items-center gap-2 text-green-600 text-sm"><CheckCircle size={16} /> Sacuvano</div>}
+                {configSaved && <div className="flex items-center gap-2 text-green-600 text-sm"><CheckCircle size={16} /> Sačuvano</div>}
                 {testResult && <div className={`flex items-center gap-2 text-sm ${testResult.success ? 'text-green-600' : 'text-red-600'}`}>{testResult.success ? <CheckCircle size={16} /> : <XCircle size={16} />}{testResult.success ? 'Konekcija OK!' : `Greska: ${testResult.error}`}</div>}
               </div>
             </Card>
@@ -266,7 +266,7 @@ export default function Settings() {
               <div className="space-y-4 max-w-md">
                 <Input label="Telefon *" value={testPhone} onChange={(e) => setTestPhone(e.target.value)} placeholder="+38269..." />
                 <Button onClick={handleSendTestSms} disabled={!testPhone || !configured || sendingTest}>
-                  {sendingTest ? <><Loader2 size={16} className="animate-spin" /> Saljem...</> : <><Send size={16} /> Posalji test</>}
+                  {sendingTest ? <><Loader2 size={16} className="animate-spin" /> Šaljem...</> : <><Send size={16} /> Pošalji test</>}
                 </Button>
                 {testSendResult && <div className={`flex items-center gap-2 text-sm ${testSendResult.success ? 'text-green-600' : 'text-red-600'}`}>{testSendResult.success ? <CheckCircle size={16} /> : <XCircle size={16} />}{testSendResult.success ? 'Poslano!' : `Greska: ${testSendResult.error}`}</div>}
               </div>
@@ -280,8 +280,8 @@ export default function Settings() {
             <div className="space-y-4 max-w-md">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Omoguci automatske podsjetnike</p>
-                  <p className="text-xs text-gray-500">SMS se salje automatski</p>
+                  <p className="text-sm font-medium text-gray-900">Omogući automatske podsjetnike</p>
+                  <p className="text-xs text-gray-500">SMS se šalje automatski</p>
                 </div>
                 <button onClick={() => setReminderEnabled(!reminderEnabled)}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${reminderEnabled ? 'bg-blue-600' : 'bg-gray-300'}`}>
@@ -301,11 +301,11 @@ export default function Settings() {
                 </div>
               )}
               {reminderTiming === 'sat_prije' && (
-                <p className="text-xs text-gray-500">SMS se salje oko sat prije svakog pojedinacnog termina.</p>
+                <p className="text-xs text-gray-500">SMS se šalje oko sat prije svakog pojedinačnog termina.</p>
               )}
               <div className="flex items-center gap-3">
-                <Button onClick={handleSaveReminders}>Sacuvaj</Button>
-                {reminderSaved && <span className="flex items-center gap-1 text-green-600 text-sm"><CheckCircle size={16} /> Sacuvano</span>}
+                <Button onClick={handleSaveReminders}>Sačuvaj</Button>
+                {reminderSaved && <span className="flex items-center gap-1 text-green-600 text-sm"><CheckCircle size={16} /> Sačuvano</span>}
               </div>
             </div>
           </Card>
@@ -340,12 +340,12 @@ export default function Settings() {
                   </Select>
                 </div>
                 <div className="flex gap-2">
-                  <Button onClick={handleSaveOmniConfig} disabled={!omniUserId || !omniAuthKey}>Sacuvaj</Button>
+                  <Button onClick={handleSaveOmniConfig} disabled={!omniUserId || !omniAuthKey}>Sačuvaj</Button>
                   <Button variant="secondary" onClick={handleTestOmni} disabled={!omniUserId || !omniAuthKey || omniTesting}>
                     {omniTesting ? <Loader2 size={16} className="animate-spin" /> : 'Test konekcije'}
                   </Button>
                 </div>
-                {omniSaved && <div className="flex items-center gap-2 text-green-600 text-sm"><CheckCircle size={16} /> Sacuvano</div>}
+                {omniSaved && <div className="flex items-center gap-2 text-green-600 text-sm"><CheckCircle size={16} /> Sačuvano</div>}
                 {omniTestResult && (
                   <div className={`flex items-center gap-2 text-sm ${omniTestResult.success ? 'text-green-600' : 'text-red-600'}`}>
                     {omniTestResult.success ? <CheckCircle size={16} /> : <XCircle size={16} />}
@@ -361,7 +361,7 @@ export default function Settings() {
               <div className="space-y-4 max-w-md">
                 <Input label="Telefon *" value={omniTestPhone} onChange={(e) => setOmniTestPhone(e.target.value)} placeholder="+38269..." />
                 <Button onClick={handleSendOmniTest} disabled={!omniTestPhone || !omniConfigured || omniSendingTest}>
-                  {omniSendingTest ? <><Loader2 size={16} className="animate-spin" /> Saljem...</> : <><Send size={16} /> Posalji test Viber</>}
+                  {omniSendingTest ? <><Loader2 size={16} className="animate-spin" /> Šaljem...</> : <><Send size={16} /> Pošalji test Viber</>}
                 </Button>
                 {omniTestSendResult && (
                   <div className={`flex items-center gap-2 text-sm ${omniTestSendResult.success ? 'text-green-600' : 'text-red-600'}`}>
@@ -379,7 +379,7 @@ export default function Settings() {
             <Card>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Sabloni poruka</h3>
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Šabloni poruka</h3>
                   <p className="text-xs text-gray-500 mt-1">
                     Placeholder-i: <code>{'{ime}'}</code>, <code>{'{prezime}'}</code>, <code>{'{ime_prezime}'}</code>, <code>{'{datum}'}</code>, <code>{'{vrijeme}'}</code>, <code>{'{doktor}'}</code>, <code>{'{link}'}</code> (samo za anketu)
                   </p>
@@ -448,10 +448,10 @@ export default function Settings() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-border flex items-center gap-3">
-                <Button onClick={handleSaveTemplates}>Sacuvaj sve sablone</Button>
+                <Button onClick={handleSaveTemplates}>Sačuvaj sve šablone</Button>
                 {templatesSaved && (
                   <span className="flex items-center gap-1 text-green-600 text-sm">
-                    <CheckCircle size={16} /> Sacuvano
+                    <CheckCircle size={16} /> Sačuvano
                   </span>
                 )}
               </div>

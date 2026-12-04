@@ -172,7 +172,7 @@ export default function Establishment() {
               </Button>
               {saved && (
                 <span className="flex items-center gap-1 text-green-600 text-sm">
-                  <CheckCircle size={16} /> Sacuvano
+                  <CheckCircle size={16} /> Sačuvano
                 </span>
               )}
             </div>
@@ -182,7 +182,7 @@ export default function Establishment() {
         {/* Ordinacije i oprema */}
         <Card>
           <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Ordinacije i oprema</h3>
-          <p className="text-xs text-gray-500 mb-3">Klikni na naziv da ga promijeniš, pa Sacuvaj.</p>
+          <p className="text-xs text-gray-500 mb-3">Klikni na naziv da ga promijeniš, pa Sačuvaj.</p>
           <div className="space-y-2">
             {rooms.map((room) => {
               const draft = roomDraft[room.id] ?? room.naziv;

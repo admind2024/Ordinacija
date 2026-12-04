@@ -151,7 +151,7 @@ export default function TransactionList() {
   const examCount = exams.length;
   const paymentCount = paymentsList.length;
 
-  if (loading) return <div className="text-center py-16 text-gray-500">Ucitavanje...</div>;
+  if (loading) return <div className="text-center py-16 text-gray-500">Učitavanje...</div>;
 
   const filteredPayments = paymentFilter === 'fiskal'
     ? fiskalPayments
@@ -177,7 +177,7 @@ export default function TransactionList() {
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <CreditCard size={14} className="text-green-500" />
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
           </div>
           <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(totalNaplaceno, 0)}</p>
           <p className="text-xs text-gray-500 mt-0.5">{paymentCount} uplata</p>
@@ -210,7 +210,7 @@ export default function TransactionList() {
             <p className="text-xs text-gray-500 uppercase tracking-wider">Dug</p>
           </div>
           <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(debtSummary.totalDug, 0)}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
+          <p className="text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} dužnika</p>
         </div>
 
         {/* Prosjecna naplata */}
@@ -246,12 +246,12 @@ export default function TransactionList() {
       {/* Lista zavrsenih pregleda sa cijenama */}
       <Card padding={false}>
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Zavrseni pregledi</h3>
+          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Završeni pregledi</h3>
           <span className="text-xs text-gray-500">{exams.length} pregleda</span>
         </div>
         <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
           {exams.length === 0 ? (
-            <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema zavrsenih pregleda u ovom periodu</p>
+            <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema završenih pregleda u ovom periodu</p>
           ) : (
             exams.map((exam) => (
               <div key={exam.id} className="px-6 py-3 flex items-center gap-4">

@@ -153,14 +153,14 @@ export default function Materials() {
     const totalVrijednost = usageSummary.reduce((s, r) => s + r.vrijednost, 0);
 
     return {
-      title: 'Izvjestaj utroska materijala',
+      title: 'Izvještaj utroška materijala',
       subtitle,
       sheets: [
         {
           name: 'Ukupno po materijalu',
           columns: [
             { key: 'naziv',      label: 'Materijal' },
-            { key: 'total',      label: 'Kolicina', format: 'number' },
+            { key: 'total',      label: 'Količina', format: 'number' },
             { key: 'jedinica',   label: 'Jedinica' },
             { key: 'vrijednost', label: `Vrijednost (${VALUTA})`, format: 'currency' },
           ],
@@ -184,7 +184,7 @@ export default function Materials() {
           columns: [
             { key: 'datum',    label: 'Datum' },
             { key: 'material', label: 'Materijal' },
-            { key: 'kolicina', label: 'Kolicina', format: 'number' },
+            { key: 'kolicina', label: 'Količina', format: 'number' },
             { key: 'jedinica', label: 'Jedinica' },
             { key: 'pacijent', label: 'Pacijent' },
             { key: 'ljekar',   label: 'Ljekar' },
@@ -226,7 +226,7 @@ export default function Materials() {
           { key: 'kretanja' as const, label: 'Kretanja', icon: History },
           { key: 'popis' as const, label: 'Popis', icon: ClipboardCheck },
           { key: 'norme' as const, label: 'Norme po usluzi', icon: FlaskConical },
-          { key: 'izvjestaj' as const, label: 'Izvjestaj utroska', icon: BarChart3 },
+          { key: 'izvjestaj' as const, label: 'Izvještaj utroška', icon: BarChart3 },
         ]).map((t) => (
           <button key={t.key} onClick={() => setTab(t.key)}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 whitespace-nowrap
@@ -246,7 +246,7 @@ export default function Materials() {
         <div className="space-y-4">
           <div className="relative max-w-md">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-            <input type="text" placeholder="Pretrazi materijale..." value={search} onChange={(e) => setSearch(e.target.value)}
+            <input type="text" placeholder="Pretraži materijale..." value={search} onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
           </div>
           <Card padding={false}>
@@ -307,7 +307,7 @@ export default function Materials() {
                   onClick={handlePrintPdf}
                   disabled={usageData.length === 0}
                   className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                  title="Stampaj izvjestaj kao PDF"
+                  title="Štampaj izvještaj kao PDF"
                 >
                   <Printer size={13} /> PDF
                 </button>
@@ -315,7 +315,7 @@ export default function Materials() {
                   onClick={handleExportExcel}
                   disabled={usageData.length === 0}
                   className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-gray-900 text-white hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                  title="Preuzmi izvjestaj kao Excel"
+                  title="Preuzmi izvještaj kao Excel"
                 >
                   <Download size={13} /> Excel
                 </button>
@@ -325,7 +325,7 @@ export default function Materials() {
 
           {usageSummary.length > 0 && (
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Ukupan utrosak po materijalu</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Ukupan utrošak po materijalu</h3>
               <div className="space-y-2">
                 {usageSummary.map((s) => (
                   <div key={s.naziv} className="flex items-center justify-between py-2 border-b border-border last:border-0">
@@ -341,7 +341,7 @@ export default function Materials() {
             <div className="px-6 py-3 border-b border-border bg-gray-50 flex items-center gap-4 text-xs font-semibold text-gray-500 uppercase">
               <span className="w-24">Datum</span>
               <span className="flex-1">Materijal</span>
-              <span className="w-20 text-center">Kolicina</span>
+              <span className="w-20 text-center">Količina</span>
               <span className="w-36">Pacijent</span>
               <span className="w-36">Ljekar</span>
             </div>
@@ -381,10 +381,10 @@ export default function Materials() {
           </div>
           <Input label="Upozori kad stanje padne na" inputMode="decimal" value={prag} onChange={(e) => setPrag(e.target.value)} placeholder="npr. 5" />
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" type="button" onClick={() => setFormOpen(false)}>Otkazi</Button>
+            <Button variant="secondary" type="button" onClick={() => setFormOpen(false)}>Otkaži</Button>
             <Button type="submit" disabled={!naziv || saving}>
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-              {editMat ? 'Sacuvaj' : 'Dodaj'}
+              {editMat ? 'Sačuvaj' : 'Dodaj'}
             </Button>
           </div>
         </form>

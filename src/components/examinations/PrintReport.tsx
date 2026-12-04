@@ -96,7 +96,7 @@ export function napraviIzvjestajHtml({ examination, patient, doctor, establishme
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Izvjestaj ljekara specijaliste</title>
+  <title>Izvještaj ljekara specijaliste</title>
   <style>
     @page { size: A4; margin: 15mm; }
     * { margin: 0; padding: 0; box-sizing: border-box; }

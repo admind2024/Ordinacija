@@ -41,7 +41,7 @@ function getStatusBadge(appointment: Appointment): BadgeSpec | null {
   }
   switch (appointment.status) {
     case 'zakazan':
-      return { icon: Clock, bg: '#F97316', fg: '#FFFFFF', title: 'Zakazan — ceka potvrdu' };
+      return { icon: Clock, bg: '#F97316', fg: '#FFFFFF', title: 'Zakazan — čeka potvrdu' };
     case 'zavrsen':
       return { icon: Check, bg: '#15803D', fg: '#FFFFFF', title: 'Završen' };
     case 'nije_dosao':

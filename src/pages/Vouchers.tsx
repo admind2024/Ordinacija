@@ -188,7 +188,7 @@ export default function Vouchers() {
 
   function handleExport() {
     exportToExcel({
-      title: `Vauceri ${danas()}`,
+      title: `Vaučeri ${danas()}`,
       sheets: [{
         name: 'Vaučeri',
         columns: [

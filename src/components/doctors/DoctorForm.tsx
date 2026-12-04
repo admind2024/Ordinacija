@@ -85,10 +85,10 @@ export default function DoctorForm({ isOpen, onClose, onSave, editDoctor }: Doct
         />
 
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="secondary" type="button" onClick={onClose}>Otkazi</Button>
+          <Button variant="secondary" type="button" onClick={onClose}>Otkaži</Button>
           <Button type="submit" disabled={!ime || !prezime || saving}>
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-            {editDoctor ? 'Sacuvaj' : 'Dodaj ljekara'}
+            {editDoctor ? 'Sačuvaj' : 'Dodaj ljekara'}
           </Button>
         </div>
       </form>

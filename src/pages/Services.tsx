@@ -102,7 +102,7 @@ export default function Services() {
   async function handleDeleteCat(cat: ServiceCategory) {
     const hasServices = services.some((s) => s.kategorija_id === cat.id);
     if (hasServices) {
-      void obavijesti('Ne mozete obrisati kategoriju koja ima usluge. Prvo premjestite ili obrisite usluge.');
+      void obavijesti('Ne možete obrisati kategoriju koja ima usluge. Prvo premjestite ili obrišite usluge.');
       return;
     }
     if (!(await potvrdi(`Obrisati kategoriju „${cat.naziv}”?`, { potvrdi: 'Obriši kategoriju', opasno: true }))) return;
@@ -146,7 +146,7 @@ export default function Services() {
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
         <input
           type="text"
-          placeholder="Pretrazi usluge..."
+          placeholder="Pretraži usluge..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
@@ -164,7 +164,7 @@ export default function Services() {
           <p className="text-2xl font-bold text-gray-900">{serviceCategories.length}</p>
         </Card>
         <Card>
-          <p className="text-sm text-gray-500">Prosjecna cijena</p>
+          <p className="text-sm text-gray-500">Prosječna cijena</p>
           <p className="text-2xl font-bold text-primary-700">
             {iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
           </p>
@@ -185,7 +185,7 @@ export default function Services() {
                 <button onClick={() => openCatForm(cat)} className="p-1.5 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg" title="Izmijeni">
                   <Edit size={14} />
                 </button>
-                <button onClick={() => handleDeleteCat(cat)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Obrisi">
+                <button onClick={() => handleDeleteCat(cat)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Obriši">
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -261,10 +261,10 @@ export default function Services() {
             </Select>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" type="button" onClick={() => setSvcFormOpen(false)}>Otkazi</Button>
+            <Button variant="secondary" type="button" onClick={() => setSvcFormOpen(false)}>Otkaži</Button>
             <Button type="submit" disabled={!svcNaziv || !svcCijena || svcSaving}>
               {svcSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-              {editSvc ? 'Sacuvaj' : 'Dodaj'}
+              {editSvc ? 'Sačuvaj' : 'Dodaj'}
             </Button>
           </div>
         </form>
@@ -275,10 +275,10 @@ export default function Services() {
         <form onSubmit={handleSaveCat} className="space-y-4">
           <Input label="Naziv kategorije *" value={catNaziv} onChange={(e) => setCatNaziv(e.target.value)} required />
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" type="button" onClick={() => setCatFormOpen(false)}>Otkazi</Button>
+            <Button variant="secondary" type="button" onClick={() => setCatFormOpen(false)}>Otkaži</Button>
             <Button type="submit" disabled={!catNaziv || catSaving}>
               {catSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-              {editCat ? 'Sacuvaj' : 'Dodaj'}
+              {editCat ? 'Sačuvaj' : 'Dodaj'}
             </Button>
           </div>
         </form>

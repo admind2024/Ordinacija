@@ -281,7 +281,7 @@ export default function SurveyPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-20 text-gray-500 text-sm">Ucitavanje...</div>
+        <div className="text-center py-20 text-gray-500 text-sm">Učitavanje...</div>
       ) : tab === 'postavke' ? (
         /* ====== POSTAVKE SMS ŠABLONA ====== */
         <div className="max-w-xl">
@@ -550,9 +550,9 @@ export default function SurveyPage() {
           </div>
 
           <div className="flex justify-end gap-2 pt-3 border-t border-border">
-            <Button variant="secondary" onClick={() => setFormOpen(false)}>Otkazi</Button>
+            <Button variant="secondary" onClick={() => setFormOpen(false)}>Otkaži</Button>
             <Button onClick={handleSave} disabled={!formNaziv || formPitanja.length === 0 || saving}>
-              {saving ? 'Sacuvavanje...' : editSurvey ? 'Sacuvaj' : 'Kreiraj anketu'}
+              {saving ? 'Sacuvavanje...' : editSurvey ? 'Sačuvaj' : 'Kreiraj anketu'}
             </Button>
           </div>
         </div>

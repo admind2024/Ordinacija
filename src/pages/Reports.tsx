@@ -260,7 +260,7 @@ function IzvjestajPoslovanja() {
     const subtitle = `Period: ${dateFrom} — ${dateTo}  |  Ljekar: ${doctorLabel}`;
 
     return {
-      title: `Izvjestaj — ${BREND.naziv}`,
+      title: `Izvještaj — ${BREND.naziv}`,
       subtitle,
       sheets: [
         // 1. Sumarni pregled
@@ -272,7 +272,7 @@ function IzvjestajPoslovanja() {
           ],
           rows: [
             { metric: 'Ukupno termina',              value: stats.total },
-            { metric: 'Realizovano (zavrseno)',      value: stats.completed },
+            { metric: 'Realizovano (završeno)',      value: stats.completed },
             { metric: 'Otkazano',                    value: stats.cancelled },
             { metric: 'No-show',                     value: stats.noShow },
             { metric: `Prihod (realizovano) ${VALUTA}`,    value: Number(stats.revenue.toFixed(2)) },
@@ -280,7 +280,7 @@ function IzvjestajPoslovanja() {
             { metric: 'Jedinstvenih pacijenata',     value: stats.uniquePatients },
             { metric: 'Pregleda (examinations)',     value: examCount },
             { metric: 'Stopa realizacije %',         value: Number(stats.realizationRate) },
-            { metric: `Prosjecna vrijednost termina ${VALUTA}`, value: Number(stats.avgValue) },
+            { metric: `Prosječna vrijednost termina ${VALUTA}`, value: Number(stats.avgValue) },
             { metric: 'Materijali (broj stavki)',    value: materialTotals.ukupnoStavki },
             { metric: `Materijali (vrijednost ${VALUTA})`, value: Number(materialTotals.ukupnoVrijednost.toFixed(2)) },
           ],
@@ -291,7 +291,7 @@ function IzvjestajPoslovanja() {
           columns: [
             { key: 'rank',    label: '#' },
             { key: 'naziv',   label: 'Usluga' },
-            { key: 'count',   label: 'Kolicina', format: 'number' },
+            { key: 'count',   label: 'Količina', format: 'number' },
             { key: 'revenue', label: `Prihod (${VALUTA})`, format: 'currency' },
           ],
           rows: topServices.map((s, i) => ({
@@ -334,7 +334,7 @@ function IzvjestajPoslovanja() {
           name: 'Materijali',
           columns: [
             { key: 'naziv',      label: 'Materijal' },
-            { key: 'kolicina',   label: 'Kolicina', format: 'number' },
+            { key: 'kolicina',   label: 'Količina', format: 'number' },
             { key: 'jedinica',   label: 'Jedinica' },
             { key: 'cijena',     label: 'Nabavna cijena', format: 'currency' },
             { key: 'vrijednost', label: `Vrijednost (${VALUTA})`, format: 'currency' },
@@ -406,14 +406,14 @@ function IzvjestajPoslovanja() {
           <button
             onClick={handlePrintPdf}
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
-            title="Stampaj izvjestaj kao PDF"
+            title="Štampaj izvještaj kao PDF"
           >
             <Printer size={13} /> PDF
           </button>
           <button
             onClick={handleExportExcel}
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors"
-            title="Preuzmi izvjestaj kao Excel"
+            title="Preuzmi izvještaj kao Excel"
           >
             <Download size={13} /> Excel
           </button>
@@ -466,7 +466,7 @@ function IzvjestajPoslovanja() {
           <div className="bg-white border border-border rounded-xl p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <CreditCard size={14} className="text-green-500" />
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
             </div>
             <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(paymentsAgg.total, 0)}</p>
             <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.count} uplata</p>
@@ -499,7 +499,7 @@ function IzvjestajPoslovanja() {
               <p className="text-xs text-gray-500 uppercase tracking-wider">Dug (aktuelni)</p>
             </div>
             <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(paymentsAgg.dug, 0)}</p>
-            <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.duznika} duznika</p>
+            <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.duznika} dužnika</p>
           </div>
         </div>
 
@@ -634,17 +634,17 @@ function IzvjestajPoslovanja() {
         <div className="px-6 py-4 border-b border-border bg-accent-50/40 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Package size={16} className="text-accent-600" />
-            <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-wider">Utroseni materijali</h3>
+            <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-wider">Utrošeni materijali</h3>
           </div>
           <span className="text-xs text-gray-500">
             Ukupno: <strong className="text-accent-700">{iznos(materialTotals.ukupnoVrijednost, 2)}</strong> · {materialTotals.ukupnoStavki} stavki
           </span>
         </div>
         {materialLoading ? (
-          <div className="px-6 py-8 text-center text-xs text-gray-500">Ucitavanje materijala...</div>
+          <div className="px-6 py-8 text-center text-xs text-gray-500">Učitavanje materijala...</div>
         ) : materialStats.length === 0 ? (
           <div className="px-6 py-8 text-center text-xs text-gray-500">
-            Nema utrosenih materijala u izabranom periodu.
+            Nema utrošenih materijala u izabranom periodu.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -652,7 +652,7 @@ function IzvjestajPoslovanja() {
               <thead>
                 <tr className="bg-gray-50 border-b border-border">
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Materijal</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Kolicina</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Količina</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Jedinica</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Cijena ({VALUTA})</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Vrijednost ({VALUTA})</th>
@@ -683,7 +683,7 @@ function IzvjestajPoslovanja() {
       {/* Komparativna tabela ljekara */}
       <Card padding={false} className="mb-6">
         <div className="px-6 py-4 border-b border-border bg-primary-50/30">
-          <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-wider">Komparativni izvjestaj — ljekari</h3>
+          <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-wider">Komparativni izvještaj — ljekari</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

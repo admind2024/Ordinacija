@@ -134,7 +134,7 @@ export default function Notifications() {
     setOmniConfig(cfg);
     const result = await syncOmniConfigToDb(cfg);
     if (!result.success) {
-      void obavijesti('Greska pri snimanju Omni konfiguracije: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greška pri snimanju Omni konfiguracije: ' + (result.error || 'nepoznato'));
       return;
     }
     setOmniSaved(true);
@@ -170,7 +170,7 @@ export default function Notifications() {
     setSmsConfig(apiKey, senderName, email);
     const result = await syncSmsConfigToDb(apiKey, senderName, email);
     if (!result.success) {
-      void obavijesti('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greška pri snimanju u bazu: ' + (result.error || 'nepoznato'));
       return;
     }
     setConfigSaved(true);
@@ -257,7 +257,7 @@ export default function Notifications() {
     <div>
       <div className="mb-4">
         <h2 className="text-2xl font-bold text-gray-900">Notifikacije</h2>
-        <p className="text-sm text-gray-500 mt-1">SMS/Viber log i izvjestaj poruka</p>
+        <p className="text-sm text-gray-500 mt-1">SMS/Viber log i izvještaj poruka</p>
       </div>
 
       {/* Banner: podesavanja su premjestena u Settings */}
@@ -265,7 +265,7 @@ export default function Notifications() {
         <div className="flex items-center gap-3">
           <Settings size={20} className="text-primary-700" />
           <div>
-            <p className="text-sm font-semibold text-primary-900">Konfiguracija, Podsjetnici i Sabloni poruka su premjesteni u Podesavanja</p>
+            <p className="text-sm font-semibold text-primary-900">Konfiguracija, Podsjetnici i Šabloni poruka su premješteni u Podešavanja</p>
             <p className="text-xs text-primary-700 mt-0.5">SMS/Viber kredencijali, timing podsjetnika i uredjivanje template-a dostupni su na stranici Podesavanja (sifrom zasticeno).</p>
           </div>
         </div>
@@ -273,7 +273,7 @@ export default function Notifications() {
           href="/settings"
           className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors whitespace-nowrap"
         >
-          Otvori Podesavanja →
+          Otvori Podešavanja →
         </a>
       </div>
 
@@ -289,7 +289,7 @@ export default function Notifications() {
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 flex items-center gap-2">
           <Settings size={18} className="text-amber-600" />
           <p className="text-sm text-amber-800">
-            SMS nije konfigurisan. Unesite API kljuc i sender name na tabu <strong>Konfiguracija</strong>.
+            SMS nije konfigurisan. Unesite API ključ i sender name na tabu <strong>Konfiguracija</strong>.
           </p>
         </div>
       )}
@@ -299,9 +299,9 @@ export default function Notifications() {
         {[
           { key: 'config' as const, label: 'Konfiguracija' },
           { key: 'reminders' as const, label: 'Podsjetnici' },
-          { key: 'templates' as const, label: 'Sabloni' },
+          { key: 'templates' as const, label: 'Šabloni' },
           { key: 'log' as const, label: 'Log poruka' },
-          { key: 'izvjestaj' as const, label: 'Izvjestaj' },
+          { key: 'izvjestaj' as const, label: 'Izvještaj' },
         ].map((t) => (
           <button
             key={t.key}
@@ -320,11 +320,11 @@ export default function Notifications() {
             <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS API konfiguracija</h3>
             <div className="space-y-4 max-w-md">
               <Input
-                label="API kljuc *"
+                label="API ključ *"
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Unesite API kljuc iz radiant-sms"
+                placeholder="Unesite API ključ iz radiant-sms"
               />
               <Input
                 label="Sender Name *"
@@ -341,7 +341,7 @@ export default function Notifications() {
               />
               <div className="flex gap-2">
                 <Button onClick={handleSaveConfig} disabled={!apiKey || !senderName}>
-                  Sacuvaj konfiguraciju
+                  Sačuvaj konfiguraciju
                 </Button>
                 <Button variant="secondary" onClick={handleTestConnection} disabled={!apiKey || testing}>
                   {testing ? <Loader2 size={16} className="animate-spin" /> : 'Test konekcije'}
@@ -350,7 +350,7 @@ export default function Notifications() {
 
               {configSaved && (
                 <div className="flex items-center gap-2 text-green-600 text-sm">
-                  <CheckCircle size={16} /> Konfiguracija sacuvana
+                  <CheckCircle size={16} /> Konfiguracija sačuvana
                 </div>
               )}
               {testResult && (
@@ -364,7 +364,7 @@ export default function Notifications() {
 
           {/* Test SMS slanje */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Posalji test SMS</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Pošalji test SMS</h3>
             <div className="space-y-4 max-w-md">
               <Input
                 label="Broj telefona *"
@@ -381,9 +381,9 @@ export default function Notifications() {
               </div>
               <Button onClick={handleSendTestSms} disabled={!testPhone || !configured || sendingTest}>
                 {sendingTest ? (
-                  <><Loader2 size={16} className="animate-spin" /> Saljem...</>
+                  <><Loader2 size={16} className="animate-spin" /> Šaljem...</>
                 ) : (
-                  <><Send size={16} /> Posalji test SMS</>
+                  <><Send size={16} /> Pošalji test SMS</>
                 )}
               </Button>
               {testSendResult && (
@@ -432,13 +432,13 @@ export default function Notifications() {
                   {omniChannelMode === 'viber_then_sms'
                     ? 'Prvo se salje Viber. Ako ne stigne u 5 min ili primalac nije Viber korisnik, automatski SMS preko rakunat.'
                     : omniChannelMode === 'viber'
-                    ? 'Samo Viber. Ako primalac nije Viber korisnik, poruka nece biti isporucena.'
+                    ? 'Samo Viber. Ako primalac nije Viber korisnik, poruka neće biti isporučena.'
                     : 'Samo SMS preko rakunat. Omni se ne koristi.'}
                 </p>
               </div>
               <div className="flex gap-2">
                 <Button onClick={handleSaveOmniConfig} disabled={!omniUserId || !omniAuthKey}>
-                  Sacuvaj Omni konfiguraciju
+                  Sačuvaj Omni konfiguraciju
                 </Button>
                 <Button variant="secondary" onClick={handleTestOmniConnection} disabled={!omniUserId || !omniAuthKey || omniTesting}>
                   {omniTesting ? <Loader2 size={16} className="animate-spin" /> : 'Test konekcije'}
@@ -447,7 +447,7 @@ export default function Notifications() {
 
               {omniSaved && (
                 <div className="flex items-center gap-2 text-green-600 text-sm">
-                  <CheckCircle size={16} /> Omni konfiguracija sacuvana
+                  <CheckCircle size={16} /> Omni konfiguracija sačuvana
                 </div>
               )}
               {omniTestResult && (
@@ -463,7 +463,7 @@ export default function Notifications() {
 
           {/* Test Viber slanje */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Posalji test Viber poruku</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Pošalji test Viber poruku</h3>
             <div className="space-y-4 max-w-md">
               <Input
                 label="Broj telefona *"
@@ -482,9 +482,9 @@ export default function Notifications() {
               </div>
               <Button onClick={handleSendOmniTest} disabled={!omniTestPhone || !isOmniConfigured() || omniSendingTest}>
                 {omniSendingTest ? (
-                  <><Loader2 size={16} className="animate-spin" /> Saljem...</>
+                  <><Loader2 size={16} className="animate-spin" /> Šaljem...</>
                 ) : (
-                  <><Send size={16} /> Posalji test Viber</>
+                  <><Send size={16} /> Pošalji test Viber</>
                 )}
               </Button>
               {omniTestSendResult && (
@@ -536,8 +536,8 @@ export default function Notifications() {
               {/* Toggle */}
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Omoguci automatske podsjetnike</p>
-                  <p className="text-xs text-gray-500">SMS se salje automatski putem Supabase Edge Function</p>
+                  <p className="text-sm font-medium text-gray-900">Omogući automatske podsjetnike</p>
+                  <p className="text-xs text-gray-500">SMS se šalje automatski putem Supabase Edge Function</p>
                 </div>
                 <button
                   onClick={() => setReminderEnabled(!reminderEnabled)}
@@ -575,31 +575,31 @@ export default function Notifications() {
                   />
                   <p className="text-xs text-gray-500 mt-1">
                     {reminderTiming === 'dan_termina'
-                      ? 'SMS ce biti poslan u ovo vrijeme na dan termina'
-                      : 'SMS ce biti poslan u ovo vrijeme dan prije termina'}
+                      ? 'SMS će biti poslan u ovo vrijeme na dan termina'
+                      : 'SMS će biti poslan u ovo vrijeme dan prije termina'}
                   </p>
                 </div>
               )}
               {reminderTiming === 'sat_prije' && (
                 <p className="text-xs text-gray-500">
-                  SMS ce biti automatski poslan oko sat prije svakog pojedinacnog termina.
+                  SMS će biti automatski poslan oko sat prije svakog pojedinačnog termina.
                 </p>
               )}
 
               <div className="flex items-center gap-3">
                 <Button onClick={handleSaveReminders}>
-                  Sacuvaj podesavanja
+                  Sačuvaj podešavanja
                 </Button>
                 {reminderSaved && (
                   <span className="flex items-center gap-1 text-green-600 text-sm">
-                    <CheckCircle size={16} /> Sacuvano
+                    <CheckCircle size={16} /> Sačuvano
                   </span>
                 )}
               </div>
 
               {!configured && reminderEnabled && (
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800">
-                  SMS API nije konfigurisan. Podsjetnici nece raditi dok ne podesite API na tabu Konfiguracija.
+                  SMS API nije konfigurisan. Podsjetnici neće raditi dok ne podesite API na tabu Konfiguracija.
                 </div>
               )}
             </div>
@@ -627,7 +627,7 @@ export default function Notifications() {
               <p className="text-2xl font-bold text-gray-900">{sentToday.length}</p>
             </Card>
             <Card>
-              <p className="text-sm text-gray-500">Uspjesno</p>
+              <p className="text-sm text-gray-500">Uspješno</p>
               <p className="text-2xl font-bold text-green-600">{sentCount}</p>
             </Card>
             <Card>
@@ -640,7 +640,7 @@ export default function Notifications() {
 
       {tab === 'templates' && (
         <Card>
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS sabloni</h3>
+          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS šabloni</h3>
           <div className="space-y-3">
             {[
               { name: 'Potvrda zakazivanja', text: 'Postovani/a {ime}, vas termin je zakazan za {datum} u {vrijeme}h. Ljekar: {doctor}.' },
@@ -708,7 +708,7 @@ export default function Notifications() {
               <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
             </Card>
             <Card>
-              <p className="text-sm text-gray-500">Uspjesno poslano</p>
+              <p className="text-sm text-gray-500">Uspješno poslano</p>
               <p className="text-2xl font-bold text-green-600">{stats.sent}</p>
             </Card>
             <Card>
@@ -716,7 +716,7 @@ export default function Notifications() {
               <p className="text-2xl font-bold text-red-600">{stats.failed}</p>
             </Card>
             <Card>
-              <p className="text-sm text-gray-500">Uspjesnost</p>
+              <p className="text-sm text-gray-500">Uspješnost</p>
               <p className="text-2xl font-bold text-blue-600">
                 {stats.total > 0 ? Math.round((stats.sent / stats.total) * 100) : 0}%
               </p>
@@ -763,7 +763,7 @@ export default function Notifications() {
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-2">
                   <Filter size={16} className="text-gray-500" />
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Detaljan izvjestaj</h3>
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Detaljan izvještaj</h3>
                 </div>
                 <div className="flex gap-2 flex-wrap items-center">
                   <input
@@ -807,7 +807,7 @@ export default function Notifications() {
                     disabled={izvjestajRefreshing}
                     className="px-3 py-1.5 bg-primary-700 text-white rounded-lg text-xs hover:bg-primary-800 disabled:opacity-50"
                   >
-                    {izvjestajRefreshing ? 'Osvjezavam...' : 'Osvjezi'}
+                    {izvjestajRefreshing ? 'Osvježavam...' : 'Osvježi'}
                   </button>
                 </div>
               </div>
@@ -817,7 +817,7 @@ export default function Notifications() {
               <div className="flex flex-col items-center justify-center py-12 text-gray-500">
                 <BarChart3 size={48} className="mb-4" />
                 <p className="text-lg font-medium">Nema rezultata</p>
-                <p className="text-sm mt-1">Promijenite filtere ili sacekajte slanje poruka</p>
+                <p className="text-sm mt-1">Promijenite filtere ili sačekajte slanje poruka</p>
               </div>
             ) : (
               <>

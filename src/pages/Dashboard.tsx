@@ -346,7 +346,7 @@ export default function Dashboard() {
 
       if (payError) {
         console.error('Greska pri snimanju uplate:', payError);
-        void obavijesti(`Greska pri snimanju uplate: ${payError.message}`);
+        void obavijesti(`Greška pri snimanju uplate: ${payError.message}`);
       } else {
         // Azuriraj lokalni set za instant prikaz
         setPaidAppointmentIds((prev) => new Set([...prev, payExam.appointment_id!]));
@@ -589,7 +589,7 @@ export default function Dashboard() {
             <div className="px-4 md:px-6 py-3 md:py-4 border-b border-border flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <FileText size={16} className="text-green-600 shrink-0" />
-                <h3 className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-wider truncate">Zavrseni pregledi danas</h3>
+                <h3 className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-wider truncate">Završeni pregledi danas</h3>
               </div>
               <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm shrink-0">
                 <span className="font-semibold text-gray-900">{iznosSaKodom(todayExamsTotal, 2)}</span>
@@ -659,7 +659,7 @@ export default function Dashboard() {
                                 {iznos(total, 2)}
                               </span>
                               {!isFullyPaid && (
-                                <p className="text-xs text-amber-600 font-semibold mt-0.5 uppercase tracking-wider">Nije naplaceno</p>
+                                <p className="text-xs text-amber-600 font-semibold mt-0.5 uppercase tracking-wider">Nije naplaćeno</p>
                               )}
                             </>
                           )}
@@ -678,7 +678,7 @@ export default function Dashboard() {
                         <button
                           onClick={() => handlePrintExam(exam)}
                           className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
-                          title="Stampaj nalaz"
+                          title="Štampaj nalaz"
                         >
                           <Printer size={16} />
                         </button>
@@ -710,11 +710,11 @@ export default function Dashboard() {
                         onClick={() => handlePrintExam(exam)}
                         className="flex-1 py-2 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg flex items-center justify-center gap-1.5 transition-colors"
                       >
-                        <Printer size={14} /> Stampa
+                        <Printer size={14} /> Štampa
                       </button>
                       {isPaid ? (
                         <span className="flex-1 py-2 text-xs font-medium text-green-700 bg-green-100 rounded-lg flex items-center justify-center gap-1.5">
-                          <CheckCircle size={14} /> Placeno
+                          <CheckCircle size={14} /> Plaćeno
                         </span>
                       ) : (
                         <button
@@ -773,13 +773,13 @@ export default function Dashboard() {
             )}
             <div>
               <p className={`text-sm font-medium ${fiscalResult.result.success ? 'text-green-800' : 'text-red-800'}`}>
-                {fiscalResult.result.success ? 'Fiskalizacija uspjesna!' : 'Fiskalizacija neuspjesna'}
+                {fiscalResult.result.success ? 'Fiskalizacija uspješna!' : 'Fiskalizacija neuspješna'}
               </p>
               {fiscalResult.result.fic && (
                 <p className="text-xs text-green-600 mt-1">FIC: {fiscalResult.result.fic}</p>
               )}
               {fiscalResult.result.invoiceNumber && (
-                <p className="text-xs text-green-600">Racun: {fiscalResult.result.invoiceNumber}</p>
+                <p className="text-xs text-green-600">Račun: {fiscalResult.result.invoiceNumber}</p>
               )}
               {fiscalResult.result.error && (
                 <p className="text-xs text-red-600 mt-1">{fiscalResult.result.error}</p>
@@ -872,7 +872,7 @@ export default function Dashboard() {
 
             {/* Iznos uplate */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent placa</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent plaća</label>
               <div className="relative">
                 <input
                   type="number"
@@ -888,7 +888,7 @@ export default function Dashboard() {
 
             {/* Nacin placanja — smirenije */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Nacin placanja</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Način plaćanja</label>
               <div className="grid grid-cols-2 gap-2">
                 {([
                   ['gotovina', 'Gotovina'],
@@ -938,7 +938,7 @@ export default function Dashboard() {
                   <p className={`text-sm font-medium ${payFiskalizuj ? 'text-amber-900' : 'text-gray-700'}`}>
                     Fiskalizacija
                   </p>
-                  <p className="text-xs text-gray-500">Izdaj fiskalni racun</p>
+                  <p className="text-xs text-gray-500">Izdaj fiskalni račun</p>
                 </div>
               </div>
               <div className={`w-9 h-5 rounded-full transition-colors relative ${payFiskalizuj ? 'bg-amber-500' : 'bg-gray-300'}`}>
@@ -969,13 +969,13 @@ export default function Dashboard() {
                 onChange={(e) => setPayNapomena(e.target.value)}
                 rows={2}
                 className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus focus:border-primary-500 resize-none"
-                placeholder="Opciona biljeska..."
+                placeholder="Opciona bilješka..."
               />
             </div>
 
             {/* Dugmad */}
             <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-              <Button variant="secondary" onClick={() => setPayExam(null)}>Otkazi</Button>
+              <Button variant="secondary" onClick={() => setPayExam(null)}>Otkaži</Button>
               <Button onClick={handlePaySubmit} disabled={paySaving || payAmount <= 0}>
                 {paySaving ? 'Obrada...' : `Naplati ${iznosSaKodom(payAmount)}`}
               </Button>
@@ -1047,7 +1047,7 @@ export default function Dashboard() {
             )}
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="secondary" onClick={() => { setViewExam(null); handlePrintExam(viewExam); }}>
-                <Printer size={16} /> Stampaj
+                <Printer size={16} /> Štampaj
               </Button>
             </div>
           </div>

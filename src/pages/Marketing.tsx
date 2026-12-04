@@ -126,7 +126,7 @@ export default function Marketing() {
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 flex items-start gap-2">
           <Megaphone size={18} className="text-amber-600 mt-0.5" />
           <p className="text-sm text-amber-800">
-            Omni Messaging nije konfigurisan — Viber kampanje nece raditi. Podesi kredencijale u <strong>Podesavanja → Viber (Omni)</strong>.
+            Omni Messaging nije konfigurisan — Viber kampanje neće raditi. Podesi kredencijale u <strong>Podešavanja → Viber (Omni)</strong>.
           </p>
         </div>
       )}
@@ -135,7 +135,7 @@ export default function Marketing() {
         {[
           { key: 'kampanje' as const, label: 'Kampanje', icon: Megaphone },
           { key: 'nova_kampanja' as const, label: 'Nova kampanja', icon: Plus },
-          { key: 'izvjestaj' as const, label: 'Izvjestaj', icon: BarChart3 },
+          { key: 'izvjestaj' as const, label: 'Izvještaj', icon: BarChart3 },
           { key: 'email' as const, label: 'Email', icon: Mail },
           { key: 'kontakti' as const, label: 'Kontakti', icon: Users },
           { key: 'grupe' as const, label: 'Grupe', icon: Tags },
@@ -388,19 +388,19 @@ function IzvjestajTab() {
       <Card>
         <div className="flex items-center gap-3 flex-wrap">
           <BarChart3 size={18} className="text-gray-500" />
-          <h3 className="text-sm font-semibold text-gray-600">Izvjestaj Viber/SMS kampanja</h3>
+          <h3 className="text-sm font-semibold text-gray-600">Izvještaj Viber/SMS kampanja</h3>
           <div className="flex items-center gap-2 ml-auto">
             <label className="text-xs text-gray-500">Od</label>
             <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="px-2 py-1 border border-control rounded text-xs" />
             <label className="text-xs text-gray-500">Do</label>
             <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="px-2 py-1 border border-control rounded text-xs" />
-            <Button variant="secondary" onClick={load}>Osvjezi</Button>
+            <Button variant="secondary" onClick={load}>Osvježi</Button>
           </div>
         </div>
       </Card>
 
       {loading ? (
-        <Card><div className="py-8 text-center text-gray-500">Ucitavam...</div></Card>
+        <Card><div className="py-8 text-center text-gray-500">Učitavam...</div></Card>
       ) : (
         <>
           {/* Summary stats — 2 kartice po redu na mobilnom, 3/6 na desktopu */}
@@ -448,13 +448,13 @@ function IzvjestajTab() {
                 <p className="text-xs text-sky-700 font-semibold uppercase tracking-wider">SMS ✓</p>
               </div>
               <p className="fluid-h2 font-bold text-sky-700 leading-tight">{stats.smsDelivered}</p>
-              <p className="text-xs text-sky-600/70 mt-0.5">isporuceno</p>
+              <p className="text-xs text-sky-600/70 mt-0.5">isporučeno</p>
             </div>
           </div>
 
           {/* Viber fail reasons breakdown */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-600 mb-3">Viber neisporuceno — razlozi</h3>
+            <h3 className="text-sm font-semibold text-gray-600 mb-3">Viber neisporučeno — razlozi</h3>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {[
                 { label: 'Not Viber user', value: stats.viberFailReasons.notViberUser, color: 'bg-gray-100 text-gray-700' },
@@ -817,7 +817,7 @@ function KontaktiTab() {
 
       const { error } = await supabase.from('contacts').insert(rows);
       if (error) {
-        void obavijesti('Greska pri uvozu: ' + error.message);
+        void obavijesti('Greška pri uvozu: ' + error.message);
       } else {
         void obavijesti(`Uvezeno ${rows.length} kontakata.`);
         load();
@@ -861,12 +861,12 @@ function KontaktiTab() {
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Učitavam...</div>
         ) : filtered.length === 0 ? (
           <div className="py-12 text-center text-gray-500">
             <Users size={48} className="mx-auto mb-3" />
             <p>Nema kontakata</p>
-            <p className="text-xs mt-1">Dodaj rucno ili uvezi CSV fajl</p>
+            <p className="text-xs mt-1">Dodaj ručno ili uvezi CSV fajl</p>
           </div>
         ) : (
           <div className="divide-y divide-border">
@@ -960,7 +960,7 @@ function ContactForm({ contact, onClose, onSaved }: { contact: Contact | null; o
           />
         </div>
         <div className="flex gap-2 justify-end pt-2">
-          <Button variant="secondary" onClick={onClose}>Otkazi</Button>
+          <Button variant="secondary" onClick={onClose}>Otkaži</Button>
           <Button onClick={handleSave} disabled={!ime || !telefon || saving}>
             {saving ? <Loader2 size={16} className="animate-spin" /> : 'Sacuvaj'}
           </Button>
@@ -1004,12 +1004,12 @@ function GrupeTab() {
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Učitavam...</div>
         ) : groups.length === 0 ? (
           <div className="py-12 text-center text-gray-500">
             <Tags size={48} className="mx-auto mb-3" />
             <p>Nema grupa</p>
-            <p className="text-xs mt-1">Grupe omogucavaju ciljanje kampanja na odredjene skupove primalaca</p>
+            <p className="text-xs mt-1">Grupe omogućavaju ciljanje kampanja na određene skupove primalaca</p>
           </div>
         ) : (
           <div className="divide-y divide-border">
@@ -1018,7 +1018,7 @@ function GrupeTab() {
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-900">{g.naziv}</p>
                   <p className="text-xs text-gray-500">
-                    {g.tip === 'staticka' ? 'Staticka grupa' : 'Dinamicka grupa (filter)'}
+                    {g.tip === 'staticka' ? 'Statička grupa' : 'Dinamička grupa (filter)'}
                     {g.napomena && ` · ${g.napomena}`}
                   </p>
                 </div>
@@ -1126,14 +1126,14 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
               onClick={() => setTip('staticka')}
               className={`flex-1 px-4 py-2 rounded-lg text-sm border ${tip === 'staticka' ? 'bg-primary-50 border-primary-500 text-primary-700' : 'border-border'}`}
             >
-              <strong>Staticka</strong>
+              <strong>Statička</strong>
               <p className="text-xs">Fiksna lista u momentu kreiranja</p>
             </button>
             <button
               onClick={() => setTip('dinamicka')}
               className={`flex-1 px-4 py-2 rounded-lg text-sm border ${tip === 'dinamicka' ? 'bg-primary-50 border-primary-500 text-primary-700' : 'border-border'}`}
             >
-              <strong>Dinamicka</strong>
+              <strong>Dinamička</strong>
               <p className="text-xs">Filter koji se primjenjuje pri svakoj kampanji</p>
             </button>
           </div>
@@ -1187,14 +1187,14 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
         {tip === 'dinamicka' && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
-              Filter se izvrsava nad pacijentima kad god se kampanja pokrene. Ostavite polja prazna da ignorisete filter.
+              Filter se izvršava nad pacijentima kad god se kampanja pokrene. Ostavite polja prazna da ignorišete filter.
             </p>
             <Input label="Grad" value={grad} onChange={(e) => setGrad(e.target.value)} placeholder="npr. Niksic" />
             <div className="grid grid-cols-2 gap-3">
-              <Input label="Godiste od" type="number" value={yearFrom} onChange={(e) => setYearFrom(e.target.value)} placeholder="1960" />
-              <Input label="Godiste do" type="number" value={yearTo} onChange={(e) => setYearTo(e.target.value)} placeholder="2010" />
+              <Input label="Godište od" type="number" value={yearFrom} onChange={(e) => setYearFrom(e.target.value)} placeholder="1960" />
+              <Input label="Godište do" type="number" value={yearTo} onChange={(e) => setYearTo(e.target.value)} placeholder="2010" />
             </div>
-            <Input label="Tagovi (odvojeni zarezima)" value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} placeholder="vip, dugogodisnji" />
+            <Input label="Tagovi (odvojeni zarezima)" value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} placeholder="vip, dugogodišnji" />
           </div>
         )}
 
@@ -1203,7 +1203,7 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
         </div>
 
         <div className="flex gap-2 justify-end">
-          <Button variant="secondary" onClick={onClose}>Otkazi</Button>
+          <Button variant="secondary" onClick={onClose}>Otkaži</Button>
           <Button onClick={handleSave} disabled={!naziv || saving}>
             {saving ? <Loader2 size={16} className="animate-spin" /> : 'Sacuvaj grupu'}
           </Button>
@@ -1271,7 +1271,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
                   }}
                 />
                 <div className="absolute inset-0 hidden items-center justify-center text-xs text-gray-600 bg-gray-100">
-                  Slika se ne ucitava
+                  Slika se ne učitava
                 </div>
               </div>
             )}
@@ -1290,7 +1290,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
                   }}
                 />
                 <div className="absolute inset-0 hidden items-center justify-center text-xs text-gray-400 bg-gray-800">
-                  Video se ne ucitava
+                  Video se ne učitava
                 </div>
               </div>
             )}
@@ -1507,7 +1507,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
     if (result.success) {
       setEstimate({ total: result.total_recipients || 0, cost: result.cost_estimation || 0 });
     } else {
-      void obavijesti('Greska pri procjeni: ' + result.error);
+      void obavijesti('Greška pri procjeni: ' + result.error);
     }
     setEstimating(false);
   }
@@ -1591,7 +1591,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                       )}
                       {cfg.needsButton && (
                         <>
-                          <Input label="Caption (tekst dugmeta) *" value={viberCaption} onChange={(e) => setViberCaption(e.target.value)} placeholder="Rezervisi termin" />
+                          <Input label="Caption (tekst dugmeta) *" value={viberCaption} onChange={(e) => setViberCaption(e.target.value)} placeholder="Rezerviši termin" />
                           <Input label="Action URL (link dugmeta) *" value={viberActionUrl} onChange={(e) => setViberActionUrl(e.target.value)} placeholder="https://..." />
                         </>
                       )}
@@ -1795,8 +1795,8 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
             <div className="space-y-3 bg-gray-50 p-3 rounded-lg">
               <Input label="Grad" value={filterGrad} onChange={(e) => setFilterGrad(e.target.value)} />
               <div className="grid grid-cols-2 gap-3">
-                <Input label="Godiste od" type="number" value={filterYearFrom} onChange={(e) => setFilterYearFrom(e.target.value)} />
-                <Input label="Godiste do" type="number" value={filterYearTo} onChange={(e) => setFilterYearTo(e.target.value)} />
+                <Input label="Godište od" type="number" value={filterYearFrom} onChange={(e) => setFilterYearFrom(e.target.value)} />
+                <Input label="Godište do" type="number" value={filterYearTo} onChange={(e) => setFilterYearTo(e.target.value)} />
               </div>
               <Input label="Tagovi (zarez)" value={filterTags} onChange={(e) => setFilterTags(e.target.value)} />
             </div>
@@ -1823,13 +1823,13 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
             onClick={() => setSendMode('now')}
             className={`px-4 py-2 rounded-lg text-sm border ${sendMode === 'now' ? 'bg-primary-50 border-primary-500' : 'border-border'}`}
           >
-            Posalji odmah
+            Pošalji odmah
           </button>
           <button
             onClick={() => setSendMode('later')}
             className={`px-4 py-2 rounded-lg text-sm border ${sendMode === 'later' ? 'bg-primary-50 border-primary-500' : 'border-border'}`}
           >
-            Zakazi za kasnije
+            Zakaži za kasnije
           </button>
         </div>
         {sendMode === 'later' && (
@@ -1846,7 +1846,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
       <div className="flex gap-2 items-center">
         <Button onClick={handleSubmit} disabled={submitting}>
           {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-          {sendMode === 'now' ? 'Posalji kampanju' : 'Zakazi kampanju'}
+          {sendMode === 'now' ? 'Pošalji kampanju' : 'Zakaži kampanju'}
         </Button>
         {submitResult && (
           <div className={`flex items-center gap-2 text-sm ${submitResult.success ? 'text-green-600' : 'text-red-600'}`}>
@@ -1895,13 +1895,13 @@ function KampanjeTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <Button variant="secondary" onClick={load}>Osvjezi</Button>
+        <Button variant="secondary" onClick={load}>Osvježi</Button>
         <span className="text-xs text-gray-500 ml-auto">{campaigns.length} kampanja</span>
       </div>
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Učitavam...</div>
         ) : campaigns.length === 0 ? (
           <div className="py-12 text-center text-gray-500">
             <Megaphone size={48} className="mx-auto mb-3" />
@@ -1914,12 +1914,12 @@ function KampanjeTab() {
               <span className="flex-1">Naziv</span>
               <span className="w-24 text-center">Status</span>
               <span className="w-12 text-right" title="Ukupno primalaca">∑</span>
-              <span className="w-12 text-right text-purple-700" title="Viber isporuceno">V✓</span>
+              <span className="w-12 text-right text-purple-700" title="Viber isporučeno">V✓</span>
               <span className="w-12 text-right text-green-700" title="Viber seen">Seen</span>
               <span className="w-12 text-right text-blue-700" title="Viber kliknuto">Click</span>
               <span className="w-14 text-right text-amber-700" title="SMS fallback">Fall</span>
-              <span className="w-12 text-right text-sky-700" title="SMS isporuceno">S✓</span>
-              <span className="w-12 text-right text-red-700" title="Neuspjesno">Fail</span>
+              <span className="w-12 text-right text-sky-700" title="SMS isporučeno">S✓</span>
+              <span className="w-12 text-right text-red-700" title="Neuspješno">Fail</span>
               <span className="w-28 text-right">Kreirano</span>
               <span className="w-20 text-right">Akcije</span>
             </div>
@@ -1954,7 +1954,7 @@ function KampanjeTab() {
                     <button
                       onClick={(e) => handleCancel(c.id, e)}
                       className="p-1 text-gray-500 hover:text-amber-600"
-                      title="Otkazi"
+                      title="Otkaži"
                     >
                       <XCircle size={14} />
                     </button>
@@ -1962,7 +1962,7 @@ function KampanjeTab() {
                   <button
                     onClick={(e) => handleDelete(c.id, e)}
                     className="p-1 text-gray-500 hover:text-red-600"
-                    title="Obrisi"
+                    title="Obriši"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -2010,7 +2010,7 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-gray-50 rounded p-3"><p className="text-xs text-gray-500">Primaoca</p><p className="text-xl font-bold">{campaign.total_recipients}</p></div>
           <div className="bg-purple-50 rounded p-3">
-            <p className="text-xs text-purple-600">Viber isporuceno</p>
+            <p className="text-xs text-purple-600">Viber isporučeno</p>
             <p className="text-xl font-bold text-purple-700">{campaign.viber_delivered_count || 0}</p>
           </div>
           <div className="bg-green-50 rounded p-3">
@@ -2028,11 +2028,11 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
             <p className="text-xl font-bold text-amber-700">{campaign.fallback_count || 0}</p>
           </div>
           <div className="bg-sky-50 rounded p-3">
-            <p className="text-xs text-sky-600">SMS isporuceno</p>
+            <p className="text-xs text-sky-600">SMS isporučeno</p>
             <p className="text-xl font-bold text-sky-700">{campaign.sms_delivered_count || 0}</p>
           </div>
           <div className="bg-red-50 rounded p-3">
-            <p className="text-xs text-red-600">Neuspjesno</p>
+            <p className="text-xs text-red-600">Neuspješno</p>
             <p className="text-xl font-bold text-red-700">{campaign.failed_count || 0}</p>
           </div>
           <div className="bg-gray-50 rounded p-3">

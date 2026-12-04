@@ -237,7 +237,7 @@ export default function Debts() {
           </div>
           <div className="text-center px-4 py-2 bg-amber-50 rounded-xl border border-amber-100">
             <p className="text-2xl font-bold text-amber-700">{aktivnihDuznika}</p>
-            <p className="text-xs uppercase tracking-wider text-amber-500 font-medium">Duznika</p>
+            <p className="text-xs uppercase tracking-wider text-amber-500 font-medium">Dužnika</p>
           </div>
         </div>
       </div>
@@ -250,7 +250,7 @@ export default function Debts() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Pretrazi po imenu..."
+            placeholder="Pretraži po imenu..."
             className="w-full pl-9 pr-3 py-2.5 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
           />
         </div>
@@ -265,7 +265,7 @@ export default function Debts() {
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
             >
-              {s === 'aktivan' ? 'Aktivni' : s === 'placen' ? 'Placeni' : 'Svi'}
+              {s === 'aktivan' ? 'Aktivni' : s === 'placen' ? 'Plaćeni' : 'Svi'}
             </button>
           ))}
         </div>
@@ -299,7 +299,7 @@ export default function Debts() {
                     type="text"
                     value={newPatientSearch}
                     onChange={(e) => searchPatients(e.target.value)}
-                    placeholder="Pretrazi pacijenta..."
+                    placeholder="Pretraži pacijenta..."
                     className="w-full px-3 py-2.5 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
                   />
                   {patientResults.length > 0 && (
@@ -339,7 +339,7 @@ export default function Debts() {
                 type="text"
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
-                placeholder="Za sta je dug..."
+                placeholder="Za šta je dug..."
                 className="w-full px-3 py-2.5 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
               />
             </div>
@@ -364,13 +364,13 @@ export default function Debts() {
 
       {/* Lista */}
       {loading ? (
-        <div className="text-center py-16 text-gray-500">Ucitavanje...</div>
+        <div className="text-center py-16 text-gray-500">Učitavanje...</div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
           <Wallet size={48} className="mx-auto mb-4 text-gray-200" />
           <p className="text-gray-500 font-medium">Nema dugovanja</p>
           <p className="text-sm text-gray-300 mt-1">
-            {searchQuery ? 'Probajte drugi pojam' : filterStatus === 'placen' ? 'Nema placenih dugova' : 'Svi dugovi su placeni'}
+            {searchQuery ? 'Probajte drugi pojam' : filterStatus === 'placen' ? 'Nema plaćenih dugova' : 'Svi dugovi su plaćeni'}
           </p>
         </div>
       ) : (
@@ -411,7 +411,7 @@ export default function Debts() {
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={`text-xs px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider
                       ${debt.status === 'placen' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
-                      {debt.status === 'placen' ? 'Placen' : 'Aktivan'}
+                      {debt.status === 'placen' ? 'Plaćen' : 'Aktivan'}
                     </span>
                     {isExpanded ? <ChevronDown size={16} className="text-gray-500" /> : <ChevronRight size={16} className="text-gray-500" />}
                   </div>
@@ -513,7 +513,7 @@ export default function Debts() {
                       datum: debtUplate[0]?.datum || debt.datum_nastanka,
                       tip: 'zatvoren',
                       title: 'Dug zatvoren',
-                      subtitle: `Ukupno uplaceno ${iznos(placeno, 2)}`,
+                      subtitle: `Ukupno uplaćeno ${iznos(placeno, 2)}`,
                     });
                   }
 
@@ -528,7 +528,7 @@ export default function Debts() {
                       {/* Progress bar — cistiji, bez srednjeg "od X" */}
                       <div className="mt-4 mb-4">
                         <div className="flex items-center justify-between text-xs mb-1.5 tabular-nums">
-                          <span className="text-green-700 font-medium">Placeno {iznos(placeno, 2)}</span>
+                          <span className="text-green-700 font-medium">Plaćeno {iznos(placeno, 2)}</span>
                           <span className={debt.status === 'placen' ? 'text-green-700 font-semibold' : 'text-red-600 font-semibold'}>
                             {debt.status === 'placen' ? 'Izmiren' : `Preostalo ${iznos(debt.preostalo, 2)}`}
                           </span>
@@ -637,7 +637,7 @@ export default function Debts() {
                                   onChange={(e) => setPayMethod(e.target.value)}
                                   className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 bg-white"
                                 >
-                                  <option value="kes">Kes</option>
+                                  <option value="kes">Keš</option>
                                   <option value="kartica">Kartica</option>
                                   <option value="transfer">Transfer</option>
                                 </select>
@@ -675,7 +675,7 @@ export default function Debts() {
                           onClick={async () => { if (await potvrdi('Obrisati ovo dugovanje?', { potvrdi: 'Obriši dugovanje', opasno: true })) handleDeleteDebt(debt.id); }}
                           className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 transition-colors"
                         >
-                          <Trash2 size={12} /> Obrisi
+                          <Trash2 size={12} /> Obriši
                         </button>
                       </div>
                     </div>

@@ -48,7 +48,7 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
               <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                 exam.status === 'zavrsen' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
               }`}>
-                {exam.status === 'zavrsen' ? 'Zavrsen' : 'Draft'}
+                {exam.status === 'zavrsen' ? 'Završen' : 'Draft'}
               </span>
             </button>
 
@@ -62,7 +62,7 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
                 )}
                 {exam.nalaz && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Klinicki nalaz</p>
+                    <p className="text-xs font-semibold text-gray-500 uppercase">Klinički nalaz</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.nalaz}</p>
                   </div>
                 )}

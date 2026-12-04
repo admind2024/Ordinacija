@@ -276,7 +276,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
           {/* Vec placeno */}
           {balance.paid > 0 && (
             <div className="px-4 py-2 flex justify-between text-sm text-green-600">
-              <span>Vec placeno</span>
+              <span>Već plaćeno</span>
               <span className="tabular-nums">−{iznosSaKodom(balance.paid, 2)}</span>
             </div>
           )}
@@ -290,7 +290,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
 
         {/* Iznos uplate */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent placa</label>
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent plaća</label>
           <div className="relative">
             <input
               type="number"
@@ -307,7 +307,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
 
         {/* Nacin placanja */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Nacin placanja *</label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Način plaćanja *</label>
           <div className="grid grid-cols-2 gap-2">
             {([
               ['gotovina', 'Gotovina', 'border-green-500 bg-green-50 text-green-700'],
@@ -354,7 +354,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               <p className={`text-sm font-medium ${fiskalizuj ? 'text-amber-800' : 'text-gray-700'}`}>
                 Fiskalizacija
               </p>
-              <p className="text-xs text-gray-500">Izdaj fiskalni racun</p>
+              <p className="text-xs text-gray-500">Izdaj fiskalni račun</p>
             </div>
           </div>
           <div className={`w-11 h-6 rounded-full transition-colors relative ${fiskalizuj ? 'bg-amber-500' : 'bg-gray-300'}`}>
@@ -372,7 +372,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               </p>
               {existingDebt !== null && existingDebt > 0 ? (
                 <p className="text-xs text-red-600 mt-0.5">
-                  {patient?.ime} {patient?.prezime} vec ima aktivan dug <strong>{iznosSaKodom(existingDebt, 2)}</strong> —
+                  {patient?.ime} {patient?.prezime} već ima aktivan dug <strong>{iznosSaKodom(existingDebt, 2)}</strong> —
                   nadovezuje se na njega (novi ukupan: <strong>{iznosSaKodom((existingDebt + remaining), 2)}</strong>).
                 </p>
               ) : (
@@ -390,13 +390,13 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2} className="resize-none"
-            placeholder="Opciona biljeska..."
+            placeholder="Opciona bilješka..."
           />
         </div>
 
         {/* Dugmad */}
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="secondary" type="button" onClick={onClose}>Otkazi</Button>
+          <Button variant="secondary" type="button" onClick={onClose}>Otkaži</Button>
           <Button type="submit" disabled={saving}>
             {saving ? 'Obrada...' : `Naplati ${iznosSaKodom(iznos)}`}
           </Button>

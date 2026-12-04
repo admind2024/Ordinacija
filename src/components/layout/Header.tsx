@@ -19,7 +19,7 @@ export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, co
 
   const roleLabels: Record<string, string> = {
     admin: 'Administrator',
-    menadzer: 'Menadzer',
+    menadzer: 'Menadžer',
     recepcija: 'Recepcija',
     ljekar: 'Ljekar',
     marketing: 'Marketing',
@@ -41,8 +41,8 @@ export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, co
           <button
             onClick={onToggleCollapsed}
             className="hidden md:inline-flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors shrink-0"
-            aria-label={collapsed ? 'Prosiri meni' : 'Suzi meni'}
-            title={collapsed ? 'Prosiri meni' : 'Suzi meni'}
+            aria-label={collapsed ? 'Proširi meni' : 'Suzi meni'}
+            title={collapsed ? 'Proširi meni' : 'Suzi meni'}
           >
             {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
           </button>

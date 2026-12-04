@@ -231,9 +231,9 @@ export default function AppointmentModal({
       const prviEnd = format(new Date(prvi.kraj), 'HH:mm');
       const pacijentIme = prviPacijent ? `${prviPacijent.ime} ${prviPacijent.prezime}` : '(nepoznat pacijent)';
       void obavijesti(
-        `${roomName} je vec zauzeta u ovom intervalu.\n\n` +
+        `${roomName} je već zauzeta u ovom intervalu.\n\n` +
           `${prviStart}–${prviEnd}: ${pacijentIme}` +
-          (conflicts.length > 1 ? `\n(+ jos ${conflicts.length - 1} preklapanje)` : '') +
+          (conflicts.length > 1 ? `\n(+ još ${conflicts.length - 1} preklapanje)` : '') +
           `\n\nIzaberi drugu prostoriju ili drugo vrijeme.`,
       );
       return;
@@ -332,7 +332,7 @@ export default function AppointmentModal({
             <>
               <input
                 type="text"
-                placeholder="Pretrazite po imenu ili telefonu..."
+                placeholder="Pretražite po imenu ili telefonu..."
                 value={patientSearch}
                 onChange={(e) => {
                   setPatientSearch(e.target.value);
@@ -502,7 +502,7 @@ export default function AppointmentModal({
 
         {/* Materijali */}
         <div>
-          <Select label="Utroseni materijali"
+          <Select label="Utrošeni materijali"
             onChange={(e) => {
               if (e.target.value) addMaterial(e.target.value);
               e.target.value = '';
@@ -552,17 +552,17 @@ export default function AppointmentModal({
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2} className="resize-none"
-            placeholder="Interna biljeska..."
+            placeholder="Interna bilješka..."
           />
         </div>
 
         {/* Dugmad */}
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="secondary" type="button" onClick={onClose}>
-            Otkazi
+            Otkaži
           </Button>
           <Button type="submit" disabled={!selectedPatientId}>
-            {isEdit ? 'Sacuvaj izmjene' : 'Zakazi termin'}
+            {isEdit ? 'Sačuvaj izmjene' : 'Zakaži termin'}
           </Button>
         </div>
       </form>

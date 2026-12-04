@@ -16,10 +16,10 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { path: '/',           label: 'Pocetna',    icon: LayoutDashboard, roles: ['admin', 'menadzer', 'recepcija', 'ljekar', 'marketing'] },
+  { path: '/',           label: 'Početna',    icon: LayoutDashboard, roles: ['admin', 'menadzer', 'recepcija', 'ljekar', 'marketing'] },
   { path: '/kalendar',   label: 'Kalendar',   icon: CalendarDays,    roles: ['admin', 'menadzer', 'recepcija', 'ljekar'] },
   { path: '/naplata',    label: 'Naplata',    icon: CreditCard,      roles: ['admin', 'menadzer', 'recepcija'] },
-  { path: '/izvjestaji', label: 'Izvjestaj',  icon: BarChart3,       roles: ['admin', 'menadzer'] },
+  { path: '/izvjestaji', label: 'Izvještaj',  icon: BarChart3,       roles: ['admin', 'menadzer'] },
   { path: '/marketing',  label: 'Marketing',  icon: Megaphone,       roles: ['admin', 'menadzer', 'marketing'] },
 ];
 

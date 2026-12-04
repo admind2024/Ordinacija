@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signIn(email: string, password: string) {
     if (!ALLOWED_PASSWORDS.includes(password)) {
-      return { error: 'Pogresna sifra' };
+      return { error: 'Pogrešna šifra' };
     }
 
     // Look up user in Supabase users table

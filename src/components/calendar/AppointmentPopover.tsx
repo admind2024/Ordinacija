@@ -176,14 +176,14 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
               if (!(await potvrdi('Obrisati ovaj termin?', { potvrdi: 'Obriši termin', opasno: true }))) return;
               const result = await deleteAppointment(appointment.id);
               if (!result.success) {
-                void obavijesti(`Ne mogu da obrisem termin.\n${result.error || ''}`);
+                void obavijesti(`Ne mogu da obrišem termin.\n${result.error || ''}`);
                 return;
               }
               onClose();
             }}
           >
             <Trash2 size={14} />
-            Obrisi
+            Obriši
           </Button>
         </div>
 

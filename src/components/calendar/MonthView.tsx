@@ -87,7 +87,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
                   ))}
                   {dayApts.length > MAX_VISIBLE && (
                     <p className="text-xs text-gray-500 pl-1">
-                      +{dayApts.length - MAX_VISIBLE} jos
+                      +{dayApts.length - MAX_VISIBLE} još
                     </p>
                   )}
                 </div>

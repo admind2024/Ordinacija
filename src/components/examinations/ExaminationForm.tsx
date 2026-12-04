@@ -124,7 +124,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
               value={razlogDolaska}
               onChange={(e) => setRazlogDolaska(e.target.value)}
               rows={3}
-              placeholder="Zasto je pacijent dosao, heteroanamneza, tegobe..."
+              placeholder="Zašto je pacijent došao, heteroanamneza, tegobe..."
               className={taCls}
             />
           </div>
@@ -199,13 +199,13 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
           />
           <label className={`${sectionLabel} mt-3`}>
-            Interna napomena <span className="text-gray-500 font-normal normal-case">(ne stampa se)</span>
+            Interna napomena <span className="text-gray-500 font-normal normal-case">(ne štampa se)</span>
           </label>
           <textarea
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2}
-            placeholder="Interne biljeske..."
+            placeholder="Interne bilješke..."
             className={`${taCls} bg-amber-50`}
           />
         </div>
@@ -214,7 +214,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
       <div className="flex flex-wrap gap-3 pt-2">
         <Button onClick={() => onSave(getData(), false)} disabled={saving}>
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-          Sacuvaj
+          Sačuvaj
         </Button>
         <Button
           variant="secondary"
@@ -222,7 +222,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           disabled={saving}
         >
           <CheckCircle size={16} />
-          Zavrsi pregled
+          Završi pregled
         </Button>
       </div>
 
@@ -233,7 +233,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CheckCircle size={18} className="text-green-600" />
-                <h3 id="zavrsi-pregled-naslov" className="font-semibold text-gray-900">Zavrsi pregled</h3>
+                <h3 id="zavrsi-pregled-naslov" className="font-semibold text-gray-900">Završi pregled</h3>
               </div>
               <button
                 onClick={() => !saving && setConfirmFinish(false)}
@@ -245,8 +245,8 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
               </button>
             </div>
             <div className="px-5 py-4">
-              <p className="text-sm text-gray-700">Zelite li da stampate nalaz?</p>
-              <p className="text-xs text-gray-500 mt-1">Pregled se u oba slucaja cuva i zatvara.</p>
+              <p className="text-sm text-gray-700">Želite li da štampate nalaz?</p>
+              <p className="text-xs text-gray-500 mt-1">Pregled se u oba slučaja čuva i zatvara.</p>
             </div>
             <div className="px-5 py-3 border-t border-border flex flex-wrap gap-2 justify-end">
               <Button

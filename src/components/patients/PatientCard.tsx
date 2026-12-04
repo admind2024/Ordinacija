@@ -150,7 +150,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
               <Edit size={14} /> <span className="hidden sm:inline">Izmijeni</span>
             </Button>
             <Button variant="danger" size="sm" onClick={onDelete}>
-              <Trash2 size={14} /> <span className="hidden sm:inline">Obrisi</span>
+              <Trash2 size={14} /> <span className="hidden sm:inline">Obriši</span>
             </Button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
               {patient.pol && (
                 <>
                   <span className="text-white/30">·</span>
-                  <span>{patient.pol === 'muski' ? 'Muski' : patient.pol === 'zenski' ? 'Zenski' : 'Ostalo'}</span>
+                  <span>{patient.pol === 'muski' ? 'Muški' : patient.pol === 'zenski' ? 'Ženski' : 'Ostalo'}</span>
                 </>
               )}
               {patient.telefon && (
@@ -237,7 +237,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
               <CreditCard size={18} className="text-green-600" />
             </div>
             <div>
-              <p className="text-xs text-gray-500">Uplaceno</p>
+              <p className="text-xs text-gray-500">Uplaćeno</p>
               <p className="text-xl font-bold text-green-700">{iznos(ukupnoPlaceno, 0)}</p>
             </div>
           </div>
@@ -289,15 +289,15 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {tab === 'info' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Licni podaci</h3>
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Lični podaci</h3>
             <div className="space-y-2 text-sm">
               {patient.datum_rodjenja ? (
-                <InfoRow icon={<Calendar size={14} />} label="Datum rodjenja"
+                <InfoRow icon={<Calendar size={14} />} label="Datum rođenja"
                   value={`${new Date(patient.datum_rodjenja).toLocaleDateString('sr-Latn-ME')}${godine !== null ? ` (${godine} god.)` : ''}`} />
               ) : null}
               {patient.pol && (
                 <InfoRow icon={<User size={14} />} label="Pol"
-                  value={patient.pol === 'muski' ? 'Muski' : patient.pol === 'zenski' ? 'Zenski' : 'Ostalo'} />
+                  value={patient.pol === 'muski' ? 'Muški' : patient.pol === 'zenski' ? 'Ženski' : 'Ostalo'} />
               )}
               {patient.ime_roditelja && (
                 <InfoRow icon={<User size={14} />} label="Ime roditelja" value={patient.ime_roditelja} />
@@ -435,7 +435,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Sumarni pregled</h3>
             <div className="space-y-3">
               <FinRow label="Ukupna vrijednost usluga" value={totalUsluga} />
-              <FinRow label="Ukupno uplaceno" value={ukupnoPlaceno} colorPositive />
+              <FinRow label="Ukupno uplaćeno" value={ukupnoPlaceno} colorPositive />
               <FinRow label="Prvobitni saldo" value={patient.pocetno_stanje} />
               <FinRow label="Aktivno dugovanje" value={ukupnoDug} colorNegative />
               {patient.popust > 0 && (
@@ -453,7 +453,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
               <span className="text-gray-700">{prvaPosjeta}</span>
             </div>
             <p className="text-xs text-gray-500 mt-4">
-              Za detaljan pregled pojedinacnih uplata i dugovanja, otidji na tab <strong>Dugovanja</strong> ili u stranicu <strong>Dugovanja</strong> u meniju.
+              Za detaljan pregled pojedinačnih uplata i dugovanja, otiđi na tab <strong>Dugovanja</strong> ili u stranicu <strong>Dugovanja</strong> u meniju.
             </p>
           </Card>
         </div>
@@ -496,7 +496,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                       <p className="text-xs text-gray-500">od {iznos(Number(d.iznos), 2)}</p>
                     </div>
                     <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
-                      {isActive ? 'Aktivan' : 'Placen'}
+                      {isActive ? 'Aktivan' : 'Plaćen'}
                     </span>
                   </div>
                 );

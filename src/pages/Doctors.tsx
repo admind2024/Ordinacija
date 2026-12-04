@@ -74,7 +74,7 @@ export default function Doctors() {
               <Edit size={14} /> Izmijeni
             </Button>
             <Button variant="danger" size="sm" onClick={() => handleDelete(selected)}>
-              <Trash2 size={14} /> Obrisi
+              <Trash2 size={14} /> Obriši
             </Button>
           </div>
         </div>

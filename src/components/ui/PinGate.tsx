@@ -9,7 +9,7 @@ interface PinGateProps {
   title?: string;
 }
 
-export default function PinGate({ children, title = 'Podesavanja' }: PinGateProps) {
+export default function PinGate({ children, title = 'Podešavanja' }: PinGateProps) {
   const [unlocked, setUnlocked] = useState(false);
   const [digits, setDigits] = useState<string[]>(Array(PIN_LENGTH).fill(''));
   const [error, setError] = useState('');

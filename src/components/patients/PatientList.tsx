@@ -48,7 +48,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
           <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
           <input
             type="text"
-            placeholder="Pretrazi..."
+            placeholder="Pretraži..."
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -232,7 +232,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={page === totalPages - 1}
               className="p-2 text-gray-500 hover:bg-gray-200 rounded disabled:opacity-30"
-              aria-label="Sljedeca"
+              aria-label="Sljedeća"
             >
               <ChevronRight size={16} />
             </button>

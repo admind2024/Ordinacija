@@ -61,7 +61,7 @@ export default function CalendarToolbar({ onNewAppointment, onNewEvent, onToggle
             <button
               onClick={goForward}
               className="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
-              aria-label="Sljedece"
+              aria-label="Sljedeće"
             >
               <ChevronRight size={20} />
             </button>

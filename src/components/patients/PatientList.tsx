@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Search, Plus, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { usePatients } from '../../contexts/PatientsContext';
 import Button from '../ui/Button';
+import Pretraga from '../ui/Pretraga';
+import GlavnaRadnja from '../layout/GlavnaRadnja';
 import type { Patient } from '../../types';
 import { iznos } from '../../lib/brend';
 
@@ -12,9 +14,18 @@ interface PatientListProps {
 
 const PAGE_SIZE = 15;
 
+// 1 pacijent, 2–4 pacijenta, 5+ pacijenata
+function oblikPacijenata(n: number): string {
+  const j = n % 10;
+  const st = n % 100;
+  if (j === 1 && st !== 11) return 'pacijent';
+  if (j >= 2 && j <= 4 && (st < 12 || st > 14)) return 'pacijenta';
+  return 'pacijenata';
+}
+
 const columns: { key: keyof Patient | 'dug'; label: string; width?: string }[] = [
   { key: 'prezime', label: 'Ime i prezime' },
-  { key: 'datum_rodjenja', label: 'Datum rodj.' },
+  { key: 'datum_rodjenja', label: 'Datum rođenja' },
   { key: 'telefon', label: 'Telefon' },
   { key: 'grad', label: 'Grad' },
   { key: 'dug', label: 'Dugovanje' },
@@ -34,42 +45,36 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
   }
 
   const tagColors: Record<string, string> = {
-    VIP: 'bg-amber-100 text-amber-700',
-    Redovan: 'bg-green-100 text-green-700',
-    Djeca: 'bg-blue-100 text-blue-700',
-    Problematican: 'bg-red-100 text-red-700',
+    VIP: 'bg-warning-surface text-warning-ink',
+    Redovan: 'bg-success-surface text-success-ink',
+    Djeca: 'bg-info-surface text-info-ink',
+    Problematican: 'bg-danger-surface text-danger-ink',
   };
 
   return (
     <div>
-      {/* Toolbar */}
-      <div className="flex items-center justify-between gap-2 md:gap-4 mb-4 flex-wrap">
-        <div className="relative flex-1 min-w-0 md:max-w-md">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-          <input
-            type="text"
-            placeholder="Pretraži..."
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setPage(0);
-            }}
-            className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-surface"
-          />
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="hidden md:inline text-sm text-gray-500">
-            {filteredPatients.length} pacijenata
-          </span>
-          <Button size="sm" onClick={onNew}>
-            <Plus size={16} />
+      {/* Alatna traka: pretraga lijevo, broj pacijenata; "Novi pacijent" je u zaglavlju (na telefonu ovdje) */}
+      <div className="flex items-center gap-3 mb-4">
+        <Pretraga
+          value={searchQuery}
+          onChange={(v) => { setSearchQuery(v); setPage(0); }}
+          placeholder="Ime, prezime ili telefon"
+          oznaka="Pretraga pacijenata"
+          className="flex-1 min-w-0 md:max-w-sm"
+        />
+        <span className="hidden md:inline text-sm text-gray-600 tabular-nums">
+          {filteredPatients.length} {oblikPacijenata(filteredPatients.length)}
+        </span>
+        <GlavnaRadnja className="shrink-0">
+          <Button onClick={onNew}>
+            <Plus size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Novi pacijent</span>
             <span className="sm:hidden">Novi</span>
           </Button>
-        </div>
+        </GlavnaRadnja>
       </div>
 
-      <p className="md:hidden text-xs text-gray-500 mb-2">{filteredPatients.length} pacijenata</p>
+      <p className="md:hidden text-xs text-gray-600 mb-2 tabular-nums">{filteredPatients.length} {oblikPacijenata(filteredPatients.length)}</p>
 
       {/* ====== MOBILE: card-rows ====== */}
       <div className="md:hidden space-y-2">
@@ -91,18 +96,18 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                     {patient.ime} {patient.prezime}
                   </p>
                   {dug > 0 && (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-xs">
+                    <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-danger-surface text-danger-ink font-semibold text-xs tabular-nums">
                       {iznos(dug, 0)}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-500 font-mono truncate">{patient.telefon || '—'}</p>
+                <p className="text-xs text-gray-600 tabular-nums truncate">{patient.telefon || '—'}</p>
                 {patient.tagovi.length > 0 && (
                   <div className="flex gap-1 flex-wrap mt-1">
                     {patient.tagovi.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className={`px-1.5 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-gray-100 text-gray-600'}`}
+                        className={`px-1.5 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-neutral-surface text-neutral-ink'}`}
                       >
                         {tag}
                       </span>
@@ -110,12 +115,12 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                   </div>
                 )}
               </div>
-              <ChevronRight size={18} className="text-gray-300 shrink-0" />
+              <ChevronRight size={18} className="text-gray-400 shrink-0" aria-hidden="true" />
             </button>
           );
         })}
         {pagePatients.length === 0 && (
-          <p className="text-center py-8 text-sm text-gray-500">Nema pacijenata</p>
+          <p className="text-center py-8 text-sm text-gray-600">Nema pacijenata koji odgovaraju pretrazi.</p>
         )}
       </div>
 
@@ -124,12 +129,12 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 border-b border-border">
+              <tr className="border-b border-border">
                 {columns.map((col) => (
                   <th
                     key={col.key}
                     onClick={() => col.key !== 'dug' && setSort(col.key as keyof Patient)}
-                    className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700 select-none"
+                    className="px-[18px] pt-4 pb-2.5 text-left cursor-pointer hover:text-gray-900 select-none"
                   >
                     <div className="flex items-center gap-1">
                       {col.label}
@@ -147,47 +152,47 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                   <tr
                     key={patient.id}
                     onClick={() => onSelect(patient)}
-                    className="hover:bg-primary-50/40 cursor-pointer transition-colors"
+                    className="hover:bg-background cursor-pointer transition-colors"
                   >
-                    <td className="px-4 py-3">
+                    <td className="px-[18px] py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-semibold shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-primary-100 text-primary-800 flex items-center justify-center text-xs font-semibold shrink-0">
                           {initials || '?'}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-medium text-gray-900 truncate">
+                          <p className="font-semibold text-gray-900 truncate">
                             {patient.ime} {patient.prezime}
                           </p>
                           {patient.email ? (
-                            <p className="text-xs text-gray-500 truncate">{patient.email}</p>
+                            <p className="text-xs text-gray-600 truncate">{patient.email}</p>
                           ) : patient.ime_roditelja ? (
-                            <p className="text-xs text-gray-500 truncate">Roditelj: {patient.ime_roditelja}</p>
+                            <p className="text-xs text-gray-600 truncate">Roditelj: {patient.ime_roditelja}</p>
                           ) : null}
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
+                    <td className="px-[18px] py-3 text-gray-600 whitespace-nowrap tabular-nums">
                       {patient.datum_rodjenja
                         ? new Date(patient.datum_rodjenja).toLocaleDateString('sr-Latn-ME')
                         : '—'}
                     </td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap font-mono text-xs">{patient.telefon}</td>
-                    <td className="px-4 py-3 text-gray-600">{patient.grad || '—'}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-[18px] py-3 text-gray-600 whitespace-nowrap tabular-nums">{patient.telefon}</td>
+                    <td className="px-[18px] py-3 text-gray-600">{patient.grad || '—'}</td>
+                    <td className="px-[18px] py-3">
                       {dug > 0 ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-xs">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-danger-surface text-danger-ink font-semibold text-xs tabular-nums">
                           {iznos(dug, 2)}
                         </span>
                       ) : (
-                        <span className="text-xs text-gray-500">—</span>
+                        <span className="text-gray-400">—</span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-[18px] py-3">
                       <div className="flex gap-1 flex-wrap">
                         {patient.tagovi.map((tag) => (
                           <span
                             key={tag}
-                            className={`px-2 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-gray-100 text-gray-600'}`}
+                            className={`px-2 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-neutral-surface text-neutral-ink'}`}
                           >
                             {tag}
                           </span>
@@ -199,8 +204,8 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
               })}
               {pagePatients.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
-                    Nema pacijenata koji odgovaraju pretrazi
+                  <td colSpan={6} className="px-4 py-10 text-center text-gray-600">
+                    Nema pacijenata koji odgovaraju pretrazi.
                   </td>
                 </tr>
               )}
@@ -210,31 +215,33 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
 
       </div>
 
-      {/* Paginacija — unified mobile + desktop */}
+      {/* Paginacija — isto na telefonu i računaru */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between mt-4 px-3 md:px-4 py-2 md:py-3 border border-border rounded-xl bg-gray-50">
-          <span className="text-xs text-gray-500">
-            {page * PAGE_SIZE + 1}-{Math.min((page + 1) * PAGE_SIZE, filteredPatients.length)} / {filteredPatients.length}
+        <div className="flex items-center justify-between mt-4 px-1">
+          <span className="text-sm text-gray-600 tabular-nums">
+            {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, filteredPatients.length)} od {filteredPatients.length}
           </span>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
+              type="button"
               onClick={() => setPage((p) => Math.max(0, p - 1))}
               disabled={page === 0}
-              className="p-2 text-gray-500 hover:bg-gray-200 rounded disabled:opacity-30"
-              aria-label="Prethodna"
+              className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              aria-label="Prethodna strana"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={16} aria-hidden="true" />
             </button>
-            <span className="text-xs font-medium text-gray-700 px-2 tabular-nums">
+            <span className="text-sm font-medium text-gray-900 px-2 tabular-nums">
               {page + 1} / {totalPages}
             </span>
             <button
+              type="button"
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={page === totalPages - 1}
-              className="p-2 text-gray-500 hover:bg-gray-200 rounded disabled:opacity-30"
-              aria-label="Sljedeća"
+              className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              aria-label="Sljedeća strana"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -262,3 +262,18 @@ body:has([data-donja-navigacija]) { --donja-navigacija: 3.5rem; }
     margin: 15mm;
   }
 }
+
+/* Tabele u novom stilu: zaglavlje je tih natpis na bijeloj podlozi, ne siva traka. */
+main table thead,
+main table thead tr {
+  background-color: transparent;
+}
+main table thead th {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+  white-space: nowrap;
+}

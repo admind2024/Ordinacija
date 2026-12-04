@@ -59,6 +59,29 @@
      --color-border (1,2:1) ostaje za kartice i razdjelnike. */
   --color-control: #739393;
   --color-focus: #238A8A;
+
+  /* Kartica: meka sjenka umjesto ivice i vece zaobljenje (klasa .kartica nize). */
+  --shadow-kartica: 0 1px 2px rgb(16 40 40 / 0.04), 0 10px 28px rgb(16 40 40 / 0.06);
+  --radius-kartica: 1.25rem;
+}
+
+/* Kartica: jedna povrsina za sve kartice u aplikaciji (komponenta Card i rucno pisane).
+   U sloju components, pa je pomocne klase (border-*, bg-*, rounded-*) i dalje mogu nadjacati.
+   Providna ivica ostaje da rezim forsiranih boja ima sta da nacrta. */
+@layer components {
+  .kartica {
+    background-color: var(--color-surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-kartica);
+    box-shadow: var(--shadow-kartica);
+  }
+  /* Kartica u kartici ili u prozoru stoji na bijeloj podlozi, gdje je sjenka ne odvaja: tu ostaje tanka ivica. */
+  .kartica .kartica,
+  [data-bijela-podloga] .kartica {
+    border-color: var(--color-border);
+    border-radius: 0.875rem;
+    box-shadow: none;
+  }
 }
 
 html, body {

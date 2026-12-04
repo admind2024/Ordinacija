@@ -329,7 +329,7 @@ export default function SurveyPage() {
             {surveys.map((s) => {
               const rCount = responses.filter((r) => r.survey_id === s.id).length;
               return (
-                <div key={s.id} className="bg-white border border-border rounded-xl p-5 flex flex-col">
+                <div key={s.id} className="kartica p-5 flex flex-col">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1 min-w-0">
                       <h3 className="text-sm font-semibold text-gray-900 truncate">{s.naziv}</h3>

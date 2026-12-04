@@ -408,7 +408,7 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
     : 0;
 
   return (
-    <div className="bg-white border border-border rounded-2xl overflow-hidden">
+    <div className="kartica overflow-hidden">
       {/* Zaglavlje */}
       <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
         <div className="min-w-0">
@@ -540,7 +540,7 @@ function PregledView({
       <AgendaPanel apt={selectedAppointment} services={aptServices} />
 
       {/* Form */}
-      <div className="bg-white border border-border rounded-xl p-4">
+      <div className="kartica p-4">
         <div className="flex items-center gap-2 mb-4">
           <FileText size={16} className="text-primary-700" />
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -703,7 +703,7 @@ function IstorijaView({
               const doctor = doctors.find((d) => d.id === e.doctor_id);
               const doctorLabel = doctor ? `${doctor.titula || ''} ${doctor.ime} ${doctor.prezime}`.trim() : '—';
               return (
-                <div key={e.id} className="bg-white border border-gray-200 rounded-xl px-4 py-3">
+                <div key={e.id} className="kartica px-4 py-3">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-semibold text-gray-900">
                       {e.datum ? format(parseISO(e.datum), 'dd.MM.yyyy.') : '—'}
@@ -730,7 +730,7 @@ function IstorijaView({
           </div>
           <div className="space-y-2">
             {ranije.map((r) => (
-              <div key={r.id} className="bg-white border border-gray-200 rounded-xl px-4 py-2.5">
+              <div key={r.id} className="kartica px-4 py-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold text-gray-900">{r.procedura || 'Procedura'}</span>
                   <span className="text-xs text-gray-500 whitespace-nowrap">
@@ -798,7 +798,7 @@ function DijagnozeView({ exams, doctors }: { exams: Examination[]; doctors: Doct
       {withDx.map((e) => {
         const doctor = doctors.find((d) => d.id === e.doctor_id);
         return (
-          <div key={e.id} className="bg-white border border-gray-200 rounded-xl px-4 py-3">
+          <div key={e.id} className="kartica px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-wider">
                 Dijagnoza
@@ -831,7 +831,7 @@ function TerapijaView({ exams, doctors }: { exams: Examination[]; doctors: Docto
       {withTx.map((e) => {
         const doctor = doctors.find((d) => d.id === e.doctor_id);
         return (
-          <div key={e.id} className="bg-white border border-gray-200 rounded-xl px-4 py-3">
+          <div key={e.id} className="kartica px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 uppercase tracking-wider">
                 Terapija
@@ -875,7 +875,7 @@ function MaterijaliView({
 
   return (
     <div className="px-6 py-5">
-      <div className="bg-white border border-gray-200 rounded-xl p-4">
+      <div className="kartica p-4">
         <div className="flex gap-2 mb-3">
           <select
             value={selectedMaterialId}
@@ -932,7 +932,7 @@ function NapomeneView({ napomena }: { napomena: string | null }) {
   }
   return (
     <div className="px-6 py-5">
-      <div className="bg-white border border-gray-200 rounded-xl p-4">
+      <div className="kartica p-4">
         <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{napomena}</p>
       </div>
     </div>

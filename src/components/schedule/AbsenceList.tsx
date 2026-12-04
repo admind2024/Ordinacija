@@ -106,7 +106,7 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
       {filtered.length === 0 ? (
         <EmptyState icon={Plane}>Nema evidentiranih odsustava za izabrani period.</EmptyState>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>

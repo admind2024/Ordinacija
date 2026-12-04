@@ -42,7 +42,7 @@ export default function DoctorList({ onSelect }: DoctorListProps) {
             <div className="flex-1 h-px bg-border" />
           </div>
 
-          <div className="bg-white border border-border rounded-xl divide-y divide-border overflow-hidden">
+          <div className="kartica divide-y divide-border overflow-hidden">
             {members.map((doctor) => (
               <button
                 key={doctor.id}

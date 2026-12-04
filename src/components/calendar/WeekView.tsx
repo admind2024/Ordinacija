@@ -42,7 +42,7 @@ export default function WeekView({ onAppointmentClick, onSlotClick }: WeekViewPr
   }
 
   return (
-    <div className="bg-surface border border-border rounded-xl overflow-hidden">
+    <div className="kartica overflow-hidden">
       <div className="overflow-y-auto" style={{ maxHeight: 'calc(100vh - 200px)' }}>
         {/* Jedan grid za header + body — borderi su uvijek poravnati */}
         <div className="grid grid-cols-[60px_repeat(7,1fr)]">

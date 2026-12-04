@@ -70,7 +70,7 @@ export default function StockTab() {
       ) : shown.length === 0 ? (
         <EmptyState icon={Boxes}>{list.length ? 'Ništa ne odgovara filteru.' : 'Nema materijala u katalogu.'}</EmptyState>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm min-w-[680px]">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>

@@ -101,7 +101,7 @@ export default function CountTab() {
           </div>
           {!zakljucen && <Button onClick={zakljuci} loading={busy}><Lock size={14} /> Zaključi popis</Button>}
         </div>
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm min-w-[560px]">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>
@@ -155,7 +155,7 @@ export default function CountTab() {
       ) : popisi.length === 0 ? (
         <EmptyState icon={ClipboardCheck}>Još nema popisa. Prvi popis postavlja tačno početno stanje lagera.</EmptyState>
       ) : (
-        <ul className="bg-white border border-border rounded-xl divide-y divide-border">
+        <ul className="kartica divide-y divide-border">
           {popisi.map((p) => (
             <li key={p.id}>
               <button onClick={() => otvori(p)} className="w-full text-left px-4 py-3 flex items-center justify-between hover:bg-gray-50">

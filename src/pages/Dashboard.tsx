@@ -739,7 +739,7 @@ export default function Dashboard() {
           <h3 className="text-sm font-semibold text-gray-700 mb-3">Osoblje danas</h3>
           <div className="flex gap-4 overflow-x-auto pb-2">
             {todayStaff.map((d) => (
-              <div key={d.id} className="bg-white border border-border rounded-xl p-4 min-w-[160px] flex flex-col items-center text-center shrink-0">
+              <div key={d.id} className="kartica p-4 min-w-[160px] flex flex-col items-center text-center shrink-0">
                 {d.slika ? (
                   <img src={d.slika} alt={d.ime} className="w-14 h-14 rounded-full object-cover mb-2" />
                 ) : (
@@ -1061,7 +1061,7 @@ function KpiCard({ icon, label, value, bg, iconColor }: {
   icon: React.ReactNode; label: string; value: string | number; bg: string; iconColor: string;
 }) {
   return (
-    <div className="bg-white border border-border rounded-xl px-2.5 xs:px-3 md:px-5 py-2.5 xs:py-3 md:py-4 flex items-center gap-2 md:gap-4">
+    <div className="kartica px-2.5 xs:px-3 md:px-5 py-2.5 xs:py-3 md:py-4 flex items-center gap-2 md:gap-4">
       <div className={`w-9 h-9 xs:w-10 xs:h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl flex items-center justify-center ${bg} ${iconColor} shrink-0`}>
         {icon}
       </div>

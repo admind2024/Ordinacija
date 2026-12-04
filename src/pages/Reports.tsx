@@ -463,7 +463,7 @@ function IzvjestajPoslovanja() {
         <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">Naplata u periodu</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-3">
           {/* Ukupno naplaceno */}
-          <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+          <div className="kartica p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <CreditCard size={14} className="text-green-500" />
               <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
@@ -493,7 +493,7 @@ function IzvjestajPoslovanja() {
           </div>
 
           {/* Dug */}
-          <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+          <div className="kartica p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <Wallet size={14} className="text-red-500" />
               <p className="text-xs text-gray-500 uppercase tracking-wider">Dug (aktuelni)</p>
@@ -505,7 +505,7 @@ function IzvjestajPoslovanja() {
 
         {/* Proporcije fiskal/bez */}
         {paymentsAgg.total > 0 && (
-          <div className="mt-3 bg-white border border-border rounded-xl p-3">
+          <div className="mt-3 kartica p-3">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs text-gray-500 uppercase tracking-wider">Udio fiskalizacije</span>
               <span className="text-xs font-semibold text-gray-900">

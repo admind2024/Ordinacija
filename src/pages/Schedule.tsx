@@ -81,7 +81,7 @@ export default function Schedule() {
               {doctors.map((d) => <option key={d.id} value={d.id}>{d.titula ? `${d.titula} ` : ''}{d.ime} {d.prezime}</option>)}
             </select>
           </div>
-          <nav aria-label="Osoblje" className="hidden lg:block bg-white border border-border rounded-xl p-2 max-h-[70vh] overflow-y-auto">
+          <nav aria-label="Osoblje" className="hidden lg:block kartica p-2 max-h-[70vh] overflow-y-auto">
             <ul className="space-y-0.5">
               {doctors.map((d) => (
                 <li key={d.id}>

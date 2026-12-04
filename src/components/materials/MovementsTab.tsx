@@ -104,7 +104,7 @@ export default function MovementsTab({ materials }: { materials: Material[] }) {
       ) : rows.length === 0 ? (
         <EmptyState icon={History}>Nema kretanja u izabranom periodu.</EmptyState>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm min-w-[640px]">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>

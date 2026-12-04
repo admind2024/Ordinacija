@@ -153,7 +153,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
             const doc = doctors.find((x) => x.id === s.doctor_id);
             const t = tel(s);
             return (
-              <li key={s.id} className="bg-white border border-border rounded-xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+              <li key={s.id} className="kartica p-4 flex flex-col md:flex-row md:items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold text-gray-900 truncate">{ime(s)}</p>

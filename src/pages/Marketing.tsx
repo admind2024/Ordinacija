@@ -405,7 +405,7 @@ function IzvjestajTab() {
         <>
           {/* Summary stats — 2 kartice po redu na mobilnom, 3/6 na desktopu */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 xs:gap-3">
-            <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+            <div className="kartica p-3 md:p-4">
               <p className="text-xs text-gray-500 uppercase tracking-wider">Ukupno</p>
               <p className="fluid-h2 font-bold text-gray-900 leading-tight">{stats.total}</p>
               <p className="text-xs text-gray-500 mt-0.5">{campaigns.length} kamp.</p>

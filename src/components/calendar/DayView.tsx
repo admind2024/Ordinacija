@@ -111,7 +111,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
   const grid = { gridTemplateColumns: `60px repeat(${Math.max(columns.length, 1)}, minmax(140px, 1fr))` };
 
   return (
-    <div className="bg-surface border border-border rounded-xl overflow-hidden">
+    <div className="kartica overflow-hidden">
       <div className="flex items-center justify-end gap-2 px-3 py-2 border-b border-border">
         <span className="text-xs text-gray-500">Kolone:</span>
         <div className="flex bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Kolone dnevnog prikaza">

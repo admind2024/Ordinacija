@@ -80,7 +80,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
             <button
               key={patient.id}
               onClick={() => onSelect(patient)}
-              className="w-full text-left bg-surface border border-border rounded-xl p-3 flex items-center gap-3 active:bg-primary-50 transition-colors"
+              className="w-full text-left kartica p-3 flex items-center gap-3 active:bg-primary-50 transition-colors"
             >
               <div className="w-10 h-10 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-semibold shrink-0">
                 {initials || '?'}
@@ -120,7 +120,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
       </div>
 
       {/* ====== DESKTOP: tabela ====== */}
-      <div className="hidden md:block bg-surface border border-border rounded-xl overflow-hidden">
+      <div className="hidden md:block kartica overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

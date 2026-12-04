@@ -139,7 +139,7 @@ export default function SkenerFakture({ dobavljaci, kategorije, fakture, onSacuv
         <input ref={fajl} type="file" accept="image/*,application/pdf" multiple className="hidden" onChange={(e) => void obradiFajlove(e.target.files)} />
       </div>
 
-      <div className="rounded-xl border border-border bg-white p-5">
+      <div className="kartica p-5">
         <label className="block">
           <span className="flex items-center gap-2 font-medium text-gray-900"><ScanLine size={18} className="text-primary-700" /> QR link ili USB čitač</span>
           <span className="block text-sm text-gray-500 mb-2">Kliknite u polje i skenirajte QR čitačem, ili nalijepite link sa računa (mapr.tax.gov.me…).</span>

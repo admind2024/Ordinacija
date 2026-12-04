@@ -483,7 +483,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
               Raspored za danas ({todayAppointments.length})
             </h3>
           </div>
-          <div className="bg-white border border-border rounded-xl divide-y divide-border overflow-hidden">
+          <div className="kartica divide-y divide-border overflow-hidden">
             {todayAppointments.map((t) => {
               const sc = {
                 zavrsen:   { label: 'Završen',    cls: 'bg-emerald-100 text-emerald-800' },
@@ -553,7 +553,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       </div>
 
       {filteredPatients.length === 0 ? (
-        <div className="text-center py-16 text-gray-300 bg-white rounded-xl border border-border">
+        <div className="text-center py-16 text-gray-300 kartica">
           <Users size={40} className="mx-auto mb-3" />
           <p className="text-sm font-medium text-gray-500">Nema pacijenata</p>
           <p className="text-xs text-gray-500 mt-1">

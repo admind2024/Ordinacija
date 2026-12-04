@@ -39,7 +39,7 @@ export default function Login() {
         </div>
 
         {/* Forma */}
-        <form onSubmit={handleSubmit} className="bg-surface rounded-xl border border-border shadow-sm p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="kartica p-6 space-y-4">
           <Input
             label="Email"
             type="email"

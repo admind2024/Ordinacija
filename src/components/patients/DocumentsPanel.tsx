@@ -140,7 +140,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
       ) : shown.length === 0 ? (
         <EmptyState icon={FolderOpen}>Nema dokumenata. Dodajte nalaz, potpisanu saglasnost ili fotografiju.</EmptyState>
       ) : (
-        <ul className="bg-white border border-border rounded-xl divide-y divide-border">
+        <ul className="kartica divide-y divide-border">
           {shown.map((d) => (
             <li key={d.id} className="flex items-center gap-3 px-4 py-3">
               {thumbs[d.id]

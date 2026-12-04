@@ -95,7 +95,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
   return (
     <div>
       {/* Legenda smjena */}
-      <div className="bg-white border border-border rounded-xl p-3 mb-4">
+      <div className="kartica p-3 mb-4">
         <div className="flex items-center justify-between gap-3 mb-2">
           <p className="text-sm text-gray-600">
             Klikni polje u tabeli da dodijeliš smjenu — za jedan dan ili cijelu sedmicu.
@@ -149,7 +149,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
       {greska && !izbor && <div role="alert" className="mb-3 px-4 py-2.5 rounded-lg bg-red-50 text-sm text-red-700">{greska}</div>}
       {poruka && <div role="status" className="mb-3 px-4 py-2.5 rounded-lg bg-primary-50 text-sm text-primary-800">{poruka}</div>}
 
-      <div className="overflow-x-auto border border-border rounded-xl bg-white">
+      <div className="overflow-x-auto kartica">
         <table className="w-full text-xs min-w-[860px] border-collapse table-fixed">
           <thead className="bg-gray-50">
             <tr>

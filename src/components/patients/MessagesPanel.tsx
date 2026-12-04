@@ -59,7 +59,7 @@ export default function MessagesPanel({ patientId }: { patientId: string }) {
   }
 
   return (
-    <ul className="bg-white border border-border rounded-xl divide-y divide-border">
+    <ul className="kartica divide-y divide-border">
       {list.map((p) => {
         const kanal = (p.channel_used || p.kanal || '').toUpperCase();
         return (

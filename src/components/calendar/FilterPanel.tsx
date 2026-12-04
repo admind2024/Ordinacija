@@ -19,7 +19,7 @@ export default function FilterPanel() {
   } = useCalendar();
 
   return (
-    <div className="bg-surface border border-border rounded-xl p-4 mb-4 space-y-4">
+    <div className="kartica p-4 mb-4 space-y-4">
       {/* Izvor boje */}
       <div>
         <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">

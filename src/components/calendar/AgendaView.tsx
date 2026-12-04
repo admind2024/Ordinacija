@@ -43,7 +43,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
         const isToday = isSameDay(day, new Date());
 
         return (
-          <div key={day.toISOString()} className="bg-surface border border-border rounded-xl overflow-hidden">
+          <div key={day.toISOString()} className="kartica overflow-hidden">
             {/* Dan header */}
             <div className={`px-4 py-2 border-b border-border ${isToday ? 'bg-primary-50' : 'bg-gray-50'}`}>
               <span className={`text-sm font-semibold ${isToday ? 'text-primary-700' : 'text-gray-700'}`}>

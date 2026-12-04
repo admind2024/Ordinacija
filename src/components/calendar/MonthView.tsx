@@ -39,7 +39,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
   const dayNames = ['Pon', 'Uto', 'Sri', 'Cet', 'Pet', 'Sub', 'Ned'];
 
   return (
-    <div className="bg-surface border border-border rounded-xl overflow-hidden">
+    <div className="kartica overflow-hidden">
       {/* Header */}
       <div className="grid grid-cols-7 border-b border-border">
         {dayNames.map((name) => (

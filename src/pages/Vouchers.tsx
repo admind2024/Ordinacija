@@ -269,7 +269,7 @@ export default function Vouchers() {
       ) : shown.length === 0 ? (
         <EmptyState icon={Ticket}>{list.length ? 'Nema vaučera za izabrani filter.' : 'Još nije izdat nijedan vaučer.'}</EmptyState>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm min-w-[760px]">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>

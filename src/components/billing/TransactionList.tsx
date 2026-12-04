@@ -164,7 +164,7 @@ export default function TransactionList() {
       {/* Sumari — 2 po redu na mobilnom, 3/6 na desktopu */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 xs:gap-3">
         {/* Fakturisano */}
-        <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+        <div className="kartica p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <FileText size={14} className="text-gray-500" />
             <p className="text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
@@ -174,7 +174,7 @@ export default function TransactionList() {
         </div>
 
         {/* Naplaceno ukupno */}
-        <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+        <div className="kartica p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <CreditCard size={14} className="text-green-500" />
             <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
@@ -204,7 +204,7 @@ export default function TransactionList() {
         </div>
 
         {/* Ukupan dug */}
-        <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+        <div className="kartica p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <Wallet size={14} className="text-red-500" />
             <p className="text-xs text-gray-500 uppercase tracking-wider">Dug</p>
@@ -214,7 +214,7 @@ export default function TransactionList() {
         </div>
 
         {/* Prosjecna naplata */}
-        <div className="bg-white border border-border rounded-xl p-3 md:p-4">
+        <div className="kartica p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <TrendingUp size={14} className="text-primary-700" />
             <p className="text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>

@@ -33,6 +33,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
         aria-modal="true"
         aria-labelledby={naslovId}
         tabIndex={-1}
+        data-bijela-podloga
         className={`relative bg-surface shadow-xl w-full flex flex-col focus:outline-none
           h-full md:h-auto md:max-h-[90vh] md:rounded-xl md:mx-4 md:my-4
           ${sizeClasses[size]} safe-top safe-bottom`}

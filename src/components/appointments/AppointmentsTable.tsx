@@ -191,7 +191,7 @@ export default function AppointmentsTable() {
       ) : rows.length === 0 ? (
         <EmptyState icon={CalendarX}>Nema termina za izabrane filtere.</EmptyState>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-xl bg-white">
+        <div className="overflow-x-auto kartica">
           <table className="w-full text-sm min-w-[960px]">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>

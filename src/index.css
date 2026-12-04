@@ -111,7 +111,7 @@ select:not([multiple]):not([size]):disabled {
 .fluid-title { font-size: clamp(1.125rem, 1rem + 1.5vw, 1.5rem); line-height: 1.2; }
 .fluid-h2 { font-size: clamp(1rem, 0.9rem + 1vw, 1.25rem); }
 .fluid-body { font-size: clamp(0.8125rem, 0.75rem + 0.4vw, 0.9375rem); }
-.fluid-small { font-size: clamp(0.6875rem, 0.65rem + 0.2vw, 0.8125rem); }
+.fluid-small { font-size: clamp(0.75rem, 0.65rem + 0.2vw, 0.8125rem); }
 
 /* Uredjaji na dodir: polja za unos na 16px. iOS sam uvecava stranicu kad se fokusira
    polje sa sitnijim tekstom; ranije je to sprecavao maximum-scale u viewport-u, koji je

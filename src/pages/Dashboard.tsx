@@ -1066,7 +1066,7 @@ function KpiCard({ icon, label, value, bg, iconColor }: {
       </div>
       <div className="min-w-0 flex-1">
         <p className="fluid-h2 font-bold text-gray-900 truncate leading-tight">{value}</p>
-        <p className="text-xs text-gray-500 truncate">{label}</p>
+        <p className="text-xs text-gray-500 leading-tight">{label}</p>
       </div>
     </div>
   );

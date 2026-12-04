@@ -421,7 +421,7 @@ function IzvjestajPoslovanja() {
       </div>
 
       {/* Sumarne metrike — primary teal + accent peach iz brand palete */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-6">
         <KpiTile icon={<Calendar size={18} />}   label="Termini"         value={stats.total}                              variant="primary" />
         <KpiTile icon={<TrendingUp size={18} />} label="Realizovano"     value={stats.completed}                          variant="primary" />
         <KpiTile icon={<CreditCard size={18} />} label="Prihod"          value={`${iznos(stats.revenue, 0)}`}          variant="accent"  />
@@ -759,12 +759,12 @@ function KpiTile({ icon, label, value, variant = 'primary' }: {
       };
 
   return (
-    <div className={`bg-white border ${styles.border} rounded-xl px-4 py-3 flex items-center gap-3`}>
-      <div className={`w-10 h-10 rounded-lg ${styles.iconBg} ${styles.iconText} flex items-center justify-center shrink-0`}>
+    <div className={`@container bg-white border ${styles.border} rounded-xl px-4 py-3 flex items-center gap-3`}>
+      <div className={`w-10 h-10 rounded-lg ${styles.iconBg} ${styles.iconText} hidden @[9.5rem]:flex items-center justify-center shrink-0`} aria-hidden="true">
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold truncate">{label}</p>
+        <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold leading-tight">{label}</p>
         <p className={`text-xl font-bold ${styles.valueText} truncate`}>{value}</p>
       </div>
     </div>

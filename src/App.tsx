@@ -35,6 +35,7 @@ import TroskoviIZarada from './pages/backoffice/TroskoviIZarada';
 import DuplikatiPacijenata from './pages/backoffice/DuplikatiPacijenata';
 import IzvozPodataka from './pages/backoffice/IzvozPodataka';
 import RadnoVrijeme from './pages/backoffice/RadnoVrijeme';
+import DijaloziHost from './components/ui/DijaloziHost';
 
 function AppRoutes() {
   const { user } = useAuth();
@@ -174,6 +175,7 @@ function AppRoutes() {
 
 export default function App() {
   return (
+    <>
     <BrowserRouter>
       <Routes>
         {/* Anketa je 100% javna — render prije bilo kakvih providera/auth */}
@@ -199,5 +201,8 @@ export default function App() {
         />
       </Routes>
     </BrowserRouter>
+    {/* Dijalozi potvrde i obavještenja (potvrdi / obavijesti) — dostupni i javnim stranicama */}
+    <DijaloziHost />
+    </>
   );
 }

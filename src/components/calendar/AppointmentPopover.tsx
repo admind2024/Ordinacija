@@ -8,6 +8,7 @@ import Button from '../ui/Button';
 import { useDialog } from '../ui/useDialog';
 import PaymentForm from '../billing/PaymentForm';
 import { iznosSaKodom } from '../../lib/brend';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 interface AppointmentPopoverProps {
   appointment: Appointment;
@@ -172,10 +173,10 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
             variant="danger"
             size="sm"
             onClick={async () => {
-              if (!confirm('Obrisati ovaj termin?')) return;
+              if (!(await potvrdi('Obrisati ovaj termin?', { potvrdi: 'Obriši termin', opasno: true }))) return;
               const result = await deleteAppointment(appointment.id);
               if (!result.success) {
-                alert(`Ne mogu da obrisem termin.\n${result.error || ''}`);
+                void obavijesti(`Ne mogu da obrisem termin.\n${result.error || ''}`);
                 return;
               }
               onClose();

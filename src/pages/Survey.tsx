@@ -5,6 +5,7 @@ import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import Input from '../components/ui/Input';
 import { supabase } from '../lib/supabase';
+import { potvrdi } from '../components/ui/dijalozi';
 
 /**
  * Anketa (Survey) modul — kreiranje i pregled anketa za pacijente.
@@ -174,7 +175,7 @@ export default function SurveyPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Obrisati anketu i sve njene odgovore?')) return;
+    if (!(await potvrdi('Obrisati anketu?', { opis: 'Brišu se i svi njeni odgovori.', potvrdi: 'Obriši anketu', opasno: true }))) return;
     await supabase.from('survey_responses').delete().eq('survey_id', id);
     await supabase.from('surveys').delete().eq('id', id);
     loadData();

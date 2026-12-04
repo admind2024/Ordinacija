@@ -17,6 +17,7 @@ import { iskoristiVaucer } from '../lib/payments';
 import VoucherField from '../components/billing/VoucherField';
 import type { Examination, Patient, Doctor, Establishment } from '../types';
 import { BREND, VALUTA, iznos, iznosSaKodom } from '../lib/brend';
+import { obavijesti } from '../components/ui/dijalozi';
 
 function isLocalToday(isoStr: string): boolean {
   const d = new Date(isoStr);
@@ -217,9 +218,9 @@ export default function Dashboard() {
   async function handlePaySubmit() {
     if (!payExam || payAmount <= 0) return;
     if (payMethod === 'bon') {
-      if (!payVaucer) { alert('Provjerite broj vaučera prije naplate.'); return; }
+      if (!payVaucer) { void obavijesti('Provjerite broj vaučera prije naplate.'); return; }
       if (payAmount > payVaucer.preostalo + 0.001) {
-        alert(`Na vaučeru je ostalo ${iznosSaKodom(payVaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
+        void obavijesti(`Na vaučeru je ostalo ${iznosSaKodom(payVaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
         return;
       }
     }
@@ -231,7 +232,7 @@ export default function Dashboard() {
         await iskoristiVaucer(payVaucer.id, payAmount, null, user?.id);
       } catch (err) {
         setPaySaving(false);
-        alert('Vaučer nije prihvaćen: ' + (err instanceof Error ? err.message : ''));
+        void obavijesti('Vaučer nije prihvaćen: ' + (err instanceof Error ? err.message : ''));
         return;
       }
     }
@@ -345,7 +346,7 @@ export default function Dashboard() {
 
       if (payError) {
         console.error('Greska pri snimanju uplate:', payError);
-        alert(`Greska pri snimanju uplate: ${payError.message}`);
+        void obavijesti(`Greska pri snimanju uplate: ${payError.message}`);
       } else {
         // Azuriraj lokalni set za instant prikaz
         setPaidAppointmentIds((prev) => new Set([...prev, payExam.appointment_id!]));

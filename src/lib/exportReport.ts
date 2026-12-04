@@ -1,5 +1,6 @@
 import * as XLSX from 'xlsx';
 import { BREND, iznosSaKodom } from './brend';
+import { obavijesti } from '../components/ui/dijalozi';
 
 /**
  * Export utilities za izvjestaje — Excel (.xlsx) i print/PDF preko print window-a.
@@ -98,7 +99,7 @@ function formatCell(value: any, format?: 'number' | 'currency' | 'percent' | 'da
 export function printToPdf(report: ReportExport) {
   const win = window.open('', '_blank', 'width=1100,height=800');
   if (!win) {
-    alert('Ne mogu otvoriti prozor za stampanje. Provjerite popup blocker.');
+    void obavijesti('Ne mogu otvoriti prozor za stampanje. Provjerite popup blocker.');
     return;
   }
 

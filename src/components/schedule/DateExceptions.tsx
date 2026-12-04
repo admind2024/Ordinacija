@@ -6,6 +6,7 @@ import Button from '../ui/Button';
 import Modal from '../ui/Modal';
 import { supabase } from '../../lib/supabase';
 import type { Doctor, DoctorSchedule } from '../../types';
+import { potvrdi } from '../ui/dijalozi';
 
 interface Props {
   doctor: Doctor;
@@ -55,7 +56,7 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Ukloniti ovaj izuzetak? Za taj dan ponovo važi sedmični raspored.')) return;
+    if (!(await potvrdi('Ukloniti ovaj izuzetak?', { opis: 'Za taj dan ponovo važi sedmični raspored.', potvrdi: 'Ukloni izuzetak', opasno: true }))) return;
     await supabase.from('doctor_schedules').delete().eq('id', id);
     onSaved();
   }

@@ -14,6 +14,7 @@ import type { Vaucer } from '../types';
 import { BREND, VALUTA } from '../lib/brend';
 import EmptyState from '../components/ui/EmptyState';
 import Badge, { type BadgeTon } from '../components/ui/Badge';
+import { potvrdi } from '../components/ui/dijalozi';
 
 interface Promjena {
   id: string;
@@ -166,7 +167,7 @@ export default function Vouchers() {
     setOpen(false);
     await refresh();
     const v = { ...data, iznos: Number(data.iznos), preostalo: Number(data.preostalo) } as Vaucer;
-    if (confirm(`Izdat vaučer ${v.broj}. Odštampati ga sada?`)) stampaj(v, ustanova);
+    if (await potvrdi(`Vaučer ${v.broj} je izdat`, { opis: 'Odštampati ga sada?', potvrdi: 'Odštampaj', odustani: 'Ne sada' })) stampaj(v, ustanova);
   }
 
   async function openDetail(v: Vaucer) {

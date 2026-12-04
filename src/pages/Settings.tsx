@@ -17,6 +17,7 @@ import {
 } from '../lib/messageTemplates';
 import { useAuth } from '../contexts/AuthContext';
 import { BREND } from '../lib/brend';
+import { obavijesti } from '../components/ui/dijalozi';
 
 type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
 
@@ -114,7 +115,7 @@ export default function Settings() {
     const cfg = { userId: omniUserId, authKey: omniAuthKey, channelMode: omniChannelMode };
     setOmniConfig(cfg);
     const result = await syncOmniConfigToDb(cfg);
-    if (!result.success) { alert('Greska: ' + (result.error || 'nepoznato')); return; }
+    if (!result.success) { void obavijesti('Greska: ' + (result.error || 'nepoznato')); return; }
     setOmniSaved(true);
     setTimeout(() => setOmniSaved(false), 3000);
   }
@@ -149,7 +150,7 @@ export default function Settings() {
       });
     });
     const result = await saveTemplatesToDb(merged);
-    if (!result.success) { alert('Greska pri snimanju sablona: ' + (result.error || 'nepoznato')); return; }
+    if (!result.success) { void obavijesti('Greska pri snimanju sablona: ' + (result.error || 'nepoznato')); return; }
     setTemplates(merged);
     setInitialTemplates(merged);
     setTemplatesSaved(true);
@@ -174,7 +175,7 @@ export default function Settings() {
     setSmsConfig(apiKey, senderName, email);
     const result = await syncSmsConfigToDb(apiKey, senderName, email);
     if (!result.success) {
-      alert('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
       return;
     }
     setConfigSaved(true);

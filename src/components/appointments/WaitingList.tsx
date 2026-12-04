@@ -10,6 +10,7 @@ import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
 import { useAuth } from '../../contexts/AuthContext';
 import EmptyState from '../ui/EmptyState';
+import { potvrdi } from '../ui/dijalozi';
 
 interface Stavka {
   id: string;
@@ -112,7 +113,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
   }
 
   async function handleDelete(s: Stavka) {
-    if (!confirm(`Ukloniti ${ime(s)} sa liste?`)) return;
+    if (!(await potvrdi(`Ukloniti ${ime(s)} sa liste?`, { potvrdi: 'Ukloni sa liste', opasno: true }))) return;
     await supabase.from('lista_cekanja').delete().eq('id', s.id);
     refresh();
   }

@@ -10,6 +10,7 @@ import { iskoristiVaucer } from '../../lib/payments';
 import VoucherField from './VoucherField';
 import { usePatients } from '../../contexts/PatientsContext';
 import { BREND, VALUTA, iznosSaKodom } from '../../lib/brend';
+import { obavijesti } from '../ui/dijalozi';
 
 interface PaymentFormProps {
   isOpen: boolean;
@@ -85,9 +86,9 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
     e.preventDefault();
     if (iznos <= 0) return;
     if (nacinPlacanja === 'bon') {
-      if (!vaucer) { alert('Provjerite broj vaučera prije naplate.'); return; }
+      if (!vaucer) { void obavijesti('Provjerite broj vaučera prije naplate.'); return; }
       if (iznos > vaucer.preostalo + 0.001) {
-        alert(`Na vaučeru je ostalo ${iznosSaKodom(vaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
+        void obavijesti(`Na vaučeru je ostalo ${iznosSaKodom(vaucer.preostalo, 2)}. Ostatak naplatite drugim načinom.`);
         return;
       }
     }
@@ -101,7 +102,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
         await iskoristiVaucer(vaucer.id, iznos, null, user?.id);
       } catch (err) {
         setSaving(false);
-        alert('Vaučer nije prihvaćen: ' + (err instanceof Error ? err.message : ''));
+        void obavijesti('Vaučer nije prihvaćen: ' + (err instanceof Error ? err.message : ''));
         return;
       }
     }

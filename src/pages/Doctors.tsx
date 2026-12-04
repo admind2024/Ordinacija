@@ -7,6 +7,7 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import type { Doctor } from '../types';
 import { useCalendar } from '../contexts/CalendarContext';
+import { potvrdi } from '../components/ui/dijalozi';
 
 export default function Doctors() {
   const { rooms, createDoctor, updateDoctor, deleteDoctor } = useCalendar();
@@ -36,7 +37,7 @@ export default function Doctors() {
   }
 
   async function handleDelete(doctor: Doctor) {
-    if (!confirm(`Da li ste sigurni da zelite obrisati ljekara ${doctor.ime} ${doctor.prezime}?`)) return;
+    if (!(await potvrdi(`Obrisati ljekara ${doctor.ime} ${doctor.prezime}?`, { potvrdi: 'Obriši ljekara', opasno: true }))) return;
     await deleteDoctor(doctor.id);
     if (selected?.id === doctor.id) setSelected(null);
   }

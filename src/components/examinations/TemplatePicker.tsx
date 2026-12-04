@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookmarkPlus, ChevronDown, Trash2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 export type PoljeSablona = 'razlog_dolaska' | 'nalaz' | 'rezultati' | 'terapija' | 'preporuke';
 
@@ -38,19 +39,19 @@ export default function TemplatePicker({ polje, doctorId, value, onInsert }: Pro
   }
 
   async function sacuvaj() {
-    if (!value.trim()) { alert('Polje je prazno — nema šta da se sačuva kao šablon.'); return; }
+    if (!value.trim()) { void obavijesti('Polje je prazno — nema šta da se sačuva kao šablon.'); return; }
     const naziv = prompt('Naziv šablona:', value.trim().split('\n')[0].slice(0, 40));
     if (!naziv?.trim()) return;
-    const zaSve = doctorId ? confirm('Da li šablon da vide svi ljekari? (Otkaži = samo vi)') : true;
+    const zaSve = doctorId ? await potvrdi('Ko vidi ovaj šablon?', { potvrdi: 'Svi ljekari', odustani: 'Samo ja' }) : true;
     const { error } = await supabase.from('pregled_sabloni').insert({
       polje, naziv: naziv.trim(), tekst: value.trim(), doctor_id: zaSve ? null : doctorId,
     });
-    if (error) alert('Šablon nije sačuvan: ' + error.message);
+    if (error) void obavijesti('Šablon nije sačuvan: ' + error.message);
     else setList(null);
   }
 
   async function obrisi(s: Sablon) {
-    if (!confirm(`Obrisati šablon „${s.naziv}"?`)) return;
+    if (!(await potvrdi(`Obrisati šablon „${s.naziv}”?`, { potvrdi: 'Obriši šablon', opasno: true }))) return;
     await supabase.from('pregled_sabloni').delete().eq('id', s.id);
     setList((l) => (l || []).filter((x) => x.id !== s.id));
   }

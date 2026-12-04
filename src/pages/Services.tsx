@@ -7,6 +7,7 @@ import Modal from '../components/ui/Modal';
 import { useCalendar } from '../contexts/CalendarContext';
 import type { Service, ServiceCategory } from '../types';
 import { VALUTA, iznosSaKodom } from '../lib/brend';
+import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 
 export default function Services() {
   const {
@@ -80,7 +81,7 @@ export default function Services() {
   }
 
   async function handleDeleteSvc(svc: Service) {
-    if (!confirm(`Obrisati uslugu "${svc.naziv}"?`)) return;
+    if (!(await potvrdi(`Obrisati uslugu „${svc.naziv}”?`, { potvrdi: 'Obriši uslugu', opasno: true }))) return;
     await deleteService(svc.id);
   }
 
@@ -100,10 +101,10 @@ export default function Services() {
   async function handleDeleteCat(cat: ServiceCategory) {
     const hasServices = services.some((s) => s.kategorija_id === cat.id);
     if (hasServices) {
-      alert('Ne mozete obrisati kategoriju koja ima usluge. Prvo premjestite ili obrisite usluge.');
+      void obavijesti('Ne mozete obrisati kategoriju koja ima usluge. Prvo premjestite ili obrisite usluge.');
       return;
     }
-    if (!confirm(`Obrisati kategoriju "${cat.naziv}"?`)) return;
+    if (!(await potvrdi(`Obrisati kategoriju „${cat.naziv}”?`, { potvrdi: 'Obriši kategoriju', opasno: true }))) return;
     await deleteServiceCategory(cat.id);
   }
 

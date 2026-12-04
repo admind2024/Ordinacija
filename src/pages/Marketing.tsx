@@ -13,6 +13,7 @@ import {
   isOmniConfigured, estimateSmsParts, sendCampaign, estimateCampaignCost,
   loadOmniConfigFromDb, type ChannelMode,
 } from '../lib/omniService';
+import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 
 // ============================================================
 // Tipovi
@@ -767,7 +768,7 @@ function KontaktiTab() {
   }, []);
 
   async function handleDelete(id: string) {
-    if (!confirm('Obrisati ovaj kontakt?')) return;
+    if (!(await potvrdi('Obrisati ovaj kontakt?', { potvrdi: 'Obriši kontakt', opasno: true }))) return;
     await supabase.from('contacts').delete().eq('id', id);
     load();
   }
@@ -793,7 +794,7 @@ function KontaktiTab() {
       const idxTags = header.findIndex((h) => h === 'tags' || h === 'tagovi');
 
       if (idxTelefon < 0 || idxIme < 0) {
-        alert('CSV mora imati kolone "ime" i "telefon".');
+        void obavijesti('CSV mora imati kolone "ime" i "telefon".');
         return;
       }
 
@@ -809,15 +810,15 @@ function KontaktiTab() {
       }).filter((r) => r.ime && r.telefon);
 
       if (rows.length === 0) {
-        alert('Nema validnih redova u CSV fajlu.');
+        void obavijesti('Nema validnih redova u CSV fajlu.');
         return;
       }
 
       const { error } = await supabase.from('contacts').insert(rows);
       if (error) {
-        alert('Greska pri uvozu: ' + error.message);
+        void obavijesti('Greska pri uvozu: ' + error.message);
       } else {
-        alert(`Uvezeno ${rows.length} kontakata.`);
+        void obavijesti(`Uvezeno ${rows.length} kontakata.`);
         load();
       }
     } finally {
@@ -988,7 +989,7 @@ function GrupeTab() {
   useEffect(() => { load(); }, []);
 
   async function handleDelete(id: string) {
-    if (!confirm('Obrisati ovu grupu?')) return;
+    if (!(await potvrdi('Obrisati ovu grupu?', { potvrdi: 'Obriši grupu', opasno: true }))) return;
     await supabase.from('contact_groups').delete().eq('id', id);
     load();
   }
@@ -1401,19 +1402,19 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
   }
 
   async function handleSubmit() {
-    if (!naziv) return alert('Naziv kampanje je obavezan');
+    if (!naziv) return void obavijesti('Naziv kampanje je obavezan');
 
     if (channelMode !== 'sms') {
       const cfg = VIBER_TYPES.find((t) => t.value === viberType)!;
-      if (cfg.needsText && !viberText) return alert('Viber tekst je obavezan za ovaj tip poruke');
-      if (cfg.needsButton && (!viberCaption || !viberActionUrl)) return alert('Caption i Action URL su obavezni za tip sa dugmetom');
-      if (cfg.needsImage && !viberImageUrl) return alert('Image URL je obavezan za ovaj tip poruke');
-      if (cfg.needsVideo && !viberVideoUrl) return alert('Video URL je obavezan za ovaj tip poruke');
-      if (viberType === 'media_only' && !viberImageUrl && !viberVideoUrl) return alert('Za Media only treba Image URL ili Video URL');
+      if (cfg.needsText && !viberText) return void obavijesti('Viber tekst je obavezan za ovaj tip poruke');
+      if (cfg.needsButton && (!viberCaption || !viberActionUrl)) return void obavijesti('Caption i Action URL su obavezni za tip sa dugmetom');
+      if (cfg.needsImage && !viberImageUrl) return void obavijesti('Image URL je obavezan za ovaj tip poruke');
+      if (cfg.needsVideo && !viberVideoUrl) return void obavijesti('Video URL je obavezan za ovaj tip poruke');
+      if (viberType === 'media_only' && !viberImageUrl && !viberVideoUrl) return void obavijesti('Za Media only treba Image URL ili Video URL');
     }
 
-    if (channelMode !== 'viber' && !smsText) return alert('SMS tekst je obavezan (fallback ili primarni)');
-    if (sendMode === 'later' && !scheduledAt) return alert('Izaberite datum i vrijeme zakazivanja');
+    if (channelMode !== 'viber' && !smsText) return void obavijesti('SMS tekst je obavezan (fallback ili primarni)');
+    if (sendMode === 'later' && !scheduledAt) return void obavijesti('Izaberite datum i vrijeme zakazivanja');
 
     setSubmitting(true);
     setSubmitResult(null);
@@ -1472,7 +1473,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
   }
 
   async function handleEstimate() {
-    if (!naziv) return alert('Unesi naziv prvo');
+    if (!naziv) return void obavijesti('Unesi naziv prvo');
     setEstimating(true);
     setEstimate(null);
 
@@ -1508,7 +1509,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
     if (result.success) {
       setEstimate({ total: result.total_recipients || 0, cost: result.cost_estimation || 0 });
     } else {
-      alert('Greska pri procjeni: ' + result.error);
+      void obavijesti('Greska pri procjeni: ' + result.error);
     }
     setEstimating(false);
   }
@@ -1883,14 +1884,14 @@ function KampanjeTab() {
 
   async function handleCancel(id: string, e: React.MouseEvent) {
     e.stopPropagation();
-    if (!confirm('Otkazati ovu kampanju? Ako je vec zakazana kod Omni-ja, mozda je vec obradjena.')) return;
+    if (!(await potvrdi('Otkazati ovu kampanju?', { opis: 'Ako je već zakazana kod Omni-ja, možda je već obrađena.', potvrdi: 'Otkaži kampanju', odustani: 'Ne otkazuj', opasno: true }))) return;
     await supabase.from('campaigns').update({ status: 'cancelled' }).eq('id', id);
     load();
   }
 
   async function handleDelete(id: string, e: React.MouseEvent) {
     e.stopPropagation();
-    if (!confirm('Obrisati kampanju zajedno sa svim primaocima? Ovo se ne moze ponistiti.')) return;
+    if (!(await potvrdi('Obrisati kampanju?', { opis: 'Brišu se i svi njeni primaoci. Ovo se ne može poništiti.', potvrdi: 'Obriši kampanju', opasno: true }))) return;
     await supabase.from('campaigns').delete().eq('id', id);
     load();
   }

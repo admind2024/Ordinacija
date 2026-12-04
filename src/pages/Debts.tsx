@@ -7,6 +7,7 @@ import Button from '../components/ui/Button';
 import { supabase } from '../lib/supabase';
 import type { Dugovanje, UplataDuga } from '../types';
 import { BREND, VALUTA, iznos, iznosSaKodom } from '../lib/brend';
+import { potvrdi } from '../components/ui/dijalozi';
 
 interface DebtWithPatient extends Omit<Dugovanje, 'patient'> {
   patient?: { ime: string; prezime: string; telefon: string };
@@ -671,7 +672,7 @@ export default function Debts() {
                       {/* Actions */}
                       <div className="flex justify-end mt-3 pt-3 border-t border-gray-100">
                         <button
-                          onClick={() => { if (confirm('Obrisati ovo dugovanje?')) handleDeleteDebt(debt.id); }}
+                          onClick={async () => { if (await potvrdi('Obrisati ovo dugovanje?', { potvrdi: 'Obriši dugovanje', opasno: true })) handleDeleteDebt(debt.id); }}
                           className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 transition-colors"
                         >
                           <Trash2 size={12} /> Obrisi

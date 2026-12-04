@@ -7,6 +7,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { kol, loadMaterijali } from '../../lib/lager';
 import type { Material } from '../../types';
 import EmptyState from '../ui/EmptyState';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 interface Popis { id: string; datum: string; status: 'otvoren' | 'zakljucen'; napomena: string | null; created_at: string; zakljucen_at: string | null }
 interface Stavka { id: string; material_id: string; sistemsko: number; popisano: number | null; razlika: number | null; napomena: string | null }
@@ -44,7 +45,7 @@ export default function CountTab() {
   }
 
   async function zapocni() {
-    if (popisi?.some((p) => p.status === 'otvoren') && !confirm('Već postoji otvoren popis. Započeti novi?')) return;
+    if (popisi?.some((p) => p.status === 'otvoren') && !(await potvrdi('Već postoji otvoren popis', { opis: 'Započeti novi?', potvrdi: 'Započni novi popis' }))) return;
     setBusy(true);
     const { data: p, error: e } = await supabase.from('popisi').insert({ user_id: user?.id || null }).select().single();
     if (e || !p) { setBusy(false); setError('Popis nije napravljen: ' + e?.message); return; }
@@ -67,15 +68,18 @@ export default function CountTab() {
   async function zakljuci() {
     if (!aktivan) return;
     const nepopisano = stavke.filter((s) => s.popisano == null).length;
-    const msg = nepopisano
-      ? `${nepopisano} stavki nije prebrojano i neće se mijenjati. Zaključiti popis i knjižiti razlike na lager?`
-      : 'Zaključiti popis i knjižiti razlike na lager? Ovo se ne može poništiti.';
-    if (!confirm(msg)) return;
+    const potvrdjeno = await potvrdi('Zaključiti popis?', {
+      opis: nepopisano
+        ? `${nepopisano} stavki nije prebrojano i neće se mijenjati. Razlike se knjiže na lager i ovo se ne može poništiti.`
+        : 'Razlike se knjiže na lager. Ovo se ne može poništiti.',
+      potvrdi: 'Zaključi popis',
+    });
+    if (!potvrdjeno) return;
     setBusy(true);
     const { data, error: e } = await supabase.rpc('zakljuci_popis', { p_popis_id: aktivan.id, p_user_id: user?.id || null });
     setBusy(false);
-    if (e) { alert('Popis nije zaključen: ' + e.message); return; }
-    alert(`Popis zaključen. Ispravljeno stanje za ${data} materijala.`);
+    if (e) { void obavijesti('Popis nije zaključen: ' + e.message); return; }
+    void obavijesti(`Popis zaključen. Ispravljeno stanje za ${data} materijala.`);
     await refresh();
     otvori({ ...aktivan, status: 'zakljucen' });
   }

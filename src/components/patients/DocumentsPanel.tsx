@@ -9,6 +9,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { DOKUMENT_TIPOVI, linkDokumenta, obrisiDokument, uploadDokument, type Dokument } from '../../lib/karton';
 import EmptyState from '../ui/EmptyState';
 import IconButton from '../ui/IconButton';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 const MAX = 20 * 1024 * 1024;
 const velicina = (b: number | null) => (!b ? '' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.ceil(b / 1024)} KB`);
@@ -87,11 +88,11 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
   async function otvori(d: Dokument) {
     const url = await linkDokumenta(d.putanja);
     if (url) window.open(url, '_blank', 'noopener');
-    else alert('Link za dokument nije napravljen.');
+    else void obavijesti('Link za dokument nije napravljen.');
   }
 
   async function obrisi(d: Dokument) {
-    if (!confirm(`Trajno obrisati „${d.naziv}"?`)) return;
+    if (!(await potvrdi(`Trajno obrisati „${d.naziv}”?`, { opis: 'Dokument se ne može vratiti.', potvrdi: 'Obriši dokument', opasno: true }))) return;
     await obrisiDokument(d);
     refresh();
   }

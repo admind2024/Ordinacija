@@ -12,6 +12,7 @@ import {
   type Smjena, type Zbir, type ZakljucenjeDana,
 } from '../../lib/zakljucenja';
 import { VALUTA } from '../../lib/brend';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 interface Korisnik { id: string; ime: string; prezime: string }
 
@@ -112,7 +113,7 @@ export default function ShiftClosing() {
   async function zakljuciSmjenu() {
     if (!user || !od || !moj) return;
     const pre = broj(prebrojano);
-    if (moj.gotovinaOcekivana > 0 && pre === null && !confirm('Niste upisali prebrojanu gotovinu. Zaključiti bez prebrojavanja?')) return;
+    if (moj.gotovinaOcekivana > 0 && pre === null && !(await potvrdi('Niste upisali prebrojanu gotovinu', { opis: 'Zaključiti smjenu bez prebrojavanja?', potvrdi: 'Zaključi smjenu' }))) return;
     const doVr = new Date();
     setSavingSmjena(true);
     const razlika = pre === null ? null : pre - moj.gotovinaOcekivana;
@@ -122,7 +123,7 @@ export default function ShiftClosing() {
       gotovina_ocekivana: moj.gotovinaOcekivana, gotovina_prebrojana: pre, razlika, napomena: napomena.trim() || null,
     });
     setSavingSmjena(false);
-    if (e) { alert('Smjena nije zaključena: ' + e.message); return; }
+    if (e) { void obavijesti('Smjena nije zaključena: ' + e.message); return; }
     stampaj('Zaključenje smjene', `${user.ime} ${user.prezime} · ${format(od, 'dd.MM.yyyy. HH:mm')} – ${format(doVr, 'HH:mm')}`, moj.poMetodi, [
       { stavka: 'Ukupno naplaćeno', iznos: moj.ukupno },
       { stavka: 'Prodati vaučeri', iznos: moj.prodajaVaucera },
@@ -141,7 +142,7 @@ export default function ShiftClosing() {
       nenaplaceni.length ? `${nenaplaceni.length} završenih termina nema uplatu` : '',
       pre === null ? 'gotovina nije prebrojana' : '',
     ].filter(Boolean);
-    if (!confirm(`Zaključiti ${format(parseISO(datum), 'dd.MM.yyyy.')}?${upozorenja.length ? `\n\nPažnja: ${upozorenja.join(', ')}.` : ''}`)) return;
+    if (!(await potvrdi(`Zaključiti ${format(parseISO(datum), 'dd.MM.yyyy.')}?`, { opis: upozorenja.length ? `Pažnja: ${upozorenja.join(', ')}.` : undefined, potvrdi: 'Zaključi dan' }))) return;
     setSavingDan(true);
     const razlika = pre === null ? null : pre - dan.gotovinaOcekivana;
     const { data, error: e } = await supabase.from('zakljucenja_dana').insert({
@@ -149,7 +150,7 @@ export default function ShiftClosing() {
       gotovina_ocekivana: dan.gotovinaOcekivana, gotovina_prebrojana: pre, razlika,
       nenaplaceni_termini: nenaplaceni.length, napomena: danNapomena.trim() || null, user_id: user.id,
     }).select().single();
-    if (e || !data) { setSavingDan(false); alert('Dan nije zaključen: ' + (e?.code === '23505' ? 'ovaj dan je već zaključen.' : e?.message)); return; }
+    if (e || !data) { setSavingDan(false); void obavijesti('Dan nije zaključen: ' + (e?.code === '23505' ? 'ovaj dan je već zaključen.' : e?.message)); return; }
     if (smjene.length) await supabase.from('zakljucenja_smjene').update({ zakljucenje_dana_id: data.id }).in('id', smjene.map((s) => s.id));
     setSavingDan(false);
     stampajDan(data as ZakljucenjeDana);

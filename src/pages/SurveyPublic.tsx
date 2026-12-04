@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { BREND } from '../lib/brend';
+import { obavijesti } from '../components/ui/dijalozi';
 
 /**
  * Public survey — pixel-perfect copy of survey-preview.html
@@ -88,8 +89,8 @@ export default function SurveyPublic() {
   const alreadyDone = typeof window !== 'undefined' && localStorage.getItem(`survey_done_${id}`) === 'true';
 
   async function handleSubmit() {
-    if (starsQ1 === 0) { alert('Molimo ocijenite doktora.'); return; }
-    if (npsVal === null) { alert('Molimo odaberite NPS ocjenu.'); return; }
+    if (starsQ1 === 0) { void obavijesti('Molimo ocijenite doktora.'); return; }
+    if (npsVal === null) { void obavijesti('Molimo odaberite NPS ocjenu.'); return; }
     setSubmitting(true);
 
     await supabase.from('survey_responses').insert({

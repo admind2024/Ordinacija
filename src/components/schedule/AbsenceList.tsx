@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase';
 import { brojDana, RAZLOZI_ODSUSTVA } from '../../lib/schedule';
 import type { Doctor, Odsustvo, RazlogOdsustva } from '../../types';
 import EmptyState from '../ui/EmptyState';
+import { potvrdi } from '../ui/dijalozi';
 
 interface Props {
   doctors: Doctor[];
@@ -56,7 +57,7 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
     if (!doctorId) { setError('Izaberite osobu.'); return; }
     if (!od || !doDatum || doDatum < od) { setError('Datum završetka ne može biti prije početka.'); return; }
     const preklapa = odsustva.some((o) => o.doctor_id === doctorId && o.datum_od <= doDatum && o.datum_do >= od);
-    if (preklapa && !confirm('Ova osoba već ima odsustvo u tom periodu. Ipak sačuvati?')) return;
+    if (preklapa && !(await potvrdi('Ova osoba već ima odsustvo u tom periodu', { opis: 'Ipak sačuvati novo odsustvo?', potvrdi: 'Sačuvaj odsustvo' }))) return;
     setSaving(true);
     const { error: e } = await supabase.from('odsustva').insert({
       doctor_id: doctorId,
@@ -72,7 +73,7 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
   }
 
   async function handleDelete(o: Odsustvo) {
-    if (!confirm(`Obrisati odsustvo (${doctorName(o.doctor_id)})?`)) return;
+    if (!(await potvrdi(`Obrisati odsustvo (${doctorName(o.doctor_id)})?`, { potvrdi: 'Obriši odsustvo', opasno: true }))) return;
     await supabase.from('odsustva').delete().eq('id', o.id);
     onSaved();
   }

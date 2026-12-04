@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { useAuth } from '../../contexts/AuthContext';
 import type { Dogadjaj } from '../../lib/events';
+import { potvrdi } from '../ui/dijalozi';
 
 const BOJE = ['#94A3B8', '#2BA5A5', '#C4956F', '#A855F7', '#F97316', '#EF4444'];
 
@@ -69,7 +70,7 @@ export default function EventModal({ isOpen, onClose, onSaved, edit, defaultDate
   }
 
   async function handleDelete() {
-    if (!edit || !confirm(`Obrisati događaj „${edit.naslov}"?`)) return;
+    if (!edit || !(await potvrdi(`Obrisati događaj „${edit.naslov}”?`, { potvrdi: 'Obriši događaj', opasno: true }))) return;
     await supabase.from('kalendar_dogadjaji').delete().eq('id', edit.id);
     onSaved();
     onClose();

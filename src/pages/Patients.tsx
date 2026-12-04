@@ -5,6 +5,7 @@ import PatientForm from '../components/patients/PatientForm';
 import PatientCard from '../components/patients/PatientCard';
 import type { Patient } from '../types';
 import { useCalendar } from '../contexts/CalendarContext';
+import { potvrdi } from '../components/ui/dijalozi';
 
 function PatientsContent() {
   const { appointments } = useCalendar();
@@ -25,8 +26,8 @@ function PatientsContent() {
     }
   }
 
-  function handleDelete() {
-    if (selectedPatient && confirm(`Obrisati pacijenta ${selectedPatient.ime} ${selectedPatient.prezime}?`)) {
+  async function handleDelete() {
+    if (selectedPatient && (await potvrdi(`Obrisati pacijenta ${selectedPatient.ime} ${selectedPatient.prezime}?`, { potvrdi: 'Obriši pacijenta', opasno: true }))) {
       deletePatient(selectedPatient.id);
       setSelectedPatient(null);
     }

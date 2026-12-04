@@ -9,6 +9,7 @@ import Poruka from '../../components/backoffice/Poruka';
 import { supabase } from '../../lib/supabase';
 import { obrisiUnos, sacuvajUnos, satiMin, trajanjeMin, ucitajUnose, type UnosRada } from '../../lib/radnoVrijeme';
 import IconButton from '../../components/ui/IconButton';
+import { potvrdi } from '../../components/ui/dijalozi';
 
 interface Korisnik { id: string; ime: string; prezime: string; aktivan: boolean }
 type Preset = 'sedmica' | 'mjesec' | 'prosli' | 'rucno';
@@ -127,7 +128,7 @@ export default function RadnoVrijeme() {
                   <td className="px-4 py-2 text-gray-500">{u.rucno ? 'ručno' : ''}{u.napomena ? ` · ${u.napomena}` : ''}</td>
                   <td className="px-2 py-2 text-right whitespace-nowrap">
                     <IconButton onClick={() => setIzmjena(u)} size="sm" aria-label="Izmijeni unos"><Pencil size={15} /></IconButton>
-                    <IconButton onClick={() => void obrisiUnos(u.id).then(() => { setPoruka('Unos je obrisan.'); void ucitaj(); })} size="sm" ton="danger" aria-label="Obriši unos"><Trash2 size={15} /></IconButton>
+                    <IconButton onClick={async () => { if (!(await potvrdi('Obrisati ovaj unos radnog vremena?', { potvrdi: 'Obriši unos', opasno: true }))) return; await obrisiUnos(u.id); setPoruka('Unos je obrisan.'); void ucitaj(); }} size="sm" ton="danger" aria-label="Obriši unos"><Trash2 size={15} /></IconButton>
                   </td>
                 </tr>
               ))}

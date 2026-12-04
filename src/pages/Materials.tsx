@@ -14,6 +14,7 @@ import { supabase } from '../lib/supabase';
 import { exportToExcel, printToPdf, type ReportExport } from '../lib/exportReport';
 import type { Material } from '../types';
 import { VALUTA } from '../lib/brend';
+import { potvrdi } from '../components/ui/dijalozi';
 
 type MatTab = 'lager' | 'katalog' | 'kretanja' | 'popis' | 'norme' | 'izvjestaj';
 
@@ -90,7 +91,7 @@ export default function Materials() {
   }
 
   async function handleDelete(mat: Material) {
-    if (!confirm(`Obrisati materijal "${mat.naziv}"?`)) return;
+    if (!(await potvrdi(`Obrisati materijal „${mat.naziv}”?`, { potvrdi: 'Obriši materijal', opasno: true }))) return;
     await deleteMaterial(mat.id);
   }
 

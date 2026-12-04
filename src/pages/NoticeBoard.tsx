@@ -7,6 +7,7 @@ import Modal from '../components/ui/Modal';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import EmptyState from '../components/ui/EmptyState';
+import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 
 interface Biljeska {
   id: string;
@@ -105,7 +106,7 @@ export default function NoticeBoard() {
       ? await supabase.from('oglasna_tabla').update(row).eq('id', editId)
       : await supabase.from('oglasna_tabla').insert({ ...row, autor_user_id: user?.id || null });
     setSaving(false);
-    if (res.error) { alert('Bilješka nije sačuvana: ' + res.error.message); return; }
+    if (res.error) { void obavijesti('Bilješka nije sačuvana: ' + res.error.message); return; }
     setOpen(false);
     refresh();
   }
@@ -116,7 +117,7 @@ export default function NoticeBoard() {
   }
 
   async function handleDelete(n: Biljeska) {
-    if (!confirm(`Obrisati bilješku „${n.naslov}"?`)) return;
+    if (!(await potvrdi(`Obrisati bilješku „${n.naslov}”?`, { potvrdi: 'Obriši bilješku', opasno: true }))) return;
     await supabase.from('oglasna_tabla').delete().eq('id', n.id);
     refresh();
   }

@@ -11,6 +11,7 @@ import {
 } from '../../lib/karton';
 import { pretraziMkb, ucitajMkb, type MkbStavka } from '../../lib/mkb10';
 import IconButton from '../ui/IconButton';
+import { potvrdi } from '../ui/dijalozi';
 
 interface Props {
   patientId: string;
@@ -110,7 +111,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
   }
 
   async function obrisi(tabela: string, id: string, opis: string) {
-    if (!confirm(`Ukloniti „${opis}" iz kartona?`)) return;
+    if (!(await potvrdi(`Ukloniti „${opis}” iz kartona?`, { potvrdi: 'Ukloni', opasno: true }))) return;
     await supabase.from(tabela).delete().eq('id', id);
     onChanged();
   }

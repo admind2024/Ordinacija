@@ -14,6 +14,7 @@ import {
 } from '../lib/reminderSettings';
 import { useCalendar } from '../contexts/CalendarContext';
 import Badge from '../components/ui/Badge';
+import { obavijesti } from '../components/ui/dijalozi';
 
 type NotifyTab = 'reminders' | 'config' | 'templates' | 'log' | 'izvjestaj';
 
@@ -131,7 +132,7 @@ export default function Notifications() {
     setOmniConfig(cfg);
     const result = await syncOmniConfigToDb(cfg);
     if (!result.success) {
-      alert('Greska pri snimanju Omni konfiguracije: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greska pri snimanju Omni konfiguracije: ' + (result.error || 'nepoznato'));
       return;
     }
     setOmniSaved(true);
@@ -167,7 +168,7 @@ export default function Notifications() {
     setSmsConfig(apiKey, senderName, email);
     const result = await syncSmsConfigToDb(apiKey, senderName, email);
     if (!result.success) {
-      alert('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
+      void obavijesti('Greska pri snimanju u bazu: ' + (result.error || 'nepoznato'));
       return;
     }
     setConfigSaved(true);

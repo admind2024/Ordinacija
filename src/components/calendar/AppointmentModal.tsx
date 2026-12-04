@@ -12,6 +12,7 @@ import { loadNorme, type Norma } from '../../lib/lager';
 import { blokadaOrdinacije } from '../../lib/events';
 import type { Appointment, AppointmentService } from '../../types';
 import { iznosSaKodom } from '../../lib/brend';
+import { potvrdi, obavijesti } from '../ui/dijalozi';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -227,7 +228,7 @@ export default function AppointmentModal({
       const prviStart = format(new Date(prvi.pocetak), 'HH:mm');
       const prviEnd = format(new Date(prvi.kraj), 'HH:mm');
       const pacijentIme = prviPacijent ? `${prviPacijent.ime} ${prviPacijent.prezime}` : '(nepoznat pacijent)';
-      alert(
+      void obavijesti(
         `${roomName} je vec zauzeta u ovom intervalu.\n\n` +
           `${prviStart}–${prviEnd}: ${pacijentIme}` +
           (conflicts.length > 1 ? `\n(+ jos ${conflicts.length - 1} preklapanje)` : '') +
@@ -240,13 +241,13 @@ export default function AppointmentModal({
     const blokada = await blokadaOrdinacije(roomId, pocetak, kraj);
     if (blokada) {
       const roomName = rooms.find((r) => r.id === roomId)?.naziv || 'Ordinacija';
-      alert(`${roomName} je u tom periodu blokirana: ${blokada.naslov} (${format(new Date(blokada.pocetak), 'HH:mm')}–${format(new Date(blokada.kraj), 'HH:mm')}).`);
+      void obavijesti(`${roomName} je u tom periodu blokirana: ${blokada.naslov} (${format(new Date(blokada.pocetak), 'HH:mm')}–${format(new Date(blokada.kraj), 'HH:mm')}).`);
       return;
     }
 
     // Radno vrijeme i odsustva: samo upozorenje, recepcija moze svjesno zakazati i van rasporeda.
     const nedostupan = raspored ? provjeriDostupnost(doctorId, pocetak, kraj, raspored) : null;
-    if (nedostupan && !confirm(`${nedostupan}\n\nIpak zakazati termin?`)) return;
+    if (nedostupan && !(await potvrdi('Ipak zakazati termin?', { opis: nedostupan, potvrdi: 'Zakaži termin' }))) return;
 
     if (isEdit && editAppointment) {
       updateAppointment(editAppointment.id, {

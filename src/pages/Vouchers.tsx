@@ -12,6 +12,7 @@ import { eur, METODA_LABELS } from '../lib/payments';
 import { exportToExcel } from '../lib/exportReport';
 import type { Vaucer } from '../types';
 import { BREND, VALUTA } from '../lib/brend';
+import EmptyState from '../components/ui/EmptyState';
 
 interface Promjena {
   id: string;
@@ -211,7 +212,7 @@ export default function Vouchers() {
     });
   }
 
-  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <div>
@@ -264,10 +265,7 @@ export default function Vouchers() {
       {loading ? (
         <div className="space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-12 rounded-lg bg-gray-100 animate-pulse" />)}</div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <Ticket className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">{list.length ? 'Nema vaučera za izabrani filter.' : 'Još nije izdat nijedan vaučer.'}</p>
-        </div>
+        <EmptyState icon={Ticket}>{list.length ? 'Nema vaučera za izabrani filter.' : 'Još nije izdat nijedan vaučer.'}</EmptyState>
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-white">
           <table className="w-full text-sm min-w-[760px]">

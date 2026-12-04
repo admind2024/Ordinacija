@@ -94,29 +94,29 @@ export default function PlacanjeDialog({ isOpen, onClose, onPlaceno, faktura, do
           <label className="text-sm col-span-2 sm:col-span-1">
             <span className="block text-gray-700 font-medium mb-1">Iznos ({VALUTA})</span>
             <input inputMode="decimal" value={iznos} onChange={(e) => setIznos(e.target.value)} autoFocus
-              className="w-full px-3 py-2 border border-border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              className="w-full px-3 py-2 border border-border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-focus" />
           </label>
           <label className="text-sm col-span-2 sm:col-span-1">
             <span className="block text-gray-700 font-medium mb-1">Datum</span>
             <input type="date" value={datum} onChange={(e) => setDatum(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-focus" />
           </label>
           <label className="text-sm col-span-2 sm:col-span-1">
             <span className="block text-gray-700 font-medium mb-1">Način</span>
             <select value={nacin} onChange={(e) => setNacin(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+              className="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-focus">
               {NACINI_PLACANJA.map((n) => <option key={n}>{n}</option>)}
             </select>
           </label>
           <label className="text-sm col-span-2 sm:col-span-1">
             <span className="block text-gray-700 font-medium mb-1">Izvod / poziv na broj</span>
             <input value={referenca} onChange={(e) => setReferenca(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-focus" />
           </label>
           <label className="text-sm col-span-2">
             <span className="block text-gray-700 font-medium mb-1">Napomena</span>
             <input value={napomena} onChange={(e) => setNapomena(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-focus" />
           </label>
         </div>
 

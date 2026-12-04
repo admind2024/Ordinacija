@@ -246,7 +246,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                     const newPreostalo = Math.max(0, newZaNaplatu - balance.paid);
                     setIznos(newPreostalo);
                   }}
-                  className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
+                  className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-focus focus:border-primary-500 tabular-nums"
                 />
                 <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none">%</span>
               </div>
@@ -297,7 +297,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               value={iznos}
               onChange={(e) => setIznos(Number(e.target.value))}
               required
-              className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
+              className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-focus focus:border-primary-500 tabular-nums"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none">{VALUTA}</span>
           </div>
@@ -389,7 +389,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
             placeholder="Opciona biljeska..."
           />
         </div>

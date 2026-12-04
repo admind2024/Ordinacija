@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabase';
 import { exportToExcel, printToPdf, type ReportExport } from '../../lib/exportReport';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { iznos } from '../../lib/brend';
+import EmptyState from '../ui/EmptyState';
 
 interface Red {
   rb: number;
@@ -160,10 +161,7 @@ export default function PatientProtocol() {
       {!rows ? (
         <div className="space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-12 rounded-lg bg-gray-100 animate-pulse" />)}</div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <BookOpen className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Nema završenih pregleda za {godina}. godinu.</p>
-        </div>
+        <EmptyState icon={BookOpen}>Nema završenih pregleda za {godina}. godinu.</EmptyState>
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-white">
           <table className="w-full text-sm min-w-[1100px]">

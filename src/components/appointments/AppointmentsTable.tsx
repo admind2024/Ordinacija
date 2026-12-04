@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { exportToExcel } from '../../lib/exportReport';
 import { APPOINTMENT_STATUS_COLORS, APPOINTMENT_STATUS_LABELS, type AppointmentStatus } from '../../types';
 import { iznosZarez } from '../../lib/brend';
+import EmptyState from '../ui/EmptyState';
 
 type Naplata = '' | 'placeno' | 'djelimicno' | 'neplaceno';
 
@@ -188,10 +189,7 @@ export default function AppointmentsTable() {
           {[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-10 rounded-lg bg-gray-100 animate-pulse" />)}
         </div>
       ) : rows.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <CalendarX className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Nema termina za izabrane filtere.</p>
-        </div>
+        <EmptyState icon={CalendarX}>Nema termina za izabrane filtere.</EmptyState>
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-white">
           <table className="w-full text-sm min-w-[960px]">

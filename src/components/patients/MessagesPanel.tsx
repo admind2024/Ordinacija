@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { MessageSquare, CheckCheck, Check, X, Clock } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import EmptyState from '../ui/EmptyState';
 
 interface Poruka {
   id: string;
@@ -53,10 +54,7 @@ export default function MessagesPanel({ patientId }: { patientId: string }) {
   if (!list) return <div className="space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-lg bg-gray-100 animate-pulse" />)}</div>;
   if (!list.length) {
     return (
-      <div className="text-center py-10 border border-dashed border-border rounded-xl">
-        <MessageSquare className="mx-auto text-gray-300 mb-2" size={32} />
-        <p className="text-sm text-gray-500">Pacijentu još nije poslata nijedna poruka.</p>
-      </div>
+      <EmptyState icon={MessageSquare}>Pacijentu još nije poslata nijedna poruka.</EmptyState>
     );
   }
 

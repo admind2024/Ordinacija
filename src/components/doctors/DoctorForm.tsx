@@ -81,7 +81,7 @@ export default function DoctorForm({ isOpen, onClose, onSave, editDoctor }: Doct
             value={biografija}
             onChange={(e) => setBiografija(e.target.value)}
             rows={3}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
             placeholder="Kratka biografija ljekara..."
           />
         </div>

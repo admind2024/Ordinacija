@@ -336,7 +336,7 @@ export default function AppointmentModal({
                   setShowPatientList(true);
                 }}
                 onFocus={() => setShowPatientList(true)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
               />
               {showPatientList && (
                 <div className="absolute z-10 w-full mt-1 bg-surface border border-border rounded-lg shadow-lg max-h-48 overflow-y-auto">
@@ -371,7 +371,7 @@ export default function AppointmentModal({
             <select
               value={doctorId}
               onChange={(e) => setDoctorId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -385,7 +385,7 @@ export default function AppointmentModal({
             <select
               value={roomId}
               onChange={(e) => setRoomId(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -417,7 +417,7 @@ export default function AppointmentModal({
             <select
               value={trajanje}
               onChange={(e) => setTrajanje(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               {durations.map((d) => (
                 <option key={d} value={d}>{d} min</option>
@@ -438,7 +438,7 @@ export default function AppointmentModal({
               onFocus={() => setShowServiceList(true)}
               onBlur={() => setTimeout(() => setShowServiceList(false), 150)}
               placeholder="Pretraži uslugu..."
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             />
             {showServiceList && (
               <div className="absolute z-50 left-0 right-0 bottom-full mb-1 bg-white border border-border rounded-lg shadow-lg max-h-52 overflow-y-auto">
@@ -478,7 +478,7 @@ export default function AppointmentModal({
                         max={100}
                         value={svc.popust}
                         onChange={(e) => updateServiceDiscount(svc.service_id, Number(e.target.value))}
-                        className="w-14 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-primary-500"
+                        className="w-14 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
                         title="Popust %"
                       />
                       <span className="text-xs text-gray-500">%</span>
@@ -511,7 +511,7 @@ export default function AppointmentModal({
               if (e.target.value) addMaterial(e.target.value);
               e.target.value = '';
             }}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             defaultValue=""
           >
             <option value="">+ Dodaj materijal...</option>
@@ -532,7 +532,7 @@ export default function AppointmentModal({
                       step={0.1}
                       value={mat.kolicina}
                       onChange={(e) => updateMaterialQty(mat.material_id, Number(e.target.value))}
-                      className="w-16 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-primary-500"
+                      className="w-16 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
                     />
                     <span className="text-xs text-purple-600">{mat.jedinica}</span>
                     <button
@@ -558,7 +558,7 @@ export default function AppointmentModal({
             value={napomena}
             onChange={(e) => setNapomena(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
             placeholder="Interna biljeska..."
           />
         </div>

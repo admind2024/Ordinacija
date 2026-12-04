@@ -101,7 +101,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
               <select
                 value={form.pol}
                 onChange={(e) => update('pol', e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
               >
                 {polOptions.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -133,7 +133,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
               <select
                 value={form.izvor_preporuke}
                 onChange={(e) => update('izvor_preporuke', e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
               >
                 <option value="">Izaberite...</option>
                 {izvorOptions.map((o) => (
@@ -170,7 +170,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
               value={form.napomena}
               onChange={(e) => update('napomena', e.target.value)}
               rows={2}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
               placeholder="Interna biljeska..."
             />
           </div>

@@ -7,6 +7,8 @@ import Modal from '../ui/Modal';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { DOKUMENT_TIPOVI, linkDokumenta, obrisiDokument, uploadDokument, type Dokument } from '../../lib/karton';
+import EmptyState from '../ui/EmptyState';
+import IconButton from '../ui/IconButton';
 
 const MAX = 20 * 1024 * 1024;
 const velicina = (b: number | null) => (!b ? '' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.ceil(b / 1024)} KB`);
@@ -120,7 +122,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
                 <p className="text-xs font-medium text-gray-600 mb-2">{lbl as string}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {(list as Dokument[]).slice(0, 4).map((d) => (
-                    <button key={d.id} onClick={() => otvori(d)} className="block aspect-square rounded-lg overflow-hidden border border-border focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <button key={d.id} onClick={() => otvori(d)} className="block aspect-square rounded-lg overflow-hidden border border-border focus:outline-none focus:ring-2 focus:ring-focus">
                       <img src={thumbs[d.id]} alt={`${d.naziv}, ${format(parseISO(d.datum), 'dd.MM.yyyy.')}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
@@ -135,10 +137,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
       {loading ? (
         <div className="space-y-2" aria-busy="true">{[0, 1].map((i) => <div key={i} className="h-14 rounded-lg bg-gray-100 animate-pulse" />)}</div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-10 border border-dashed border-border rounded-xl">
-          <FolderOpen className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Nema dokumenata. Dodajte nalaz, potpisanu saglasnost ili fotografiju.</p>
-        </div>
+        <EmptyState icon={FolderOpen}>Nema dokumenata. Dodajte nalaz, potpisanu saglasnost ili fotografiju.</EmptyState>
       ) : (
         <ul className="bg-white border border-border rounded-xl divide-y divide-border">
           {shown.map((d) => (
@@ -156,7 +155,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
                 {d.opis && <p className="text-xs text-gray-500 truncate">{d.opis}</p>}
               </div>
               <button onClick={() => otvori(d)} className="p-2 text-gray-500 hover:text-primary-700 rounded-lg" aria-label={`Otvori ${d.naziv}`}><ExternalLink size={15} /></button>
-              <button onClick={() => obrisi(d)} className="p-2 text-gray-500 hover:text-danger rounded-lg" aria-label={`Obriši ${d.naziv}`}><Trash2 size={15} /></button>
+              <IconButton onClick={() => obrisi(d)} ton="danger" aria-label={`Obriši ${d.naziv}`}><Trash2 size={15} /></IconButton>
             </li>
           ))}
         </ul>

@@ -866,7 +866,7 @@ function MaterijaliView({
           <select
             value={selectedMaterialId}
             onChange={(e) => setSelectedMaterialId(e.target.value)}
-            className="flex-1 px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-gray-50"
+            className="flex-1 px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-gray-50"
           >
             <option value="">Odaberi materijal...</option>
             {materials.map((m) => (
@@ -879,7 +879,7 @@ function MaterijaliView({
             step="0.1"
             value={materialQty}
             onChange={(e) => setMaterialQty(e.target.value)}
-            className="w-20 px-3 py-2.5 border border-border rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-primary-500 bg-gray-50"
+            className="w-20 px-3 py-2.5 border border-border rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-focus bg-gray-50"
             placeholder="Kol."
           />
           <Button size="sm" onClick={onAdd} disabled={!selectedMaterialId}>

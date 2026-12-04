@@ -40,6 +40,22 @@
   --color-warning: #F97316;
   --color-danger: #C10007;
   --color-info: #2BA5A5;
+
+  /* Statusi u paru: podloga + tekst na njoj (svaki par izmjeren, najmanje 4,5:1).
+     Koristi ih Badge; nove oznake statusa ne pisati rucno bojama. */
+  --color-success-surface: #DBFCE7;
+  --color-success-ink: #016630;
+  --color-warning-surface: #FEF3C6;
+  --color-warning-ink: #973C00;
+  --color-danger-surface: #FEF2F2;
+  --color-danger-ink: #C10007;
+  --color-info-surface: #DBEAFE;
+  --color-info-ink: #1447E6;
+  --color-neutral-surface: #F3F4F6;
+  --color-neutral-ink: #4A5565;
+
+  /* Prsten fokusa: 4,14:1 na bijeloj (primary-500 je bio 2,99:1, ispod trazenih 3:1). */
+  --color-focus: #238A8A;
 }
 
 html, body {

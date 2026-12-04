@@ -6,7 +6,7 @@ import { posaljiEmail, sacuvajEmailPodesavanja, ucitajEmailPodesavanja, type Ema
 import { BREND } from '../../lib/brend';
 
 // Podešavanja → Email: pošiljalac (domen potvrđen u Resendu), reply-to, potpis, email podsjetnici i test.
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+const POLJE = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
 export default function EmailPodesavanjaPanel() {
   const [id, setId] = useState<string | null>(null);

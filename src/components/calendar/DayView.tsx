@@ -173,7 +173,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                 {c.evs.map((ev) => (
                   <button key={ev.id} type="button" onClick={() => onEventClick?.(ev)}
                     style={{ ...getAppointmentStyle(ev), borderLeftColor: ev.boja }}
-                    className="absolute left-0.5 right-0.5 z-10 text-left rounded-md border border-l-4 border-gray-300 bg-white/95 px-2 py-1 shadow-sm overflow-hidden hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    className="absolute left-0.5 right-0.5 z-10 text-left rounded-md border border-l-4 border-gray-300 bg-white/95 px-2 py-1 shadow-sm overflow-hidden hover:shadow-md focus:outline-none focus:ring-2 focus:ring-focus">
                     <span className="flex items-center gap-1 text-[11px] font-semibold text-gray-800 truncate">
                       <CalendarOff size={11} className="shrink-0" /> {ev.naslov}
                     </span>

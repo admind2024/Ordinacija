@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { kol, loadMaterijali } from '../../lib/lager';
 import type { Material } from '../../types';
+import EmptyState from '../ui/EmptyState';
 
 interface Popis { id: string; datum: string; status: 'otvoren' | 'zakljucen'; napomena: string | null; created_at: string; zakljucen_at: string | null }
 interface Stavka { id: string; material_id: string; sistemsko: number; popisano: number | null; razlika: number | null; napomena: string | null }
@@ -122,7 +123,7 @@ export default function CountTab() {
                             onChange={(e) => setUnos({ ...unos, [s.id]: e.target.value })}
                             onBlur={() => sacuvajUnos(s)}
                             onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                            className="w-24 px-2 py-1 border border-border rounded-md text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                            className="w-24 px-2 py-1 border border-border rounded-md text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-focus" />
                         )}
                       </td>
                       <td className={`px-4 py-2 text-right tabular-nums font-medium ${raz == null || raz === 0 ? 'text-gray-500' : raz < 0 ? 'text-danger' : 'text-success'}`}>
@@ -148,10 +149,7 @@ export default function CountTab() {
       {!popisi ? (
         <div className="space-y-2" aria-busy="true">{[0, 1].map((i) => <div key={i} className="h-12 rounded-lg bg-gray-100 animate-pulse" />)}</div>
       ) : popisi.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <ClipboardCheck className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Još nema popisa. Prvi popis postavlja tačno početno stanje lagera.</p>
-        </div>
+        <EmptyState icon={ClipboardCheck}>Još nema popisa. Prvi popis postavlja tačno početno stanje lagera.</EmptyState>
       ) : (
         <ul className="bg-white border border-border rounded-xl divide-y divide-border">
           {popisi.map((p) => (

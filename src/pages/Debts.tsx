@@ -250,7 +250,7 @@ export default function Debts() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Pretrazi po imenu..."
-            className="w-full pl-9 pr-3 py-2.5 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+            className="w-full pl-9 pr-3 py-2.5 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
           />
         </div>
         <div className="flex gap-1.5">
@@ -299,7 +299,7 @@ export default function Debts() {
                     value={newPatientSearch}
                     onChange={(e) => searchPatients(e.target.value)}
                     placeholder="Pretrazi pacijenta..."
-                    className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+                    className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
                   />
                   {patientResults.length > 0 && (
                     <div className="absolute z-10 top-full left-0 right-0 mt-1 bg-white border border-border rounded-lg shadow-lg max-h-40 overflow-y-auto">
@@ -329,7 +329,7 @@ export default function Debts() {
                 value={newAmount}
                 onChange={(e) => setNewAmount(e.target.value)}
                 placeholder="0"
-                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
               />
             </div>
             <div className="md:col-span-2">
@@ -339,7 +339,7 @@ export default function Debts() {
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Za sta je dug..."
-                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
               />
             </div>
             <div className="md:col-span-2">
@@ -349,7 +349,7 @@ export default function Debts() {
                 value={newNote}
                 onChange={(e) => setNewNote(e.target.value)}
                 placeholder="Dodatna napomena..."
-                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+                className="w-full px-3 py-2.5 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
               />
             </div>
           </div>

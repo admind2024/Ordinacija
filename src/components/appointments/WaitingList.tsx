@@ -9,6 +9,7 @@ import { supabase } from '../../lib/supabase';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
 import { useAuth } from '../../contexts/AuthContext';
+import EmptyState from '../ui/EmptyState';
 
 interface Stavka {
   id: string;
@@ -143,12 +144,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
           {[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-gray-100 animate-pulse" />)}
         </div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <Hourglass className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">
-            {filter === 'ceka' ? 'Niko ne čeka na termin.' : 'Nema stavki u ovoj grupi.'}
-          </p>
-        </div>
+        <EmptyState icon={Hourglass}>{filter === 'ceka' ? 'Niko ne čeka na termin.' : 'Nema stavki u ovoj grupi.'}</EmptyState>
       ) : (
         <ul className="space-y-2">
           {shown.map((s) => {
@@ -214,7 +210,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
               <>
                 <input id="lc-pacijent" value={patientQuery} onChange={(e) => setPatientQuery(e.target.value)}
                   placeholder="Pretraga po imenu ili telefonu"
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 {patientMatches.length > 0 && (
                   <ul className="absolute z-10 mt-1 w-full bg-white border border-border rounded-lg shadow-lg max-h-56 overflow-y-auto">
                     {patientMatches.map((p) => (

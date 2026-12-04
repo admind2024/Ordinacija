@@ -18,7 +18,7 @@ export default function Tabs<T extends string>({ tabs, active, onChange, label }
             aria-selected={active === t.id}
             onClick={() => onChange(t.id)}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap
-              focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
               ${active === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >
             {t.label}

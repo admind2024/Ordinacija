@@ -13,7 +13,7 @@ interface Primalac { email: string; ime?: string; patient_id?: string }
 interface Grupa { id: string; naziv: string }
 type Izvor = 'svi' | 'grupa' | 'csv';
 
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+const POLJE = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 const ispravan = (e?: string | null) => !!e && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function EmailKampanja() {

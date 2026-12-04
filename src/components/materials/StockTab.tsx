@@ -6,6 +6,7 @@ import PurchaseModal from './PurchaseModal';
 import { kol, loadMaterijali, STANJE_STIL, stanjeStatus } from '../../lib/lager';
 import { eur } from '../../lib/payments';
 import type { Material } from '../../types';
+import EmptyState from '../ui/EmptyState';
 
 // Lager: stanje svakog materijala, prag za upozorenje i vrijednost zaliha.
 export default function StockTab() {
@@ -67,10 +68,7 @@ export default function StockTab() {
       {loading ? (
         <div className="space-y-2" aria-busy="true">{[0, 1, 2, 3].map((i) => <div key={i} className="h-11 rounded-lg bg-gray-100 animate-pulse" />)}</div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <Boxes className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">{list.length ? 'Ništa ne odgovara filteru.' : 'Nema materijala u katalogu.'}</p>
-        </div>
+        <EmptyState icon={Boxes}>{list.length ? 'Ništa ne odgovara filteru.' : 'Nema materijala u katalogu.'}</EmptyState>
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-white">
           <table className="w-full text-sm min-w-[680px]">

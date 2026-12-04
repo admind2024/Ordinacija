@@ -8,6 +8,7 @@ import Modal from '../../components/ui/Modal';
 import Poruka from '../../components/backoffice/Poruka';
 import { supabase } from '../../lib/supabase';
 import { obrisiUnos, sacuvajUnos, satiMin, trajanjeMin, ucitajUnose, type UnosRada } from '../../lib/radnoVrijeme';
+import IconButton from '../../components/ui/IconButton';
 
 interface Korisnik { id: string; ime: string; prezime: string; aktivan: boolean }
 type Preset = 'sedmica' | 'mjesec' | 'prosli' | 'rucno';
@@ -125,8 +126,8 @@ export default function RadnoVrijeme() {
                   <td className="px-4 py-2 text-right tabular-nums">{satiMin(trajanjeMin(u))}</td>
                   <td className="px-4 py-2 text-gray-500">{u.rucno ? 'ručno' : ''}{u.napomena ? ` · ${u.napomena}` : ''}</td>
                   <td className="px-2 py-2 text-right whitespace-nowrap">
-                    <button onClick={() => setIzmjena(u)} className="p-1.5 text-gray-500 hover:text-gray-700 rounded" aria-label="Izmijeni unos"><Pencil size={15} /></button>
-                    <button onClick={() => void obrisiUnos(u.id).then(() => { setPoruka('Unos je obrisan.'); void ucitaj(); })} className="p-1.5 text-gray-500 hover:text-red-600 rounded" aria-label="Obriši unos"><Trash2 size={15} /></button>
+                    <IconButton onClick={() => setIzmjena(u)} size="sm" aria-label="Izmijeni unos"><Pencil size={15} /></IconButton>
+                    <IconButton onClick={() => void obrisiUnos(u.id).then(() => { setPoruka('Unos je obrisan.'); void ucitaj(); })} size="sm" ton="danger" aria-label="Obriši unos"><Trash2 size={15} /></IconButton>
                   </td>
                 </tr>
               ))}

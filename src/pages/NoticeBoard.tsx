@@ -6,6 +6,7 @@ import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import EmptyState from '../components/ui/EmptyState';
 
 interface Biljeska {
   id: string;
@@ -150,10 +151,7 @@ export default function NoticeBoard() {
           {[0, 1, 2].map((i) => <div key={i} className="h-36 rounded-xl bg-gray-100 animate-pulse" />)}
         </div>
       ) : shown.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border rounded-xl">
-          <StickyNote className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Tabla je prazna. Ostavite poruku timu: ko ima kontrolu, šta treba naručiti, ko mijenja smjenu.</p>
-        </div>
+        <EmptyState icon={StickyNote}>Tabla je prazna. Ostavite poruku timu: ko ima kontrolu, šta treba naručiti, ko mijenja smjenu.</EmptyState>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {shown.map((n) => (
@@ -199,7 +197,7 @@ export default function NoticeBoard() {
           <div>
             <label htmlFor="ot-naslov" className="block text-sm font-medium text-gray-700 mb-1">Naslov *</label>
             <input id="ot-naslov" value={f.naslov} onChange={(e) => setF({ ...f, naslov: e.target.value })} maxLength={120}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
           </div>
           <div>
             <label htmlFor="ot-tekst" className="block text-sm font-medium text-gray-700 mb-1">Poruka</label>

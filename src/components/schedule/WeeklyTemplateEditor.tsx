@@ -107,7 +107,7 @@ export default function WeeklyTemplateEditor({ doctor, schedules, onSaved }: Pro
                     aria-label={`${DANI[i]} početak`}
                     value={d.pocetak}
                     onChange={(e) => update(i, { pocetak: e.target.value })}
-                    className="px-2 py-1.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-2 py-1.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-focus"
                   />
                   <span className="text-gray-500">do</span>
                   <input
@@ -115,7 +115,7 @@ export default function WeeklyTemplateEditor({ doctor, schedules, onSaved }: Pro
                     aria-label={`${DANI[i]} kraj`}
                     value={d.kraj}
                     onChange={(e) => update(i, { kraj: e.target.value })}
-                    className="px-2 py-1.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-2 py-1.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-focus"
                   />
                   <button
                     type="button"

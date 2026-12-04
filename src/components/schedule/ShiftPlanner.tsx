@@ -354,7 +354,7 @@ function UrediSmjene({ smjene, onClose, onSaved }: { smjene: Smjena[]; onClose: 
     }
   }
 
-  const polje = 'px-2.5 py-2 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500';
+  const polje = 'px-2.5 py-2 border border-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <Modal isOpen onClose={onClose} title="Smjene" size="md">

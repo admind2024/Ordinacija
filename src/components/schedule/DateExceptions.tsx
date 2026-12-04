@@ -107,7 +107,7 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
               type="date"
               value={datum}
               onChange={(e) => setDatum(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             />
           </div>
           <fieldset className="flex gap-4 text-sm">

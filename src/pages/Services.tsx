@@ -147,7 +147,7 @@ export default function Services() {
           placeholder="Pretrazi usluge..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
         />
       </div>
 
@@ -252,7 +252,7 @@ export default function Services() {
             <select
               value={svcKategorija}
               onChange={(e) => setSvcKategorija(e.target.value)}
-              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
             >
               <option value="">Bez kategorije</option>
               {serviceCategories.map((c) => (

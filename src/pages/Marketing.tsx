@@ -1735,7 +1735,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(p.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-primary-500"
+                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>
@@ -1779,7 +1779,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(c.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-primary-500"
+                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>

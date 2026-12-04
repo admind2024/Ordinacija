@@ -54,7 +54,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
               setSearchQuery(e.target.value);
               setPage(0);
             }}
-            className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 bg-surface"
+            className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-surface"
           />
         </div>
         <div className="flex items-center gap-2 shrink-0">

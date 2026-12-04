@@ -10,6 +10,7 @@ import {
   type Alergija, type ZdravstveniPodaci,
 } from '../../lib/karton';
 import { pretraziMkb, ucitajMkb, type MkbStavka } from '../../lib/mkb10';
+import IconButton from '../ui/IconButton';
 
 interface Props {
   patientId: string;
@@ -20,7 +21,7 @@ interface Props {
 
 type Forma = null | 'alergija' | 'rizik' | 'dijagnoza';
 
-const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 const fmt = (d: string | null) => (d ? format(parseISO(d), 'dd.MM.yyyy.') : '');
 
 function Sekcija({ title, icon, onAdd, addLabel, children, empty }: {
@@ -136,7 +137,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                 </p>
                 {a.reakcija && <p className="text-xs text-gray-500">{a.reakcija}</p>}
               </div>
-              <button onClick={() => obrisi('pacijent_alergije', a.id, a.naziv)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label={`Ukloni alergiju ${a.naziv}`}><Trash2 size={14} /></button>
+              <IconButton onClick={() => obrisi('pacijent_alergije', a.id, a.naziv)} size="sm" ton="danger" aria-label={`Ukloni alergiju ${a.naziv}`}><Trash2 size={14} /></IconButton>
             </li>
           ))}
         </ul>
@@ -154,7 +155,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                 <button onClick={() => toggleRizik(r.id, !r.aktivan)} className="text-xs text-gray-500 hover:text-gray-900 px-2 py-1 rounded hover:bg-gray-100">
                   {r.aktivan ? 'Više ne važi' : 'Ponovo važi'}
                 </button>
-                <button onClick={() => obrisi('pacijent_rizici', r.id, RIZICI[r.tip] || r.tip)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label="Ukloni rizik"><Trash2 size={14} /></button>
+                <IconButton onClick={() => obrisi('pacijent_rizici', r.id, RIZICI[r.tip] || r.tip)} size="sm" ton="danger" aria-label="Ukloni rizik"><Trash2 size={14} /></IconButton>
               </div>
             </li>
           ))}
@@ -182,7 +183,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                     <td className="py-2 pr-3 text-gray-600">{d.tip === 'licna' ? 'Lična' : 'Porodična'}</td>
                     <td className="py-2 pr-3 text-gray-600 whitespace-nowrap">{fmt(d.datum)}</td>
                     <td className="py-2 text-right">
-                      <button onClick={() => obrisi('pacijent_dijagnoze', d.id, `${d.mkb_sifra} ${d.naziv}`)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label="Ukloni dijagnozu"><Trash2 size={14} /></button>
+                      <IconButton onClick={() => obrisi('pacijent_dijagnoze', d.id, `${d.mkb_sifra} ${d.naziv}`)} size="sm" ton="danger" aria-label="Ukloni dijagnozu"><Trash2 size={14} /></IconButton>
                     </td>
                   </tr>
                 ))}

@@ -50,7 +50,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
     { key: 'terapija', label: 'Terapija', set: setTerapija, cur: terapija },
     { key: 'preporuke', label: 'Preporuke', set: setPreporuke, cur: preporuke },
   ];
-  const taCls = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none';
+  const taCls = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none';
 
   return (
     <div className="space-y-5">
@@ -196,7 +196,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             value={kontrolniPregled}
             onChange={(e) => setKontrolniPregled(e.target.value)}
             placeholder="npr. za 2 nedjelje"
-            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
           />
           <label className={`${sectionLabel} mt-3`}>
             Interna napomena <span className="text-gray-500 font-normal normal-case">(ne stampa se)</span>

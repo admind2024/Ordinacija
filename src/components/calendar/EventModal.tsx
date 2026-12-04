@@ -75,7 +75,7 @@ export default function EventModal({ isOpen, onClose, onSaved, edit, defaultDate
     onClose();
   }
 
-  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={edit ? 'Događaj' : 'Novi događaj'} size="md">

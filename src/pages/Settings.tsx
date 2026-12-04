@@ -289,7 +289,7 @@ export default function Settings() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Kada slati</label>
                 <select value={reminderTiming} onChange={(e) => setReminderTiming(e.target.value as ReminderTiming)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus">
                   <option value="dan_termina">Na dan termina</option>
                   <option value="dan_prije">Dan prije termina</option>
                   <option value="sat_prije">Sat prije termina</option>
@@ -299,7 +299,7 @@ export default function Settings() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Vrijeme slanja</label>
                   <input type="time" value={reminderVrijeme} onChange={(e) => setReminderVrijeme(e.target.value)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
                 </div>
               )}
               {reminderTiming === 'sat_prije' && (
@@ -336,7 +336,7 @@ export default function Settings() {
                   <select
                     value={omniChannelMode}
                     onChange={(e) => setOmniChannelMode(e.target.value as ChannelMode)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sms">Samo SMS (rakunat)</option>
                     <option value="viber">Samo Viber (Omni)</option>
@@ -443,7 +443,7 @@ export default function Settings() {
                         value={value}
                         onChange={(e) => updateTemplate(activeTemplateKanal, tip, e.target.value)}
                         rows={3}
-                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono"
+                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus font-mono"
                       />
                       <p className="text-[10px] text-gray-500 mt-0.5">{value.length} karaktera</p>
                     </div>

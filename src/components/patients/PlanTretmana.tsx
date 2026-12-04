@@ -8,11 +8,12 @@ import { useAuth } from '../../contexts/AuthContext';
 import {
   NAZIV_STATUSA_PLANA, dodajPlan, izmijeniPlan, obrisiPlan, oznaciUradjen, ucitajPlan, type PlaniraniTretman,
 } from '../../lib/planTretmana';
+import IconButton from '../ui/IconButton';
 
 // Plan tretmana u kartonu pacijenta i kod ljekara u pregledu.
 // Serija (npr. 3 × Morpheus na 4 sedmice): "Urađen" povećava brojač i sam planira sljedeći.
 
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 const datumSr = (d: string | null) => (d ? format(parseISO(d), 'dd.MM.yyyy.') : 'bez roka');
 const ZA_KOLIKO = [
   { dana: 7, naziv: 'za 1 sedmicu' }, { dana: 14, naziv: 'za 2 sedmice' }, { dana: 28, naziv: 'za 4 sedmice' },
@@ -144,7 +145,7 @@ export default function PlanTretmana({ patientId, defaultDoctorId }: { patientId
                 <li key={p.id} className="flex items-center gap-3 px-3 py-2 text-sm text-gray-600">
                   <span className="flex-1">{p.naziv}{p.broj_tretmana > 1 ? ` · ${p.uradjeno}/${p.broj_tretmana}` : ''}</span>
                   <span>{NAZIV_STATUSA_PLANA[p.status]}</span>
-                  <button onClick={() => void akcija(() => obrisiPlan(p.id))} className="p-1.5 text-gray-500 hover:text-red-600 rounded" aria-label="Obriši iz plana"><Trash2 size={14} /></button>
+                  <IconButton onClick={() => void akcija(() => obrisiPlan(p.id))} size="sm" ton="danger" aria-label="Obriši iz plana"><Trash2 size={14} /></IconButton>
                 </li>
               ))}
             </ul>

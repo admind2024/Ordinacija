@@ -374,7 +374,7 @@ export default function Notifications() {
                   value={testText}
                   onChange={(e) => setTestText(e.target.value)}
                   rows={2}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
                 />
               </div>
               <Button onClick={handleSendTestSms} disabled={!testPhone || !configured || sendingTest}>
@@ -422,7 +422,7 @@ export default function Notifications() {
                 <select
                   value={omniChannelMode}
                   onChange={(e) => setOmniChannelMode(e.target.value as ChannelMode)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                 >
                   <option value="sms">Samo SMS (rakunat)</option>
                   <option value="viber">Samo Viber (Omni)</option>
@@ -478,7 +478,7 @@ export default function Notifications() {
                   onChange={(e) => setOmniTestText(e.target.value)}
                   rows={3}
                   maxLength={1000}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none"
                 />
                 <p className="text-xs text-gray-500 mt-1">{omniTestText.length} / 1000</p>
               </div>
@@ -563,7 +563,7 @@ export default function Notifications() {
                 <select
                   value={reminderTiming}
                   onChange={(e) => setReminderTiming(e.target.value as ReminderTiming)}
-                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                 >
                   <option value="dan_termina">Na dan termina</option>
                   <option value="dan_prije">Dan prije termina</option>
@@ -579,7 +579,7 @@ export default function Notifications() {
                     type="time"
                     value={reminderVrijeme}
                     onChange={(e) => setReminderVrijeme(e.target.value)}
-                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                   />
                   <p className="text-xs text-gray-500 mt-1">
                     {reminderTiming === 'dan_termina'
@@ -780,7 +780,7 @@ export default function Notifications() {
                     type="date"
                     value={izvjestajDateFrom}
                     onChange={(e) => setIzvjestajDateFrom(e.target.value)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                     title="Od datuma"
                   />
                   <span className="text-xs text-gray-500">–</span>
@@ -788,13 +788,13 @@ export default function Notifications() {
                     type="date"
                     value={izvjestajDateTo}
                     onChange={(e) => setIzvjestajDateTo(e.target.value)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                     title="Do datuma"
                   />
                   <select
                     value={izvjestajFilter}
                     onChange={(e) => setIzvjestajFilter(e.target.value as any)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sve">Svi statusi</option>
                     <option value="sent">Poslano</option>
@@ -803,7 +803,7 @@ export default function Notifications() {
                   <select
                     value={izvjestajTip}
                     onChange={(e) => setIzvjestajTip(e.target.value as any)}
-                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-focus"
                   >
                     <option value="sve">Svi tipovi</option>
                     <option value="potvrda">Potvrda</option>

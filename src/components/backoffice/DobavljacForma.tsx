@@ -16,7 +16,7 @@ const PRAZNO = {
   ziro_racun: '', rok_placanja_dana: '', pocetno_stanje: '', pocetno_stanje_datum: '', napomena: '',
 };
 
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500';
+const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
 export default function DobavljacForma({ isOpen, onClose, dobavljac, onSacuvano }: Props) {
   const [p, setP] = useState(PRAZNO);

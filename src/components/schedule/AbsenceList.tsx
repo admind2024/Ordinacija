@@ -6,6 +6,7 @@ import Modal from '../ui/Modal';
 import { supabase } from '../../lib/supabase';
 import { brojDana, RAZLOZI_ODSUSTVA } from '../../lib/schedule';
 import type { Doctor, Odsustvo, RazlogOdsustva } from '../../types';
+import EmptyState from '../ui/EmptyState';
 
 interface Props {
   doctors: Doctor[];
@@ -102,10 +103,7 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-border rounded-xl">
-          <Plane className="mx-auto text-gray-300 mb-2" size={32} />
-          <p className="text-sm text-gray-500">Nema evidentiranih odsustava za izabrani period.</p>
-        </div>
+        <EmptyState icon={Plane}>Nema evidentiranih odsustava za izabrani period.</EmptyState>
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-white">
           <table className="w-full text-sm">

@@ -3,9 +3,7 @@ import { format, parseISO } from 'date-fns';
 import { srLatn as sr } from 'date-fns/locale';
 import {
   ArrowLeft, Edit, Trash2, Phone, Mail, MapPin, Calendar,
-  Tag, Clock, User, FileText, Wallet, CreditCard, Stethoscope,
-  Info, AlertCircle, HeartPulse, FolderOpen, MessageSquare,
-  ListChecks,
+  Tag, Clock, User, FileText, Wallet, Stethoscope, AlertCircle,
 } from 'lucide-react';
 import PlanTretmana from './PlanTretmana';
 import KartonAkcije from './KartonAkcije';
@@ -16,6 +14,7 @@ import MessagesPanel from './MessagesPanel';
 import { loadZdravlje, type ZdravstveniPodaci } from '../../lib/karton';
 import Button from '../ui/Button';
 import Card from '../ui/Card';
+import Stat from '../ui/Stat';
 import type { Patient, Appointment } from '../../types';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
@@ -127,158 +126,125 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
   }
 
   const tagColors: Record<string, string> = {
-    VIP: 'bg-amber-100 text-amber-700 border-amber-200',
-    Redovan: 'bg-green-100 text-green-700 border-green-200',
-    Djeca: 'bg-blue-100 text-blue-700 border-blue-200',
-    Problematican: 'bg-red-100 text-red-700 border-red-200',
+    VIP: 'bg-warning-surface text-warning-ink',
+    Redovan: 'bg-success-surface text-success-ink',
+    Djeca: 'bg-info-surface text-info-ink',
+    Problematican: 'bg-danger-surface text-danger-ink',
   };
 
   const initials = `${patient.ime?.[0] || ''}${patient.prezime?.[0] || ''}`.toUpperCase();
+  const pol = patient.pol === 'muski' ? 'Muški' : patient.pol === 'zenski' ? 'Ženski' : patient.pol ? 'Ostalo' : '';
+
+  const tabovi: { key: TabKey; label: string }[] = [
+    { key: 'info',      label: 'Osnovno' },
+    { key: 'zdravlje',  label: 'Zdravlje' },
+    { key: 'istorija',  label: 'Istorija' },
+    { key: 'plan',      label: 'Plan tretmana' },
+    { key: 'dokumenta', label: 'Dokumenta' },
+    { key: 'poruke',    label: 'Poruke' },
+    { key: 'finansije', label: 'Finansije' },
+    { key: 'dugovanja', label: 'Dugovanja' },
+    { key: 'napomene',  label: 'Napomene' },
+  ];
 
   return (
-    <div className="space-y-4 md:space-y-6">
-      {/* Hero header */}
-      <div className="bg-gradient-to-br from-primary-600 to-primary-700 rounded-2xl p-4 md:p-6 text-white relative overflow-hidden">
-        {/* Top bar: back + actions u jednom redu */}
-        <div className="flex items-center justify-between mb-3 md:mb-0">
-          <button onClick={onBack} className="p-2 -ml-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-            <ArrowLeft size={20} />
-          </button>
-          <div className="flex gap-2 md:absolute md:top-4 md:right-4">
-            <KartonAkcije patient={patient} />
-            <Button variant="secondary" size="sm" onClick={onEdit}>
-              <Edit size={14} /> <span className="hidden sm:inline">Izmijeni</span>
-            </Button>
-            <Button variant="danger" size="sm" onClick={onDelete}>
-              <Trash2 size={14} /> <span className="hidden sm:inline">Obriši</span>
-            </Button>
-          </div>
-        </div>
+    <div className="space-y-4 md:space-y-5">
+      {/* Zaglavlje pacijenta: svijetlo, na podlozi stranice, kao u kartonu. */}
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
+        <button
+          onClick={onBack}
+          aria-label="Nazad na listu pacijenata"
+          className="inline-flex items-center justify-center size-10 shrink-0 rounded-xl border border-border bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+        </button>
 
-        <div className="flex items-center gap-3 md:gap-5 md:mt-8">
-          <div className="w-14 h-14 md:w-20 md:h-20 rounded-full bg-white/15 backdrop-blur border-2 border-white/30 flex items-center justify-center text-xl md:text-3xl font-bold shrink-0">
+        <div className="flex items-center gap-3 md:gap-4 min-w-0 flex-1 basis-64">
+          <div
+            aria-hidden="true"
+            className="size-12 md:size-16 rounded-full shrink-0 flex items-center justify-center text-base md:text-xl font-semibold text-primary-800 bg-[radial-gradient(120%_120%_at_30%_20%,var(--color-primary-50),var(--color-primary-200))]"
+          >
             {initials || '?'}
           </div>
-          <div className="flex-1 min-w-0">
-            <h2 className="text-xl md:text-3xl font-bold truncate">{patient.ime} {patient.prezime}</h2>
-            <div className="flex items-center gap-2 md:gap-3 mt-1 md:mt-2 flex-wrap text-xs md:text-sm text-white/80">
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-[1.75rem] font-bold tracking-[-0.02em] leading-[1.15] text-gray-900 break-words">
+              {patient.ime} {patient.prezime}
+            </h2>
+            <div className="flex items-center gap-x-2 gap-y-0.5 mt-1 flex-wrap text-sm text-gray-600">
               {godine !== null && <span>{godine} god.</span>}
-              {patient.pol && (
+              {pol && (
                 <>
-                  <span className="text-white/30">·</span>
-                  <span>{patient.pol === 'muski' ? 'Muški' : patient.pol === 'zenski' ? 'Ženski' : 'Ostalo'}</span>
+                  {godine !== null && <span aria-hidden="true" className="text-control">·</span>}
+                  <span>{pol}</span>
                 </>
               )}
               {patient.telefon && (
                 <>
-                  <span className="text-white/30">·</span>
-                  <a href={`tel:${patient.telefon}`} className="flex items-center gap-1 hover:text-white">
-                    <Phone size={12} /> {patient.telefon}
+                  {(godine !== null || pol) && <span aria-hidden="true" className="hidden sm:inline text-control">·</span>}
+                  <a href={`tel:${patient.telefon}`} className="inline-flex items-center gap-1 tabular-nums text-gray-900 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded">
+                    <Phone size={13} aria-hidden="true" /> {patient.telefon}
                   </a>
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2 mt-3 flex-wrap">
-              {patient.tagovi.map((tag) => (
-                <span key={tag} className={`px-2 py-0.5 rounded-full text-xs font-medium border bg-white/90 ${tagColors[tag]?.replace('bg-', 'text-').split(' ')[0] || 'text-gray-700'}`}>
-                  {tag}
-                </span>
-              ))}
-              {patient.popust > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-white/90 text-green-700">
-                  Popust {patient.popust}%
-                </span>
-              )}
-            </div>
+            {(patient.tagovi.length > 0 || patient.popust > 0) && (
+              <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                {patient.tagovi.map((tag) => (
+                  <span key={tag} className={`px-2 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-neutral-surface text-neutral-ink'}`}>
+                    {tag}
+                  </span>
+                ))}
+                {patient.popust > 0 && (
+                  <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-success-surface text-success-ink">
+                    Popust {patient.popust}%
+                  </span>
+                )}
+              </div>
+            )}
           </div>
+        </div>
+
+        <div className="flex items-center gap-2 ms-auto">
+          <KartonAkcije patient={patient} />
+          <Button variant="secondary" onClick={onEdit}>
+            <Edit size={15} aria-hidden="true" /> Izmijeni
+          </Button>
+          <Button variant="secondary" onClick={onDelete} className="text-danger-ink hover:bg-danger-surface">
+            <Trash2 size={15} aria-hidden="true" /> Obriši
+          </Button>
         </div>
       </div>
 
       <HealthAlert data={zdravlje} />
 
-      {/* KPI kartice */}
+      {/* Brojevi pacijenta */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <Card>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
-              <Calendar size={18} className="text-blue-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500">Posjeta</p>
-              <p className="text-xl font-bold text-gray-900">{brojPosjeta}</p>
-            </div>
-          </div>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center">
-              <Clock size={18} className="text-amber-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500">Zakazano</p>
-              <p className="text-xl font-bold text-gray-900">{brojZakazanih}</p>
-            </div>
-          </div>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center">
-              <FileText size={18} className="text-gray-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500">Ukupno usluga</p>
-              <p className="text-xl font-bold text-gray-900">{iznos(totalUsluga, 0)}</p>
-            </div>
-          </div>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-              <CreditCard size={18} className="text-green-600" />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500">Uplaćeno</p>
-              <p className="text-xl font-bold text-green-700">{iznos(ukupnoPlaceno, 0)}</p>
-            </div>
-          </div>
-        </Card>
-        <Card>
-          <div className={`flex items-center gap-3`}>
-            <div className={`w-10 h-10 rounded-lg ${ukupnoDug > 0 ? 'bg-red-50' : 'bg-gray-50'} flex items-center justify-center`}>
-              <Wallet size={18} className={ukupnoDug > 0 ? 'text-red-600' : 'text-gray-500'} />
-            </div>
-            <div>
-              <p className="text-xs text-gray-500">Dugovanje</p>
-              <p className={`text-xl font-bold ${ukupnoDug > 0 ? 'text-red-700' : 'text-gray-900'}`}>
-                {iznos(ukupnoDug, 0)}
-              </p>
-            </div>
-          </div>
-        </Card>
+        <Stat naslov="Posjeta" vrijednost={brojPosjeta} opis={prvaPosjeta !== '—' ? `Prva ${prvaPosjeta}` : 'Još nema termina'} />
+        <Stat naslov="Zakazano" vrijednost={brojZakazanih} opis={brojZakazanih > 0 ? 'Predstojeći termini' : 'Nema zakazanih'} ton={brojZakazanih > 0 ? 'teal' : 'bez'} />
+        <Stat naslov="Ukupno usluga" vrijednost={iznos(totalUsluga, 0)} />
+        <Stat naslov="Uplaćeno" vrijednost={iznos(ukupnoPlaceno, 0)} ton={ukupnoPlaceno > 0 ? 'zelena' : 'bez'} />
+        <Stat
+          naslov="Dugovanje"
+          vrijednost={iznos(ukupnoDug, 0)}
+          opis={ukupnoDug > 0 ? 'Čeka naplatu' : 'Nema duga'}
+          ton={ukupnoDug > 0 ? 'crvena' : 'bez'}
+          className="col-span-2 lg:col-span-1"
+        />
       </div>
 
-      {/* Tabovi — horizontal scroll na mobilnom */}
+      {/* Tabovi — vodoravno klizanje na telefonu */}
       <div className="-mx-4 md:mx-0 px-4 md:px-0 overflow-x-auto">
-        <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-max md:w-fit">
-          {[
-            { key: 'info' as const,       label: 'Osnovno',   icon: Info },
-            { key: 'zdravlje' as const,   label: 'Zdravlje',  icon: HeartPulse },
-            { key: 'istorija' as const,   label: 'Istorija',  icon: Stethoscope },
-            { key: 'plan' as const,       label: 'Plan tretmana', icon: ListChecks },
-            { key: 'dokumenta' as const,  label: 'Dokumenta', icon: FolderOpen },
-            { key: 'poruke' as const,     label: 'Poruke',    icon: MessageSquare },
-            { key: 'finansije' as const,  label: 'Finansije', icon: CreditCard },
-            { key: 'dugovanja' as const,  label: 'Dugovanja', icon: Wallet },
-            { key: 'napomene' as const,   label: 'Napomene',  icon: FileText },
-          ].map((t) => (
+        <div role="tablist" aria-label="Dijelovi kartona pacijenta" className="flex gap-1 bg-border/60 rounded-xl p-1 w-max md:w-fit">
+          {tabovi.map((t) => (
             <button
               key={t.key}
+              role="tab"
+              aria-selected={tab === t.key}
               onClick={() => setTab(t.key)}
-              className={`px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 md:gap-2 whitespace-nowrap ${
-                tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              className={`min-h-9 px-3 md:px-3.5 text-sm font-medium rounded-[9px] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <t.icon size={14} />
               {t.label}
             </button>
           ))}
@@ -289,7 +255,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {tab === 'info' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Lični podaci</h3>
+            <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Lični podaci</h3>
             <div className="space-y-2 text-sm">
               {patient.datum_rodjenja ? (
                 <InfoRow icon={<Calendar size={14} />} label="Datum rođenja"
@@ -309,7 +275,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           </Card>
 
           <Card>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Kontakt</h3>
+            <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Kontakt</h3>
             <div className="space-y-2 text-sm">
               <a href={`tel:${patient.telefon}`} className="flex items-center gap-2 text-primary-700 hover:text-primary-800">
                 <Phone size={14} /> {patient.telefon}
@@ -330,7 +296,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
 
           {(patient.izvor_preporuke || patient.osiguranje) && (
             <Card>
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Dodatno</h3>
+              <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Dodatno</h3>
               <div className="space-y-2 text-sm">
                 {patient.izvor_preporuke && (
                   <InfoRow icon={<Tag size={14} />} label="Izvor preporuke"
@@ -348,14 +314,14 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {/* Tab: Istorija */}
       {tab === 'istorija' && (
         <Card padding={false}>
-          <div className="px-6 py-4 border-b border-border">
-            <h3 className="text-sm font-semibold text-gray-700">Istorija termina i pregleda</h3>
-            <p className="text-xs text-gray-500 mt-0.5">{patientAppointments.length} termina ukupno</p>
+          <div className="px-[18px] md:px-6 py-4 border-b border-border">
+            <h3 className="text-base font-semibold text-gray-900">Istorija termina i pregleda</h3>
+            <p className="text-[13px] text-gray-600 mt-0.5">{patientAppointments.length} termina ukupno</p>
           </div>
           {patientAppointments.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <Calendar size={40} className="text-gray-300 mx-auto mb-2" />
-              <p className="text-sm text-gray-500">Nema termina za ovog pacijenta</p>
+              <Calendar size={32} className="text-control mx-auto mb-2" aria-hidden="true" />
+              <p className="text-sm text-gray-600">Još nema termina za ovog pacijenta.</p>
             </div>
           ) : (
             <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
@@ -365,10 +331,10 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                 const exam = exams.find((e) => e.appointment_id === apt.id);
                 const total = apt.services?.reduce((s, svc) => s + svc.ukupno, 0) || 0;
                 return (
-                  <div key={apt.id} className="px-6 py-4 hover:bg-gray-50">
-                    <div className="flex items-start justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <Clock size={14} className="text-gray-500" />
+                  <div key={apt.id} className="px-[18px] md:px-6 py-4">
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Clock size={14} className="text-gray-600 shrink-0" aria-hidden="true" />
                         <span className="text-sm font-semibold text-gray-900">
                           {format(parseISO(apt.pocetak), 'EEEE, dd.MM.yyyy. HH:mm', { locale: sr })}
                         </span>
@@ -383,7 +349,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                         {APPOINTMENT_STATUS_LABELS[apt.status]}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                    <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-[13px] text-gray-600 mb-2">
                       {doctor && (
                         <span className="flex items-center gap-1">
                           <Stethoscope size={11} />
@@ -391,24 +357,24 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                         </span>
                       )}
                       {room && <span>· {room.naziv}</span>}
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 font-medium text-xs">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-surface text-neutral-ink font-medium text-xs">
                         <MapPin size={10} /> {jedinicaNaziv(apt.establishment_id)}
                       </span>
                       {total > 0 && (
-                        <span className="ml-auto font-semibold text-gray-700">{iznos(total, 2)}</span>
+                        <span className="ms-auto font-semibold text-gray-900 tabular-nums">{iznos(total, 2)}</span>
                       )}
                     </div>
                     {apt.services && apt.services.length > 0 && (
                       <div className="flex flex-wrap gap-1 mb-2">
                         {apt.services.map((s, i) => (
-                          <span key={i} className="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">
+                          <span key={i} className="text-xs px-2 py-0.5 rounded-full bg-primary-50 text-primary-800">
                             {s.naziv}
                           </span>
                         ))}
                       </div>
                     )}
                     {exam && (
-                      <div className="mt-2 p-2 bg-gray-50 rounded border border-gray-100 text-xs space-y-1">
+                      <div className="mt-2 px-3 py-2 bg-background rounded-lg text-[13px] space-y-1">
                         {exam.dijagnoza && (
                           <p><strong className="text-gray-700">Dijagnoza:</strong> <span className="text-gray-600">{exam.dijagnoza}</span></p>
                         )}
@@ -418,7 +384,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                       </div>
                     )}
                     {apt.napomena && (
-                      <p className="text-xs text-gray-500 mt-1 italic">Napomena: {apt.napomena}</p>
+                      <p className="text-[13px] text-gray-600 mt-1">Napomena: {apt.napomena}</p>
                     )}
                   </div>
                 );
@@ -432,7 +398,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {tab === 'finansije' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Sumarni pregled</h3>
+            <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Sumarni pregled</h3>
             <div className="space-y-3">
               <FinRow label="Ukupna vrijednost usluga" value={totalUsluga} />
               <FinRow label="Ukupno uplaćeno" value={ukupnoPlaceno} colorPositive />
@@ -441,19 +407,19 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
               {patient.popust > 0 && (
                 <div className="flex items-center justify-between pt-2 border-t border-border">
                   <span className="text-sm text-gray-600">Stalni popust</span>
-                  <span className="text-sm font-semibold text-green-700">{patient.popust}%</span>
+                  <span className="text-sm font-semibold text-success-ink tabular-nums">{patient.popust}%</span>
                 </div>
               )}
             </div>
           </Card>
           <Card>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Prva posjeta</h3>
+            <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Prva posjeta</h3>
             <div className="flex items-center gap-3 text-sm">
               <Calendar size={16} className="text-gray-500" />
               <span className="text-gray-700">{prvaPosjeta}</span>
             </div>
-            <p className="text-xs text-gray-500 mt-4">
-              Za detaljan pregled pojedinačnih uplata i dugovanja, otiđi na tab <strong>Dugovanja</strong> ili u stranicu <strong>Dugovanja</strong> u meniju.
+            <p className="text-[13px] text-gray-600 mt-4">
+              Za detaljan pregled pojedinačnih uplata i dugovanja, otvorite tab <strong>Dugovanja</strong> ili stranicu <strong>Dugovanja</strong> u meniju.
             </p>
           </Card>
         </div>
@@ -462,26 +428,26 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {/* Tab: Dugovanja */}
       {tab === 'dugovanja' && (
         <Card padding={false}>
-          <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+          <div className="px-[18px] md:px-6 py-4 border-b border-border flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-gray-700">Dugovanja pacijenta</h3>
-              <p className="text-xs text-gray-500 mt-0.5">
-                Ukupno aktivno: <strong className="text-red-700">{iznos(ukupnoDug, 2)}</strong>
+              <h3 className="text-base font-semibold text-gray-900">Dugovanja pacijenta</h3>
+              <p className="text-[13px] text-gray-600 mt-0.5">
+                Ukupno aktivno: <strong className="text-danger-ink tabular-nums">{iznos(ukupnoDug, 2)}</strong>
               </p>
             </div>
           </div>
           {debts.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <Wallet size={40} className="text-gray-300 mx-auto mb-2" />
-              <p className="text-sm text-gray-500">Nema zabilježenih dugovanja</p>
+              <Wallet size={32} className="text-control mx-auto mb-2" aria-hidden="true" />
+              <p className="text-sm text-gray-600">Nema zabilježenih dugovanja.</p>
             </div>
           ) : (
             <div className="divide-y divide-border">
               {debts.map((d) => {
                 const isActive = d.status === 'aktivan';
                 return (
-                  <div key={d.id} className="px-6 py-3 flex items-center gap-4">
-                    <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-red-500' : 'bg-green-500'}`} />
+                  <div key={d.id} className="px-[18px] md:px-6 py-3 flex items-center gap-3 md:gap-4">
+                    <div aria-hidden="true" className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-danger-ink' : 'bg-success-ink'}`} />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900">{d.opis || '—'}</p>
                       <p className="text-xs text-gray-500">
@@ -490,12 +456,12 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className={`text-sm font-semibold ${isActive ? 'text-red-700' : 'text-gray-500'}`}>
+                      <p className={`text-sm font-semibold tabular-nums ${isActive ? 'text-danger-ink' : 'text-gray-600'}`}>
                         {iznos(Number(d.preostalo), 2)}
                       </p>
                       <p className="text-xs text-gray-500">od {iznos(Number(d.iznos), 2)}</p>
                     </div>
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-danger-surface text-danger-ink' : 'bg-success-surface text-success-ink'}`}>
                       {isActive ? 'Aktivan' : 'Plaćen'}
                     </span>
                   </div>
@@ -516,7 +482,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
       {/* Tab: Napomene */}
       {tab === 'napomene' && (
         <Card>
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Napomene</h3>
+          <h3 className="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.08em] mb-3">Napomene</h3>
           {patient.napomena ? (
             <p className="text-sm text-gray-700 whitespace-pre-wrap">{patient.napomena}</p>
           ) : (
@@ -544,11 +510,11 @@ function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string;
 }
 
 function FinRow({ label, value, colorPositive, colorNegative }: { label: string; value: number; colorPositive?: boolean; colorNegative?: boolean }) {
-  const color = colorPositive ? 'text-green-700' : colorNegative && value > 0 ? 'text-red-700' : 'text-gray-900';
+  const color = colorPositive ? 'text-success-ink' : colorNegative && value > 0 ? 'text-danger-ink' : 'text-gray-900';
   return (
     <div className="flex items-center justify-between">
       <span className="text-sm text-gray-600">{label}</span>
-      <span className={`text-sm font-semibold ${color}`}>{iznos(value, 2)}</span>
+      <span className={`text-sm font-semibold tabular-nums ${color}`}>{iznos(value, 2)}</span>
     </div>
   );
 }

@@ -40,11 +40,11 @@ export default function KartonAkcije({ patient }: { patient: Patient }) {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOtvoren(!otvoren)} aria-expanded={otvoren} aria-haspopup="menu"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border border-white/40 bg-white/90 text-gray-700 hover:bg-white">
-        <MoreHorizontal size={14} /> <span className="hidden sm:inline">Karton</span>
+        className="inline-flex items-center justify-center gap-2 min-h-10 px-4 text-sm font-medium rounded-xl border border-border bg-white text-gray-900 hover:bg-gray-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+        <MoreHorizontal size={15} aria-hidden="true" /> Karton
       </button>
       {otvoren && (
-        <div role="menu" className="absolute end-0 mt-1 w-64 bg-white border border-border rounded-lg shadow-lg p-1 z-30 text-gray-800">
+        <div role="menu" className="absolute end-0 mt-1.5 w-72 max-w-[calc(100vw-2rem)] bg-white border border-border rounded-xl shadow-lg p-1 z-30 text-gray-800">
           <button role="menuitem" className={stavka} disabled={!!radi} onClick={() => void izvrsi('stampa', () => stampajKarton(patient, aktivnaJedinica))}>
             <Printer size={15} /> Štampaj karton / sačuvaj PDF
           </button>

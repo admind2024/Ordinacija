@@ -9,6 +9,7 @@ import { posaljiEmail } from '../lib/email';
 import { useCalendar } from '../contexts/CalendarContext';
 import { usePatients } from '../contexts/PatientsContext';
 import { supabase } from '../lib/supabase';
+import { obavijesti } from '../components/ui/dijalozi';
 import type { Appointment, Doctor, Examination, Patient, Establishment } from '../types';
 
 interface UsedMaterial {
@@ -274,14 +275,24 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       updated_at: now.toISOString(),
     };
 
+    // Upis pregleda. Ako baza jos nema kolonu za zone tretmana, pregled se cuva bez zona i to se javi,
+    // da nalaz ne propadne zbog jednog polja.
+    let zoneNisuSacuvane = false;
+    const upisi = async (p: typeof payload) => (currentExam
+      ? supabase.from('examinations').update(p).eq('id', currentExam.id).select().single()
+      : supabase.from('examinations').insert(p).select().single());
+    let odgovor = await upisi(payload);
+    if (odgovor.error && payload.zone_tretmana !== undefined
+      && (odgovor.error.code === 'PGRST204' || odgovor.error.code === '42703' || /zone_tretmana/.test(odgovor.error.message || ''))) {
+      const bezZona = { ...payload };
+      delete bezZona.zone_tretmana;
+      odgovor = await upisi(bezZona);
+      zoneNisuSacuvane = !odgovor.error;
+    }
+
     let savedExam: Examination | null = null;
     if (currentExam) {
-      const { data: updated } = await supabase
-        .from('examinations')
-        .update(payload)
-        .eq('id', currentExam.id)
-        .select()
-        .single();
+      const updated = odgovor.data;
       if (updated) {
         savedExam = updated as Examination;
         setCurrentExam(savedExam);
@@ -290,16 +301,16 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         );
       }
     } else {
-      const { data: inserted } = await supabase
-        .from('examinations')
-        .insert(payload)
-        .select()
-        .single();
+      const inserted = odgovor.data;
       if (inserted) {
         savedExam = inserted as Examination;
         setCurrentExam(savedExam);
         setPatientExams((prev) => [savedExam!, ...prev]);
       }
+    }
+
+    if (zoneNisuSacuvane) {
+      void obavijesti('Zone tretmana nisu sačuvane', 'Pregled je sačuvan bez zona, jer baza još nema polje za njih. Javite administratoru, pa upišite zone ponovo.');
     }
 
     // Ako je zatrazeno stampanje, odstampaj prije zatvaranja kartona

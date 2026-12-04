@@ -4,6 +4,7 @@ import JSZip from 'jszip';
 import { supabase } from './supabase';
 import { BUCKET, RIZICI, TEZINA_LABELS, loadZdravlje, type Dokument } from './karton';
 import { posaljiEmail } from './email';
+import { opisZona } from './zoneTretmana';
 import type { Establishment, Patient } from '../types';
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -11,7 +12,7 @@ const dat = (s?: string | null) => (s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.
 
 interface PregledRed {
   datum: string; razlog_dolaska: string | null; nalaz: string | null; rezultati: string | null; terapija: string | null;
-  preporuke: string | null; kontrolni_pregled: string | null; doctor?: { ime: string; prezime: string; titula?: string | null } | null;
+  preporuke: string | null; kontrolni_pregled: string | null; zone_tretmana?: string[] | null; doctor?: { ime: string; prezime: string; titula?: string | null } | null;
   establishment?: { kratki_naziv?: string | null; naziv?: string } | null;
 }
 
@@ -19,7 +20,8 @@ async function podaci(patientId: string) {
   const [zdravlje, pregledi, dokumenti, plan] = await Promise.all([
     loadZdravlje(patientId),
     supabase.from('examinations')
-      .select('datum, razlog_dolaska, nalaz, rezultati, terapija, preporuke, kontrolni_pregled, doctor:doctors(ime, prezime, titula), establishment:establishments(kratki_naziv, naziv)')
+      // '*' umjesto spiska kolona: izvoz radi i dok baza jos nema kolonu zone_tretmana
+      .select('*, doctor:doctors(ime, prezime, titula), establishment:establishments(kratki_naziv, naziv)')
       .eq('patient_id', patientId).order('datum', { ascending: false }), // filter jedinice dodaje supabase omotac
     supabase.from('pacijent_dokumenti').select('*').eq('patient_id', patientId).order('datum', { ascending: false }),
     supabase.from('planirani_tretmani').select('naziv, planirano_za, status, broj_tretmana, uradjeno').eq('patient_id', patientId).in('status', ['planiran', 'zakazan']),
@@ -57,7 +59,7 @@ ${d.zdravlje.dijagnoze.length ? `<h2>Dijagnoze</h2><table>${d.zdravlje.dijagnoze
 ${d.plan.length ? `<h2>Plan tretmana</h2><table>${d.plan.map((x: { naziv: string; planirano_za: string | null; broj_tretmana: number; uradjeno: number }) => red(dat(x.planirano_za) || 'bez roka', `${x.naziv}${x.broj_tretmana > 1 ? ` (${x.uradjeno + 1}. od ${x.broj_tretmana})` : ''}`)).join('')}</table>` : ''}
 <h2>Pregledi (${d.pregledi.length})</h2>
 ${d.pregledi.map((x) => `<div class="pregled"><p><b>${dat(x.datum)}</b>${x.doctor ? ` · ${esc(x.doctor.titula || 'Dr')} ${esc(x.doctor.ime)} ${esc(x.doctor.prezime)}` : ''}${x.establishment ? ` · ${esc(x.establishment.kratki_naziv || x.establishment.naziv)}` : ''}</p>
-<table>${red('Razlog dolaska', x.razlog_dolaska)}${red('Nalaz', x.nalaz)}${red('Rezultati', x.rezultati)}${red('Terapija', x.terapija)}${red('Preporuke', x.preporuke)}${red('Kontrola', x.kontrolni_pregled)}</table></div>`).join('') || '<p class="muted">Nema upisanih pregleda.</p>'}
+<table>${red('Razlog dolaska', x.razlog_dolaska)}${red('Nalaz', x.nalaz)}${red('Rezultati', x.rezultati)}${red('Terapija', x.terapija)}${red('Zone tretmana', opisZona(x.zone_tretmana))}${red('Preporuke', x.preporuke)}${red('Kontrola', x.kontrolni_pregled)}</table></div>`).join('') || '<p class="muted">Nema upisanih pregleda.</p>'}
 ${d.dokumenti.length ? `<h2>Priloženi dokumenti (${d.dokumenti.length})</h2><table>${d.dokumenti.map((x) => red(dat(x.datum), x.naziv)).join('')}</table>` : ''}
 </body></html>`;
   return { html, dokumenti: d.dokumenti };

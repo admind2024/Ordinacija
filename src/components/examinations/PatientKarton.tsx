@@ -17,6 +17,7 @@ import { useCalendar } from '../../contexts/CalendarContext';
 import Button from '../ui/Button';
 import HealthAlert from '../patients/HealthAlert';
 import { loadZdravlje, type ZdravstveniPodaci } from '../../lib/karton';
+import { predloziGrupe, opisZona } from '../../lib/zoneTretmana';
 
 interface UsedMaterial {
   id: string;
@@ -308,6 +309,7 @@ export default function PatientKarton(props: PatientKartonProps) {
               selectedAppointment={selectedAppointment}
               currentExam={currentExam}
               aptServices={aptServices}
+              pol={patient.pol}
               saving={saving}
               onSaveExam={onSaveExam}
               doctorId={loggedDoctor.id}
@@ -510,8 +512,9 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
 // Pregled view (form za aktivni termin)
 // ====================================================================
 function PregledView({
-  selectedAppointment, currentExam, aptServices, saving, onSaveExam, doctorId, previousExam,
+  selectedAppointment, currentExam, aptServices, pol, saving, onSaveExam, doctorId, previousExam,
 }: {
+  pol?: string | null;
   doctorId: string;
   previousExam: Examination | null;
   selectedAppointment: Appointment | null;
@@ -520,6 +523,14 @@ function PregledView({
   saving: boolean;
   onSaveExam: (data: Partial<Examination>, finish: boolean, print?: boolean) => Promise<void>;
 }) {
+  // Grupe zona prema zakazanim uslugama; uredjaj se prepoznaje po kategoriji usluge.
+  const { services, serviceCategories } = useCalendar();
+  const predlozeneGrupeZona = useMemo(() => {
+    const kategorije = new Map(serviceCategories.map((k) => [k.id, k.naziv]));
+    const kategorijaUsluge = new Map(services.map((s) => [s.id, kategorije.get(s.kategorija_id)]));
+    return predloziGrupe(aptServices.map((s) => ({ naziv: s.naziv, kategorija: kategorijaUsluge.get(s.service_id) })));
+  }, [aptServices, services, serviceCategories]);
+
   if (!selectedAppointment) {
     return <EmptyState icon={<Stethoscope size={40} />} label="Nema aktivnog termina. Izaberi termin iz Istorije posjeta." />;
   }
@@ -546,6 +557,8 @@ function PregledView({
           saving={saving}
           doctorId={doctorId}
           previousExam={previousExam}
+          pol={pol}
+          predlozeneGrupeZona={predlozeneGrupeZona}
         />
       </div>
     </div>
@@ -747,6 +760,7 @@ function ExamReadOnly({ exam }: { exam: Examination }) {
     ['Klinički nalaz', exam.nalaz],
     ['Rezultati (laboratorijski i RTG)', exam.rezultati],
     ['Terapija', exam.terapija],
+    ['Zone tretmana', opisZona(exam.zone_tretmana)],
     ['Preporuke', exam.preporuke],
     ['Kontrolni pregled', exam.kontrolni_pregled],
     ['Napomena', exam.napomena],

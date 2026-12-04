@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Save, CheckCircle, Loader2, ShoppingBag, Printer, X, History, Copy } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import TemplatePicker from './TemplatePicker';
+import ZoneTretmana from './ZoneTretmana';
 import Button from '../ui/Button';
 import { useDialog } from '../ui/useDialog';
 import type { Examination, AppointmentService } from '../../types';
@@ -14,9 +15,11 @@ interface ExaminationFormProps {
   appointmentNapomena?: string;
   doctorId?: string;
   previousExam?: Partial<Examination> | null; // posljednji zavrseni pregled pacijenta
+  pol?: string | null; // pol pacijenta, bira figuru za zone tretmana
+  predlozeneGrupeZona?: string[]; // grupe zona koje odgovaraju zakazanim uslugama
 }
 
-export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam }: ExaminationFormProps) {
+export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam, pol, predlozeneGrupeZona }: ExaminationFormProps) {
   const [showPrev, setShowPrev] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const potvrdaPanel = useDialog<HTMLDivElement>(confirmFinish, () => { if (!saving) setConfirmFinish(false); });
@@ -27,6 +30,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
   const [preporuke, setPreporuke] = useState(initialData?.preporuke || '');
   const [kontrolniPregled, setKontrolniPregled] = useState(initialData?.kontrolni_pregled || '');
   const [napomena, setNapomena] = useState(initialData?.napomena || '');
+  const [zone, setZone] = useState<string[]>(Array.isArray(initialData?.zone_tretmana) ? initialData.zone_tretmana : []);
 
   function getData(): Partial<Examination> {
     return {
@@ -37,6 +41,8 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
       preporuke: preporuke || undefined,
       kontrolni_pregled: kontrolniPregled || undefined,
       napomena: napomena || undefined,
+      // Polje se salje samo kad ima zona ili kad se ranije upisane brisu, da pregled bez zona ne zavisi od te kolone.
+      zone_tretmana: zone.length ? zone : (initialData?.zone_tretmana?.length ? [] : undefined),
     };
   }
 
@@ -173,6 +179,8 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           className={taCls}
         />
       </div>
+
+      <ZoneTretmana vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
 
       {/* Preporuke + kontrolni — manje vazno, kompaktnije */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

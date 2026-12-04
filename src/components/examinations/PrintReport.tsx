@@ -1,5 +1,6 @@
 import type { Examination, Doctor, Patient, Establishment, AppointmentService } from '../../types';
 import { BREND } from '../../lib/brend';
+import { opisZona } from '../../lib/zoneTretmana';
 
 export interface FiscalPrintData {
   fic?: string;
@@ -74,6 +75,15 @@ export function napraviIzvjestajHtml({ examination, patient, doctor, establishme
       <div class="section">
         <p class="section-title">TERAPIJA:</p>
         <p class="section-body">${esc(examination.terapija)}</p>
+      </div>`
+    : '';
+
+  const zone = opisZona(examination.zone_tretmana);
+  const zoneHtml = zone
+    ? `
+      <div class="section">
+        <p class="section-title">ZONE TRETMANA:</p>
+        <p class="section-body">${esc(zone)}</p>
       </div>`
     : '';
 
@@ -214,6 +224,7 @@ export function napraviIzvjestajHtml({ examination, patient, doctor, establishme
     ${anamnezaHtml}
     ${rezultatiHtml}
     ${terapijaHtml}
+    ${zoneHtml}
     ${preporukeHtml}
     ${kontrolniHtml}
 

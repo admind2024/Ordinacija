@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, FileText } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import type { Examination, Doctor } from '../../types';
+import { opisZona } from '../../lib/zoneTretmana';
 
 interface ExaminationHistoryProps {
   examinations: Examination[];
@@ -76,6 +77,12 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
                   <div>
                     <p className="text-xs font-semibold text-gray-500 uppercase">Terapija</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.terapija}</p>
+                  </div>
+                )}
+                {opisZona(exam.zone_tretmana) && (
+                  <div>
+                    <p className="text-xs font-semibold text-gray-500 uppercase">Zone tretmana</p>
+                    <p className="text-gray-700">{opisZona(exam.zone_tretmana)}</p>
                   </div>
                 )}
                 {exam.preporuke && (

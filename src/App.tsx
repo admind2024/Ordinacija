@@ -36,6 +36,7 @@ import DuplikatiPacijenata from './pages/backoffice/DuplikatiPacijenata';
 import IzvozPodataka from './pages/backoffice/IzvozPodataka';
 import RadnoVrijeme from './pages/backoffice/RadnoVrijeme';
 import DijaloziHost from './components/ui/DijaloziHost';
+import NovaVerzijaTraka from './components/ui/NovaVerzijaTraka';
 
 function AppRoutes() {
   const { user } = useAuth();
@@ -203,6 +204,8 @@ export default function App() {
     </BrowserRouter>
     {/* Dijalozi potvrde i obavještenja (potvrdi / obavijesti) — dostupni i javnim stranicama */}
     <DijaloziHost />
+    {/* Javlja da je objavljena nova verzija i nudi osvježavanje */}
+    <NovaVerzijaTraka />
     </>
   );
 }

@@ -161,7 +161,7 @@ export default function FakturaDetalj({ faktura, kategorije, onClose, onPromjena
                   <span className="tabular-nums w-24 shrink-0">{datumSr(p.datum)}</span>
                   <span className="flex-1 min-w-0 truncate text-gray-600">{p.nacin}{p.referenca ? ` · ${p.referenca}` : ''}{p.avans_id ? ' · iz avansa' : ''}</span>
                   <span className="tabular-nums font-medium">{eur(p.iznos)}</span>
-                  <button onClick={() => void obrisiJednoPlacanje(p.id)} className="p-1.5 text-gray-400 hover:text-red-600 rounded" aria-label="Obriši plaćanje"><Trash2 size={15} /></button>
+                  <button onClick={() => void obrisiJednoPlacanje(p.id)} className="p-1.5 text-gray-500 hover:text-red-600 rounded" aria-label="Obriši plaćanje"><Trash2 size={15} /></button>
                 </li>
               ))}
             </ul>

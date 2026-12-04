@@ -412,7 +412,7 @@ function IzvjestajPoslovanja() {
           </button>
           <button
             onClick={handleExportExcel}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors"
             title="Preuzmi izvjestaj kao Excel"
           >
             <Download size={13} /> Excel
@@ -433,7 +433,7 @@ function IzvjestajPoslovanja() {
       {/* Realizacija + prosjek + materijali ukupno */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Stopa realizacije</p>
+          <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Stopa realizacije</p>
           <div className="flex items-end gap-2">
             <p className="text-2xl font-bold text-gray-900">{stats.realizationRate}%</p>
           </div>
@@ -442,25 +442,25 @@ function IzvjestajPoslovanja() {
           </div>
         </Card>
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Prosj. vrijednost termina</p>
+          <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Prosj. vrijednost termina</p>
           <p className="text-2xl font-bold text-primary-700">{iznos(stats.avgValue)}</p>
         </Card>
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Otkazano / No-show</p>
+          <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Otkazano / No-show</p>
           <p className="text-2xl font-bold text-gray-900">
             {stats.cancelled} <span className="text-gray-300 font-normal">/</span> {stats.noShow}
           </p>
         </Card>
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Materijali (vrijednost)</p>
+          <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Materijali (vrijednost)</p>
           <p className="text-2xl font-bold text-accent-600">{iznos(materialTotals.ukupnoVrijednost, 0)}</p>
-          <p className="text-[11px] text-gray-400 mt-1">{materialTotals.ukupnoStavki} stavki</p>
+          <p className="text-[11px] text-gray-500 mt-1">{materialTotals.ukupnoStavki} stavki</p>
         </Card>
       </div>
 
       {/* ====== NAPLATA: Fiskal / Bez fiskala / Dug ====== */}
       <div className="mb-6">
-        <h3 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-2">Naplata u periodu</h3>
+        <h3 className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-2">Naplata u periodu</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-3">
           {/* Ukupno naplaceno */}
           <div className="bg-white border border-border rounded-xl p-3 md:p-4">
@@ -469,7 +469,7 @@ function IzvjestajPoslovanja() {
               <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
             </div>
             <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(paymentsAgg.total, 0)}</p>
-            <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentsAgg.count} uplata</p>
+            <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{paymentsAgg.count} uplata</p>
           </div>
 
           {/* Fiskalizovano */}
@@ -499,7 +499,7 @@ function IzvjestajPoslovanja() {
               <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Dug (aktuelni)</p>
             </div>
             <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(paymentsAgg.dug, 0)}</p>
-            <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentsAgg.duznika} duznika</p>
+            <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{paymentsAgg.duznika} duznika</p>
           </div>
         </div>
 
@@ -518,7 +518,7 @@ function IzvjestajPoslovanja() {
                 style={{ width: `${(paymentsAgg.fiskalTotal / paymentsAgg.total) * 100}%` }}
               />
             </div>
-            <div className="flex justify-between mt-1 text-[10px] text-gray-400">
+            <div className="flex justify-between mt-1 text-[10px] text-gray-500">
               <span>fiskalno</span>
               <span>bez fiskala</span>
             </div>
@@ -530,7 +530,7 @@ function IzvjestajPoslovanja() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
         {/* Pie: Status termina */}
         <Card>
-          <h4 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-3">Raspodjela statusa</h4>
+          <h4 className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-3">Raspodjela statusa</h4>
           {statusChartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -556,13 +556,13 @@ function IzvjestajPoslovanja() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-[200px] flex items-center justify-center text-xs text-gray-400">Nema podataka</div>
+            <div className="h-[200px] flex items-center justify-center text-xs text-gray-500">Nema podataka</div>
           )}
         </Card>
 
         {/* Bar: Prihod po ljekaru */}
         <Card>
-          <h4 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-3">Prihod po ljekaru</h4>
+          <h4 className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-3">Prihod po ljekaru</h4>
           {doctorBarData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={doctorBarData} layout="vertical" margin={{ left: 0, right: 10, top: 0, bottom: 0 }}>
@@ -574,13 +574,13 @@ function IzvjestajPoslovanja() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-[200px] flex items-center justify-center text-xs text-gray-400">Nema podataka</div>
+            <div className="h-[200px] flex items-center justify-center text-xs text-gray-500">Nema podataka</div>
           )}
         </Card>
 
         {/* Area: Dnevni prihod */}
         <Card>
-          <h4 className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
+          <h4 className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
           {dailyRevenueData.length > 1 ? (
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={dailyRevenueData} margin={{ left: 0, right: 10, top: 5, bottom: 0 }}>
@@ -605,7 +605,7 @@ function IzvjestajPoslovanja() {
               </div>
             </div>
           ) : (
-            <div className="h-[200px] flex items-center justify-center text-xs text-gray-400">Nema podataka</div>
+            <div className="h-[200px] flex items-center justify-center text-xs text-gray-500">Nema podataka</div>
           )}
         </Card>
       </div>
@@ -619,7 +619,7 @@ function IzvjestajPoslovanja() {
           <div className="divide-y divide-border">
             {topServices.map((svc, i) => (
               <div key={svc.naziv} className="px-6 py-3 flex items-center gap-4">
-                <span className={`text-xs font-bold w-6 ${i < 3 ? 'text-primary-600' : 'text-gray-400'}`}>{i + 1}.</span>
+                <span className={`text-xs font-bold w-6 ${i < 3 ? 'text-primary-700' : 'text-gray-500'}`}>{i + 1}.</span>
                 <span className="text-sm font-medium text-gray-900 flex-1 truncate">{svc.naziv}</span>
                 <span className="text-xs text-gray-500 whitespace-nowrap">{svc.count}x</span>
                 <span className="text-sm font-bold text-primary-700 whitespace-nowrap tabular-nums">{iznos(svc.revenue, 0)}</span>
@@ -641,9 +641,9 @@ function IzvjestajPoslovanja() {
           </span>
         </div>
         {materialLoading ? (
-          <div className="px-6 py-8 text-center text-xs text-gray-400">Ucitavanje materijala...</div>
+          <div className="px-6 py-8 text-center text-xs text-gray-500">Ucitavanje materijala...</div>
         ) : materialStats.length === 0 ? (
-          <div className="px-6 py-8 text-center text-xs text-gray-400">
+          <div className="px-6 py-8 text-center text-xs text-gray-500">
             Nema utrosenih materijala u izabranom periodu.
           </div>
         ) : (
@@ -718,12 +718,12 @@ function IzvjestajPoslovanja() {
                   <td className="px-4 py-3 text-right text-gray-600 tabular-nums">{row.allRevenue.toFixed(0)}</td>
                   <td className="px-4 py-3 text-right text-gray-600 tabular-nums">{row.avgValue.toFixed(0)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">
-                    <span className={`font-semibold ${row.realizationRate >= 80 ? 'text-primary-700' : row.realizationRate >= 60 ? 'text-accent-600' : 'text-gray-400'}`}>
+                    <span className={`font-semibold ${row.realizationRate >= 80 ? 'text-primary-700' : row.realizationRate >= 60 ? 'text-accent-600' : 'text-gray-500'}`}>
                       {row.realizationRate.toFixed(0)}%
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right text-gray-500 tabular-nums">{row.cancelled}</td>
-                  <td className="px-4 py-3 text-right text-gray-400 tabular-nums">{row.noShow}</td>
+                  <td className="px-4 py-3 text-right text-gray-500 tabular-nums">{row.noShow}</td>
                   <td className="px-4 py-3 text-right text-gray-600 tabular-nums">{row.uniquePatients}</td>
                 </tr>
               ))}
@@ -753,7 +753,7 @@ function KpiTile({ icon, label, value, variant = 'primary' }: {
       }
     : {
         iconBg: 'bg-primary-50',
-        iconText: 'text-primary-600',
+        iconText: 'text-primary-700',
         valueText: 'text-primary-700',
         border: 'border-primary-100',
       };

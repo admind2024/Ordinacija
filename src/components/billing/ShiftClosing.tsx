@@ -40,7 +40,7 @@ function stampaj(naslov: string, podnaslov: string, zbir: Record<string, number>
 
 function ZbirTabela({ zbir }: { zbir: Record<string, number> }) {
   const redovi = Object.entries(zbir).sort((a, b) => b[1] - a[1]);
-  if (!redovi.length) return <p className="text-sm text-gray-400">Nema naplate.</p>;
+  if (!redovi.length) return <p className="text-sm text-gray-500">Nema naplate.</p>;
   return (
     <ul className="divide-y divide-border text-sm">
       {redovi.map(([k, v]) => (
@@ -234,7 +234,7 @@ export default function ShiftClosing() {
 
         <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Smjene</h3>
         {smjene.length === 0 ? (
-          <p className="text-sm text-gray-400 mb-4">Nijedna smjena nije zaključena ovog dana.</p>
+          <p className="text-sm text-gray-500 mb-4">Nijedna smjena nije zaključena ovog dana.</p>
         ) : (
           <div className="overflow-x-auto mb-4">
             <table className="w-full text-sm min-w-[520px]">
@@ -250,11 +250,11 @@ export default function ShiftClosing() {
               <tbody className="divide-y divide-border">
                 {smjene.map((s) => (
                   <tr key={s.id}>
-                    <td className="py-2">{ime(s.user_id)}{s.napomena && <span className="block text-xs text-gray-400">{s.napomena}</span>}</td>
+                    <td className="py-2">{ime(s.user_id)}{s.napomena && <span className="block text-xs text-gray-500">{s.napomena}</span>}</td>
                     <td className="py-2 tabular-nums text-gray-600">{format(parseISO(s.vrijeme_od), 'HH:mm')}–{format(parseISO(s.vrijeme_do), 'HH:mm')}</td>
                     <td className="py-2 text-right tabular-nums">{eur(Number(s.ukupno))}</td>
                     <td className="py-2 text-right tabular-nums">{eur(Number(s.gotovina_ocekivana))}</td>
-                    <td className={`py-2 text-right tabular-nums ${s.razlika == null ? 'text-gray-400' : Math.abs(Number(s.razlika)) < 0.01 ? 'text-success' : 'text-danger'}`}>
+                    <td className={`py-2 text-right tabular-nums ${s.razlika == null ? 'text-gray-500' : Math.abs(Number(s.razlika)) < 0.01 ? 'text-success' : 'text-danger'}`}>
                       {s.razlika == null ? 'nije brojano' : eur(Number(s.razlika))}
                     </td>
                   </tr>
@@ -296,7 +296,7 @@ export default function ShiftClosing() {
                 <div>
                   <label htmlFor="dan-pre" className="block text-sm font-medium text-gray-700 mb-1">Ukupno prebrojana gotovina ({VALUTA})</label>
                   <input id="dan-pre" inputMode="decimal" value={danPrebrojano} onChange={(e) => setDanPrebrojano(e.target.value)} className={inp} />
-                  <p className="mt-1 text-xs text-gray-400">Predloženo kao zbir prebrojanog iz zatvorenih smjena.</p>
+                  <p className="mt-1 text-xs text-gray-500">Predloženo kao zbir prebrojanog iz zatvorenih smjena.</p>
                 </div>
                 <div>
                   <label htmlFor="dan-nap" className="block text-sm font-medium text-gray-700 mb-1">Napomena</label>

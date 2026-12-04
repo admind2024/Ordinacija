@@ -28,7 +28,7 @@ function StatusIkona({ status }: { status: string | null }) {
   if (status === 'delivered') return <span className="inline-flex items-center gap-1 text-success"><CheckCheck size={13} /> isporučeno</span>;
   if (status === 'sent') return <span className="inline-flex items-center gap-1 text-gray-500"><Check size={13} /> poslato</span>;
   if (status === 'failed') return <span className="inline-flex items-center gap-1 text-danger"><X size={13} /> nije isporučeno</span>;
-  return <span className="inline-flex items-center gap-1 text-gray-400"><Clock size={13} /> na čekanju</span>;
+  return <span className="inline-flex items-center gap-1 text-gray-500"><Clock size={13} /> na čekanju</span>;
 }
 
 // Sve SMS/Viber poruke poslate pacijentu (podsjetnici, potvrde, ankete).
@@ -70,7 +70,7 @@ export default function MessagesPanel({ patientId }: { patientId: string }) {
               <span className="font-semibold text-gray-800">{TIP_LABELS[p.tip || ''] || p.tip || 'Poruka'}</span>
               {kanal && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{kanal}{p.fallbacked ? ' (rezervni SMS)' : ''}</span>}
               <StatusIkona status={p.status} />
-              <span className="text-gray-400 ml-auto">{format(parseISO(p.datum_slanja || p.created_at), 'dd.MM.yyyy. HH:mm')}</span>
+              <span className="text-gray-500 ml-auto">{format(parseISO(p.datum_slanja || p.created_at), 'dd.MM.yyyy. HH:mm')}</span>
             </div>
             {p.sadrzaj && <p className="mt-1 text-sm text-gray-600 whitespace-pre-wrap break-words">{p.sadrzaj}</p>}
           </li>

@@ -95,7 +95,7 @@ export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, co
 
         <button
           onClick={signOut}
-          className="p-2 text-gray-400 hover:text-danger rounded-lg hover:bg-gray-100 transition-colors"
+          className="p-2 text-gray-500 hover:text-danger rounded-lg hover:bg-gray-100 transition-colors"
           title="Odjavi se"
           aria-label="Odjavi se"
         >

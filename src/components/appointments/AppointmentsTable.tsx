@@ -165,7 +165,7 @@ export default function AppointmentsTable() {
         <div className="col-span-2 md:col-span-2 xl:col-span-1">
           <label htmlFor="t-q" className="block text-xs font-medium text-gray-500 mb-1">Pretraga</label>
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input id="t-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pacijent, telefon, usluga"
               className={`${sel} w-full pl-8`} />
           </div>
@@ -208,7 +208,7 @@ export default function AppointmentsTable() {
                   <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-700">{format(parseISO(r.a.pocetak), 'dd.MM. HH:mm')}</td>
                   <td className="px-3 py-2 max-w-[14rem]">
                     <p className="font-medium text-gray-900 truncate">{r.pacijent}</p>
-                    {r.telefon && <p className="text-xs text-gray-400">{r.telefon}</p>}
+                    {r.telefon && <p className="text-xs text-gray-500">{r.telefon}</p>}
                   </td>
                   <td className="px-3 py-2 text-gray-700 whitespace-nowrap">{r.doktor}</td>
                   <td className="px-3 py-2 text-gray-600">{r.ordinacija}</td>
@@ -222,7 +222,7 @@ export default function AppointmentsTable() {
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">
                     {eur(r.ukupno)}
-                    {r.popust > 0 && <span className="block text-[11px] text-gray-400">popust {eur(r.popust)}</span>}
+                    {r.popust > 0 && <span className="block text-[11px] text-gray-500">popust {eur(r.popust)}</span>}
                   </td>
                   <td className={`px-3 py-2 text-right tabular-nums ${r.stanjeNaplate === 'neplaceno' ? 'text-danger' : r.stanjeNaplate === 'djelimicno' ? 'text-warning' : 'text-gray-700'}`}>
                     {eur(r.placeno)}

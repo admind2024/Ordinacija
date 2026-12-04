@@ -83,7 +83,7 @@ export default function PinGate({ children, title = 'Podesavanja' }: PinGateProp
         </div>
 
         <h2 className="text-xl font-bold text-gray-900 mb-1">{title}</h2>
-        <p className="text-sm text-gray-400 mb-8">Unesite admin šifru za pristup</p>
+        <p className="text-sm text-gray-500 mb-8">Unesite admin šifru za pristup</p>
 
         <div className="flex justify-center gap-3 mb-4" onPaste={handlePaste}>
           {digits.map((digit, i) => (
@@ -112,7 +112,7 @@ export default function PinGate({ children, title = 'Podesavanja' }: PinGateProp
           <p className="text-sm text-red-600 mb-4 animate-pulse">{error}</p>
         )}
 
-        <p className="text-xs text-gray-300 mt-6">
+        <p className="text-xs text-gray-500 mt-6">
           Šifra se automatski provjerava nakon 4 cifre
         </p>
       </div>

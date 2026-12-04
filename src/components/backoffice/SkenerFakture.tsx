@@ -154,7 +154,7 @@ export default function SkenerFakture({ dobavljaci, kategorije, fakture, onSacuv
 
       {rad && (
         <div role="status" className="flex items-center gap-3 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-700">
-          <Loader2 size={18} className="animate-spin text-primary-600" /> {rad}
+          <Loader2 size={18} className="animate-spin text-primary-700" /> {rad}
         </div>
       )}
       {greska && (

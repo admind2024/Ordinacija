@@ -135,7 +135,7 @@ export default function Establishment() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 size={32} className="animate-spin text-gray-400" />
+        <Loader2 size={32} className="animate-spin text-gray-500" />
       </div>
     );
   }
@@ -147,7 +147,7 @@ export default function Establishment() {
         {/* Podaci o ustanovi — editabilno */}
         <Card>
           <div className="flex items-center gap-2 mb-4">
-            <Building2 size={18} className="text-primary-600" />
+            <Building2 size={18} className="text-primary-700" />
             <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Podaci o ustanovi</h3>
           </div>
           <div className="space-y-4">
@@ -198,9 +198,9 @@ export default function Establishment() {
                     onKeyDown={(e) => { if (e.key === 'Enter' && dirty) saveRoomName(room.id); }}
                     className="flex-1 min-w-0 text-sm font-medium text-gray-900 bg-transparent border border-transparent hover:border-border focus:border-primary-500 focus:outline-none rounded px-2 py-1"
                   />
-                  <span className="text-xs text-gray-400 capitalize shrink-0">{room.tip}</span>
+                  <span className="text-xs text-gray-500 capitalize shrink-0">{room.tip}</span>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium shrink-0 ${
-                    room.aktivan ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                    room.aktivan ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {room.aktivan ? 'Aktivna' : 'Neaktivna'}
                   </span>
@@ -217,7 +217,7 @@ export default function Establishment() {
               );
             })}
             {rooms.length === 0 && (
-              <p className="text-sm text-gray-400 py-4 text-center">Ova jedinica još nema ordinacija. Dodaj prvu ispod.</p>
+              <p className="text-sm text-gray-500 py-4 text-center">Ova jedinica još nema ordinacija. Dodaj prvu ispod.</p>
             )}
           </div>
 

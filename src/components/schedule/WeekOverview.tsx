@@ -65,7 +65,7 @@ export default function WeekOverview({ doctors, data }: Props) {
                     txt = `${st.pocetak}–${st.kraj}`;
                     title = st.pauze.length ? `Pauza: ${st.pauze.map((p) => `${p.od}–${p.do}`).join(', ')}` : 'Radi';
                   } else if (st.status === 'ne_radi') {
-                    cls = 'text-gray-400';
+                    cls = 'text-gray-500';
                     txt = 'slobodan';
                     title = st.napomena || 'Ne radi';
                   } else if (st.status === 'odsustvo') {
@@ -87,7 +87,7 @@ export default function WeekOverview({ doctors, data }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-gray-400">* radno vrijeme promijenjeno samo za taj datum</p>
+      <p className="mt-2 text-xs text-gray-500">* radno vrijeme promijenjeno samo za taj datum</p>
     </div>
   );
 }

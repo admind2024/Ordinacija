@@ -197,7 +197,9 @@ export default function KarticaDobavljaca() {
                 {stavkeGodine.map((s, i) => (
                   <tr key={i} onClick={() => s.fakturaId && setDetaljId(s.fakturaId)} className={`border-t border-border ${s.fakturaId ? 'cursor-pointer hover:bg-gray-50' : ''}`}>
                     <td className="px-3 py-2 whitespace-nowrap tabular-nums">{datumSr(s.datum)}</td>
-                    <td className="px-3 py-2"><span className="block text-gray-900">{s.dokument}</span>{s.opis && <span className="block text-xs text-gray-500">{s.opis}</span>}</td>
+                    <td className="px-3 py-2">{s.fakturaId
+                      ? <button type="button" onClick={(e) => { e.stopPropagation(); setDetaljId(s.fakturaId!); }} className="block text-left text-gray-900 hover:underline">{s.dokument}</button>
+                      : <span className="block text-gray-900">{s.dokument}</span>}{s.opis && <span className="block text-xs text-gray-500">{s.opis}</span>}</td>
                     <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">{s.zaduzenje ? eur(s.zaduzenje) : ''}</td>
                     <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap text-emerald-700">{s.placeno ? eur(s.placeno) : ''}</td>
                     <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">{eur(s.saldo)}</td>

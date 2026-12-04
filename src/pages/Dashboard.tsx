@@ -432,16 +432,16 @@ export default function Dashboard() {
         </div>
         <div className="px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 bg-primary-50 border border-primary-100 rounded-xl shrink-0 text-center">
           <p className="fluid-small font-semibold text-primary-700 whitespace-nowrap">{format(new Date(), 'd. MMM', { locale: sr })}</p>
-          <p className="text-[9px] md:text-[10px] text-primary-500 uppercase tracking-wider">{format(new Date(), 'EEEE', { locale: sr })}</p>
+          <p className="text-[9px] md:text-[10px] text-primary-700 uppercase tracking-wider">{format(new Date(), 'EEEE', { locale: sr })}</p>
         </div>
       </div>
 
       {/* ====== KPI KARTICE ====== */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        <KpiCard icon={<CalendarDays size={22} />} label="Termini danas" value={todayAppointments.length} bg="bg-primary-50" iconColor="text-primary-600" />
-        <KpiCard icon={<Users size={22} />} label="Pacijenata" value={todayUniquePatients} bg="bg-primary-50" iconColor="text-primary-600" />
+        <KpiCard icon={<CalendarDays size={22} />} label="Termini danas" value={todayAppointments.length} bg="bg-primary-50" iconColor="text-primary-700" />
+        <KpiCard icon={<Users size={22} />} label="Pacijenata" value={todayUniquePatients} bg="bg-primary-50" iconColor="text-primary-700" />
         <KpiCard icon={<CreditCard size={22} />} label="Prihod danas" value={`${iznos((todayRevenue || todayExamsTotal), 0)}`} bg="bg-accent-50" iconColor="text-accent-600" />
-        <KpiCard icon={<TrendingUp size={22} />} label="Realizacija" value={`${realizationRate}%`} bg="bg-primary-50" iconColor="text-primary-600" />
+        <KpiCard icon={<TrendingUp size={22} />} label="Realizacija" value={`${realizationRate}%`} bg="bg-primary-50" iconColor="text-primary-700" />
       </div>
 
       {/* ====== TWO-COL: Termini + Mini kalendar ====== */}
@@ -450,11 +450,11 @@ export default function Dashboard() {
         <Card padding={false}>
           <div className="px-4 md:px-5 py-3 md:py-4 border-b border-border flex items-center justify-between">
             <h3 className="text-sm font-semibold text-gray-700">Današnji termini</h3>
-            <span className="text-xs text-gray-400">{todayAppointments.length} termina</span>
+            <span className="text-xs text-gray-500">{todayAppointments.length} termina</span>
           </div>
           <div className="max-h-[400px] overflow-y-auto">
             {todayAppointments.length === 0 ? (
-              <p className="px-5 py-10 text-sm text-gray-400 text-center">Nema termina za danas</p>
+              <p className="px-5 py-10 text-sm text-gray-500 text-center">Nema termina za danas</p>
             ) : (
               <div className="divide-y divide-border">
                 {todayAppointments.map((apt) => {
@@ -535,7 +535,7 @@ export default function Dashboard() {
                     onClick={() => setSelectedCalDay(day)}
                     className={`flex-1 py-2 rounded-xl text-center transition-all ${
                       isSelected
-                        ? 'bg-primary-600 text-white shadow-md'
+                        ? 'bg-primary-700 text-white shadow-md'
                         : isToday
                           ? 'bg-primary-50 text-primary-700'
                           : 'hover:bg-gray-50 text-gray-600'
@@ -552,7 +552,7 @@ export default function Dashboard() {
           {/* Termini za odabrani dan */}
           <div className="max-h-[300px] overflow-y-auto">
             {selectedDayApts.length === 0 ? (
-              <p className="px-5 py-10 text-sm text-gray-400 text-center">Nema termina</p>
+              <p className="px-5 py-10 text-sm text-gray-500 text-center">Nema termina</p>
             ) : (
               <div className="divide-y divide-border">
                 {selectedDayApts.map((apt) => {
@@ -592,7 +592,7 @@ export default function Dashboard() {
               </div>
               <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm shrink-0">
                 <span className="font-semibold text-gray-900">{iznosSaKodom(todayExamsTotal, 2)}</span>
-                <span className="text-gray-400">{todayExams.length} pr.</span>
+                <span className="text-gray-500">{todayExams.length} pr.</span>
               </div>
             </div>
             <div className="divide-y divide-border md:max-h-[500px] md:overflow-y-auto">
@@ -643,7 +643,7 @@ export default function Dashboard() {
                             <>
                               <span className="inline-flex items-baseline gap-1 text-xs md:text-sm font-bold px-2 py-1 rounded bg-orange-50 border border-orange-200">
                                 <span className="text-green-700">{iznos(paidAmt, 2)}</span>
-                                <span className="text-gray-400 font-normal">/</span>
+                                <span className="text-gray-500 font-normal">/</span>
                                 <span className="text-gray-600">{iznos(total, 2)}</span>
                               </span>
                               <p className="text-[9px] text-orange-600 font-semibold mt-0.5 uppercase tracking-wider">
@@ -669,14 +669,14 @@ export default function Dashboard() {
                       <div className="hidden md:flex gap-1 shrink-0">
                         <button
                           onClick={() => setViewExam(exam)}
-                          className="p-2 text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                          className="p-2 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
                           title="Pogledaj nalaz"
                         >
                           <Eye size={16} />
                         </button>
                         <button
                           onClick={() => handlePrintExam(exam)}
-                          className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                          className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
                           title="Stampaj nalaz"
                         >
                           <Printer size={16} />
@@ -825,7 +825,7 @@ export default function Dashboard() {
               {/* Popust row — subtilan inline input */}
               <div className="px-4 py-2 flex items-center justify-between text-sm group">
                 <div className="flex items-center gap-2 text-gray-600">
-                  <Tag size={12} className="text-gray-400" />
+                  <Tag size={12} className="text-gray-500" />
                   <span>Popust</span>
                   <div className="relative w-14">
                     <input
@@ -841,7 +841,7 @@ export default function Dashboard() {
                       }}
                       className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
                     />
-                    <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-400 pointer-events-none">%</span>
+                    <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none">%</span>
                   </div>
                   {payExam.patient?.popust && payExam.patient.popust > 0 && payPopust !== payExam.patient.popust && (
                     <button
@@ -851,13 +851,13 @@ export default function Dashboard() {
                         setPayPopust(val);
                         setPayAmount(Math.max(0, payBruto * (1 - val / 100)));
                       }}
-                      className="text-[10px] text-primary-600 hover:text-primary-700 underline"
+                      className="text-[10px] text-primary-700 hover:text-primary-800 underline"
                     >
                       stalni {payExam.patient.popust}%
                     </button>
                   )}
                 </div>
-                <span className={`tabular-nums ${payPopust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-400'}`}>
+                <span className={`tabular-nums ${payPopust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-500'}`}>
                   {payPopust > 0 ? `−${iznosSaKodom(payPopustIznos)}` : '—'}
                 </span>
               </div>
@@ -881,7 +881,7 @@ export default function Dashboard() {
                   onChange={(e) => setPayAmount(Number(e.target.value))}
                   className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">{VALUTA}</span>
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none">{VALUTA}</span>
               </div>
             </div>
 
@@ -932,12 +932,12 @@ export default function Dashboard() {
                 }`}
             >
               <div className="flex items-center gap-2.5">
-                <Receipt size={16} className={payFiskalizuj ? 'text-amber-600' : 'text-gray-400'} />
+                <Receipt size={16} className={payFiskalizuj ? 'text-amber-600' : 'text-gray-500'} />
                 <div>
                   <p className={`text-sm font-medium ${payFiskalizuj ? 'text-amber-900' : 'text-gray-700'}`}>
                     Fiskalizacija
                   </p>
-                  <p className="text-[11px] text-gray-400">Izdaj fiskalni racun</p>
+                  <p className="text-[11px] text-gray-500">Izdaj fiskalni racun</p>
                 </div>
               </div>
               <div className={`w-9 h-5 rounded-full transition-colors relative ${payFiskalizuj ? 'bg-amber-500' : 'bg-gray-300'}`}>

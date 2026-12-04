@@ -66,7 +66,7 @@ export default function BackofficeLayout() {
 
       <aside
         className={`print:hidden fixed left-0 top-0 h-full w-[85vw] max-w-[280px] md:w-60 bg-sidebar text-white z-50 flex flex-col
-          transition-transform duration-300 safe-top safe-bottom
+          motion-safe:transition-transform duration-300 safe-top safe-bottom
           ${mobilniOtvoren ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}
         aria-label="Backoffice meni"
       >
@@ -108,7 +108,7 @@ export default function BackofficeLayout() {
                         to={s.putanja}
                         className={({ isActive }) =>
                           `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
-                            isActive ? 'bg-primary-600 text-white' : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                            isActive ? 'bg-primary-700 text-white' : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
                           }`
                         }
                       >

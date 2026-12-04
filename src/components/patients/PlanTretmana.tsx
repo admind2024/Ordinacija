@@ -126,7 +126,7 @@ export default function PlanTretmana({ patientId, defaultDoctorId }: { patientId
                 </div>
                 {p.status === 'planiran' && <Button size="sm" variant="secondary" onClick={() => setZakazi(p)}><CalendarPlus size={14} /> Zakaži</Button>}
                 <Button size="sm" variant="ghost" onClick={() => void akcija(() => oznaciUradjen(p))}><Check size={14} /> Urađen</Button>
-                <button onClick={() => void akcija(() => izmijeniPlan(p.id, { status: 'otkazan' }))} className="p-1.5 text-gray-400 hover:text-gray-700 rounded" aria-label="Otkaži iz plana" title="Otkaži"><X size={15} /></button>
+                <button onClick={() => void akcija(() => izmijeniPlan(p.id, { status: 'otkazan' }))} className="p-1.5 text-gray-500 hover:text-gray-700 rounded" aria-label="Otkaži iz plana" title="Otkaži"><X size={15} /></button>
               </li>
             );
           })}
@@ -144,7 +144,7 @@ export default function PlanTretmana({ patientId, defaultDoctorId }: { patientId
                 <li key={p.id} className="flex items-center gap-3 px-3 py-2 text-sm text-gray-600">
                   <span className="flex-1">{p.naziv}{p.broj_tretmana > 1 ? ` · ${p.uradjeno}/${p.broj_tretmana}` : ''}</span>
                   <span>{NAZIV_STATUSA_PLANA[p.status]}</span>
-                  <button onClick={() => void akcija(() => obrisiPlan(p.id))} className="p-1.5 text-gray-400 hover:text-red-600 rounded" aria-label="Obriši iz plana"><Trash2 size={14} /></button>
+                  <button onClick={() => void akcija(() => obrisiPlan(p.id))} className="p-1.5 text-gray-500 hover:text-red-600 rounded" aria-label="Obriši iz plana"><Trash2 size={14} /></button>
                 </li>
               ))}
             </ul>

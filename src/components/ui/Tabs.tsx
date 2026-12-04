@@ -19,11 +19,11 @@ export default function Tabs<T extends string>({ tabs, active, onChange, label }
             onClick={() => onChange(t.id)}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap
               focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500
-              ${active === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              ${active === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >
             {t.label}
             {t.count !== undefined && (
-              <span className="ml-1.5 text-xs text-gray-400 tabular-nums">{t.count}</span>
+              <span className="ml-1.5 text-xs text-gray-500 tabular-nums">{t.count}</span>
             )}
           </button>
         ))}

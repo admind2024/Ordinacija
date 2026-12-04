@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { endOfMonth, endOfYear, format, startOfMonth, startOfYear, subMonths } from 'date-fns';
 import * as XLSX from 'xlsx';
 import { AlertTriangle, Download, Plus, Search, Truck } from 'lucide-react';
@@ -117,7 +117,7 @@ export default function Dobavljaci() {
           <input type="date" value={doD} onChange={(e) => { setDoD(e.target.value); setPreset('rucno'); }} aria-label="Do" className="px-3 py-1.5 border border-border rounded-lg text-sm" />
           <label className="relative flex-1 min-w-[12rem]">
             <span className="sr-only">Pretraga</span>
-            <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden="true" />
             <input value={pretraga} onChange={(e) => setPretraga(e.target.value)} placeholder="Naziv ili PIB" className="w-full ps-9 pe-3 py-1.5 border border-border rounded-lg text-sm" />
           </label>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Redosled" className="px-3 py-1.5 border border-border rounded-lg bg-white text-sm">
@@ -148,14 +148,14 @@ export default function Dobavljaci() {
               {stanja.map((x) => (
                 <tr key={x.dobavljac.id} onClick={() => navigate(`/backoffice/dobavljaci/${x.dobavljac.id}`)} className="border-t border-border cursor-pointer hover:bg-gray-50">
                   <td className="px-3 py-2.5 min-w-[14rem]">
-                    <span className="block text-gray-900">{x.dobavljac.naziv}</span>
+                    <Link to={`/backoffice/dobavljaci/${x.dobavljac.id}`} onClick={(e) => e.stopPropagation()} className="block text-gray-900 hover:underline">{x.dobavljac.naziv}</Link>
                     <span className="block text-xs text-gray-500">{x.dobavljac.pib ? `PIB ${x.dobavljac.pib}` : 'bez PIB-a'}</span>
                   </td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{x.brojFaktura}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">{eur(x.nabavljeno)}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">{eur(x.placeno)}</td>
-                  <td className={`px-3 py-2.5 text-right tabular-nums whitespace-nowrap font-medium ${x.dug > 0 ? 'text-gray-900' : 'text-gray-400'}`}>{eur(x.dug)}</td>
-                  <td className={`px-3 py-2.5 text-right tabular-nums whitespace-nowrap ${x.avans > 0 ? 'text-amber-700' : 'text-gray-400'}`}>{eur(x.avans)}</td>
+                  <td className={`px-3 py-2.5 text-right tabular-nums whitespace-nowrap font-medium ${x.dug > 0 ? 'text-gray-900' : 'text-gray-500'}`}>{eur(x.dug)}</td>
+                  <td className={`px-3 py-2.5 text-right tabular-nums whitespace-nowrap ${x.avans > 0 ? 'text-amber-700' : 'text-gray-500'}`}>{eur(x.avans)}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap text-gray-600">{x.zadnjaFaktura ? format(new Date(`${x.zadnjaFaktura}T12:00:00`), 'dd.MM.yyyy.') : '—'}</td>
                 </tr>
               ))}

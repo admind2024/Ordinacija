@@ -230,7 +230,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
           {/* Popust — inline suptilan input */}
           <div className="px-4 py-2 flex items-center justify-between text-sm">
             <div className="flex items-center gap-2 text-gray-600">
-              <Tag size={12} className="text-gray-400" />
+              <Tag size={12} className="text-gray-500" />
               <span>Popust</span>
               <div className="relative w-14">
                 <input
@@ -248,7 +248,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                   }}
                   className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
                 />
-                <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-400 pointer-events-none">%</span>
+                <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none">%</span>
               </div>
               {patient && patient.popust > 0 && popust !== patient.popust && (
                 <button
@@ -260,13 +260,13 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                     const newPreostalo = Math.max(0, newZaNaplatu - balance.paid);
                     setIznos(newPreostalo);
                   }}
-                  className="text-[10px] text-primary-600 hover:text-primary-700 underline"
+                  className="text-[10px] text-primary-700 hover:text-primary-800 underline"
                 >
                   stalni {patient.popust}%
                 </button>
               )}
             </div>
-            <span className={`tabular-nums ${popust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-400'}`}>
+            <span className={`tabular-nums ${popust > 0 ? 'text-emerald-700 font-medium' : 'text-gray-500'}`}>
               {popust > 0 ? `−${iznosSaKodom(popustIznos)}` : '—'}
             </span>
           </div>
@@ -299,7 +299,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
               required
               className="w-full px-3 py-2.5 pr-12 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 tabular-nums"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">{VALUTA}</span>
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none">{VALUTA}</span>
           </div>
         </div>
 
@@ -347,12 +347,12 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
             }`}
         >
           <div className="flex items-center gap-3">
-            <Receipt size={20} className={fiskalizuj ? 'text-amber-600' : 'text-gray-400'} />
+            <Receipt size={20} className={fiskalizuj ? 'text-amber-600' : 'text-gray-500'} />
             <div>
               <p className={`text-sm font-medium ${fiskalizuj ? 'text-amber-800' : 'text-gray-700'}`}>
                 Fiskalizacija
               </p>
-              <p className="text-xs text-gray-400">Izdaj fiskalni racun</p>
+              <p className="text-xs text-gray-500">Izdaj fiskalni racun</p>
             </div>
           </div>
           <div className={`w-11 h-6 rounded-full transition-colors relative ${fiskalizuj ? 'bg-amber-500' : 'bg-gray-300'}`}>

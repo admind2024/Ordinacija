@@ -32,7 +32,7 @@ function Sekcija({ title, icon, onAdd, addLabel, children, empty }: {
         <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-2">{icon}{title}</h3>
         <Button size="sm" variant="secondary" onClick={onAdd}><Plus size={14} /> {addLabel}</Button>
       </div>
-      {empty ? <p className="text-sm text-gray-400">Nije uneseno.</p> : children}
+      {empty ? <p className="text-sm text-gray-500">Nije uneseno.</p> : children}
     </Card>
   );
 }
@@ -136,7 +136,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                 </p>
                 {a.reakcija && <p className="text-xs text-gray-500">{a.reakcija}</p>}
               </div>
-              <button onClick={() => obrisi('pacijent_alergije', a.id, a.naziv)} className="p-1.5 text-gray-400 hover:text-danger rounded" aria-label={`Ukloni alergiju ${a.naziv}`}><Trash2 size={14} /></button>
+              <button onClick={() => obrisi('pacijent_alergije', a.id, a.naziv)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label={`Ukloni alergiju ${a.naziv}`}><Trash2 size={14} /></button>
             </li>
           ))}
         </ul>
@@ -154,7 +154,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                 <button onClick={() => toggleRizik(r.id, !r.aktivan)} className="text-xs text-gray-500 hover:text-gray-900 px-2 py-1 rounded hover:bg-gray-100">
                   {r.aktivan ? 'Više ne važi' : 'Ponovo važi'}
                 </button>
-                <button onClick={() => obrisi('pacijent_rizici', r.id, RIZICI[r.tip] || r.tip)} className="p-1.5 text-gray-400 hover:text-danger rounded" aria-label="Ukloni rizik"><Trash2 size={14} /></button>
+                <button onClick={() => obrisi('pacijent_rizici', r.id, RIZICI[r.tip] || r.tip)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label="Ukloni rizik"><Trash2 size={14} /></button>
               </div>
             </li>
           ))}
@@ -178,11 +178,11 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
                 {data.dijagnoze.map((d) => (
                   <tr key={d.id}>
                     <td className="py-2 pr-3 font-mono text-primary-700">{d.mkb_sifra}</td>
-                    <td className="py-2 pr-3 text-gray-900">{d.naziv}{d.napomena && <span className="block text-xs text-gray-400">{d.napomena}</span>}</td>
+                    <td className="py-2 pr-3 text-gray-900">{d.naziv}{d.napomena && <span className="block text-xs text-gray-500">{d.napomena}</span>}</td>
                     <td className="py-2 pr-3 text-gray-600">{d.tip === 'licna' ? 'Lična' : 'Porodična'}</td>
                     <td className="py-2 pr-3 text-gray-600 whitespace-nowrap">{fmt(d.datum)}</td>
                     <td className="py-2 text-right">
-                      <button onClick={() => obrisi('pacijent_dijagnoze', d.id, `${d.mkb_sifra} ${d.naziv}`)} className="p-1.5 text-gray-400 hover:text-danger rounded" aria-label="Ukloni dijagnozu"><Trash2 size={14} /></button>
+                      <button onClick={() => obrisi('pacijent_dijagnoze', d.id, `${d.mkb_sifra} ${d.naziv}`)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label="Ukloni dijagnozu"><Trash2 size={14} /></button>
                     </td>
                   </tr>
                 ))}

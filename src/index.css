@@ -38,7 +38,7 @@
 
   --color-success: #22C55E;
   --color-warning: #F97316;
-  --color-danger: #EF4444;
+  --color-danger: #C10007;
   --color-info: #2BA5A5;
 }
 
@@ -96,17 +96,15 @@ select:not([multiple]):not([size]):disabled {
 .fluid-body { font-size: clamp(0.8125rem, 0.75rem + 0.4vw, 0.9375rem); }
 .fluid-small { font-size: clamp(0.6875rem, 0.65rem + 0.2vw, 0.8125rem); }
 
-/* PWA standalone rezim — kad je instalirano na home screen */
-@media all and (display-mode: standalone) {
-  body {
-    /* Bez outlinea kad je app-like */
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  /* Input polja moraju ostati selectabilna */
-  input, textarea, [contenteditable] {
-    user-select: text;
-    -webkit-user-select: text;
+/* Uredjaji na dodir: polja za unos na 16px. iOS sam uvecava stranicu kad se fokusira
+   polje sa sitnijim tekstom; ranije je to sprecavao maximum-scale u viewport-u, koji je
+   ujedno branio uvecanje prstima. Pravilo je namjerno van @layer-a da nadjaca text-sm /
+   text-xs na pojedinacnim poljima; polja sa krupnim tekstom (npr. PIN) ostaju kakva jesu. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl),
+  select:not(.text-lg):not(.text-xl),
+  textarea:not(.text-lg):not(.text-xl) {
+    font-size: 16px;
   }
 }
 

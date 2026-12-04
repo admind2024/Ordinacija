@@ -5,6 +5,7 @@ import { useCalendar } from '../../contexts/CalendarContext';
 import { usePatients } from '../../contexts/PatientsContext';
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS, type AppointmentStatus, type Appointment } from '../../types';
 import Button from '../ui/Button';
+import { useDialog } from '../ui/useDialog';
 import PaymentForm from '../billing/PaymentForm';
 import { iznosSaKodom } from '../../lib/brend';
 
@@ -22,6 +23,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
   const { updateAppointmentStatus, deleteAppointment, doctors, rooms } = useCalendar();
   const { patients } = usePatients();
   const [showPayment, setShowPayment] = useState(false);
+  const panel = useDialog<HTMLDivElement>(true, onClose);
   const patient = patients.find((p) => p.id === appointment.patient_id);
   const doctor = doctors.find((d) => d.id === appointment.doctor_id);
   const room = rooms.find((r) => r.id === appointment.room_id);
@@ -34,7 +36,10 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20" onClick={onClose}>
       <div
-        className="bg-surface rounded-xl shadow-2xl border border-border w-96 max-h-[80vh] overflow-y-auto"
+        ref={panel}
+        role="dialog" aria-modal="true" tabIndex={-1}
+        aria-label="Detalji termina"
+        className="bg-surface rounded-xl shadow-2xl border border-border w-96 max-h-[80vh] overflow-y-auto overscroll-contain focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -48,7 +53,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
               {APPOINTMENT_STATUS_LABELS[appointment.status]}
             </span>
           </div>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 rounded">
+          <button onClick={onClose} aria-label="Zatvori" className="p-1 text-gray-500 hover:text-gray-600 rounded">
             <X size={16} />
           </button>
         </div>
@@ -63,7 +68,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
               </p>
               <a
                 href={`tel:${patient.telefon}`}
-                className="flex items-center gap-1 text-sm text-primary-600 hover:text-primary-700"
+                className="flex items-center gap-1 text-sm text-primary-700 hover:text-primary-800"
               >
                 <Phone size={14} />
                 {patient.telefon}

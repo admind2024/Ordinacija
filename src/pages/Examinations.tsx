@@ -442,7 +442,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       {/* ====== PRETRAGA + KPI — na vrhu ====== */}
       <div className="mb-6 flex items-center gap-4 flex-wrap">
         <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
           <input
             type="text"
             value={searchQuery}
@@ -454,11 +454,11 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         <div className="flex items-center gap-3 ml-auto">
           <div className="text-center px-4 py-2 bg-primary-50 rounded-xl border border-primary-100">
             <p className="text-2xl font-bold text-primary-700">{todayCount}</p>
-            <p className="text-[10px] uppercase tracking-wider text-primary-500 font-medium">Danas</p>
+            <p className="text-[10px] uppercase tracking-wider text-primary-700 font-medium">Danas</p>
           </div>
           <div className="text-center px-4 py-2 bg-gray-50 rounded-xl border border-gray-200">
             <p className="text-2xl font-bold text-gray-700">{doctorPatients.length}</p>
-            <p className="text-[10px] uppercase tracking-wider text-gray-400 font-medium">Ukupno</p>
+            <p className="text-[10px] uppercase tracking-wider text-gray-500 font-medium">Ukupno</p>
           </div>
         </div>
       </div>
@@ -467,7 +467,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       {todayAppointments.length > 0 && (
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-3">
-            <Clock size={16} className="text-primary-600" />
+            <Clock size={16} className="text-primary-700" />
             <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">
               Raspored za danas ({todayAppointments.length})
             </h3>
@@ -478,7 +478,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
                 zavrsen:   { label: 'Završen',    cls: 'bg-emerald-100 text-emerald-800' },
                 potvrdjen: { label: 'Potvrđen',   cls: 'bg-blue-50 text-blue-700' },
                 zakazan:   { label: 'Zakazan',    cls: 'bg-sky-50 text-sky-700' },
-                otkazan:   { label: 'Otkazan',    cls: 'bg-gray-100 text-gray-500' },
+                otkazan:   { label: 'Otkazan',    cls: 'bg-gray-100 text-gray-600' },
                 nije_dosao:{ label: 'Nije došao', cls: 'bg-red-50 text-red-700' },
               }[t.status] || { label: t.status, cls: 'bg-gray-100 text-gray-600' };
 
@@ -544,8 +544,8 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       {filteredPatients.length === 0 ? (
         <div className="text-center py-16 text-gray-300 bg-white rounded-xl border border-border">
           <Users size={40} className="mx-auto mb-3" />
-          <p className="text-sm font-medium text-gray-400">Nema pacijenata</p>
-          <p className="text-xs text-gray-300 mt-1">
+          <p className="text-sm font-medium text-gray-500">Nema pacijenata</p>
+          <p className="text-xs text-gray-500 mt-1">
             {searchQuery ? 'Probajte drugi pojam za pretragu' : 'Nema zakazanih termina'}
           </p>
         </div>
@@ -578,13 +578,13 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
                 </div>
                 <div className="flex items-center justify-between text-[11px] pl-11">
                   {dp.telefon ? (
-                    <span className="flex items-center gap-1 text-gray-400 truncate">
+                    <span className="flex items-center gap-1 text-gray-500 truncate">
                       <Phone size={10} /> {dp.telefon}
                     </span>
                   ) : (
-                    <span className="text-gray-300">—</span>
+                    <span className="text-gray-500">—</span>
                   )}
-                  <span className="text-gray-400 shrink-0 ml-2">
+                  <span className="text-gray-500 shrink-0 ml-2">
                     {dp.bezTerminaKodLjekara
                       ? 'bez termina kod vas'
                       : `uk. ${dp.appointmentCount} ${dp.appointmentCount === 1 ? 'termin' : 'termina'}`}

@@ -55,13 +55,13 @@ export default function KartonAkcije({ patient }: { patient: Patient }) {
             <div className="px-3 py-2 text-sm space-y-2">
               <p className="text-gray-700">Poslati karton na {patient.email}?</p>
               <div className="flex gap-2">
-                <button className="px-3 py-1 rounded-md bg-primary-600 text-white text-sm" onClick={() => void izvrsi('email', () => posaljiKartonEmailom(patient, aktivnaJedinica), `Karton je poslat na ${patient.email}.`)}>Pošalji</button>
+                <button className="px-3 py-1 rounded-md bg-primary-700 text-white text-sm" onClick={() => void izvrsi('email', () => posaljiKartonEmailom(patient, aktivnaJedinica), `Karton je poslat na ${patient.email}.`)}>Pošalji</button>
                 <button className="px-3 py-1 rounded-md text-gray-600 text-sm hover:bg-gray-100" onClick={() => setPotvrdaEmail(false)}>Ne</button>
               </div>
             </div>
           ) : (
             <button role="menuitem" className={stavka} disabled={!!radi || !patient.email} title={patient.email ? undefined : 'Upišite email u karton'} onClick={() => setPotvrdaEmail(true)}>
-              <Mail size={15} /> Pošalji karton pacijentu{!patient.email && <span className="text-xs text-gray-400 ms-auto">nema emaila</span>}
+              <Mail size={15} /> Pošalji karton pacijentu{!patient.email && <span className="text-xs text-gray-500 ms-auto">nema emaila</span>}
             </button>
           )}
           {(radi || poruka) && (
@@ -69,7 +69,7 @@ export default function KartonAkcije({ patient }: { patient: Patient }) {
               {radi && <Loader2 size={13} className="animate-spin" />}{radi && radi !== 'stampa' && radi !== 'zip' && radi !== 'email' ? radi : radi ? 'Pripremam…' : poruka}
             </p>
           )}
-          <p className="px-3 pt-1 pb-2 text-[11px] text-gray-400 flex items-center gap-1"><FileDown size={12} /> Sve akcije se bilježe u logu.</p>
+          <p className="px-3 pt-1 pb-2 text-[11px] text-gray-500 flex items-center gap-1"><FileDown size={12} /> Sve akcije se bilježe u logu.</p>
         </div>
       )}
     </div>

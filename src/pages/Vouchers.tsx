@@ -245,7 +245,7 @@ export default function Vouchers() {
           <div>
             <label htmlFor="v-q" className="block text-xs font-medium text-gray-500 mb-1">Pretraga</label>
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
               <input id="v-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Broj, kupac, za koga"
                 className="pl-8 pr-3 py-2 border border-border rounded-lg text-sm w-64 max-w-full" />
             </div>
@@ -288,11 +288,11 @@ export default function Vouchers() {
                   <tr key={v.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openDetail(v)}>
                     <td className="px-4 py-2">
                       <button className="font-mono text-primary-700 hover:underline" onClick={(e) => { e.stopPropagation(); openDetail(v); }}>{v.broj}</button>
-                      <span className="block text-[11px] text-gray-400">{v.tip === 'placeni' ? 'Plaćeni' : 'Poklon'}</span>
+                      <span className="block text-[11px] text-gray-500">{v.tip === 'placeni' ? 'Plaćeni' : 'Poklon'}</span>
                     </td>
                     <td className="px-4 py-2 max-w-[16rem]">
                       <p className="truncate text-gray-800">{ime(v.patient_id) || '—'}</p>
-                      {v.primalac && <p className="truncate text-xs text-gray-400">za: {v.primalac}</p>}
+                      {v.primalac && <p className="truncate text-xs text-gray-500">za: {v.primalac}</p>}
                     </td>
                     <td className="px-4 py-2 text-right tabular-nums">{eur(v.iznos)}</td>
                     <td className="px-4 py-2 text-right tabular-nums font-semibold">{eur(v.preostalo)}</td>
@@ -347,7 +347,7 @@ export default function Vouchers() {
                     {patientMatches.map((p) => (
                       <li key={p.id}>
                         <button type="button" onClick={() => { setF({ ...f, patientId: p.id }); setPatientQuery(''); }}
-                          className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50">{p.ime} {p.prezime} <span className="text-gray-400">{p.telefon}</span></button>
+                          className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50">{p.ime} {p.prezime} <span className="text-gray-500">{p.telefon}</span></button>
                       </li>
                     ))}
                   </ul>
@@ -401,13 +401,13 @@ export default function Vouchers() {
             <div>
               <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Istorija</h3>
               <ul className="divide-y divide-border border border-border rounded-lg text-sm">
-                {promjene.length === 0 && <li className="px-3 py-2 text-gray-400">Učitavanje…</li>}
+                {promjene.length === 0 && <li className="px-3 py-2 text-gray-500">Učitavanje…</li>}
                 {promjene.map((p) => (
                   <li key={p.id} className="flex justify-between gap-3 px-3 py-2">
                     <span>
                       {p.tip === 'izdavanje' ? 'Izdat' : p.tip === 'iskoristenje' ? 'Iskorišćeno' : 'Storniran'}
-                      <span className="text-gray-400"> · {format(parseISO(p.created_at), 'dd.MM.yyyy. HH:mm')}</span>
-                      {p.napomena && <span className="block text-xs text-gray-400">{p.napomena}</span>}
+                      <span className="text-gray-500"> · {format(parseISO(p.created_at), 'dd.MM.yyyy. HH:mm')}</span>
+                      {p.napomena && <span className="block text-xs text-gray-500">{p.napomena}</span>}
                     </span>
                     <span className={`tabular-nums ${p.tip === 'iskoristenje' ? 'text-danger' : ''}`}>
                       {p.tip === 'iskoristenje' ? '−' : ''}{eur(p.iznos)}

@@ -70,7 +70,7 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
       </div>
 
       {izuzeci.length === 0 ? (
-        <p className="text-sm text-gray-400 py-4 text-center border border-dashed border-border rounded-lg">
+        <p className="text-sm text-gray-500 py-4 text-center border border-dashed border-border rounded-lg">
           Nema izuzetaka u narednom periodu.
         </p>
       ) : (
@@ -84,11 +84,11 @@ export default function DateExceptions({ doctor, schedules, onSaved }: Props) {
                 <span className="ml-2 text-gray-600">
                   {s.tip === 'neradni' ? 'ne radi' : `${s.pocetak}–${s.kraj}`}
                 </span>
-                {s.napomena && <span className="ml-2 text-gray-400 truncate">· {s.napomena}</span>}
+                {s.napomena && <span className="ml-2 text-gray-500 truncate">· {s.napomena}</span>}
               </div>
               <button
                 onClick={() => handleDelete(s.id)}
-                className="p-1.5 text-gray-400 hover:text-danger rounded"
+                className="p-1.5 text-gray-500 hover:text-danger rounded"
                 aria-label="Ukloni izuzetak"
               >
                 <Trash2 size={14} />

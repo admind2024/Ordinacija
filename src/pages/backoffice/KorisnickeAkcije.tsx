@@ -213,7 +213,7 @@ export default function KorisnickeAkcije() {
                       className={`border-t border-border align-top ${imaDetalja ? 'cursor-pointer hover:bg-gray-50' : ''}`}
                       onClick={() => imaDetalja && setOtvoren(jeOtvoren ? null : a.id)}
                     >
-                      <td className="ps-3 py-2.5 text-gray-400">
+                      <td className="ps-3 py-2.5 text-gray-500">
                         {imaDetalja && (jeOtvoren ? <ChevronDown size={16} /> : <ChevronRight size={16} />)}
                       </td>
                       <td className="px-3 py-2.5 whitespace-nowrap tabular-nums text-gray-700">{format(new Date(a.created_at), 'dd.MM.yyyy HH:mm')}</td>

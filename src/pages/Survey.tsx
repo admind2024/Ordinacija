@@ -279,7 +279,7 @@ export default function SurveyPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-20 text-gray-400 text-sm">Ucitavanje...</div>
+        <div className="text-center py-20 text-gray-500 text-sm">Ucitavanje...</div>
       ) : tab === 'postavke' ? (
         /* ====== POSTAVKE SMS ŠABLONA ====== */
         <div className="max-w-xl">
@@ -295,7 +295,7 @@ export default function SurveyPage() {
               rows={4}
               className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none font-mono"
             />
-            <div className="mt-2 text-xs text-gray-400">
+            <div className="mt-2 text-xs text-gray-500">
               Pregled: <span className="text-gray-600 italic">
                 {smsTemplate.replace('{link}', 'https://ordinacija.app/anketa/...')}
               </span>
@@ -304,10 +304,10 @@ export default function SurveyPage() {
               <Button onClick={saveSmsTemplate} disabled={smsSaving}>
                 {smsSaving ? 'Čuvanje...' : 'Sačuvaj šablon'}
               </Button>
-              {smsSaved && <span className="text-sm text-primary-600 font-medium">✓ Sačuvano</span>}
+              {smsSaved && <span className="text-sm text-primary-700 font-medium">✓ Sačuvano</span>}
               <button
                 onClick={() => setSmsTemplate(DEFAULT_SMS)}
-                className="ml-auto text-xs text-gray-400 hover:text-gray-600 underline"
+                className="ml-auto text-xs text-gray-500 hover:text-gray-600 underline"
               >
                 Vrati na podrazumijevani
               </button>
@@ -319,8 +319,8 @@ export default function SurveyPage() {
         surveys.length === 0 ? (
           <div className="text-center py-20">
             <ClipboardCheck size={48} className="mx-auto mb-4 text-gray-200" />
-            <p className="text-gray-400 font-medium">Nema kreiranih anketa</p>
-            <p className="text-sm text-gray-300 mt-1">Kliknite "Nova anketa" da kreirate prvu</p>
+            <p className="text-gray-500 font-medium">Nema kreiranih anketa</p>
+            <p className="text-sm text-gray-500 mt-1">Kliknite "Nova anketa" da kreirate prvu</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -334,7 +334,7 @@ export default function SurveyPage() {
                       {s.opis && <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{s.opis}</p>}
                     </div>
                     <span className={`shrink-0 ml-2 text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                      s.aktivan ? 'bg-primary-50 text-primary-700' : 'bg-gray-100 text-gray-500'
+                      s.aktivan ? 'bg-primary-50 text-primary-700' : 'bg-gray-100 text-gray-600'
                     }`}>
                       {s.aktivan ? 'Aktivna' : 'Neaktivna'}
                     </span>
@@ -428,7 +428,7 @@ export default function SurveyPage() {
                             <span className="text-xs text-gray-500 font-semibold">{cnt as number}</span>
                           </div>
                         ))}
-                        <span className="text-xs text-gray-400">({qs.count} odg.)</span>
+                        <span className="text-xs text-gray-500">({qs.count} odg.)</span>
                       </div>
                     )}
 
@@ -437,7 +437,7 @@ export default function SurveyPage() {
                       <div className="flex items-center gap-4 text-sm">
                         <span className="text-primary-700 font-semibold">Da: {qs.da}</span>
                         <span className="text-gray-500 font-semibold">Ne: {qs.ne}</span>
-                        <span className="text-xs text-gray-400">({qs.count} odg.)</span>
+                        <span className="text-xs text-gray-500">({qs.count} odg.)</span>
                       </div>
                     )}
 
@@ -466,7 +466,7 @@ export default function SurveyPage() {
           {filteredResponses.length === 0 ? (
             <div className="text-center py-16">
               <BarChart3 size={40} className="mx-auto mb-3 text-gray-200" />
-              <p className="text-gray-400 text-sm">Nema primljenih odgovora</p>
+              <p className="text-gray-500 text-sm">Nema primljenih odgovora</p>
             </div>
           ) : (
             <Card padding={false}>
@@ -483,7 +483,7 @@ export default function SurveyPage() {
                           <span className="text-sm font-medium text-gray-900">{r.patient_ime || 'Anonimno'}</span>
                           {survey && <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary-50 text-primary-700 font-medium">{survey.naziv}</span>}
                         </div>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-gray-500">
                           {new Date(r.created_at).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}
                         </span>
                       </div>
@@ -493,7 +493,7 @@ export default function SurveyPage() {
                           if (answer == null) return null;
                           return (
                             <div key={q.id} className="flex gap-2">
-                              <span className="text-gray-400 shrink-0 w-40 truncate">{q.text}</span>
+                              <span className="text-gray-500 shrink-0 w-40 truncate">{q.text}</span>
                               <span className="text-gray-900 font-medium">
                                 {q.type === 'stars' ? `${'★'.repeat(Number(answer))}${'☆'.repeat(5 - Number(answer))}` :
                                  q.type === 'nps' || q.type === 'rating' ? `${answer}/10` :
@@ -535,13 +535,13 @@ export default function SurveyPage() {
             <div className="space-y-2">
               {formPitanja.map((q, i) => (
                 <div key={q.id} className="flex items-start gap-2 bg-gray-50 rounded-lg p-3">
-                  <span className="text-xs font-bold text-gray-400 mt-2 w-5 shrink-0">{i + 1}.</span>
+                  <span className="text-xs font-bold text-gray-500 mt-2 w-5 shrink-0">{i + 1}.</span>
                   <div className="flex-1 min-w-0">
                     <input value={q.text} onChange={(e) => updateQuestion(q.id, e.target.value)}
                       className="w-full px-2 py-1.5 bg-white border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary-500" />
-                    <span className="text-[10px] text-gray-400 mt-0.5 inline-block">{typeLabels[q.type]}</span>
+                    <span className="text-[10px] text-gray-500 mt-0.5 inline-block">{typeLabels[q.type]}</span>
                   </div>
-                  <button onClick={() => removeQuestion(q.id)} className="text-gray-400 hover:text-red-500 mt-1.5 shrink-0">
+                  <button onClick={() => removeQuestion(q.id)} className="text-gray-500 hover:text-red-500 mt-1.5 shrink-0">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -587,10 +587,10 @@ export default function SurveyPage() {
               </div>
             ))}
             <div className="flex items-center gap-2 pt-3 border-t border-border">
-              <button onClick={() => copyLink(previewSurvey)} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors">
+              <button onClick={() => copyLink(previewSurvey)} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors">
                 <Copy size={12} /> Kopiraj link za pacijente
               </button>
-              <span className="text-[11px] text-gray-400 truncate">{getSurveyLink(previewSurvey)}</span>
+              <span className="text-[11px] text-gray-500 truncate">{getSurveyLink(previewSurvey)}</span>
             </div>
           </div>
         </Modal>

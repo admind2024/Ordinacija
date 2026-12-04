@@ -13,7 +13,7 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
 
   if (examinations.length === 0) {
     return (
-      <div className="text-center py-6 text-gray-400">
+      <div className="text-center py-6 text-gray-500">
         <FileText size={32} className="mx-auto mb-2" />
         <p className="text-sm">Nema prethodnih pregleda</p>
       </div>

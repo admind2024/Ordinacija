@@ -48,12 +48,12 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
             <div className={`px-4 py-2 border-b border-border ${isToday ? 'bg-primary-50' : 'bg-gray-50'}`}>
               <span className={`text-sm font-semibold ${isToday ? 'text-primary-700' : 'text-gray-700'}`}>
                 {format(day, 'EEEE, d. MMMM', { locale: sr })}
-                {isToday && <span className="ml-2 text-xs bg-primary-600 text-white px-2 py-0.5 rounded-full">Danas</span>}
+                {isToday && <span className="ml-2 text-xs bg-primary-700 text-white px-2 py-0.5 rounded-full">Danas</span>}
               </span>
             </div>
 
             {dayApts.length === 0 ? (
-              <div className="px-4 py-3 text-sm text-gray-400">Nema zakazanih termina</div>
+              <div className="px-4 py-3 text-sm text-gray-500">Nema zakazanih termina</div>
             ) : (
               <div className="divide-y divide-border">
                 {dayApts.map((apt) => {
@@ -73,7 +73,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                         <p className="text-sm font-semibold text-gray-900">
                           {format(parseISO(apt.pocetak), 'HH:mm')}
                         </p>
-                        <p className="text-[10px] md:text-xs text-gray-400">{duration} min</p>
+                        <p className="text-[10px] md:text-xs text-gray-500">{duration} min</p>
                       </div>
 
                       {/* Status bar */}
@@ -105,7 +105,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                           </p>
                         )}
 
-                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-[10px] md:text-xs text-gray-400 flex-wrap">
+                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-[10px] md:text-xs text-gray-500 flex-wrap">
                           {doctor && (
                             <span className="flex items-center gap-1 truncate">
                               <Stethoscope size={11} className="shrink-0" />

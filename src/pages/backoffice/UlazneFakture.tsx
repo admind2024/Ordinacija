@@ -175,14 +175,14 @@ export default function UlazneFakture() {
           <div className="flex flex-wrap items-center gap-2">
             {mjeseci.map((m) => (
               <button key={m} onClick={() => setPeriod(m)}
-                className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${period === m ? 'bg-primary-600 border-primary-600 text-white' : 'bg-white border-border text-gray-700 hover:bg-gray-50'}`}>
+                className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${period === m ? 'bg-primary-700 border-primary-700 text-white' : 'bg-white border-border text-gray-700 hover:bg-gray-50'}`}>
                 {nazivPerioda(m).replace(/ \d{4}\.$/, '')}
               </button>
             ))}
             <input type="month" value={period} onChange={(e) => setPeriod(e.target.value)} aria-label="Drugi mjesec"
               className="px-3 py-1.5 border border-border rounded-full text-sm bg-white" />
             <button onClick={() => setPeriod('')}
-              className={`px-3 py-1.5 rounded-full text-sm border ${!period ? 'bg-primary-600 border-primary-600 text-white' : 'bg-white border-border text-gray-700 hover:bg-gray-50'}`}>
+              className={`px-3 py-1.5 rounded-full text-sm border ${!period ? 'bg-primary-700 border-primary-700 text-white' : 'bg-white border-border text-gray-700 hover:bg-gray-50'}`}>
               Sve
             </button>
           </div>
@@ -200,7 +200,7 @@ export default function UlazneFakture() {
               <label className="text-sm flex-1 min-w-[14rem]">
                 <span className="sr-only">Pretraga</span>
                 <span className="relative block">
-                  <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+                  <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden="true" />
                   <input value={pretraga} onChange={(e) => setPretraga(e.target.value)} placeholder="Dobavljač, broj fakture ili PIB"
                     className="w-full ps-9 pe-3 py-2 border border-border rounded-lg bg-white" />
                 </span>
@@ -242,7 +242,7 @@ export default function UlazneFakture() {
                       <tr key={f.id} onClick={() => setIzabranaId(f.id)} className="border-t border-border cursor-pointer hover:bg-gray-50">
                         <td className="px-3 py-2.5 whitespace-nowrap tabular-nums">{datumSr(f.datum_fakture)}</td>
                         <td className="px-3 py-2.5 min-w-[12rem]">
-                          <span className="text-gray-900">{f.dobavljac?.naziv || '—'}</span>
+                          <button type="button" onClick={(e) => { e.stopPropagation(); setIzabranaId(f.id); }} className="text-left text-gray-900 hover:underline">{f.dobavljac?.naziv || '—'}</button>
                           {f.ino && <span className="ms-2 text-xs px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">INO {f.valuta}</span>}
                         </td>
                         <td className="px-3 py-2.5 whitespace-nowrap">{f.broj_fakture}</td>
@@ -251,7 +251,7 @@ export default function UlazneFakture() {
                             : <span className="text-amber-700">Bez kategorije</span>}
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">{eur(f.ukupno)}</td>
-                        <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap text-gray-600">{eur(f.pdv)}{!f.za_odbitak_pdv && <span className="block text-xs text-gray-400">bez odbitka</span>}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap text-gray-600">{eur(f.pdv)}{!f.za_odbitak_pdv && <span className="block text-xs text-gray-500">bez odbitka</span>}</td>
                         <td className="px-3 py-2.5"><StatusBedz f={f} /></td>
                         <td className={`px-3 py-2.5 whitespace-nowrap tabular-nums ${kasni(f) ? 'text-red-700' : 'text-gray-600'}`}>{datumSr(f.rok_placanja)}</td>
                       </tr>

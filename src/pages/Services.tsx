@@ -141,7 +141,7 @@ export default function Services() {
 
       {/* Pretraga */}
       <div className="relative max-w-md mb-6">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
         <input
           type="text"
           placeholder="Pretrazi usluge..."
@@ -163,7 +163,7 @@ export default function Services() {
         </Card>
         <Card>
           <p className="text-sm text-gray-500">Prosjecna cijena</p>
-          <p className="text-2xl font-bold text-primary-600">
+          <p className="text-2xl font-bold text-primary-700">
             {iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
           </p>
         </Card>
@@ -175,21 +175,21 @@ export default function Services() {
           <Card key={cat.id} padding={false}>
             <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-gray-50">
               <div className="flex items-center gap-2">
-                <Tag size={16} className="text-primary-600" />
+                <Tag size={16} className="text-primary-700" />
                 <h3 className="text-sm font-semibold text-gray-700">{cat.naziv}</h3>
-                <span className="text-xs text-gray-400">{cat.items.length} usluga</span>
+                <span className="text-xs text-gray-500">{cat.items.length} usluga</span>
               </div>
               <div className="flex gap-1">
-                <button onClick={() => openCatForm(cat)} className="p-1.5 text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg" title="Izmijeni">
+                <button onClick={() => openCatForm(cat)} className="p-1.5 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg" title="Izmijeni">
                   <Edit size={14} />
                 </button>
-                <button onClick={() => handleDeleteCat(cat)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Obrisi">
+                <button onClick={() => handleDeleteCat(cat)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Obrisi">
                   <Trash2 size={14} />
                 </button>
               </div>
             </div>
             {cat.items.length === 0 ? (
-              <p className="px-6 py-4 text-sm text-gray-400">Nema usluga u ovoj kategoriji</p>
+              <p className="px-6 py-4 text-sm text-gray-500">Nema usluga u ovoj kategoriji</p>
             ) : (
               <div className="divide-y divide-border">
                 {cat.items.map((svc) => (
@@ -204,10 +204,10 @@ export default function Services() {
                     </div>
                     <span className="text-sm font-semibold text-gray-900">{iznosSaKodom(svc.cijena, 2)}</span>
                     <div className="flex gap-1 shrink-0">
-                      <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg">
+                      <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg">
                         <Edit size={14} />
                       </button>
-                      <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">
+                      <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -229,8 +229,8 @@ export default function Services() {
                   <div className="flex-1"><p className="text-sm font-medium text-gray-900">{svc.naziv}</p></div>
                   <span className="text-sm font-semibold">{iznosSaKodom(svc.cijena, 2)}</span>
                   <div className="flex gap-1 shrink-0">
-                    <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-400 hover:text-primary-600 rounded-lg"><Edit size={14} /></button>
-                    <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
+                    <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-500 hover:text-primary-700 rounded-lg"><Edit size={14} /></button>
+                    <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-500 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
                   </div>
                 </div>
               ))}

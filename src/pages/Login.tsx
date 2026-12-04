@@ -68,7 +68,7 @@ export default function Login() {
           </Button>
         </form>
 
-        <p className="text-center text-xs text-gray-400 mt-6">
+        <p className="text-center text-xs text-gray-500 mt-6">
           {BREND.naziv} v1.0
         </p>
       </div>

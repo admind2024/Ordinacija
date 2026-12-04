@@ -128,7 +128,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
         <div className="flex gap-2" role="group" aria-label="Status">
           {([['ceka', 'Čekaju'], ['zakazan', 'Zakazani'], ['odustao', 'Odustali']] as [Filter, string][]).map(([k, l]) => (
             <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors ${filter === k ? 'bg-primary-100 text-primary-700' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}>
+              className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors ${filter === k ? 'bg-primary-100 text-primary-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
               {l} <span className="tabular-nums opacity-70">{counts[k]}</span>
             </button>
           ))}
@@ -161,7 +161,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold text-gray-900 truncate">{ime(s)}</p>
                     {!s.patient_id && <span className="text-[11px] px-1.5 py-0.5 rounded bg-accent-100 text-accent-800">bez kartona</span>}
-                    <span className="text-xs text-gray-400">čeka {formatDistanceToNow(parseISO(s.created_at), { locale: sr })}</span>
+                    <span className="text-xs text-gray-500">čeka {formatDistanceToNow(parseISO(s.created_at), { locale: sr })}</span>
                   </div>
                   <p className="text-sm text-gray-600 mt-0.5">
                     {svc?.naziv || 'Bilo koja usluga'}
@@ -169,7 +169,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
                     {(s.zeljeni_od || s.zeljeni_do) && <> · {fmtD(s.zeljeni_od)}–{fmtD(s.zeljeni_do)}</>}
                     {s.zeljeno_vrijeme && <> · {s.zeljeno_vrijeme}</>}
                   </p>
-                  {s.napomena && <p className="text-xs text-gray-400 mt-1">{s.napomena}</p>}
+                  {s.napomena && <p className="text-xs text-gray-500 mt-1">{s.napomena}</p>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {t && (
@@ -191,7 +191,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
                   {s.status !== 'ceka' && (
                     <Button size="sm" variant="ghost" onClick={() => setStatus(s, 'ceka')}>Vrati na listu</Button>
                   )}
-                  <button onClick={() => handleDelete(s)} className="p-2 text-gray-400 hover:text-danger rounded-lg" aria-label="Ukloni sa liste">
+                  <button onClick={() => handleDelete(s)} className="p-2 text-gray-500 hover:text-danger rounded-lg" aria-label="Ukloni sa liste">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -221,7 +221,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
                       <li key={p.id}>
                         <button type="button" onClick={() => { setF({ ...f, patientId: p.id }); setPatientQuery(''); }}
                           className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50">
-                          {p.ime} {p.prezime} <span className="text-gray-400">{p.telefon}</span>
+                          {p.ime} {p.prezime} <span className="text-gray-500">{p.telefon}</span>
                         </button>
                       </li>
                     ))}

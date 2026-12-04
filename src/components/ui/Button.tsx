@@ -8,9 +8,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500',
+  primary: 'bg-primary-700 text-white hover:bg-primary-800 focus:ring-primary-500',
   secondary: 'bg-white text-gray-700 border border-border hover:bg-gray-50 focus:ring-primary-500',
-  danger: 'bg-danger text-white hover:bg-red-600 focus:ring-red-500',
+  danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
   ghost: 'text-gray-600 hover:bg-gray-100 focus:ring-gray-500',
 };
 

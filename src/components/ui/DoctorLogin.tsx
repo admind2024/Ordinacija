@@ -111,11 +111,11 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
       <div className="w-full max-w-sm text-center">
         {/* Icon */}
         <div className="w-14 h-14 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-          <Stethoscope size={28} className="text-primary-600" />
+          <Stethoscope size={28} className="text-primary-700" />
         </div>
 
         <h2 className="text-xl font-bold text-gray-900 mb-1">Prijava ljekara</h2>
-        <p className="text-sm text-gray-400 mb-8">Unesite PIN za pristup</p>
+        <p className="text-sm text-gray-500 mb-8">Unesite PIN za pristup</p>
 
         {/* 4 digit boxes */}
         <div className="flex justify-center gap-3 mb-4" onPaste={handlePaste}>

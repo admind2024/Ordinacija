@@ -7,6 +7,7 @@ import EmailKampanja from '../components/marketing/EmailKampanja';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
+import { useDialog } from '../components/ui/useDialog';
 import { supabase } from '../lib/supabase';
 import {
   isOmniConfigured, estimateSmsParts, sendCampaign, estimateCampaignCost,
@@ -86,7 +87,7 @@ const statusColors: Record<string, string> = {
   sending: 'bg-amber-100 text-amber-700',
   completed: 'bg-green-100 text-green-700',
   failed: 'bg-red-100 text-red-700',
-  cancelled: 'bg-gray-200 text-gray-500',
+  cancelled: 'bg-gray-200 text-gray-600',
 };
 
 const statusLabels: Record<string, string> = {
@@ -397,7 +398,7 @@ function IzvjestajTab() {
       </Card>
 
       {loading ? (
-        <Card><div className="py-8 text-center text-gray-400">Ucitavam...</div></Card>
+        <Card><div className="py-8 text-center text-gray-500">Ucitavam...</div></Card>
       ) : (
         <>
           {/* Summary stats — 2 kartice po redu na mobilnom, 3/6 na desktopu */}
@@ -405,7 +406,7 @@ function IzvjestajTab() {
             <div className="bg-white border border-border rounded-xl p-3 md:p-4">
               <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Ukupno</p>
               <p className="fluid-h2 font-bold text-gray-900 leading-tight">{stats.total}</p>
-              <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{campaigns.length} kamp.</p>
+              <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{campaigns.length} kamp.</p>
             </div>
             <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
@@ -466,7 +467,7 @@ function IzvjestajTab() {
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-gray-400 mt-3">
+            <p className="text-[11px] text-gray-500 mt-3">
               Za sve nabrojane razloge koji su u kampanji <strong>Viber + SMS fallback</strong>, SMS je automatski poslat preko rakunat-a.
               Kolona "Fallback" gore pokazuje koliko ih je realno prebaceno.
             </p>
@@ -504,7 +505,7 @@ function IzvjestajTab() {
               </div>
             </div>
             {unifiedMessages.length === 0 ? (
-              <div className="py-10 text-center text-gray-400 text-sm">
+              <div className="py-10 text-center text-gray-500 text-sm">
                 Nema poruka u izabranom periodu / filteru
               </div>
             ) : (
@@ -543,7 +544,7 @@ function IzvjestajTab() {
                           <span className={`w-16 px-1.5 py-0.5 rounded text-[10px] font-medium text-center ${
                             m.kanal === 'viber' ? 'bg-purple-100 text-purple-700'
                             : m.kanal === 'sms' ? 'bg-sky-100 text-sky-700'
-                            : 'bg-gray-100 text-gray-500'
+                            : 'bg-gray-100 text-gray-600'
                           }`}>{m.kanal}</span>
                           <span className={`w-20 px-1.5 py-0.5 rounded text-[10px] font-medium text-center truncate ${dlrColor}`}>
                             {dlr}
@@ -562,7 +563,7 @@ function IzvjestajTab() {
                               : m.source === 'test' ? 'bg-gray-100 text-gray-700'
                               : 'bg-gray-100 text-gray-600'
                             }`}>{m.source_label}</span>
-                            {m.error && <span className="text-red-500 ml-1">· {m.error}</span>}
+                            {m.error && <span className="text-red-700 ml-1">· {m.error}</span>}
                           </span>
                         </div>
                       );
@@ -604,7 +605,7 @@ function IzvjestajTab() {
                           <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium uppercase ${
                             m.kanal === 'viber' ? 'bg-purple-100 text-purple-700'
                             : m.kanal === 'sms' ? 'bg-sky-100 text-sky-700'
-                            : 'bg-gray-100 text-gray-500'
+                            : 'bg-gray-100 text-gray-600'
                           }`}>{m.kanal}</span>
                           {m.fallbacked && (
                             <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded font-medium">SMS fallback</span>
@@ -615,7 +616,7 @@ function IzvjestajTab() {
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400">
+                        <div className="flex items-center justify-between mt-1 text-[11px] text-gray-500">
                           <span className="font-mono truncate">{m.telefon}</span>
                           <span className="shrink-0 ml-2">{new Date(m.datum).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}</span>
                         </div>
@@ -626,7 +627,7 @@ function IzvjestajTab() {
                 </div>
 
                 {unifiedMessages.length > 300 && (
-                  <div className="px-4 py-2 text-center text-xs text-gray-400 bg-gray-50">
+                  <div className="px-4 py-2 text-center text-xs text-gray-500 bg-gray-50">
                     Prikazano prvih 300 od {unifiedMessages.length} — suzi filter po datumu
                   </div>
                 )}
@@ -640,7 +641,7 @@ function IzvjestajTab() {
               <h3 className="text-sm font-semibold text-gray-600">Kampanje sa statistikom</h3>
             </div>
             {campaigns.length === 0 ? (
-              <div className="py-12 text-center text-gray-400">
+              <div className="py-12 text-center text-gray-500">
                 <Megaphone size={48} className="mx-auto mb-3" />
                 <p>Nema kampanja u izabranom periodu</p>
               </div>
@@ -667,7 +668,7 @@ function IzvjestajTab() {
                       >
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-gray-900 truncate">{c.naziv}</p>
-                          <p className="text-xs text-gray-400">{c.channel_mode} · {new Date(c.created_at).toLocaleDateString('sr-Latn-ME')}</p>
+                          <p className="text-xs text-gray-500">{c.channel_mode} · {new Date(c.created_at).toLocaleDateString('sr-Latn-ME')}</p>
                         </div>
                         <span className="w-16 text-right text-gray-600">{c.total_recipients}</span>
                         <span className="w-16 text-right text-purple-700 font-medium">{c.viber_delivered_count || 0}</span>
@@ -693,7 +694,7 @@ function IzvjestajTab() {
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-sm text-gray-900 truncate">{c.naziv}</p>
-                          <p className="text-[11px] text-gray-400 mt-0.5">
+                          <p className="text-[11px] text-gray-500 mt-0.5">
                             {c.channel_mode} · {new Date(c.created_at).toLocaleDateString('sr-Latn-ME')}
                           </p>
                         </div>
@@ -858,9 +859,9 @@ function KontaktiTab() {
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-400">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
         ) : filtered.length === 0 ? (
-          <div className="py-12 text-center text-gray-400">
+          <div className="py-12 text-center text-gray-500">
             <Users size={48} className="mx-auto mb-3" />
             <p>Nema kontakata</p>
             <p className="text-xs mt-1">Dodaj rucno ili uvezi CSV fajl</p>
@@ -878,7 +879,7 @@ function KontaktiTab() {
               <div key={c.id} className="px-6 py-3 flex items-center gap-4 hover:bg-gray-50">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900">{c.ime} {c.prezime}</p>
-                  {c.napomena && <p className="text-xs text-gray-400 truncate">{c.napomena}</p>}
+                  {c.napomena && <p className="text-xs text-gray-500 truncate">{c.napomena}</p>}
                 </div>
                 <div className="w-36 text-sm text-gray-600">{c.telefon}</div>
                 <div className="w-48 text-xs text-gray-500 truncate">{c.email || '—'}</div>
@@ -888,10 +889,10 @@ function KontaktiTab() {
                   ))}
                 </div>
                 <div className="w-20 flex justify-end gap-1">
-                  <button onClick={() => handleEdit(c)} className="p-1 text-gray-400 hover:text-blue-600">
+                  <button onClick={() => handleEdit(c)} className="p-1 text-gray-500 hover:text-blue-600">
                     <Edit size={14} />
                   </button>
-                  <button onClick={() => handleDelete(c.id)} className="p-1 text-gray-400 hover:text-red-600">
+                  <button onClick={() => handleDelete(c.id)} className="p-1 text-gray-500 hover:text-red-600">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -913,6 +914,7 @@ function KontaktiTab() {
 }
 
 function ContactForm({ contact, onClose, onSaved }: { contact: Contact | null; onClose: () => void; onSaved: () => void }) {
+  const panel = useDialog<HTMLDivElement>(true, onClose);
   const [ime, setIme] = useState(contact?.ime || '');
   const [prezime, setPrezime] = useState(contact?.prezime || '');
   const [telefon, setTelefon] = useState(contact?.telefon || '');
@@ -941,7 +943,7 @@ function ContactForm({ contact, onClose, onSaved }: { contact: Contact | null; o
 
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
+      <div ref={panel} role="dialog" aria-modal="true" tabIndex={-1} aria-label={contact ? 'Uredi kontakt' : 'Novi kontakt'} className="bg-white rounded-lg shadow-xl max-w-md w-full p-6 space-y-4 focus:outline-none">
         <h3 className="text-lg font-semibold">{contact ? 'Uredi kontakt' : 'Novi kontakt'}</h3>
         <Input label="Ime *" value={ime} onChange={(e) => setIme(e.target.value)} />
         <Input label="Prezime" value={prezime} onChange={(e) => setPrezime(e.target.value)} />
@@ -1002,9 +1004,9 @@ function GrupeTab() {
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-400">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
         ) : groups.length === 0 ? (
-          <div className="py-12 text-center text-gray-400">
+          <div className="py-12 text-center text-gray-500">
             <Tags size={48} className="mx-auto mb-3" />
             <p>Nema grupa</p>
             <p className="text-xs mt-1">Grupe omogucavaju ciljanje kampanja na odredjene skupove primalaca</p>
@@ -1023,7 +1025,7 @@ function GrupeTab() {
                 <span className={`text-xs px-2 py-0.5 rounded-full ${g.tip === 'staticka' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'}`}>
                   {g.tip}
                 </span>
-                <button onClick={() => handleDelete(g.id)} className="p-1 text-gray-400 hover:text-red-600">
+                <button onClick={() => handleDelete(g.id)} className="p-1 text-gray-500 hover:text-red-600">
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -1038,6 +1040,7 @@ function GrupeTab() {
 }
 
 function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
+  const panel = useDialog<HTMLDivElement>(true, onClose);
   const [naziv, setNaziv] = useState('');
   const [tip, setTip] = useState<'staticka' | 'dinamicka'>('staticka');
   const [napomena, setNapomena] = useState('');
@@ -1113,7 +1116,7 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
 
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div ref={panel} role="dialog" aria-modal="true" tabIndex={-1} aria-label="Nova grupa" className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto overscroll-contain p-6 space-y-4 focus:outline-none">
         <h3 className="text-lg font-semibold">Nova grupa</h3>
         <Input label="Naziv *" value={naziv} onChange={(e) => setNaziv(e.target.value)} />
         <div>
@@ -1159,7 +1162,7 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
                       setSelectedPatientIds(s);
                     }}
                   />
-                  {p.ime} {p.prezime} <span className="text-xs text-gray-400">{p.telefon}</span>
+                  {p.ime} {p.prezime} <span className="text-xs text-gray-500">{p.telefon}</span>
                 </label>
               ))}
               <div className="px-3 py-2 bg-gray-50 text-xs font-medium text-gray-600">Kontakti ({filteredContacts.length})</div>
@@ -1174,7 +1177,7 @@ function GroupForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
                       setSelectedContactIds(s);
                     }}
                   />
-                  {c.ime} {c.prezime || ''} <span className="text-xs text-gray-400">{c.telefon}</span>
+                  {c.ime} {c.prezime || ''} <span className="text-xs text-gray-500">{c.telefon}</span>
                 </label>
               ))}
             </div>
@@ -1250,7 +1253,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
         </div>
 
         {isEmpty ? (
-          <div className="py-8 text-center text-xs text-gray-400">
+          <div className="py-8 text-center text-xs text-gray-500">
             Popuni polja lijevo — preview ce se pojaviti ovdje
           </div>
         ) : (
@@ -1268,7 +1271,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
                     if (fallback) fallback.style.display = 'flex';
                   }}
                 />
-                <div className="absolute inset-0 hidden items-center justify-center text-xs text-gray-400 bg-gray-100">
+                <div className="absolute inset-0 hidden items-center justify-center text-xs text-gray-600 bg-gray-100">
                   Slika se ne ucitava
                 </div>
               </div>
@@ -1306,13 +1309,13 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
                 <div className="bg-purple-600 text-white text-center text-sm font-medium py-2 rounded-lg">
                   {caption}
                 </div>
-                <p className="text-[10px] text-gray-400 text-center mt-1 truncate">{actionUrl}</p>
+                <p className="text-[10px] text-gray-500 text-center mt-1 truncate">{actionUrl}</p>
               </div>
             )}
 
             {/* Timestamp (as Viber shows) */}
             <div className="px-3 pb-2 text-right">
-              <span className="text-[10px] text-gray-400">
+              <span className="text-[10px] text-gray-500">
                 {new Date().toLocaleTimeString('sr-Latn-ME', { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
@@ -1321,7 +1324,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
       </div>
 
       {/* Cena estimate info */}
-      <p className="text-[11px] text-gray-400 mt-2">
+      <p className="text-[11px] text-gray-500 mt-2">
         Viber poruka kod Omni-ja: ~€0.003 · ograniceno na 1000 karaktera · validity 5 min (za fallback) ili 60 min (Viber only)
       </p>
     </div>
@@ -1586,7 +1589,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                             className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                             placeholder="Postovani/a {ime}, pozivamo vas..."
                           />
-                          <p className="text-xs text-gray-400 mt-1">{viberText.length} / 1000</p>
+                          <p className="text-xs text-gray-500 mt-1">{viberText.length} / 1000</p>
                         </div>
                       )}
                       {cfg.needsButton && (
@@ -1636,7 +1639,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                 className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                 placeholder="Postovani/a {ime}, ..."
               />
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {smsInfo.chars} char · {smsInfo.parts} {smsInfo.parts === 1 ? 'poruka' : 'poruke'} · {smsInfo.encoding.toUpperCase()}
               </p>
             </div>
@@ -1689,7 +1692,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
               <Input value={memberSearch} onChange={(e) => setMemberSearch(e.target.value)} placeholder="Pretraga..." />
               <div className="flex items-center justify-between text-xs text-gray-500">
                 <span>Izabrano: {selectedPatients.size} pacijenata, {selectedContacts.size} kontakata</span>
-                <span className="text-gray-400">Kanal: default = kampanjin ({channelMode})</span>
+                <span className="text-gray-500">Kanal: default = kampanjin ({channelMode})</span>
               </div>
               <div className="border border-border rounded-lg max-h-72 overflow-y-auto">
                 {/* Header */}
@@ -1721,7 +1724,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                           className="rounded border-gray-300"
                         />
                         <span className="flex-1 truncate text-gray-900">{p.ime} {p.prezime}</span>
-                        <span className="w-24 text-center text-xs text-gray-400 font-mono">{p.telefon}</span>
+                        <span className="w-24 text-center text-xs text-gray-500 font-mono">{p.telefon}</span>
                         <div className="w-20 flex justify-center">
                           {checked && (
                             <select
@@ -1765,7 +1768,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                           className="rounded border-gray-300"
                         />
                         <span className="flex-1 truncate text-gray-900">{c.ime} {c.prezime || ''}</span>
-                        <span className="w-24 text-center text-xs text-gray-400 font-mono">{c.telefon}</span>
+                        <span className="w-24 text-center text-xs text-gray-500 font-mono">{c.telefon}</span>
                         <div className="w-20 flex justify-center">
                           {checked && (
                             <select
@@ -1901,9 +1904,9 @@ function KampanjeTab() {
 
       <Card padding={false}>
         {loading ? (
-          <div className="py-12 text-center text-gray-400">Ucitavam...</div>
+          <div className="py-12 text-center text-gray-500">Ucitavam...</div>
         ) : campaigns.length === 0 ? (
-          <div className="py-12 text-center text-gray-400">
+          <div className="py-12 text-center text-gray-500">
             <Megaphone size={48} className="mx-auto mb-3" />
             <p>Nema kampanja</p>
             <p className="text-xs mt-1">Kreiraj prvu kampanju na tabu "Nova kampanja"</p>
@@ -1931,8 +1934,8 @@ function KampanjeTab() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 truncate">{c.naziv}</p>
-                  <p className="text-[11px] text-gray-400 truncate">{c.channel_mode}{c.viber_type ? ` · ${c.viber_type}` : ''}</p>
-                  {c.error && <p className="text-[11px] text-red-500 truncate">{c.error}</p>}
+                  <p className="text-[11px] text-gray-500 truncate">{c.channel_mode}{c.viber_type ? ` · ${c.viber_type}` : ''}</p>
+                  {c.error && <p className="text-[11px] text-red-700 truncate">{c.error}</p>}
                 </div>
                 <div className="w-24 text-center">
                   <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${statusColors[c.status] || 'bg-gray-100'}`}>
@@ -1946,14 +1949,14 @@ function KampanjeTab() {
                 <span className="w-14 text-right text-sm text-amber-700 font-medium">{c.fallback_count || 0}</span>
                 <span className="w-12 text-right text-sm text-sky-700 font-medium">{c.sms_delivered_count || 0}</span>
                 <span className="w-12 text-right text-sm text-red-700 font-medium">{c.failed_count || 0}</span>
-                <div className="w-28 text-right text-[11px] text-gray-400">
+                <div className="w-28 text-right text-[11px] text-gray-500">
                   {new Date(c.created_at).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}
                 </div>
                 <div className="w-20 flex justify-end gap-1">
                   {(c.status === 'scheduled' || c.status === 'sending') && (
                     <button
                       onClick={(e) => handleCancel(c.id, e)}
-                      className="p-1 text-gray-400 hover:text-amber-600"
+                      className="p-1 text-gray-500 hover:text-amber-600"
                       title="Otkazi"
                     >
                       <XCircle size={14} />
@@ -1961,12 +1964,12 @@ function KampanjeTab() {
                   )}
                   <button
                     onClick={(e) => handleDelete(c.id, e)}
-                    className="p-1 text-gray-400 hover:text-red-600"
+                    className="p-1 text-gray-500 hover:text-red-600"
                     title="Obrisi"
                   >
                     <Trash2 size={14} />
                   </button>
-                  <ChevronRight size={14} className="text-gray-400 self-center" />
+                  <ChevronRight size={14} className="text-gray-500 self-center" />
                 </div>
               </div>
             ))}
@@ -1992,17 +1995,19 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
     })();
   }, [campaignId]);
 
+  const panel = useDialog<HTMLDivElement>(!!campaign, onClose);
+
   if (!campaign) return null;
 
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div ref={panel} role="dialog" aria-modal="true" tabIndex={-1} aria-label={campaign.naziv} className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain p-6 space-y-4 focus:outline-none">
         <div className="flex items-start justify-between">
           <div>
             <h3 className="text-lg font-semibold">{campaign.naziv}</h3>
             <p className="text-xs text-gray-500">Kanal: {campaign.channel_mode} · Status: {statusLabels[campaign.status]}</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">&times;</button>
+          <button onClick={onClose} aria-label="Zatvori" className="text-gray-500 hover:text-gray-600">&times;</button>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

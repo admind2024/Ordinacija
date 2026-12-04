@@ -232,7 +232,7 @@ export default function Debts() {
         <div className="flex items-center gap-3">
           <div className="text-center px-4 py-2 bg-red-50 rounded-xl border border-red-100">
             <p className="text-2xl font-bold text-red-700">{BREND.valuta === 'RSD' ? Math.round(totalDug).toLocaleString(BREND.locale) : totalDug.toFixed(0)}<span className="text-sm font-medium ml-0.5">{VALUTA}</span></p>
-            <p className="text-[10px] uppercase tracking-wider text-red-500 font-medium">Ukupan dug</p>
+            <p className="text-[10px] uppercase tracking-wider text-red-700 font-medium">Ukupan dug</p>
           </div>
           <div className="text-center px-4 py-2 bg-amber-50 rounded-xl border border-amber-100">
             <p className="text-2xl font-bold text-amber-700">{aktivnihDuznika}</p>
@@ -244,7 +244,7 @@ export default function Debts() {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
           <input
             type="text"
             value={searchQuery}
@@ -261,7 +261,7 @@ export default function Debts() {
               className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors
                 ${filterStatus === s
                   ? 'bg-primary-100 text-primary-700'
-                  : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
             >
               {s === 'aktivan' ? 'Aktivni' : s === 'placen' ? 'Placeni' : 'Svi'}
@@ -278,7 +278,7 @@ export default function Debts() {
         <Card className="mb-4 border-primary-200 bg-primary-50/30">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Novi dug</h3>
-            <button onClick={() => setShowNewDebt(false)} className="text-gray-400 hover:text-gray-600">
+            <button onClick={() => setShowNewDebt(false)} className="text-gray-500 hover:text-gray-600">
               <X size={16} />
             </button>
           </div>
@@ -288,7 +288,7 @@ export default function Debts() {
               {selectedPatientId ? (
                 <div className="flex items-center gap-2 px-3 py-2.5 border border-border rounded-lg bg-white">
                   <span className="text-sm font-medium">{selectedPatientName}</span>
-                  <button onClick={() => { setSelectedPatientId(''); setSelectedPatientName(''); }} className="text-gray-400 hover:text-red-500 ml-auto">
+                  <button onClick={() => { setSelectedPatientId(''); setSelectedPatientName(''); }} className="text-gray-500 hover:text-red-500 ml-auto">
                     <X size={14} />
                   </button>
                 </div>
@@ -314,7 +314,7 @@ export default function Debts() {
                           }}
                           className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 border-b border-gray-100 last:border-0"
                         >
-                          {p.ime} {p.prezime} {p.telefon && <span className="text-gray-400 ml-2">{p.telefon}</span>}
+                          {p.ime} {p.prezime} {p.telefon && <span className="text-gray-500 ml-2">{p.telefon}</span>}
                         </button>
                       ))}
                     </div>
@@ -363,11 +363,11 @@ export default function Debts() {
 
       {/* Lista */}
       {loading ? (
-        <div className="text-center py-16 text-gray-400">Ucitavanje...</div>
+        <div className="text-center py-16 text-gray-500">Ucitavanje...</div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
           <Wallet size={48} className="mx-auto mb-4 text-gray-200" />
-          <p className="text-gray-400 font-medium">Nema dugovanja</p>
+          <p className="text-gray-500 font-medium">Nema dugovanja</p>
           <p className="text-sm text-gray-300 mt-1">
             {searchQuery ? 'Probajte drugi pojam' : filterStatus === 'placen' ? 'Nema placenih dugova' : 'Svi dugovi su placeni'}
           </p>
@@ -401,10 +401,10 @@ export default function Debts() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className={`text-lg font-bold tabular-nums ${debt.status === 'placen' ? 'text-green-600' : 'text-gray-900'}`}>
-                      {BREND.valuta === 'RSD' ? Math.round(debt.preostalo).toLocaleString(BREND.locale) : debt.preostalo.toFixed(2)} <span className="text-xs font-medium text-gray-400">{VALUTA}</span>
+                      {BREND.valuta === 'RSD' ? Math.round(debt.preostalo).toLocaleString(BREND.locale) : debt.preostalo.toFixed(2)} <span className="text-xs font-medium text-gray-500">{VALUTA}</span>
                     </p>
                     {debt.preostalo !== debt.iznos && (
-                      <p className="text-xs text-gray-400 tabular-nums">od {iznosSaKodom(debt.iznos, 2)}</p>
+                      <p className="text-xs text-gray-500 tabular-nums">od {iznosSaKodom(debt.iznos, 2)}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -412,7 +412,7 @@ export default function Debts() {
                       ${debt.status === 'placen' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                       {debt.status === 'placen' ? 'Placen' : 'Aktivan'}
                     </span>
-                    {isExpanded ? <ChevronDown size={16} className="text-gray-400" /> : <ChevronRight size={16} className="text-gray-400" />}
+                    {isExpanded ? <ChevronDown size={16} className="text-gray-500" /> : <ChevronRight size={16} className="text-gray-500" />}
                   </div>
                   </div>
                 </button>
@@ -566,7 +566,7 @@ export default function Debts() {
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-baseline gap-2">
                                         <p className="text-sm font-semibold text-gray-900">{ev.title}</p>
-                                        <span className="text-[11px] text-gray-400 tabular-nums">{fmtD(ev.datum)}{ev.time ? ` • ${ev.time}` : ''}</span>
+                                        <span className="text-[11px] text-gray-500 tabular-nums">{fmtD(ev.datum)}{ev.time ? ` • ${ev.time}` : ''}</span>
                                       </div>
                                       {ev.subtitle && (
                                         <p className="text-xs text-gray-600 mt-0.5">{ev.subtitle}</p>
@@ -591,7 +591,7 @@ export default function Debts() {
                           {det && det.services.length > 0 && (
                             <div className="mt-4 pt-3 border-t border-gray-100">
                               <div className="flex items-center gap-2 mb-2">
-                                <Receipt size={12} className="text-gray-400" />
+                                <Receipt size={12} className="text-gray-500" />
                                 <p className="text-[11px] font-semibold text-gray-600 uppercase tracking-wider">Stavke</p>
                               </div>
                               <div className="space-y-0.5">
@@ -672,7 +672,7 @@ export default function Debts() {
                       <div className="flex justify-end mt-3 pt-3 border-t border-gray-100">
                         <button
                           onClick={() => { if (confirm('Obrisati ovo dugovanje?')) handleDeleteDebt(debt.id); }}
-                          className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-600 transition-colors"
+                          className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 transition-colors"
                         >
                           <Trash2 size={12} /> Obrisi
                         </button>

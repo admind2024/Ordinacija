@@ -45,7 +45,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-2 md:gap-4 mb-4 flex-wrap">
         <div className="relative flex-1 min-w-0 md:max-w-md">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
           <input
             type="text"
             placeholder="Pretrazi..."
@@ -115,7 +115,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
           );
         })}
         {pagePatients.length === 0 && (
-          <p className="text-center py-8 text-sm text-gray-400">Nema pacijenata</p>
+          <p className="text-center py-8 text-sm text-gray-500">Nema pacijenata</p>
         )}
       </div>
 
@@ -159,9 +159,9 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                             {patient.ime} {patient.prezime}
                           </p>
                           {patient.email ? (
-                            <p className="text-[11px] text-gray-400 truncate">{patient.email}</p>
+                            <p className="text-[11px] text-gray-500 truncate">{patient.email}</p>
                           ) : patient.ime_roditelja ? (
-                            <p className="text-[11px] text-gray-400 truncate">Roditelj: {patient.ime_roditelja}</p>
+                            <p className="text-[11px] text-gray-500 truncate">Roditelj: {patient.ime_roditelja}</p>
                           ) : null}
                         </div>
                       </div>
@@ -179,7 +179,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                           {iznos(dug, 2)}
                         </span>
                       ) : (
-                        <span className="text-xs text-gray-300">—</span>
+                        <span className="text-xs text-gray-500">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -199,7 +199,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
               })}
               {pagePatients.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-gray-400">
+                  <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
                     Nema pacijenata koji odgovaraju pretrazi
                   </td>
                 </tr>

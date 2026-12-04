@@ -67,7 +67,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
                 <div className="flex justify-end mb-1">
                   <span
                     className={`text-sm w-7 h-7 flex items-center justify-center rounded-full
-                      ${today ? 'bg-primary-600 text-white font-semibold' : ''}
+                      ${today ? 'bg-primary-700 text-white font-semibold' : ''}
                       ${!isCurrentMonth ? 'text-gray-300' : 'text-gray-700'}`}
                   >
                     {format(d, 'd')}
@@ -86,7 +86,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
                     />
                   ))}
                   {dayApts.length > MAX_VISIBLE && (
-                    <p className="text-xs text-gray-400 pl-1">
+                    <p className="text-xs text-gray-500 pl-1">
                       +{dayApts.length - MAX_VISIBLE} jos
                     </p>
                   )}

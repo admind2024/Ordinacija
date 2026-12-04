@@ -279,7 +279,7 @@ export default function Settings() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-900">Omoguci automatske podsjetnike</p>
-                  <p className="text-xs text-gray-400">SMS se salje automatski</p>
+                  <p className="text-xs text-gray-500">SMS se salje automatski</p>
                 </div>
                 <button onClick={() => setReminderEnabled(!reminderEnabled)}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${reminderEnabled ? 'bg-blue-600' : 'bg-gray-300'}`}>
@@ -384,7 +384,7 @@ export default function Settings() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Sabloni poruka</h3>
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     Placeholder-i: <code>{'{ime}'}</code>, <code>{'{prezime}'}</code>, <code>{'{ime_prezime}'}</code>, <code>{'{datum}'}</code>, <code>{'{vrijeme}'}</code>, <code>{'{doktor}'}</code>, <code>{'{link}'}</code> (samo za anketu)
                   </p>
                 </div>
@@ -433,7 +433,7 @@ export default function Settings() {
                         {!isDefault && (
                           <button
                             onClick={() => resetTemplate(activeTemplateKanal, tip)}
-                            className="text-[10px] text-gray-400 hover:text-gray-600 uppercase tracking-wider"
+                            className="text-[10px] text-gray-500 hover:text-gray-600 uppercase tracking-wider"
                           >
                             Vrati na podrazumjevano
                           </button>
@@ -445,7 +445,7 @@ export default function Settings() {
                         rows={3}
                         className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono"
                       />
-                      <p className="text-[10px] text-gray-400 mt-0.5">{value.length} karaktera</p>
+                      <p className="text-[10px] text-gray-500 mt-0.5">{value.length} karaktera</p>
                     </div>
                   );
                 })}
@@ -473,7 +473,7 @@ export default function Settings() {
               <div>
                 <p className="font-medium text-gray-900">{user?.ime} {user?.prezime}</p>
                 <p className="text-sm text-gray-500">{user?.email}</p>
-                <p className="text-xs text-primary-600 font-medium uppercase">{user?.uloga}</p>
+                <p className="text-xs text-primary-700 font-medium uppercase">{user?.uloga}</p>
               </div>
             </div>
           </Card>

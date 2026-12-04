@@ -59,7 +59,7 @@ export default function WeekView({ onAppointmentClick, onSlotClick }: WeekViewPr
               </p>
               <p
                 className={`text-lg font-semibold mt-0.5
-                  ${isToday(day) ? 'bg-primary-600 text-white w-8 h-8 rounded-full flex items-center justify-center mx-auto' : 'text-gray-900'}`}
+                  ${isToday(day) ? 'bg-primary-700 text-white w-8 h-8 rounded-full flex items-center justify-center mx-auto' : 'text-gray-900'}`}
               >
                 {format(day, 'd')}
               </p>
@@ -71,7 +71,7 @@ export default function WeekView({ onAppointmentClick, onSlotClick }: WeekViewPr
             {hours.map((hour) => (
               <div
                 key={hour}
-                className="border-b border-border text-right pr-2 text-xs text-gray-400 flex items-start justify-end"
+                className="border-b border-border text-right pr-2 text-xs text-gray-500 flex items-start justify-end"
                 style={{ height: `${HOUR_HEIGHT}px` }}
               >
                 <span className="relative -top-2 select-none">{String(hour).padStart(2, '0')}:00</span>

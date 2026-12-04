@@ -56,7 +56,7 @@ export default function PlaniraniZaZakazivanje({ onCountChange }: { onCountChang
                     </a>
                   )}
                   <Button size="sm" onClick={() => setZakazi(p)}><CalendarPlus size={14} /> Zakaži</Button>
-                  <button onClick={() => void izmijeniPlan(p.id, { status: 'otkazan' }).then(osvjezi)} className="p-2 text-gray-400 hover:text-gray-700 rounded-lg" aria-label="Pacijent ne želi — skini iz plana" title="Ne želi — skini iz plana"><X size={15} /></button>
+                  <button onClick={() => void izmijeniPlan(p.id, { status: 'otkazan' }).then(osvjezi)} className="p-2 text-gray-500 hover:text-gray-700 rounded-lg" aria-label="Pacijent ne želi — skini iz plana" title="Ne želi — skini iz plana"><X size={15} /></button>
                 </li>
               );
             })}

@@ -185,11 +185,11 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
 
                   let sadrzaj: React.ReactNode;
                   let stil: React.CSSProperties | undefined;
-                  let cls = 'border border-dashed border-gray-200 text-gray-300 hover:border-primary-400 hover:text-primary-600 hover:bg-primary-50';
+                  let cls = 'border border-dashed border-gray-200 text-gray-300 hover:border-primary-400 hover:text-primary-700 hover:bg-primary-50';
                   let opis = 'nema unosa';
 
                   if (red && (red.tip === 'neradni' || !red.pocetak || !red.kraj)) {
-                    cls = 'bg-gray-100 text-gray-500 border border-transparent hover:border-gray-300';
+                    cls = 'bg-gray-100 text-gray-600 border border-transparent hover:border-gray-300';
                     sadrzaj = <span className="font-medium">Slobodan</span>;
                     opis = 'slobodan dan';
                   } else if (red) {
@@ -210,12 +210,12 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                     sadrzaj = (
                       <>
                         <span className="tabular-nums leading-tight">{st.pocetak}–{st.kraj}</span>
-                        <span className="text-[10px] text-gray-400 leading-tight">šablon</span>
+                        <span className="text-[10px] text-gray-500 leading-tight">šablon</span>
                       </>
                     );
                     opis = `po šablonu ${st.pocetak}–${st.kraj}`;
                   } else if (st.status === 'ne_radi') {
-                    sadrzaj = <span className="text-gray-400">slobodan</span>;
+                    sadrzaj = <span className="text-gray-500">slobodan</span>;
                     opis = 'po šablonu slobodan';
                   } else {
                     sadrzaj = <Plus size={14} />;
@@ -240,7 +240,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-gray-400">
+      <p className="mt-2 text-xs text-gray-500">
         Polje sa oznakom „šablon" dolazi iz taba Radno vrijeme. Smjena upisana ovdje važi samo za taj dan i ima prednost.
         Zakazivanje termina upozorava ako je termin van dodijeljene smjene.
       </p>
@@ -379,13 +379,13 @@ function UrediSmjene({ smjene, onClose, onSaved }: { smjene: Smjena[]; onClose: 
               className={`${polje} flex-1 min-w-[9rem]`}
             />
             <input type="time" value={r.pocetak} onChange={(e) => izmijeni(i, { pocetak: e.target.value })} aria-label="Početak" className={polje} />
-            <span className="text-gray-400">–</span>
+            <span className="text-gray-500">–</span>
             <input type="time" value={r.kraj} onChange={(e) => izmijeni(i, { kraj: e.target.value })} aria-label="Kraj" className={polje} />
             <button
               type="button"
               onClick={() => setRedovi((prev) => prev.filter((_, idx) => idx !== i))}
               aria-label={`Ukloni smjenu ${r.naziv}`}
-              className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50"
+              className="p-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50"
             >
               <Trash2 size={16} />
             </button>

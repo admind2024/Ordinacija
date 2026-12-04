@@ -134,10 +134,10 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                 <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.boja }} />
                 <span className="text-sm font-medium text-gray-900 truncate">{c.naslov}</span>
               </div>
-              <p className="text-xs text-gray-400 truncate">{c.podnaslov}</p>
+              <p className="text-xs text-gray-500 truncate">{c.podnaslov}</p>
             </div>
           ))}
-          {columns.length === 0 && <div className="p-2 text-sm text-gray-400 border-l border-border">Nijedna kolona nije izabrana u filterima.</div>}
+          {columns.length === 0 && <div className="p-2 text-sm text-gray-500 border-l border-border">Nijedna kolona nije izabrana u filterima.</div>}
         </div>
 
         {/* Grid */}
@@ -145,7 +145,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
           <div className="grid" style={grid}>
             <div className="border-r border-border">
               {hours.map((hour) => (
-                <div key={hour} className="border-b border-border text-right pr-2 text-xs text-gray-400 flex items-start justify-end" style={{ height: `${HOUR_HEIGHT}px` }}>
+                <div key={hour} className="border-b border-border text-right pr-2 text-xs text-gray-500 flex items-start justify-end" style={{ height: `${HOUR_HEIGHT}px` }}>
                   <span className="relative -top-2 select-none">{String(hour).padStart(2, '0')}:00</span>
                 </div>
               ))}

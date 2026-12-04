@@ -151,7 +151,7 @@ export default function TransactionList() {
   const examCount = exams.length;
   const paymentCount = paymentsList.length;
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Ucitavanje...</div>;
+  if (loading) return <div className="text-center py-16 text-gray-500">Ucitavanje...</div>;
 
   const filteredPayments = paymentFilter === 'fiskal'
     ? fiskalPayments
@@ -166,11 +166,11 @@ export default function TransactionList() {
         {/* Fakturisano */}
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
-            <FileText size={14} className="text-gray-400" />
+            <FileText size={14} className="text-gray-500" />
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
           </div>
           <p className="fluid-h2 font-bold text-gray-900 leading-tight">{iznos(totalFakturisano, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{examCount} pregleda</p>
+          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{examCount} pregleda</p>
         </div>
 
         {/* Naplaceno ukupno */}
@@ -180,7 +180,7 @@ export default function TransactionList() {
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
           </div>
           <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(totalNaplaceno, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{paymentCount} uplata</p>
+          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{paymentCount} uplata</p>
         </div>
 
         {/* Fiskalizovano */}
@@ -210,19 +210,19 @@ export default function TransactionList() {
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Dug</p>
           </div>
           <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(debtSummary.totalDug, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
+          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
         </div>
 
         {/* Prosjecna naplata */}
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
-            <TrendingUp size={14} className="text-primary-500" />
+            <TrendingUp size={14} className="text-primary-700" />
             <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>
           </div>
           <p className="fluid-h2 font-bold text-gray-900 leading-tight">
             {iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)}
           </p>
-          <p className="text-[10px] xs:text-xs text-gray-400 mt-0.5">po pregledu</p>
+          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">po pregledu</p>
         </div>
       </div>
 
@@ -235,7 +235,7 @@ export default function TransactionList() {
             className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors
               ${period === key
                 ? 'bg-primary-100 text-primary-700'
-                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
           >
             {label}
@@ -247,11 +247,11 @@ export default function TransactionList() {
       <Card padding={false}>
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
           <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Zavrseni pregledi</h3>
-          <span className="text-xs text-gray-400">{exams.length} pregleda</span>
+          <span className="text-xs text-gray-500">{exams.length} pregleda</span>
         </div>
         <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
           {exams.length === 0 ? (
-            <p className="px-6 py-8 text-sm text-gray-400 text-center">Nema zavrsenih pregleda u ovom periodu</p>
+            <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema zavrsenih pregleda u ovom periodu</p>
           ) : (
             exams.map((exam) => (
               <div key={exam.id} className="px-6 py-3 flex items-center gap-4">
@@ -271,9 +271,9 @@ export default function TransactionList() {
                   {exam.total > 0 ? (
                     <p className="text-sm font-semibold text-green-600">{iznosSaKodom(exam.total, 2)}</p>
                   ) : (
-                    <p className="text-sm text-gray-400">{iznosSaKodom(0, 0)}</p>
+                    <p className="text-sm text-gray-500">{iznosSaKodom(0, 0)}</p>
                   )}
-                  <p className="text-xs text-gray-400">{exam.datum}</p>
+                  <p className="text-xs text-gray-500">{exam.datum}</p>
                 </div>
               </div>
             ))
@@ -286,7 +286,7 @@ export default function TransactionList() {
         <div className="px-4 md:px-6 py-3 md:py-4 border-b border-border">
           <div className="flex items-center justify-between mb-2 md:mb-3 flex-wrap gap-2">
             <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Uplate</h3>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-500">
               {filteredPayments.length} uplata · {iznos(filteredPayments.reduce((s, p) => s + p.iznos, 0), 2)}
             </span>
           </div>
@@ -316,7 +316,7 @@ export default function TransactionList() {
         </div>
         <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
           {filteredPayments.length === 0 ? (
-            <p className="px-4 md:px-6 py-8 text-sm text-gray-400 text-center">Nema uplata</p>
+            <p className="px-4 md:px-6 py-8 text-sm text-gray-500 text-center">Nema uplata</p>
           ) : (
             filteredPayments.map((p) => (
               <div key={p.id} className="px-3 md:px-6 py-3 flex items-center gap-3">
@@ -342,7 +342,7 @@ export default function TransactionList() {
                 </div>
                 <div className="text-right shrink-0">
                   <p className={`text-sm font-bold ${p.fiskalizovano ? 'text-emerald-700' : 'text-amber-700'}`}>{iznos(p.iznos, 2)}</p>
-                  <p className="text-[10px] md:text-xs text-gray-400">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
+                  <p className="text-[10px] md:text-xs text-gray-500">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
                 </div>
               </div>
             ))

@@ -51,7 +51,7 @@ export default function FilterPanel() {
           <div className="flex gap-2">
             <button
               onClick={selectAllDoctors}
-              className="text-xs text-primary-600 hover:text-primary-700"
+              className="text-xs text-primary-700 hover:text-primary-800"
             >
               Svi
             </button>
@@ -82,7 +82,7 @@ export default function FilterPanel() {
               <span className="text-sm text-gray-700">
                 {doctor.titula} {doctor.ime} {doctor.prezime}
               </span>
-              <span className="text-xs text-gray-400 ml-auto">{doctor.specijalizacija}</span>
+              <span className="text-xs text-gray-500 ml-auto">{doctor.specijalizacija}</span>
             </label>
           ))}
         </div>

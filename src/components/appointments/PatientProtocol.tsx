@@ -144,7 +144,7 @@ export default function PatientProtocol() {
           <div>
             <label htmlFor="pr-q" className="block text-xs font-medium text-gray-500 mb-1">Pretraga</label>
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
               <input id="pr-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pacijent ili dijagnoza" className={`${sel} pl-8 w-60`} />
             </div>
           </div>
@@ -181,9 +181,9 @@ export default function PatientProtocol() {
                   <td className="px-3 py-2 whitespace-nowrap tabular-nums">{format(parseISO(r.datum), 'dd.MM.yyyy.')}</td>
                   <td className="px-3 py-2">
                     <p className="font-medium text-gray-900">{r.pacijent}</p>
-                    {r.roditelj && <p className="text-xs text-gray-400">roditelj: {r.roditelj}</p>}
+                    {r.roditelj && <p className="text-xs text-gray-500">roditelj: {r.roditelj}</p>}
                   </td>
-                  <td className="px-3 py-2 text-gray-600">{r.godiste}{r.adresa && <span className="block text-xs text-gray-400">{r.adresa}</span>}</td>
+                  <td className="px-3 py-2 text-gray-600">{r.godiste}{r.adresa && <span className="block text-xs text-gray-500">{r.adresa}</span>}</td>
                   <td className="px-3 py-2 text-gray-700 max-w-[18rem]"><span className="line-clamp-3">{r.anamnezaNalaz || '—'}</span></td>
                   <td className="px-3 py-2 text-gray-700 max-w-[12rem]">{r.dijagnoza || '—'}</td>
                   <td className="px-3 py-2 text-gray-700 max-w-[14rem]"><span className="line-clamp-3">{r.terapija || '—'}</span></td>

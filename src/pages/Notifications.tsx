@@ -259,7 +259,7 @@ export default function Notifications() {
       {/* Banner: podesavanja su premjestena u Settings */}
       <div className="bg-primary-50 border border-primary-200 rounded-xl p-4 mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <Settings size={20} className="text-primary-600" />
+          <Settings size={20} className="text-primary-700" />
           <div>
             <p className="text-sm font-semibold text-primary-900">Konfiguracija, Podsjetnici i Sabloni poruka su premjesteni u Podesavanja</p>
             <p className="text-xs text-primary-700 mt-0.5">SMS/Viber kredencijali, timing podsjetnika i uredjivanje template-a dostupni su na stranici Podesavanja (sifrom zasticeno).</p>
@@ -267,7 +267,7 @@ export default function Notifications() {
         </div>
         <a
           href="/settings"
-          className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors whitespace-nowrap"
+          className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors whitespace-nowrap"
         >
           Otvori Podesavanja →
         </a>
@@ -428,7 +428,7 @@ export default function Notifications() {
                   <option value="viber">Samo Viber (Omni)</option>
                   <option value="viber_then_sms">Viber + SMS fallback (preporuceno)</option>
                 </select>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   {omniChannelMode === 'viber_then_sms'
                     ? 'Prvo se salje Viber. Ako ne stigne u 5 min ili primalac nije Viber korisnik, automatski SMS preko rakunat.'
                     : omniChannelMode === 'viber'
@@ -480,7 +480,7 @@ export default function Notifications() {
                   maxLength={1000}
                   className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
                 />
-                <p className="text-xs text-gray-400 mt-1">{omniTestText.length} / 1000</p>
+                <p className="text-xs text-gray-500 mt-1">{omniTestText.length} / 1000</p>
               </div>
               <Button onClick={handleSendOmniTest} disabled={!omniTestPhone || !isOmniConfigured() || omniSendingTest}>
                 {omniSendingTest ? (
@@ -518,10 +518,10 @@ export default function Notifications() {
                     <div className={`w-2 h-2 rounded-full ${item.active ? 'bg-green-500' : 'bg-gray-300'}`} />
                     <div>
                       <p className="text-sm font-medium text-gray-900">{item.name}</p>
-                      <p className="text-xs text-gray-400">{item.kanal}</p>
+                      <p className="text-xs text-gray-500">{item.kanal}</p>
                     </div>
                   </div>
-                  <span className={`text-xs font-medium px-2 py-1 rounded-full ${item.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                  <span className={`text-xs font-medium px-2 py-1 rounded-full ${item.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
                     {item.active ? 'Aktivan' : 'Neaktivan'}
                   </span>
                 </div>
@@ -541,7 +541,7 @@ export default function Notifications() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-900">Omoguci automatske podsjetnike</p>
-                  <p className="text-xs text-gray-400">SMS se salje automatski putem Supabase Edge Function</p>
+                  <p className="text-xs text-gray-500">SMS se salje automatski putem Supabase Edge Function</p>
                 </div>
                 <button
                   onClick={() => setReminderEnabled(!reminderEnabled)}
@@ -581,7 +581,7 @@ export default function Notifications() {
                     onChange={(e) => setReminderVrijeme(e.target.value)}
                     className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                   />
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     {reminderTiming === 'dan_termina'
                       ? 'SMS ce biti poslan u ovo vrijeme na dan termina'
                       : 'SMS ce biti poslan u ovo vrijeme dan prije termina'}
@@ -671,7 +671,7 @@ export default function Notifications() {
             <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Log poslanih poruka</h3>
           </div>
           {smsLog.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+            <div className="flex flex-col items-center justify-center py-12 text-gray-500">
               <Bell size={48} className="mb-4" />
               <p className="text-lg font-medium">Nema poslanih poruka</p>
               <p className="text-sm mt-1">SMS poruke ce se pojaviti ovdje nakon slanja</p>
@@ -690,7 +690,7 @@ export default function Notifications() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900">{entry.patient}</p>
                       <p className="text-xs text-gray-500 truncate">{entry.text}</p>
-                      {entry.error && <p className="text-xs text-red-500 mt-0.5">{entry.error}</p>}
+                      {entry.error && <p className="text-xs text-red-700 mt-0.5">{entry.error}</p>}
                     </div>
                     <div className="text-right shrink-0">
                       <div className="flex items-center gap-2">
@@ -699,7 +699,7 @@ export default function Notifications() {
                           {tipLabels[entry.tip] || entry.tip}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-400 mt-1">{entry.datum.replace('T', ' ').slice(0, 16)}</p>
+                      <p className="text-xs text-gray-500 mt-1">{entry.datum.replace('T', ' ').slice(0, 16)}</p>
                     </div>
                   </div>
                 );
@@ -744,7 +744,7 @@ export default function Notifications() {
                 <div key={tip} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                   <div>
                     <p className="text-sm font-medium text-gray-900">{tipLabels[tip] || tip}</p>
-                    <p className="text-xs text-gray-400">Ukupno: {data.total}</p>
+                    <p className="text-xs text-gray-500">Ukupno: {data.total}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">{data.sent} poslano</span>
@@ -762,7 +762,7 @@ export default function Notifications() {
                 </div>
               ))}
               {Object.keys(stats.byTip).length === 0 && (
-                <p className="text-sm text-gray-400 text-center py-4">Nema podataka</p>
+                <p className="text-sm text-gray-500 text-center py-4">Nema podataka</p>
               )}
             </div>
           </Card>
@@ -783,7 +783,7 @@ export default function Notifications() {
                     className="px-3 py-1.5 border border-border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
                     title="Od datuma"
                   />
-                  <span className="text-xs text-gray-400">–</span>
+                  <span className="text-xs text-gray-500">–</span>
                   <input
                     type="date"
                     value={izvjestajDateTo}
@@ -815,7 +815,7 @@ export default function Notifications() {
                   <button
                     onClick={handleRefreshIzvjestaj}
                     disabled={izvjestajRefreshing}
-                    className="px-3 py-1.5 bg-primary-600 text-white rounded-lg text-xs hover:bg-primary-700 disabled:opacity-50"
+                    className="px-3 py-1.5 bg-primary-700 text-white rounded-lg text-xs hover:bg-primary-800 disabled:opacity-50"
                   >
                     {izvjestajRefreshing ? 'Osvjezavam...' : 'Osvjezi'}
                   </button>
@@ -824,7 +824,7 @@ export default function Notifications() {
             </div>
 
             {filteredLog.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+              <div className="flex flex-col items-center justify-center py-12 text-gray-500">
                 <BarChart3 size={48} className="mb-4" />
                 <p className="text-lg font-medium">Nema rezultata</p>
                 <p className="text-sm mt-1">Promijenite filtere ili sacekajte slanje poruka</p>
@@ -847,11 +847,11 @@ export default function Notifications() {
                       <div key={entry.id} className="px-6 py-3 flex items-center gap-4 hover:bg-gray-50">
                         <div className="w-44 shrink-0">
                           <p className="text-sm font-medium text-gray-900 truncate">{entry.patient || '—'}</p>
-                          {entry.phone && <p className="text-xs text-gray-400">{entry.phone}</p>}
+                          {entry.phone && <p className="text-xs text-gray-500">{entry.phone}</p>}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs text-gray-500 truncate">{entry.text}</p>
-                          {entry.error && <p className="text-xs text-red-500 mt-0.5">{entry.error}</p>}
+                          {entry.error && <p className="text-xs text-red-700 mt-0.5">{entry.error}</p>}
                         </div>
                         <div className="w-24 text-center shrink-0">
                           <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-medium">
@@ -862,7 +862,7 @@ export default function Notifications() {
                           <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sColor}`}>{sLabel}</span>
                         </div>
                         <div className="w-32 text-right shrink-0">
-                          <p className="text-xs text-gray-400">{entry.datum.replace('T', ' ').slice(0, 16)}</p>
+                          <p className="text-xs text-gray-500">{entry.datum.replace('T', ' ').slice(0, 16)}</p>
                         </div>
                       </div>
                     );

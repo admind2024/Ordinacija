@@ -84,12 +84,12 @@ export default function Doctors() {
               <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Kontakt</h3>
               <div className="space-y-2 text-sm">
                 {selected.telefon && (
-                  <a href={`tel:${selected.telefon}`} className="flex items-center gap-2 text-primary-600">
+                  <a href={`tel:${selected.telefon}`} className="flex items-center gap-2 text-primary-700">
                     <Phone size={14} /> {selected.telefon}
                   </a>
                 )}
                 {selected.email && (
-                  <a href={`mailto:${selected.email}`} className="flex items-center gap-2 text-primary-600">
+                  <a href={`mailto:${selected.email}`} className="flex items-center gap-2 text-primary-700">
                     <Mail size={14} /> {selected.email}
                   </a>
                 )}

@@ -3,6 +3,7 @@ import { Save, CheckCircle, Loader2, ShoppingBag, Printer, X, History, Copy } fr
 import { format, parseISO } from 'date-fns';
 import TemplatePicker from './TemplatePicker';
 import Button from '../ui/Button';
+import { useDialog } from '../ui/useDialog';
 import type { Examination, AppointmentService } from '../../types';
 
 interface ExaminationFormProps {
@@ -18,6 +19,7 @@ interface ExaminationFormProps {
 export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam }: ExaminationFormProps) {
   const [showPrev, setShowPrev] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
+  const potvrdaPanel = useDialog<HTMLDivElement>(confirmFinish, () => { if (!saving) setConfirmFinish(false); });
   const [razlogDolaska, setRazlogDolaska] = useState(initialData?.razlog_dolaska || '');
   const [nalaz, setNalaz] = useState(initialData?.nalaz || '');
   const [rezultati, setRezultati] = useState(initialData?.rezultati || '');
@@ -197,7 +199,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
           <label className={`${sectionLabel} mt-3`}>
-            Interna napomena <span className="text-gray-400 font-normal normal-case">(ne stampa se)</span>
+            Interna napomena <span className="text-gray-500 font-normal normal-case">(ne stampa se)</span>
           </label>
           <textarea
             value={napomena}
@@ -227,15 +229,16 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
       {/* Confirm dialog — zavrsi + opcija stampe */}
       {confirmFinish && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !saving && setConfirmFinish(false)}>
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+          <div ref={potvrdaPanel} role="dialog" aria-modal="true" tabIndex={-1} aria-labelledby="zavrsi-pregled-naslov" className="bg-white rounded-xl shadow-xl w-full max-w-md focus:outline-none" onClick={(e) => e.stopPropagation()}>
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CheckCircle size={18} className="text-green-600" />
-                <h3 className="font-semibold text-gray-900">Zavrsi pregled</h3>
+                <h3 id="zavrsi-pregled-naslov" className="font-semibold text-gray-900">Zavrsi pregled</h3>
               </div>
               <button
                 onClick={() => !saving && setConfirmFinish(false)}
-                className="text-gray-400 hover:text-gray-600"
+                aria-label="Zatvori"
+                className="text-gray-500 hover:text-gray-600"
                 disabled={saving}
               >
                 <X size={18} />
@@ -243,7 +246,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             </div>
             <div className="px-5 py-4">
               <p className="text-sm text-gray-700">Zelite li da stampate nalaz?</p>
-              <p className="text-xs text-gray-400 mt-1">Pregled se u oba slucaja cuva i zatvara.</p>
+              <p className="text-xs text-gray-500 mt-1">Pregled se u oba slucaja cuva i zatvara.</p>
             </div>
             <div className="px-5 py-3 border-t border-border flex flex-wrap gap-2 justify-end">
               <Button

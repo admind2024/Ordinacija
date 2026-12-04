@@ -320,7 +320,7 @@ export default function AppointmentModal({
                   setSelectedPatientId('');
                   setPatientSearch('');
                 }}
-                className="text-primary-500 hover:text-primary-700 text-sm"
+                className="text-primary-700 hover:text-primary-800 text-sm"
               >
                 Promijeni
               </button>
@@ -352,11 +352,11 @@ export default function AppointmentModal({
                       className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 flex justify-between"
                     >
                       <span className="font-medium">{p.ime} {p.prezime}</span>
-                      <span className="text-gray-400">{p.telefon}</span>
+                      <span className="text-gray-500">{p.telefon}</span>
                     </button>
                   ))}
                   {filteredPatients.length === 0 && (
-                    <p className="px-3 py-2 text-sm text-gray-400">Nema rezultata</p>
+                    <p className="px-3 py-2 text-sm text-gray-500">Nema rezultata</p>
                   )}
                 </div>
               )}
@@ -455,11 +455,11 @@ export default function AppointmentModal({
                       className="w-full text-left px-3 py-2 text-sm hover:bg-primary-50 flex items-center justify-between gap-2"
                     >
                       <span className="font-medium text-gray-800">{s.naziv}</span>
-                      <span className="text-xs text-gray-400 shrink-0">{iznosSaKodom(s.cijena)} · {s.trajanje} min</span>
+                      <span className="text-xs text-gray-500 shrink-0">{iznosSaKodom(s.cijena)} · {s.trajanje} min</span>
                     </button>
                   ))
                 ) : (
-                  <p className="px-3 py-2 text-sm text-gray-400">Nema rezultata</p>
+                  <p className="px-3 py-2 text-sm text-gray-500">Nema rezultata</p>
                 )}
               </div>
             )}
@@ -481,7 +481,7 @@ export default function AppointmentModal({
                         className="w-14 px-1.5 py-1 border border-border rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-primary-500"
                         title="Popust %"
                       />
-                      <span className="text-xs text-gray-400">%</span>
+                      <span className="text-xs text-gray-500">%</span>
                     </div>
                     <span className="text-sm font-medium w-20 text-right">{iznosSaKodom(svc.ukupno, 2)}</span>
                     <button

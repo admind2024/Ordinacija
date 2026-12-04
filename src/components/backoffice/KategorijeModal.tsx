@@ -53,7 +53,7 @@ export default function KategorijeModal({ isOpen, onClose, kategorije, onPromjen
                 className="w-7 h-7 rounded border border-border bg-white p-0.5 shrink-0" />
               <input value={k.naziv} aria-label="Naziv kategorije"
                 onChange={(e) => promijeni(k.id, { naziv: e.target.value })} onBlur={() => void sacuvaj(k)}
-                className={`flex-1 min-w-0 px-2 py-1.5 border border-transparent hover:border-border focus:border-border rounded-lg ${k.aktivan ? '' : 'text-gray-400 line-through'}`} />
+                className={`flex-1 min-w-0 px-2 py-1.5 border border-transparent hover:border-border focus:border-border rounded-lg ${k.aktivan ? '' : 'text-gray-500 line-through'}`} />
               <label className="flex items-center gap-1.5 text-gray-600 shrink-0">
                 <input type="checkbox" checked={k.aktivan} className="w-4 h-4 accent-primary-600"
                   onChange={(e) => { const n = { ...k, aktivan: e.target.checked }; promijeni(k.id, n); void sacuvaj(n); }} />

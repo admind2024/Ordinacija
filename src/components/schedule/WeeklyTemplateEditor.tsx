@@ -109,7 +109,7 @@ export default function WeeklyTemplateEditor({ doctor, schedules, onSaved }: Pro
                     onChange={(e) => update(i, { pocetak: e.target.value })}
                     className="px-2 py-1.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                   />
-                  <span className="text-gray-400">do</span>
+                  <span className="text-gray-500">do</span>
                   <input
                     type="time"
                     aria-label={`${DANI[i]} kraj`}
@@ -126,7 +126,7 @@ export default function WeeklyTemplateEditor({ doctor, schedules, onSaved }: Pro
                   </button>
                 </div>
               ) : (
-                <span className="text-sm text-gray-400">Ne radi</span>
+                <span className="text-sm text-gray-500">Ne radi</span>
               )}
             </div>
             {d.radi && d.pauze.length > 0 && (
@@ -152,7 +152,7 @@ export default function WeeklyTemplateEditor({ doctor, schedules, onSaved }: Pro
                     <button
                       type="button"
                       onClick={() => update(i, { pauze: d.pauze.filter((_, xi) => xi !== pi) })}
-                      className="p-1 text-gray-400 hover:text-danger"
+                      className="p-1 text-gray-500 hover:text-danger"
                       aria-label="Ukloni pauzu"
                     >
                       <Trash2 size={13} />

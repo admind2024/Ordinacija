@@ -103,7 +103,7 @@ export default function EventModal({ isOpen, onClose, onSaved, edit, defaultDate
           {roomId && <p className="mt-1 text-xs text-gray-500">U tom periodu se ova ordinacija ne može zakazati.</p>}
         </div>
         <fieldset>
-          <legend className="block text-sm font-medium text-gray-700 mb-1">Učesnici <span className="text-gray-400 font-normal">({ucesnici.length})</span></legend>
+          <legend className="block text-sm font-medium text-gray-700 mb-1">Učesnici <span className="text-gray-500 font-normal">({ucesnici.length})</span></legend>
           <div className="max-h-40 overflow-y-auto border border-border rounded-lg p-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
             {doctors.map((d) => (
               <label key={d.id} className="flex items-center gap-2 text-sm px-2 py-1 rounded hover:bg-gray-50">

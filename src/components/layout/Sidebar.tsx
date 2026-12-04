@@ -73,7 +73,7 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
 
       <aside
         className={`
-          fixed left-0 top-0 h-full bg-sidebar text-white z-50 flex flex-col transition-transform duration-300 safe-top safe-bottom
+          fixed left-0 top-0 h-full bg-sidebar text-white z-50 flex flex-col motion-safe:transition-transform duration-300 safe-top safe-bottom
           ${collapsed ? 'md:w-16' : 'md:w-60'}
           w-[85vw] max-w-[280px]
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
@@ -111,7 +111,7 @@ export default function Sidebar({ collapsed, mobileOpen, onMobileClose }: Sideba
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
                     ${isActive
-                      ? 'bg-primary-600 text-white'
+                      ? 'bg-primary-700 text-white'
                       : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
                     }`
                   }

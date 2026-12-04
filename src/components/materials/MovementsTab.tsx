@@ -124,7 +124,7 @@ export default function MovementsTab({ materials }: { materials: Material[] }) {
                   <td className="px-4 py-2 text-gray-900">{mat(r.material_id)?.naziv || '—'}</td>
                   <td className="px-4 py-2 text-gray-600">{TIP_KRETANJA[r.tip]}</td>
                   <td className={`px-4 py-2 text-right tabular-nums font-medium ${r.kolicina < 0 ? 'text-danger' : 'text-success'}`}>
-                    {r.kolicina > 0 ? '+' : ''}{kol(r.kolicina)} <span className="text-xs font-normal text-gray-400">{mat(r.material_id)?.jedinica_mjere}</span>
+                    {r.kolicina > 0 ? '+' : ''}{kol(r.kolicina)} <span className="text-xs font-normal text-gray-500">{mat(r.material_id)?.jedinica_mjere}</span>
                   </td>
                   <td className="px-4 py-2 text-xs text-gray-500">
                     {[r.faktura && `faktura ${r.faktura}`, r.dobavljac, r.nabavna_cijena != null && `${iznos(Number(r.nabavna_cijena), 2)}/jed.`, r.napomena].filter(Boolean).join(' · ')}

@@ -114,7 +114,7 @@ export default function EmailKampanja() {
       </Card>
 
       <Card>
-        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Mail size={16} className="text-gray-400" /> Pregled</h3>
+        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Mail size={16} className="text-gray-500" /> Pregled</h3>
         <div className="rounded-lg border border-border bg-gray-50 p-4">
           <p className="text-sm font-medium text-gray-900 mb-3">{naslov || '(bez naslova)'}</p>
           <div className="prose-sm text-sm text-gray-700 space-y-3 [&_a]:text-primary-700 [&_a]:underline"

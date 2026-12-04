@@ -173,7 +173,7 @@ export default function TroskoviIZarada() {
               </tr>
               <tr className="border-t border-border font-semibold">
                 <td className="px-3 py-2 sticky start-0 bg-white">Razlika</td>
-                {matrica.rezultat.map((v, i) => <td key={i} className={`px-3 py-2 text-right tabular-nums whitespace-nowrap ${v < 0 ? 'text-red-700' : v > 0 ? 'text-emerald-700' : 'text-gray-400'}`}>{v ? eur(v) : '—'}</td>)}
+                {matrica.rezultat.map((v, i) => <td key={i} className={`px-3 py-2 text-right tabular-nums whitespace-nowrap ${v < 0 ? 'text-red-700' : v > 0 ? 'text-emerald-700' : 'text-gray-500'}`}>{v ? eur(v) : '—'}</td>)}
                 <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">{eur(matrica.rezultat.reduce((a, b) => a + b, 0))}</td>
               </tr>
             </tbody>

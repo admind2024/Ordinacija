@@ -95,7 +95,7 @@ export default function PurchaseModal({ isOpen, onClose, materials, preselectId,
                     placeholder={m?.nabavna_cijena ? String(m.nabavna_cijena) : SIMBOL} className={inp} />
                   <span className="text-sm text-right tabular-nums text-gray-700">{eur((broj(r.kolicina) || 0) * (broj(r.cijena) || 0))}</span>
                   <button type="button" onClick={() => setRedovi((rs) => rs.filter((_, x) => x !== i))} disabled={redovi.length === 1}
-                    className="p-1.5 text-gray-400 hover:text-danger rounded disabled:opacity-30" aria-label="Ukloni stavku"><Trash2 size={14} /></button>
+                    className="p-1.5 text-gray-500 hover:text-danger rounded disabled:opacity-30" aria-label="Ukloni stavku"><Trash2 size={14} /></button>
                 </div>
               );
             })}

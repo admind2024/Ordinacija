@@ -309,9 +309,9 @@ export default function FakturaForma({ dobavljaci, kategorije, fakture, pocetni,
           <span className="block text-gray-700 font-medium mb-1">Sken ili PDF fakture</span>
           {prilog ? (
             <div className="flex items-center gap-2 px-3 py-2 border border-border rounded-lg">
-              <Paperclip size={16} className="text-gray-400 shrink-0" />
+              <Paperclip size={16} className="text-gray-500 shrink-0" />
               <span className="truncate flex-1">{prilog.name}</span>
-              <button type="button" onClick={() => setPrilog(null)} aria-label="Ukloni prilog" className="text-gray-400 hover:text-gray-700"><X size={16} /></button>
+              <button type="button" onClick={() => setPrilog(null)} aria-label="Ukloni prilog" className="text-gray-500 hover:text-gray-700"><X size={16} /></button>
             </div>
           ) : (
             <input type="file" accept="image/*,application/pdf" onChange={(e) => setPrilog(e.target.files?.[0] || null)}

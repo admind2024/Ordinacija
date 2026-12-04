@@ -33,7 +33,7 @@ export default function Layout() {
       />
 
       {/* Main content — na mobilnom full-width, na desktopu offset za sidebar */}
-      <div className={`transition-[margin] duration-300 ${collapsed ? 'md:ml-16' : 'md:ml-60'}`}>
+      <div className={`motion-safe:transition-[margin] duration-300 ${collapsed ? 'md:ml-16' : 'md:ml-60'}`}>
         <Header
           sectionName={sectionName}
           onOpenMenu={() => setMobileOpen(true)}

@@ -97,7 +97,7 @@ function GrupaKartica({ grupa, termini, onSpojeno, onNisu }: {
   return (
     <Card padding={false} className="overflow-hidden">
       <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-border bg-gray-50/70">
-        <Copy size={15} className="text-gray-400" aria-hidden="true" />
+        <Copy size={15} className="text-gray-500" aria-hidden="true" />
         {grupa.razlozi.map((r) => (
           <span key={r} className={`text-xs px-2 py-0.5 rounded-full ${r === 'ime' ? 'bg-amber-50 text-amber-800' : 'bg-primary-50 text-primary-800'}`}>{NAZIV_RAZLOGA[r]}</span>
         ))}

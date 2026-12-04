@@ -126,10 +126,10 @@ export default function AbsenceList({ doctors, odsustva, onSaved }: Props) {
                   <td className="px-4 py-2 text-right tabular-nums">{brojDana(o)}</td>
                   <td className="px-4 py-2 text-gray-600">
                     {RAZLOZI_ODSUSTVA[o.razlog]}
-                    {o.napomena && <span className="block text-xs text-gray-400">{o.napomena}</span>}
+                    {o.napomena && <span className="block text-xs text-gray-500">{o.napomena}</span>}
                   </td>
                   <td className="px-4 py-2 text-right">
-                    <button onClick={() => handleDelete(o)} className="p-1.5 text-gray-400 hover:text-danger rounded" aria-label="Obriši odsustvo">
+                    <button onClick={() => handleDelete(o)} className="p-1.5 text-gray-500 hover:text-danger rounded" aria-label="Obriši odsustvo">
                       <Trash2 size={14} />
                     </button>
                   </td>

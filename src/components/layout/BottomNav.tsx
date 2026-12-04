@@ -40,7 +40,7 @@ export default function BottomNav() {
               end={tab.path === '/'}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 py-1.5 xs:py-2 text-[9px] xs:text-[10px] font-medium transition-colors min-w-0
-                  ${isActive ? 'text-primary-600' : 'text-gray-500 active:text-gray-900'}`
+                  ${isActive ? 'text-primary-700' : 'text-gray-500 active:text-gray-900'}`
               }
             >
               {({ isActive }) => (

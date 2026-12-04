@@ -124,7 +124,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
                       <img src={thumbs[d.id]} alt={`${d.naziv}, ${format(parseISO(d.datum), 'dd.MM.yyyy.')}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
-                  {(list as Dokument[]).length === 0 && <p className="col-span-2 text-xs text-gray-400">Nema fotografija.</p>}
+                  {(list as Dokument[]).length === 0 && <p className="col-span-2 text-xs text-gray-500">Nema fotografija.</p>}
                 </div>
               </div>
             ))}
@@ -146,17 +146,17 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
               {thumbs[d.id]
                 ? <img src={thumbs[d.id]} alt="" className="w-10 h-10 rounded-md object-cover shrink-0" />
                 : <span className="w-10 h-10 rounded-md bg-gray-100 flex items-center justify-center shrink-0">
-                    {d.mime?.startsWith('image/') ? <ImageIcon size={16} className="text-gray-400" /> : <FileText size={16} className="text-gray-400" />}
+                    {d.mime?.startsWith('image/') ? <ImageIcon size={16} className="text-gray-500" /> : <FileText size={16} className="text-gray-500" />}
                   </span>}
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-gray-900 truncate">{d.naziv}</p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   {DOKUMENT_TIPOVI[d.tip]} · {format(parseISO(d.datum), 'dd.MM.yyyy.')}{d.velicina ? ` · ${velicina(d.velicina)}` : ''}
                 </p>
                 {d.opis && <p className="text-xs text-gray-500 truncate">{d.opis}</p>}
               </div>
               <button onClick={() => otvori(d)} className="p-2 text-gray-500 hover:text-primary-700 rounded-lg" aria-label={`Otvori ${d.naziv}`}><ExternalLink size={15} /></button>
-              <button onClick={() => obrisi(d)} className="p-2 text-gray-400 hover:text-danger rounded-lg" aria-label={`Obriši ${d.naziv}`}><Trash2 size={15} /></button>
+              <button onClick={() => obrisi(d)} className="p-2 text-gray-500 hover:text-danger rounded-lg" aria-label={`Obriši ${d.naziv}`}><Trash2 size={15} /></button>
             </li>
           ))}
         </ul>
@@ -170,15 +170,15 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
             onDrop={(e) => { e.preventDefault(); setDrag(false); izaberi(e.dataTransfer.files); }}
             className={`rounded-xl border-2 border-dashed p-6 text-center ${drag ? 'border-primary-500 bg-primary-50' : 'border-border'}`}
           >
-            <Upload className="mx-auto text-gray-400 mb-2" size={24} />
+            <Upload className="mx-auto text-gray-500 mb-2" size={24} />
             <p className="text-sm text-gray-600">Prevucite fajlove ovdje ili</p>
             <button type="button" onClick={() => fileRef.current?.click()} className="mt-1 text-sm font-medium text-primary-700 hover:underline">izaberite sa računara</button>
             <input ref={fileRef} type="file" multiple className="sr-only" aria-label="Izaberi fajlove"
               accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx" onChange={(e) => izaberi(e.target.files)} />
-            <p className="mt-2 text-[11px] text-gray-400">PDF, slike, Word · do 20 MB po fajlu</p>
+            <p className="mt-2 text-[11px] text-gray-500">PDF, slike, Word · do 20 MB po fajlu</p>
             {files.length > 0 && (
               <ul className="mt-3 text-sm text-gray-700 text-left space-y-0.5">
-                {files.map((f) => <li key={f.name} className="truncate">• {f.name} <span className="text-gray-400">{velicina(f.size)}</span></li>)}
+                {files.map((f) => <li key={f.name} className="truncate">• {f.name} <span className="text-gray-500">{velicina(f.size)}</span></li>)}
               </ul>
             )}
           </div>

@@ -718,7 +718,7 @@ export function CalendarProvider({ children }: { children: ReactNode }) {
       {prvoUcitano ? (
         <Fragment key={aktivnaJedinicaId || 'bez-jedinice'}>{children}</Fragment>
       ) : (
-        <div className="min-h-screen flex items-center justify-center text-sm text-gray-400" aria-busy="true">Učitavanje…</div>
+        <div className="min-h-screen flex items-center justify-center text-sm text-gray-500" aria-busy="true">Učitavanje…</div>
       )}
     </CalendarContext.Provider>
   );

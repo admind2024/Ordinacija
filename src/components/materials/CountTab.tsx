@@ -114,7 +114,7 @@ export default function CountTab() {
                   const raz = zakljucen ? s.razlika : s.popisano == null ? null : s.popisano - s.sistemsko;
                   return (
                     <tr key={s.id}>
-                      <td className="px-4 py-2 text-gray-900">{m?.naziv || '—'} <span className="text-xs text-gray-400">{m?.jedinica_mjere}</span></td>
+                      <td className="px-4 py-2 text-gray-900">{m?.naziv || '—'} <span className="text-xs text-gray-500">{m?.jedinica_mjere}</span></td>
                       <td className="px-4 py-2 text-right tabular-nums text-gray-600">{kol(s.sistemsko)}</td>
                       <td className="px-4 py-2 text-right">
                         {zakljucen ? <span className="tabular-nums">{s.popisano == null ? '—' : kol(s.popisano)}</span> : (
@@ -125,7 +125,7 @@ export default function CountTab() {
                             className="w-24 px-2 py-1 border border-border rounded-md text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-500" />
                         )}
                       </td>
-                      <td className={`px-4 py-2 text-right tabular-nums font-medium ${raz == null || raz === 0 ? 'text-gray-400' : raz < 0 ? 'text-danger' : 'text-success'}`}>
+                      <td className={`px-4 py-2 text-right tabular-nums font-medium ${raz == null || raz === 0 ? 'text-gray-500' : raz < 0 ? 'text-danger' : 'text-success'}`}>
                         {raz == null ? '—' : `${raz > 0 ? '+' : ''}${kol(raz)}`}
                       </td>
                     </tr>
@@ -134,7 +134,7 @@ export default function CountTab() {
             </tbody>
           </table>
         </div>
-        {!zakljucen && <p className="text-xs text-gray-400">Unos se čuva čim pređete na sljedeće polje. Razlika se knjiži tek kad zaključite popis.</p>}
+        {!zakljucen && <p className="text-xs text-gray-500">Unos se čuva čim pređete na sljedeće polje. Razlika se knjiži tek kad zaključite popis.</p>}
       </div>
     );
   }

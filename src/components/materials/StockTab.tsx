@@ -50,7 +50,7 @@ export default function StockTab() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input aria-label="Pretraga materijala" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Naziv, šifra, brend"
               className="pl-8 pr-3 py-2 border border-border rounded-lg text-sm w-64 max-w-full" />
           </div>
@@ -92,10 +92,10 @@ export default function StockTab() {
                   <tr key={m.id} className="hover:bg-gray-50">
                     <td className="px-4 py-2">
                       <p className="font-medium text-gray-900">{m.naziv}</p>
-                      <p className="text-xs text-gray-400">{[m.sifra, m.kategorija, m.brend].filter(Boolean).join(' · ') || m.jedinica_mjere}</p>
+                      <p className="text-xs text-gray-500">{[m.sifra, m.kategorija, m.brend].filter(Boolean).join(' · ') || m.jedinica_mjere}</p>
                     </td>
                     <td className={`px-4 py-2 text-right tabular-nums font-semibold ${st === 'minus' ? 'text-danger' : ''}`}>
-                      {kol(m.trenutna_kolicina)} <span className="text-xs font-normal text-gray-400">{m.jedinica_mjere}</span>
+                      {kol(m.trenutna_kolicina)} <span className="text-xs font-normal text-gray-500">{m.jedinica_mjere}</span>
                     </td>
                     <td className="px-4 py-2 text-right tabular-nums text-gray-500">{m.min_kolicina ? kol(m.min_kolicina) : '—'}</td>
                     <td className="px-4 py-2"><span className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${cls}`}>{lbl}</span></td>

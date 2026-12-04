@@ -134,7 +134,7 @@ export default function AppointmentCard({ appointment, onClick, compact = false 
           {timeStr}
         </span>
         {duration > 20 && (
-          <span className="text-[10px] text-gray-400">{duration} min</span>
+          <span className="text-[10px] text-gray-500">{duration} min</span>
         )}
       </div>
       {duration > 15 && patient && (
@@ -146,7 +146,7 @@ export default function AppointmentCard({ appointment, onClick, compact = false 
         <p className="text-[10px] text-gray-500 truncate">{serviceName}</p>
       )}
       {duration > 40 && doctor && (
-        <p className="text-[10px] text-gray-400 truncate">
+        <p className="text-[10px] text-gray-500 truncate">
           {doctor.titula} {doctor.ime} {doctor.prezime.charAt(0)}.
         </p>
       )}

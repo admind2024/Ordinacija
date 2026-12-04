@@ -244,7 +244,7 @@ export default function Materials() {
       {tab === 'katalog' && (
         <div className="space-y-4">
           <div className="relative max-w-md">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input type="text" placeholder="Pretrazi materijale..." value={search} onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
           </div>
@@ -259,17 +259,17 @@ export default function Materials() {
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-gray-900">{mat.naziv}</span>
                     {(mat.sifra || mat.kategorija || mat.brend) && (
-                      <span className="block text-xs text-gray-400">{[mat.sifra, mat.kategorija, mat.brend].filter(Boolean).join(' · ')}</span>
+                      <span className="block text-xs text-gray-500">{[mat.sifra, mat.kategorija, mat.brend].filter(Boolean).join(' · ')}</span>
                     )}
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="text-sm text-gray-500">{mat.jedinica_mjere}</span>
-                    <button onClick={() => openForm(mat)} className="p-1.5 text-gray-400 hover:text-primary-600 rounded-lg"><Edit size={14} /></button>
-                    <button onClick={() => handleDelete(mat)} className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
+                    <button onClick={() => openForm(mat)} className="p-1.5 text-gray-500 hover:text-primary-700 rounded-lg"><Edit size={14} /></button>
+                    <button onClick={() => handleDelete(mat)} className="p-1.5 text-gray-500 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
                   </div>
                 </div>
               ))}
-              {filteredMaterials.length === 0 && <p className="px-6 py-8 text-sm text-gray-400 text-center">Nema materijala</p>}
+              {filteredMaterials.length === 0 && <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema materijala</p>}
             </div>
           </Card>
         </div>
@@ -345,9 +345,9 @@ export default function Materials() {
               <span className="w-36">Ljekar</span>
             </div>
             {loadingUsage ? (
-              <div className="flex items-center justify-center py-12"><Loader2 size={24} className="animate-spin text-gray-400" /></div>
+              <div className="flex items-center justify-center py-12"><Loader2 size={24} className="animate-spin text-gray-500" /></div>
             ) : usageData.length === 0 ? (
-              <p className="px-6 py-8 text-sm text-gray-400 text-center">Nema podataka za odabrani period</p>
+              <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema podataka za odabrani period</p>
             ) : (
               <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
                 {usageData.map((u) => (

@@ -245,7 +245,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
         <Card>
           <div className={`flex items-center gap-3`}>
             <div className={`w-10 h-10 rounded-lg ${ukupnoDug > 0 ? 'bg-red-50' : 'bg-gray-50'} flex items-center justify-center`}>
-              <Wallet size={18} className={ukupnoDug > 0 ? 'text-red-600' : 'text-gray-400'} />
+              <Wallet size={18} className={ukupnoDug > 0 ? 'text-red-600' : 'text-gray-500'} />
             </div>
             <div>
               <p className="text-xs text-gray-500">Dugovanje</p>
@@ -311,17 +311,17 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           <Card>
             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Kontakt</h3>
             <div className="space-y-2 text-sm">
-              <a href={`tel:${patient.telefon}`} className="flex items-center gap-2 text-primary-600 hover:text-primary-700">
+              <a href={`tel:${patient.telefon}`} className="flex items-center gap-2 text-primary-700 hover:text-primary-800">
                 <Phone size={14} /> {patient.telefon}
               </a>
               {patient.email && (
-                <a href={`mailto:${patient.email}`} className="flex items-center gap-2 text-primary-600 hover:text-primary-700">
+                <a href={`mailto:${patient.email}`} className="flex items-center gap-2 text-primary-700 hover:text-primary-800">
                   <Mail size={14} /> {patient.email}
                 </a>
               )}
               {(patient.adresa || patient.grad) && (
                 <div className="flex items-center gap-2 text-gray-600">
-                  <MapPin size={14} className="text-gray-400" />
+                  <MapPin size={14} className="text-gray-500" />
                   {patient.adresa ? `${patient.adresa}, ` : ''}{patient.grad || ''}
                 </div>
               )}
@@ -350,12 +350,12 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
         <Card padding={false}>
           <div className="px-6 py-4 border-b border-border">
             <h3 className="text-sm font-semibold text-gray-700">Istorija termina i pregleda</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{patientAppointments.length} termina ukupno</p>
+            <p className="text-xs text-gray-500 mt-0.5">{patientAppointments.length} termina ukupno</p>
           </div>
           {patientAppointments.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <Calendar size={40} className="text-gray-300 mx-auto mb-2" />
-              <p className="text-sm text-gray-400">Nema termina za ovog pacijenta</p>
+              <p className="text-sm text-gray-500">Nema termina za ovog pacijenta</p>
             </div>
           ) : (
             <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
@@ -368,7 +368,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                   <div key={apt.id} className="px-6 py-4 hover:bg-gray-50">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Clock size={14} className="text-gray-400" />
+                        <Clock size={14} className="text-gray-500" />
                         <span className="text-sm font-semibold text-gray-900">
                           {format(parseISO(apt.pocetak), 'EEEE, dd.MM.yyyy. HH:mm', { locale: sr })}
                         </span>
@@ -449,10 +449,10 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           <Card>
             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Prva posjeta</h3>
             <div className="flex items-center gap-3 text-sm">
-              <Calendar size={16} className="text-gray-400" />
+              <Calendar size={16} className="text-gray-500" />
               <span className="text-gray-700">{prvaPosjeta}</span>
             </div>
-            <p className="text-xs text-gray-400 mt-4">
+            <p className="text-xs text-gray-500 mt-4">
               Za detaljan pregled pojedinacnih uplata i dugovanja, otidji na tab <strong>Dugovanja</strong> ili u stranicu <strong>Dugovanja</strong> u meniju.
             </p>
           </Card>
@@ -465,7 +465,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           <div className="px-6 py-4 border-b border-border flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-gray-700">Dugovanja pacijenta</h3>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-gray-500 mt-0.5">
                 Ukupno aktivno: <strong className="text-red-700">{iznos(ukupnoDug, 2)}</strong>
               </p>
             </div>
@@ -473,7 +473,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           {debts.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <Wallet size={40} className="text-gray-300 mx-auto mb-2" />
-              <p className="text-sm text-gray-400">Nema zabilježenih dugovanja</p>
+              <p className="text-sm text-gray-500">Nema zabilježenih dugovanja</p>
             </div>
           ) : (
             <div className="divide-y divide-border">
@@ -484,7 +484,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                     <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-red-500' : 'bg-green-500'}`} />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900">{d.opis || '—'}</p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {new Date(d.datum_nastanka).toLocaleDateString('sr-Latn-ME')}
                         {d.napomena && ` · ${d.napomena}`}
                       </p>
@@ -493,7 +493,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                       <p className={`text-sm font-semibold ${isActive ? 'text-red-700' : 'text-gray-500'}`}>
                         {iznos(Number(d.preostalo), 2)}
                       </p>
-                      <p className="text-[10px] text-gray-400">od {iznos(Number(d.iznos), 2)}</p>
+                      <p className="text-[10px] text-gray-500">od {iznos(Number(d.iznos), 2)}</p>
                     </div>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
                       {isActive ? 'Aktivan' : 'Placen'}
@@ -520,7 +520,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
           {patient.napomena ? (
             <p className="text-sm text-gray-700 whitespace-pre-wrap">{patient.napomena}</p>
           ) : (
-            <div className="flex items-center gap-2 text-sm text-gray-400">
+            <div className="flex items-center gap-2 text-sm text-gray-500">
               <AlertCircle size={14} />
               Nema napomena za ovog pacijenta
             </div>
@@ -534,9 +534,9 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
 function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex items-start gap-2 text-gray-600">
-      <span className="text-gray-400 mt-0.5">{icon}</span>
+      <span className="text-gray-500 mt-0.5">{icon}</span>
       <div className="flex-1 min-w-0">
-        <p className="text-[11px] text-gray-400">{label}</p>
+        <p className="text-[11px] text-gray-500">{label}</p>
         <p className="text-sm">{value}</p>
       </div>
     </div>

@@ -50,7 +50,7 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
     <div className="grid grid-cols-1 lg:grid-cols-[20rem_1fr] gap-4">
       <Card padding={false} className="p-2">
         <div className="relative p-2">
-          <Search size={14} className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500" />
           <input aria-label="Pretraga usluga" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pretraga usluga"
             className="w-full pl-8 pr-3 py-2 border border-border rounded-lg text-sm" />
         </div>
@@ -81,15 +81,15 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
               <p className="text-sm text-gray-500">Ovi materijali se automatski dodaju kad se zakaže ova usluga (mogu se izmijeniti u terminu).</p>
             </div>
             {zaUslugu.length === 0 ? (
-              <p className="text-sm text-gray-400">Za ovu uslugu norma nije unesena.</p>
+              <p className="text-sm text-gray-500">Za ovu uslugu norma nije unesena.</p>
             ) : (
               <ul className="divide-y divide-border border border-border rounded-lg">
                 {zaUslugu.map((n) => (
                   <li key={n.id} className="flex items-center justify-between px-3 py-2 text-sm">
                     <span>{mat(n.material_id)?.naziv || '—'}</span>
                     <span className="flex items-center gap-3">
-                      <span className="tabular-nums font-medium">{kol(n.kolicina)} <span className="text-xs text-gray-400">{mat(n.material_id)?.jedinica_mjere}</span></span>
-                      <button onClick={() => ukloni(n)} className="p-1 text-gray-400 hover:text-danger rounded" aria-label="Ukloni iz norme"><Trash2 size={14} /></button>
+                      <span className="tabular-nums font-medium">{kol(n.kolicina)} <span className="text-xs text-gray-500">{mat(n.material_id)?.jedinica_mjere}</span></span>
+                      <button onClick={() => ukloni(n)} className="p-1 text-gray-500 hover:text-danger rounded" aria-label="Ukloni iz norme"><Trash2 size={14} /></button>
                     </span>
                   </li>
                 ))}

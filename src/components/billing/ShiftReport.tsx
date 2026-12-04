@@ -156,12 +156,12 @@ export default function ShiftReport() {
             <Card padding={false} className="p-4">
               <p className="text-xs text-gray-500">Naplaćeno za usluge</p>
               <p className="text-2xl font-bold text-gray-900 tabular-nums mt-1">{eur(r.usluge + r.vaucerIskoristeno)}</p>
-              <p className="text-[11px] text-gray-400 mt-1">{r.broj} uplata · fiskalizovano {eur(r.fiskalno)}</p>
+              <p className="text-[11px] text-gray-500 mt-1">{r.broj} uplata · fiskalizovano {eur(r.fiskalno)}</p>
             </Card>
             <Card padding={false} className="p-4">
               <p className="text-xs text-gray-500">Prodati vaučeri</p>
               <p className="text-2xl font-bold text-gray-900 tabular-nums mt-1">{eur(r.prodajaVaucera)}</p>
-              <p className="text-[11px] text-gray-400 mt-1">iskorišćeno vaučerom {eur(r.vaucerIskoristeno)}</p>
+              <p className="text-[11px] text-gray-500 mt-1">iskorišćeno vaučerom {eur(r.vaucerIskoristeno)}</p>
             </Card>
           </div>
 
@@ -177,7 +177,7 @@ export default function ShiftReport() {
               </thead>
               <tbody className="divide-y divide-border">
                 {r.poMetodi.size === 0 && (
-                  <tr><td colSpan={3} className="px-4 py-6 text-center text-gray-400">Nema naplate u ovom periodu.</td></tr>
+                  <tr><td colSpan={3} className="px-4 py-6 text-center text-gray-500">Nema naplate u ovom periodu.</td></tr>
                 )}
                 {[...r.poMetodi].sort((a, b) => b[1].iznos - a[1].iznos).map(([m, v]) => (
                   <tr key={m}>
@@ -190,7 +190,7 @@ export default function ShiftReport() {
             </table>
           </Card>
           {r.bezNaplatioca > 0 && naplatio === '' && (
-            <p className="mt-3 text-xs text-gray-400">
+            <p className="mt-3 text-xs text-gray-500">
               {r.bezNaplatioca} uplata nema upisano ko je naplatio (uplate prije ove verzije aplikacije).
             </p>
           )}

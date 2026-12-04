@@ -328,6 +328,7 @@ export interface Examination {
   preporuke?: string;
   kontrolni_pregled?: string;
   napomena?: string;
+  zone_tretmana?: string[] | null; // oznake zona iz src/lib/zoneTretmana.ts
   status: ExaminationStatus;
   zapoceto_u?: string | null;
   trajanje_min?: number | null;

@@ -87,7 +87,7 @@ export default function StockTab() {
                 const st = stanjeStatus(m);
                 const [lbl, cls] = STANJE_STIL[st];
                 return (
-                  <tr key={m.id} className="hover:bg-gray-50">
+                  <tr key={m.id} className="hover:bg-background">
                     <td className="px-4 py-2">
                       <p className="font-medium text-gray-900">{m.naziv}</p>
                       <p className="text-xs text-gray-500">{[m.sifra, m.kategorija, m.brend].filter(Boolean).join(' · ') || m.jedinica_mjere}</p>

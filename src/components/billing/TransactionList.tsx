@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
-import { FileText, CreditCard, Receipt, ReceiptText, Wallet, TrendingUp } from 'lucide-react';
+import { FileText, CreditCard, Receipt } from 'lucide-react';
 import Card from '../ui/Card';
+import Stat from '../ui/Stat';
+import Segmenti from '../ui/Segmenti';
 import { supabase } from '../../lib/supabase';
 import { METODA_LABELS } from '../../lib/payments';
 import { iznos, iznosSaKodom } from '../../lib/brend';
@@ -160,103 +162,43 @@ export default function TransactionList() {
       : paymentsList;
 
   return (
-    <div className="space-y-4 md:space-y-6">
-      {/* Sumari — 2 po redu na mobilnom, 3/6 na desktopu */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 xs:gap-3">
-        {/* Fakturisano */}
-        <div className="kartica p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <FileText size={14} className="text-gray-500" />
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
-          </div>
-          <p className="fluid-h2 font-bold text-gray-900 leading-tight">{iznos(totalFakturisano, 0)}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{examCount} pregleda</p>
-        </div>
+    <div className="space-y-4 md:space-y-5">
+      <Segmenti
+        label="Period"
+        value={period}
+        onChange={setPeriod}
+        opcije={[
+          { id: 'danas', label: 'Danas' },
+          { id: 'sedmica', label: 'Sedmica' },
+          { id: 'mjesec', label: 'Mjesec' },
+          { id: 'sve', label: 'Sve' },
+        ]}
+      />
 
-        {/* Naplaceno ukupno */}
-        <div className="kartica p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <CreditCard size={14} className="text-green-500" />
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
-          </div>
-          <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(totalNaplaceno, 0)}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{paymentCount} uplata</p>
-        </div>
-
-        {/* Fiskalizovano */}
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <Receipt size={14} className="text-emerald-600" />
-            <p className="text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
-          </div>
-          <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(totalFiskal, 0)}</p>
-          <p className="text-xs text-emerald-600/70 mt-0.5">{fiskalPayments.length} uplata</p>
-        </div>
-
-        {/* Bez fiskala */}
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <ReceiptText size={14} className="text-amber-600" />
-            <p className="text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
-          </div>
-          <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(totalNeFiskal, 0)}</p>
-          <p className="text-xs text-amber-600/70 mt-0.5">{neFiskalPayments.length} uplata</p>
-        </div>
-
-        {/* Ukupan dug */}
-        <div className="kartica p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <Wallet size={14} className="text-red-500" />
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Dug</p>
-          </div>
-          <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(debtSummary.totalDug, 0)}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} dužnika</p>
-        </div>
-
-        {/* Prosjecna naplata */}
-        <div className="kartica p-3 md:p-4">
-          <div className="flex items-center gap-2 mb-1">
-            <TrendingUp size={14} className="text-primary-700" />
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>
-          </div>
-          <p className="fluid-h2 font-bold text-gray-900 leading-tight">
-            {iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)}
-          </p>
-          <p className="text-xs text-gray-500 mt-0.5">po pregledu</p>
-        </div>
-      </div>
-
-      {/* Period filter */}
-      <div className="flex gap-1.5">
-        {([['danas', 'Danas'], ['sedmica', 'Sedmica'], ['mjesec', 'Mjesec'], ['sve', 'Sve']] as const).map(([key, label]) => (
-          <button
-            key={key}
-            onClick={() => setPeriod(key)}
-            className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors
-              ${period === key
-                ? 'bg-primary-100 text-primary-700'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-          >
-            {label}
-          </button>
-        ))}
+      {/* Zbirovi: 2 po redu na telefonu, 3 pa 6 na računaru */}
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+        <Stat naslov="Fakturisano" vrijednost={iznos(totalFakturisano, 0)} opis={`${examCount} ${oblik(examCount, 'pregled', 'pregleda', 'pregleda')}`} />
+        <Stat naslov="Naplaćeno" vrijednost={iznos(totalNaplaceno, 0)} opis={`${paymentCount} ${oblik(paymentCount, 'uplata', 'uplate', 'uplata')}`} ton="zelena" />
+        <Stat naslov="Fiskalizovano" vrijednost={iznos(totalFiskal, 0)} opis={`${fiskalPayments.length} ${oblik(fiskalPayments.length, 'uplata', 'uplate', 'uplata')}`} />
+        <Stat naslov="Bez fiskala" vrijednost={iznos(totalNeFiskal, 0)} opis={`${neFiskalPayments.length} ${oblik(neFiskalPayments.length, 'uplata', 'uplate', 'uplata')}`} ton={totalNeFiskal > 0 ? 'zuta' : 'bez'} />
+        <Stat naslov="Dug" vrijednost={iznos(debtSummary.totalDug, 0)} opis={`${debtSummary.aktivnihDuznika} ${oblik(debtSummary.aktivnihDuznika, 'dužnik', 'dužnika', 'dužnika')}`} ton={debtSummary.totalDug > 0 ? 'crvena' : 'bez'} />
+        <Stat naslov="Prosjek" vrijednost={iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)} opis="po pregledu" />
       </div>
 
       {/* Lista zavrsenih pregleda sa cijenama */}
       <Card padding={false}>
-        <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Završeni pregledi</h3>
-          <span className="text-xs text-gray-500">{exams.length} pregleda</span>
+        <div className="px-[18px] md:px-6 py-4 border-b border-border flex items-baseline justify-between gap-3">
+          <h3 className="text-base font-semibold text-gray-900">Završeni pregledi</h3>
+          <span className="text-[13px] text-gray-600 tabular-nums">{exams.length} {oblik(exams.length, 'pregled', 'pregleda', 'pregleda')}</span>
         </div>
         <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
           {exams.length === 0 ? (
-            <p className="px-6 py-8 text-sm text-gray-500 text-center">Nema završenih pregleda u ovom periodu</p>
+            <p className="px-6 py-10 text-sm text-gray-600 text-center">Nema završenih pregleda u ovom periodu.</p>
           ) : (
             exams.map((exam) => (
-              <div key={exam.id} className="px-6 py-3 flex items-center gap-4">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center shrink-0">
-                  <FileText size={18} className="text-green-600" />
+              <div key={exam.id} className="px-[18px] md:px-6 py-3 flex items-center gap-3 md:gap-4">
+                <div aria-hidden="true" className="size-10 bg-primary-50 rounded-full flex items-center justify-center shrink-0">
+                  <FileText size={17} className="text-primary-700" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900">
@@ -269,11 +211,11 @@ export default function TransactionList() {
                 </div>
                 <div className="text-right shrink-0">
                   {exam.total > 0 ? (
-                    <p className="text-sm font-semibold text-green-600">{iznosSaKodom(exam.total, 2)}</p>
+                    <p className="text-sm font-semibold text-gray-900 tabular-nums">{iznosSaKodom(exam.total, 2)}</p>
                   ) : (
-                    <p className="text-sm text-gray-500">{iznosSaKodom(0, 0)}</p>
+                    <p className="text-sm text-gray-500 tabular-nums">{iznosSaKodom(0, 0)}</p>
                   )}
-                  <p className="text-xs text-gray-500">{exam.datum}</p>
+                  <p className="text-xs text-gray-500 tabular-nums">{exam.datum}</p>
                 </div>
               </div>
             ))
@@ -284,65 +226,52 @@ export default function TransactionList() {
       {/* Lista stvarnih uplata iz payments tabele sa filterom fiskal/bez */}
       <Card padding={false}>
         <div className="px-4 md:px-6 py-3 md:py-4 border-b border-border">
-          <div className="flex items-center justify-between mb-2 md:mb-3 flex-wrap gap-2">
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Uplate</h3>
-            <span className="text-xs text-gray-500">
+          <div className="flex items-baseline justify-between mb-3 flex-wrap gap-2">
+            <h3 className="text-base font-semibold text-gray-900">Uplate</h3>
+            <span className="text-[13px] text-gray-600 tabular-nums">
               {filteredPayments.length} uplata · {iznos(filteredPayments.reduce((s, p) => s + p.iznos, 0), 2)}
             </span>
           </div>
-          <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit">
-            {([
-              ['sve', 'Sve', paymentsList.length],
-              ['fiskal', 'Fiskalne', fiskalPayments.length],
-              ['nefiskal', 'Bez fiskala', neFiskalPayments.length],
-            ] as const).map(([key, label, count]) => (
-              <button
-                key={key}
-                onClick={() => setPaymentFilter(key)}
-                className={`px-2.5 md:px-3 py-1 md:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  paymentFilter === key
-                    ? key === 'fiskal'
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : key === 'nefiskal'
-                        ? 'bg-amber-100 text-amber-700'
-                        : 'bg-white text-gray-900 shadow-sm'
-                    : 'text-gray-500 hover:text-gray-700'
-                }`}
-              >
-                {label} <span className="opacity-60">({count})</span>
-              </button>
-            ))}
-          </div>
+          <Segmenti
+            label="Vrsta uplate"
+            value={paymentFilter}
+            onChange={setPaymentFilter}
+            opcije={[
+              { id: 'sve', label: 'Sve', count: paymentsList.length },
+              { id: 'fiskal', label: 'Fiskalne', count: fiskalPayments.length },
+              { id: 'nefiskal', label: 'Bez fiskala', count: neFiskalPayments.length },
+            ]}
+          />
         </div>
         <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
           {filteredPayments.length === 0 ? (
-            <p className="px-4 md:px-6 py-8 text-sm text-gray-500 text-center">Nema uplata</p>
+            <p className="px-4 md:px-6 py-10 text-sm text-gray-600 text-center">Nema uplata u ovom periodu.</p>
           ) : (
             filteredPayments.map((p) => (
               <div key={p.id} className="px-3 md:px-6 py-3 flex items-center gap-3">
                 <div className={`w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center shrink-0 ${
-                  p.fiskalizovano ? 'bg-emerald-50' : 'bg-amber-50'
+                  p.fiskalizovano ? 'bg-success-surface' : 'bg-warning-surface'
                 }`}>
                   {p.fiskalizovano ? (
-                    <Receipt size={16} className="text-emerald-600" />
+                    <Receipt size={16} className="text-success-ink" aria-hidden="true" />
                   ) : (
-                    <CreditCard size={16} className="text-amber-600" />
+                    <CreditCard size={16} className="text-warning-ink" aria-hidden="true" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 truncate">{p.patient_ime || 'Nepoznat pacijent'}</p>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-xs text-gray-500">{METODA_LABELS[p.metoda.replace('_fiskalni', '')] || p.metoda.replace('_fiskalni', '')}</span>
-                    <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium uppercase tracking-wider ${
-                      p.fiskalizovano ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                      p.fiskalizovano ? 'bg-success-surface text-success-ink' : 'bg-warning-surface text-warning-ink'
                     }`}>
-                      {p.fiskalizovano ? 'fiskal' : 'bez fiskala'}
+                      {p.fiskalizovano ? 'Fiskalna' : 'Bez fiskala'}
                     </span>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className={`text-sm font-bold ${p.fiskalizovano ? 'text-emerald-700' : 'text-amber-700'}`}>{iznos(p.iznos, 2)}</p>
-                  <p className="text-xs text-gray-500">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
+                  <p className="text-sm font-semibold text-gray-900 tabular-nums">{iznos(p.iznos, 2)}</p>
+                  <p className="text-xs text-gray-500 tabular-nums">{format(new Date(p.datum), 'dd.MM. HH:mm')}</p>
                 </div>
               </div>
             ))
@@ -351,4 +280,12 @@ export default function TransactionList() {
       </Card>
     </div>
   );
+}
+
+/** Oblik imenice uz broj: 1 uplata, 2 uplate, 5 uplata. */
+function oblik(n: number, jedan: string, par: string, vise: string): string {
+  const d = n % 10, dd = n % 100;
+  if (d === 1 && dd !== 11) return jedan;
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return par;
+  return vise;
 }

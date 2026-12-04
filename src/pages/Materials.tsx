@@ -219,7 +219,7 @@ export default function Materials() {
       )}
 
       <div className="-mx-3 md:mx-0 px-3 md:px-0 overflow-x-auto mb-6">
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-max md:w-fit">
+      <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-max md:w-fit">
         {([
           { key: 'lager' as const, label: 'Lager', icon: Boxes },
           { key: 'katalog' as const, label: 'Katalog', icon: Package },
@@ -325,7 +325,7 @@ export default function Materials() {
 
           {usageSummary.length > 0 && (
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Ukupan utrošak po materijalu</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-3">Ukupan utrošak po materijalu</h3>
               <div className="space-y-2">
                 {usageSummary.map((s) => (
                   <div key={s.naziv} className="flex items-center justify-between py-2 border-b border-border last:border-0">

@@ -27,7 +27,7 @@ export default function DoctorScheduleView({ doctor }: DoctorScheduleProps) {
   return (
     <Card>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Raspored ove sedmice</h3>
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Raspored ove sedmice</h3>
         <Link to="/raspored" className="text-xs text-primary-700 hover:underline">Uredi raspored</Link>
       </div>
 

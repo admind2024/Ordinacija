@@ -116,7 +116,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
 
       {(prije.length > 0 || poslije.length > 0) && !tipFilter && (
         <Card>
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Prije / poslije</h3>
+          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-3">Prije / poslije</h3>
           <div className="grid grid-cols-2 gap-4">
             {[['Prije', prije], ['Poslije', poslije]].map(([lbl, list]) => (
               <div key={lbl as string}>

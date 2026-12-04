@@ -1170,7 +1170,7 @@ export default function Dashboard() {
 
             {/* Iznos uplate */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent plaća</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-1.5">Koliko pacijent plaća</label>
               <div className="relative">
                 <input
                   type="number"
@@ -1186,7 +1186,7 @@ export default function Dashboard() {
 
             {/* Nacin placanja — smirenije */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Način plaćanja</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-1.5">Način plaćanja</label>
               <div className="grid grid-cols-2 gap-2">
                 {([
                   ['gotovina', 'Gotovina'],
@@ -1261,7 +1261,7 @@ export default function Dashboard() {
 
             {/* Napomena */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Napomena (opciono)</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-1.5">Napomena (opciono)</label>
               <textarea
                 value={payNapomena}
                 onChange={(e) => setPayNapomena(e.target.value)}

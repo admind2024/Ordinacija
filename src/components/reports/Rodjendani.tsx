@@ -42,7 +42,7 @@ export default function Rodjendani() {
       <Card padding={false} className="p-4">
         <div className="flex flex-wrap items-center gap-3">
           <input type="date" value={od} onChange={(e) => e.target.value && setOd(e.target.value)} aria-label="Datum" className="px-3 py-2 border border-control rounded-lg text-sm" />
-          <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Period">
+          <div className="flex gap-1 bg-border/60 rounded-xl p-1" role="group" aria-label="Period">
             {([[0, 'Taj dan'], [7, 'Narednih 7 dana'], [30, 'Narednih 30 dana']] as [Opseg, string][]).map(([v, n]) => (
               <button key={v} onClick={() => setOpseg(v)} className={`px-3 py-1.5 text-sm rounded-md ${opseg === v ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{n}</button>
             ))}

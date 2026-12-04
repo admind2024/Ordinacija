@@ -233,11 +233,11 @@ export default function Debts() {
         <div className="flex items-center gap-3">
           <div className="text-center px-4 py-2 bg-red-50 rounded-xl border border-red-100">
             <p className="text-2xl font-bold text-red-700">{BREND.valuta === 'RSD' ? Math.round(totalDug).toLocaleString(BREND.locale) : totalDug.toFixed(0)}<span className="text-sm font-medium ml-0.5">{VALUTA}</span></p>
-            <p className="text-xs uppercase tracking-wider text-red-700 font-medium">Ukupan dug</p>
+            <p className="text-xs uppercase tracking-[0.08em] text-red-700 font-medium">Ukupan dug</p>
           </div>
           <div className="text-center px-4 py-2 bg-amber-50 rounded-xl border border-amber-100">
             <p className="text-2xl font-bold text-amber-700">{aktivnihDuznika}</p>
-            <p className="text-xs uppercase tracking-wider text-amber-500 font-medium">Dužnika</p>
+            <p className="text-xs uppercase tracking-[0.08em] text-amber-500 font-medium">Dužnika</p>
           </div>
         </div>
       </div>
@@ -278,7 +278,7 @@ export default function Debts() {
       {showNewDebt && (
         <Card className="mb-4 border-primary-200 bg-primary-50/30">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Novi dug</h3>
+            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">Novi dug</h3>
             <button onClick={() => setShowNewDebt(false)} className="text-gray-500 hover:text-gray-600">
               <X size={16} />
             </button>
@@ -409,7 +409,7 @@ export default function Debts() {
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-semibold uppercase tracking-[0.08em]
                       ${debt.status === 'placen' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                       {debt.status === 'placen' ? 'Plaćen' : 'Aktivan'}
                     </span>
@@ -544,7 +544,7 @@ export default function Debts() {
                       {/* Hronologija — kompaktnija */}
                       <div className="bg-white rounded-lg border border-border">
                         <div className="px-4 py-2 border-b border-border">
-                          <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Hronologija</p>
+                          <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.08em]">Hronologija</p>
                         </div>
                         <div className="px-4 py-3">
                           <ol className="relative border-l border-gray-200 ml-2 space-y-3">
@@ -574,7 +574,7 @@ export default function Debts() {
                                       )}
                                       {(ev.metoda || ev.napomena) && (
                                         <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                                          {ev.metoda && <span className="inline-block bg-gray-100 text-gray-600 text-xs uppercase tracking-wider rounded px-1.5 py-0.5">{ev.metoda}</span>}
+                                          {ev.metoda && <span className="inline-block bg-gray-100 text-gray-600 text-xs uppercase tracking-[0.08em] rounded px-1.5 py-0.5">{ev.metoda}</span>}
                                           {ev.napomena && <span className="text-xs text-gray-500 italic">{ev.napomena}</span>}
                                         </div>
                                       )}
@@ -593,7 +593,7 @@ export default function Debts() {
                             <div className="mt-4 pt-3 border-t border-gray-100">
                               <div className="flex items-center gap-2 mb-2">
                                 <Receipt size={12} className="text-gray-500" />
-                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Stavke</p>
+                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.08em]">Stavke</p>
                               </div>
                               <div className="space-y-0.5">
                                 {det.services.map((s) => (

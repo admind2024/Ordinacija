@@ -55,7 +55,7 @@ export default function PurchaseModal({ isOpen, onClose, materials, preselectId,
     }
   }
 
-  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+  const inp = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Nabavka materijala" size="lg">

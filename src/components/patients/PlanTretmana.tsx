@@ -13,7 +13,7 @@ import IconButton from '../ui/IconButton';
 // Plan tretmana u kartonu pacijenta i kod ljekara u pregledu.
 // Serija (npr. 3 × Morpheus na 4 sedmice): "Urađen" povećava brojač i sam planira sljedeći.
 
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+const POLJE = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 const datumSr = (d: string | null) => (d ? format(parseISO(d), 'dd.MM.yyyy.') : 'bez roka');
 const ZA_KOLIKO = [
   { dana: 7, naziv: 'za 1 sedmicu' }, { dana: 14, naziv: 'za 2 sedmice' }, { dana: 28, naziv: 'za 4 sedmice' },

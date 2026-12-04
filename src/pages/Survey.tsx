@@ -263,7 +263,7 @@ export default function SurveyPage() {
       </div>
 
       {/* Tabovi */}
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit max-w-full overflow-x-auto mb-6">
+      <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-fit max-w-full overflow-x-auto mb-6">
         {([
           { key: 'liste' as const, label: 'Ankete', icon: ClipboardCheck },
           { key: 'odgovori' as const, label: 'Odgovori', icon: BarChart3 },
@@ -391,7 +391,7 @@ export default function SurveyPage() {
           {/* Statistika za selektovani survey */}
           {responseStats && (
             <Card>
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">
                 Statistika ({responseStats.total} odgovora)
               </h3>
               <div className="space-y-3">
@@ -473,7 +473,7 @@ export default function SurveyPage() {
           ) : (
             <Card padding={false}>
               <div className="px-6 py-4 border-b border-border bg-gray-50">
-                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Odgovori</h3>
+                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">Odgovori</h3>
               </div>
               <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
                 {filteredResponses.map((r) => {

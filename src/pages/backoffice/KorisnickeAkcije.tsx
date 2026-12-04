@@ -210,7 +210,7 @@ export default function KorisnickeAkcije() {
                 return (
                   <Fragment key={a.id}>
                     <tr
-                      className={`border-t border-border align-top ${imaDetalja ? 'cursor-pointer hover:bg-gray-50' : ''}`}
+                      className={`border-t border-border align-top ${imaDetalja ? 'cursor-pointer hover:bg-background' : ''}`}
                       onClick={() => imaDetalja && setOtvoren(jeOtvoren ? null : a.id)}
                     >
                       <td className="ps-3 py-2.5 text-gray-500">

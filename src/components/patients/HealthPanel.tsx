@@ -22,7 +22,7 @@ interface Props {
 
 type Forma = null | 'alergija' | 'rizik' | 'dijagnoza';
 
-const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+const inp = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 const fmt = (d: string | null) => (d ? format(parseISO(d), 'dd.MM.yyyy.') : '');
 
 function Sekcija({ title, icon, onAdd, addLabel, children, empty }: {
@@ -31,7 +31,7 @@ function Sekcija({ title, icon, onAdd, addLabel, children, empty }: {
   return (
     <Card>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-2">{icon}{title}</h3>
+        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] flex items-center gap-2">{icon}{title}</h3>
         <Button size="sm" variant="secondary" onClick={onAdd}><Plus size={14} /> {addLabel}</Button>
       </div>
       {empty ? <p className="text-sm text-gray-500">Nije uneseno.</p> : children}

@@ -123,7 +123,7 @@ export default function PatientProtocol() {
   }
 
   const thisYear = new Date().getFullYear();
-  const sel = 'px-3 py-2 border border-border rounded-lg text-sm bg-white';
+  const sel = 'min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white';
 
   return (
     <div className="space-y-4">

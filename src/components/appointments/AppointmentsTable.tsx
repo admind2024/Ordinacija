@@ -120,7 +120,7 @@ export default function AppointmentsTable() {
     });
   }
 
-  const sel = 'px-3 py-2 border border-border rounded-lg text-sm bg-white';
+  const sel = 'min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white';
 
   return (
     <div>
@@ -202,7 +202,7 @@ export default function AppointmentsTable() {
             </thead>
             <tbody className="divide-y divide-border">
               {rows.map((r) => (
-                <tr key={r.a.id} className="hover:bg-gray-50">
+                <tr key={r.a.id} className="hover:bg-background">
                   <td className="px-3 py-2 whitespace-nowrap tabular-nums text-gray-700">{format(parseISO(r.a.pocetak), 'dd.MM. HH:mm')}</td>
                   <td className="px-3 py-2 max-w-[14rem]">
                     <p className="font-medium text-gray-900 truncate">{r.pacijent}</p>

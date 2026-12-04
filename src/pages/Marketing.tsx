@@ -131,7 +131,7 @@ export default function Marketing() {
         </div>
       )}
 
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit mb-6 flex-wrap">
+      <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-fit mb-6 flex-wrap">
         {[
           { key: 'kampanje' as const, label: 'Kampanje', icon: Megaphone },
           { key: 'nova_kampanja' as const, label: 'Nova kampanja', icon: Plus },
@@ -406,14 +406,14 @@ function IzvjestajTab() {
           {/* Summary stats — 2 kartice po redu na mobilnom, 3/6 na desktopu */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 xs:gap-3">
             <div className="kartica p-3 md:p-4">
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Ukupno</p>
+              <p className="text-xs text-gray-500 uppercase tracking-[0.08em]">Ukupno</p>
               <p className="fluid-h2 font-bold text-gray-900 leading-tight">{stats.total}</p>
               <p className="text-xs text-gray-500 mt-0.5">{campaigns.length} kamp.</p>
             </div>
             <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <CheckCircle size={12} className="text-purple-600" />
-                <p className="text-xs text-purple-700 font-semibold uppercase tracking-wider">Viber ✓</p>
+                <p className="text-xs text-purple-700 font-semibold uppercase tracking-[0.08em]">Viber ✓</p>
               </div>
               <p className="fluid-h2 font-bold text-purple-700 leading-tight">{stats.viberDelivered}</p>
               <p className="text-xs text-purple-600/70 mt-0.5">{pct(stats.viberDelivered, stats.total)}% uk.</p>
@@ -421,7 +421,7 @@ function IzvjestajTab() {
             <div className="bg-green-50 border border-green-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <Eye size={12} className="text-green-600" />
-                <p className="text-xs text-green-700 font-semibold uppercase tracking-wider">Seen</p>
+                <p className="text-xs text-green-700 font-semibold uppercase tracking-[0.08em]">Seen</p>
               </div>
               <p className="fluid-h2 font-bold text-green-700 leading-tight">{stats.seen}</p>
               <p className="text-xs text-green-600/70 mt-0.5">{pct(stats.seen, stats.viberDelivered)}% isp.</p>
@@ -429,7 +429,7 @@ function IzvjestajTab() {
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <MousePointer size={12} className="text-blue-600" />
-                <p className="text-xs text-blue-700 font-semibold uppercase tracking-wider">Klik</p>
+                <p className="text-xs text-blue-700 font-semibold uppercase tracking-[0.08em]">Klik</p>
               </div>
               <p className="fluid-h2 font-bold text-blue-700 leading-tight">{stats.clicked}</p>
               <p className="text-xs text-blue-600/70 mt-0.5">{pct(stats.clicked, stats.viberDelivered)}% isp.</p>
@@ -437,7 +437,7 @@ function IzvjestajTab() {
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <Send size={12} className="text-amber-600" />
-                <p className="text-xs text-amber-700 font-semibold uppercase tracking-wider">Fallback</p>
+                <p className="text-xs text-amber-700 font-semibold uppercase tracking-[0.08em]">Fallback</p>
               </div>
               <p className="fluid-h2 font-bold text-amber-700 leading-tight">{stats.fallback}</p>
               <p className="text-xs text-amber-600/70 mt-0.5">{pct(stats.fallback, stats.total)}% uk.</p>
@@ -445,7 +445,7 @@ function IzvjestajTab() {
             <div className="bg-sky-50 border border-sky-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <CheckCircle size={12} className="text-sky-600" />
-                <p className="text-xs text-sky-700 font-semibold uppercase tracking-wider">SMS ✓</p>
+                <p className="text-xs text-sky-700 font-semibold uppercase tracking-[0.08em]">SMS ✓</p>
               </div>
               <p className="fluid-h2 font-bold text-sky-700 leading-tight">{stats.smsDelivered}</p>
               <p className="text-xs text-sky-600/70 mt-0.5">isporučeno</p>
@@ -709,27 +709,27 @@ function IzvjestajTab() {
                       <div className="grid grid-cols-3 gap-1.5 text-center">
                         <div className="bg-purple-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-purple-700">{c.viber_delivered_count || 0}</p>
-                          <p className="text-xs text-purple-600/70 uppercase tracking-wider">Viber</p>
+                          <p className="text-xs text-purple-600/70 uppercase tracking-[0.08em]">Viber</p>
                         </div>
                         <div className="bg-green-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-green-700">{c.seen_count || 0}</p>
-                          <p className="text-xs text-green-600/70 uppercase tracking-wider">Seen</p>
+                          <p className="text-xs text-green-600/70 uppercase tracking-[0.08em]">Seen</p>
                         </div>
                         <div className="bg-blue-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-blue-700">{c.clicked_count || 0}</p>
-                          <p className="text-xs text-blue-600/70 uppercase tracking-wider">Click</p>
+                          <p className="text-xs text-blue-600/70 uppercase tracking-[0.08em]">Click</p>
                         </div>
                         <div className="bg-amber-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-amber-700">{c.fallback_count || 0}</p>
-                          <p className="text-xs text-amber-600/70 uppercase tracking-wider">Fallback</p>
+                          <p className="text-xs text-amber-600/70 uppercase tracking-[0.08em]">Fallback</p>
                         </div>
                         <div className="bg-sky-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-sky-700">{c.sms_delivered_count || 0}</p>
-                          <p className="text-xs text-sky-600/70 uppercase tracking-wider">SMS</p>
+                          <p className="text-xs text-sky-600/70 uppercase tracking-[0.08em]">SMS</p>
                         </div>
                         <div className="bg-red-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-red-700">{c.failed_count || 0}</p>
-                          <p className="text-xs text-red-600/70 uppercase tracking-wider">Failed</p>
+                          <p className="text-xs text-red-600/70 uppercase tracking-[0.08em]">Failed</p>
                         </div>
                       </div>
                     </div>
@@ -1236,7 +1236,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
 
   return (
     <div>
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Viber preview</p>
+      <p className="text-xs font-medium text-gray-500 uppercase tracking-[0.08em] mb-2">Viber preview</p>
 
       {/* Telefon mockup */}
       <div className="bg-gradient-to-b from-purple-100 to-purple-50 rounded-2xl p-4 border border-purple-200">
@@ -1516,7 +1516,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
     <div className="w-full space-y-6">
       {/* 1. Naziv + kanal */}
       <Card>
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">1. Osnovno</h3>
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">1. Osnovno</h3>
         <div className="space-y-4">
           <Input label="Naziv kampanje *" value={naziv} onChange={(e) => setNaziv(e.target.value)} placeholder="npr. Promocija stomatologija - april" />
           <div>
@@ -1543,7 +1543,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
 
       {/* 2. Poruka */}
       <Card>
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">2. Poruka</h3>
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">2. Poruka</h3>
         <p className="text-xs text-gray-500 mb-3">
           Placeholders: <code>{'{ime}'}</code>, <code>{'{prezime}'}</code>, <code>{'{ime_prezime}'}</code>
         </p>
@@ -1652,7 +1652,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
 
       {/* 3. Target */}
       <Card>
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">3. Ciljna grupa</h3>
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">3. Ciljna grupa</h3>
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
             {([
@@ -1693,7 +1693,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
               </div>
               <div className="border border-border rounded-lg max-h-72 overflow-y-auto">
                 {/* Header */}
-                <div className="px-3 py-2 bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-500 flex items-center gap-2 sticky top-0 z-10">
+                <div className="px-3 py-2 bg-gray-50 text-xs font-semibold uppercase tracking-[0.08em] text-gray-500 flex items-center gap-2 sticky top-0 z-10">
                   <span className="w-5" />
                   <span className="flex-1">Ime</span>
                   <span className="w-24 text-center">Telefon</span>
@@ -1701,7 +1701,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                 </div>
 
                 {/* Pacijenti */}
-                <div className="px-3 py-1.5 bg-primary-50/50 text-xs font-semibold text-primary-700 uppercase tracking-wider">Pacijenti</div>
+                <div className="px-3 py-1.5 bg-primary-50/50 text-xs font-semibold text-primary-700 uppercase tracking-[0.08em]">Pacijenti</div>
                 {patients
                   .filter((p) => !memberSearch || `${p.ime} ${p.prezime}`.toLowerCase().includes(memberSearch.toLowerCase()))
                   .slice(0, 50)
@@ -1745,7 +1745,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                   })}
 
                 {/* Kontakti */}
-                <div className="px-3 py-1.5 bg-accent-50/50 text-xs font-semibold text-accent-700 uppercase tracking-wider">Kontakti</div>
+                <div className="px-3 py-1.5 bg-accent-50/50 text-xs font-semibold text-accent-700 uppercase tracking-[0.08em]">Kontakti</div>
                 {contacts
                   .filter((c) => !memberSearch || `${c.ime} ${c.prezime || ''}`.toLowerCase().includes(memberSearch.toLowerCase()))
                   .slice(0, 50)
@@ -1817,7 +1817,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
 
       {/* 4. Scheduling */}
       <Card>
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">4. Vrijeme slanja</h3>
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">4. Vrijeme slanja</h3>
         <div className="flex gap-2 mb-3">
           <button
             onClick={() => setSendMode('now')}
@@ -2052,7 +2052,7 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
           if (total === 0) return null;
           return (
             <div>
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Viber DLR breakdown</p>
+              <p className="text-xs font-medium text-gray-500 uppercase tracking-[0.08em] mb-2">Viber DLR breakdown</p>
               <div className="flex h-6 rounded-full overflow-hidden border border-border">
                 {Object.entries(dlrGroups).map(([k, v]: [string, any]) => {
                   const pctVal = (v / total) * 100;

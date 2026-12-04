@@ -168,7 +168,7 @@ export default function ShiftClosing() {
     ]);
   }
 
-  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+  const inp = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
   const pre = broj(prebrojano);
   const razlikaSmjena = pre === null || !moj ? null : pre - moj.gotovinaOcekivana;
 
@@ -233,7 +233,7 @@ export default function ShiftClosing() {
           </div>
         </div>
 
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Smjene</h3>
+        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-2">Smjene</h3>
         {smjene.length === 0 ? (
           <p className="text-sm text-gray-500 mb-4">Nijedna smjena nije zaključena ovog dana.</p>
         ) : (
@@ -276,7 +276,7 @@ export default function ShiftClosing() {
         ) : dan && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-border pt-4">
             <div>
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Ukupno za dan</h3>
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-2">Ukupno za dan</h3>
               <ZbirTabela zbir={dan.poMetodi} />
               <p className="mt-2 text-sm text-gray-600">Ukupno: <strong className="tabular-nums">{eur(dan.ukupno)}</strong> · fiskalizovano {eur(dan.fiskalno)}</p>
               {nenaplaceni.length > 0 && (

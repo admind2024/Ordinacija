@@ -30,7 +30,7 @@ export default function PlaniraniZaZakazivanje({ onCountChange }: { onCountChang
     <div className="space-y-4 max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-gray-600">Tretmani koje su ljekari planirali, a još nisu zakazani. Pozovite pacijenta i zakažite.</p>
-        <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Rok">
+        <div className="flex gap-1 bg-border/60 rounded-xl p-1" role="group" aria-label="Rok">
           {([[7, 'Do 7 dana'], [14, 'Do 14 dana'], [30, 'Do 30 dana']] as [Opseg, string][]).map(([v, n]) => (
             <button key={v} onClick={() => setOpseg(v)} className={`px-3 py-1.5 text-sm rounded-md ${opseg === v ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{n}</button>
           ))}

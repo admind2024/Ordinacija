@@ -37,7 +37,7 @@ export default function DoctorList({ onSelect }: DoctorListProps) {
       {grouped.map(({ role, label, members }) => (
         <div key={role}>
           <div className="flex items-center gap-2 mb-3">
-            <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold">{label}</h3>
+            <h3 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold">{label}</h3>
             <span className="text-xs text-gray-500">({members.length})</span>
             <div className="flex-1 h-px bg-border" />
           </div>

@@ -433,7 +433,7 @@ function IzvjestajPoslovanja() {
       {/* Realizacija + prosjek + materijali ukupno */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <Card>
-          <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Stopa realizacije</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Stopa realizacije</p>
           <div className="flex items-end gap-2">
             <p className="text-2xl font-bold text-gray-900">{stats.realizationRate}%</p>
           </div>
@@ -442,17 +442,17 @@ function IzvjestajPoslovanja() {
           </div>
         </Card>
         <Card>
-          <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Prosj. vrijednost termina</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Prosj. vrijednost termina</p>
           <p className="text-2xl font-bold text-primary-700">{iznos(stats.avgValue)}</p>
         </Card>
         <Card>
-          <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Otkazano / No-show</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Otkazano / No-show</p>
           <p className="text-2xl font-bold text-gray-900">
             {stats.cancelled} <span className="text-gray-300 font-normal">/</span> {stats.noShow}
           </p>
         </Card>
         <Card>
-          <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Materijali (vrijednost)</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Materijali (vrijednost)</p>
           <p className="text-2xl font-bold text-accent-600">{iznos(materialTotals.ukupnoVrijednost, 0)}</p>
           <p className="text-xs text-gray-500 mt-1">{materialTotals.ukupnoStavki} stavki</p>
         </Card>
@@ -460,13 +460,13 @@ function IzvjestajPoslovanja() {
 
       {/* ====== NAPLATA: Fiskal / Bez fiskala / Dug ====== */}
       <div className="mb-6">
-        <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">Naplata u periodu</h3>
+        <h3 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-2">Naplata u periodu</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-3">
           {/* Ukupno naplaceno */}
           <div className="kartica p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <CreditCard size={14} className="text-green-500" />
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaćeno</p>
+              <p className="text-xs text-gray-500 uppercase tracking-[0.08em]">Naplaćeno</p>
             </div>
             <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(paymentsAgg.total, 0)}</p>
             <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.count} uplata</p>
@@ -476,7 +476,7 @@ function IzvjestajPoslovanja() {
           <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <Receipt size={14} className="text-emerald-600" />
-              <p className="text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
+              <p className="text-xs text-emerald-700 uppercase tracking-[0.08em] font-medium">Fiskalizovano</p>
             </div>
             <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(paymentsAgg.fiskalTotal, 0)}</p>
             <p className="text-xs text-emerald-600/70 mt-0.5">{paymentsAgg.fiskalCount} uplata</p>
@@ -486,7 +486,7 @@ function IzvjestajPoslovanja() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <ReceiptText size={14} className="text-amber-600" />
-              <p className="text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
+              <p className="text-xs text-amber-700 uppercase tracking-[0.08em] font-medium">Bez fiskala</p>
             </div>
             <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(paymentsAgg.neFiskalTotal, 0)}</p>
             <p className="text-xs text-amber-600/70 mt-0.5">{paymentsAgg.neFiskalCount} uplata</p>
@@ -496,7 +496,7 @@ function IzvjestajPoslovanja() {
           <div className="kartica p-3 md:p-4">
             <div className="flex items-center gap-2 mb-1">
               <Wallet size={14} className="text-red-500" />
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Dug (aktuelni)</p>
+              <p className="text-xs text-gray-500 uppercase tracking-[0.08em]">Dug (aktuelni)</p>
             </div>
             <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(paymentsAgg.dug, 0)}</p>
             <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.duznika} dužnika</p>
@@ -507,7 +507,7 @@ function IzvjestajPoslovanja() {
         {paymentsAgg.total > 0 && (
           <div className="mt-3 kartica p-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs text-gray-500 uppercase tracking-wider">Udio fiskalizacije</span>
+              <span className="text-xs text-gray-500 uppercase tracking-[0.08em]">Udio fiskalizacije</span>
               <span className="text-xs font-semibold text-gray-900">
                 {((paymentsAgg.fiskalTotal / paymentsAgg.total) * 100).toFixed(0)}%
               </span>
@@ -530,7 +530,7 @@ function IzvjestajPoslovanja() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
         {/* Pie: Status termina */}
         <Card>
-          <h4 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Raspodjela statusa</h4>
+          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Raspodjela statusa</h4>
           {statusChartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -562,7 +562,7 @@ function IzvjestajPoslovanja() {
 
         {/* Bar: Prihod po ljekaru */}
         <Card>
-          <h4 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Prihod po ljekaru</h4>
+          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Prihod po ljekaru</h4>
           {doctorBarData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={doctorBarData} layout="vertical" margin={{ left: 0, right: 10, top: 0, bottom: 0 }}>
@@ -580,7 +580,7 @@ function IzvjestajPoslovanja() {
 
         {/* Area: Dnevni prihod */}
         <Card>
-          <h4 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
+          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
           {dailyRevenueData.length > 1 ? (
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={dailyRevenueData} margin={{ left: 0, right: 10, top: 5, bottom: 0 }}>
@@ -614,7 +614,7 @@ function IzvjestajPoslovanja() {
       {topServices.length > 0 && (
         <Card padding={false} className="mb-6">
           <div className="px-6 py-4 border-b border-border bg-primary-50/30">
-            <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-wider">Top usluge po prihodu</h3>
+            <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-[0.08em]">Top usluge po prihodu</h3>
           </div>
           <div className="divide-y divide-border">
             {topServices.map((svc, i) => (
@@ -634,7 +634,7 @@ function IzvjestajPoslovanja() {
         <div className="px-6 py-4 border-b border-border bg-accent-50/40 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Package size={16} className="text-accent-600" />
-            <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-wider">Utrošeni materijali</h3>
+            <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-[0.08em]">Utrošeni materijali</h3>
           </div>
           <span className="text-xs text-gray-500">
             Ukupno: <strong className="text-accent-700">{iznos(materialTotals.ukupnoVrijednost, 2)}</strong> · {materialTotals.ukupnoStavki} stavki
@@ -651,11 +651,11 @@ function IzvjestajPoslovanja() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-gray-50 border-b border-border">
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Materijal</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Količina</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Jedinica</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Cijena ({VALUTA})</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Vrijednost ({VALUTA})</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Materijal</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Količina</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Jedinica</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Cijena ({VALUTA})</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Vrijednost ({VALUTA})</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -671,7 +671,7 @@ function IzvjestajPoslovanja() {
               </tbody>
               <tfoot>
                 <tr className="bg-accent-50/40 border-t border-accent-100">
-                  <td className="px-4 py-3 text-xs uppercase tracking-wider text-accent-700 font-semibold" colSpan={4}>Ukupno</td>
+                  <td className="px-4 py-3 text-xs uppercase tracking-[0.08em] text-accent-700 font-semibold" colSpan={4}>Ukupno</td>
                   <td className="px-4 py-3 text-right text-accent-700 font-bold tabular-nums">{materialTotals.ukupnoVrijednost.toFixed(2)}</td>
                 </tr>
               </tfoot>
@@ -683,22 +683,22 @@ function IzvjestajPoslovanja() {
       {/* Komparativna tabela ljekara */}
       <Card padding={false} className="mb-6">
         <div className="px-6 py-4 border-b border-border bg-primary-50/30">
-          <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-wider">Komparativni izvještaj — ljekari</h3>
+          <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-[0.08em]">Komparativni izvještaj — ljekari</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-border">
-                <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Ljekar</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Termini</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Realizovano</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Prihod ({VALUTA})</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Zakazano ({VALUTA})</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Prosjek ({VALUTA})</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Realizacija</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Otkazano</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">No-show</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Pacijenata</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Ljekar</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Termini</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Realizovano</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Prihod ({VALUTA})</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Zakazano ({VALUTA})</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Prosjek ({VALUTA})</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Realizacija</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Otkazano</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">No-show</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">Pacijenata</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -764,7 +764,7 @@ function KpiTile({ icon, label, value, variant = 'primary' }: {
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold leading-tight">{label}</p>
+        <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold leading-tight">{label}</p>
         <p className={`text-xl font-bold ${styles.valueText} truncate`}>{value}</p>
       </div>
     </div>

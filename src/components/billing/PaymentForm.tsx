@@ -290,7 +290,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
 
         {/* Iznos uplate */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Koliko pacijent plaća</label>
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-1.5">Koliko pacijent plaća</label>
           <div className="relative">
             <input
               type="number"

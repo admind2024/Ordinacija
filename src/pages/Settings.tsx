@@ -210,7 +210,7 @@ export default function Settings() {
       <div>
         <PageHeader title="Podešavanja" subtitle="SMS, podsjetnici i sistemska konfiguracija" className="mb-4" />
 
-        <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit mb-6 flex-wrap">
+        <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-fit mb-6 flex-wrap">
           {([
             { key: 'sms' as const,         label: 'SMS (rakunat)', icon: Smartphone },
             { key: 'viber' as const,       label: 'Viber (Omni)',  icon: MessageSquare },
@@ -244,7 +244,7 @@ export default function Settings() {
               </div>
             )}
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS API</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">SMS API</h3>
               <div className="space-y-4 max-w-md">
                 <Input label="API ključ *" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="API ključ" />
                 <Input label="Sender Name *" value={senderName} onChange={(e) => setSenderName(e.target.value)} placeholder={BREND.kratkiNaziv} />
@@ -260,7 +260,7 @@ export default function Settings() {
               </div>
             </Card>
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Test SMS</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Test SMS</h3>
               <div className="space-y-4 max-w-md">
                 <Input label="Telefon *" value={testPhone} onChange={(e) => setTestPhone(e.target.value)} placeholder="+38269..." />
                 <Button onClick={handleSendTestSms} disabled={!testPhone || !configured || sendingTest}>
@@ -274,7 +274,7 @@ export default function Settings() {
 
         {tab === 'podsjetnici' && (
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Automatski SMS podsjetnici</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Automatski SMS podsjetnici</h3>
             <div className="space-y-4 max-w-md">
               <div className="flex items-center justify-between">
                 <div>
@@ -323,7 +323,7 @@ export default function Settings() {
               </div>
             )}
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Omni kredencijali</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Omni kredencijali</h3>
               <div className="space-y-4 max-w-md">
                 <Input label="User ID *" value={omniUserId} onChange={(e) => setOmniUserId(e.target.value)} placeholder="Omni User ID" />
                 <Input label="Auth Key *" type="password" value={omniAuthKey} onChange={(e) => setOmniAuthKey(e.target.value)} placeholder="Auth Key" />
@@ -355,7 +355,7 @@ export default function Settings() {
               </div>
             </Card>
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Test Viber poruka</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Test Viber poruka</h3>
               <div className="space-y-4 max-w-md">
                 <Input label="Telefon *" value={omniTestPhone} onChange={(e) => setOmniTestPhone(e.target.value)} placeholder="+38269..." />
                 <Button onClick={handleSendOmniTest} disabled={!omniTestPhone || !omniConfigured || omniSendingTest}>
@@ -377,13 +377,13 @@ export default function Settings() {
             <Card>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Šabloni poruka</h3>
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Šabloni poruka</h3>
                   <p className="text-xs text-gray-500 mt-1">
                     Placeholder-i: <code>{'{ime}'}</code>, <code>{'{prezime}'}</code>, <code>{'{ime_prezime}'}</code>, <code>{'{datum}'}</code>, <code>{'{vrijeme}'}</code>, <code>{'{doktor}'}</code>, <code>{'{link}'}</code> (samo za anketu)
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5">
+                  <div className="flex gap-1 bg-border/60 rounded-xl p-1">
                     {(['sms', 'viber'] as MessageKanal[]).map((k) => (
                       <button
                         key={k}
@@ -427,7 +427,7 @@ export default function Settings() {
                         {!isDefault && (
                           <button
                             onClick={() => resetTemplate(activeTemplateKanal, tip)}
-                            className="text-xs text-gray-500 hover:text-gray-600 uppercase tracking-wider"
+                            className="text-xs text-gray-500 hover:text-gray-600 uppercase tracking-[0.08em]"
                           >
                             Vrati na podrazumjevano
                           </button>
@@ -459,7 +459,7 @@ export default function Settings() {
 
         {tab === 'korisnik' && (
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Trenutni korisnik</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Trenutni korisnik</h3>
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center font-bold text-lg">
                 {user?.ime?.charAt(0)}{user?.prezime?.charAt(0)}

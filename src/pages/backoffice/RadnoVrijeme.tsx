@@ -76,7 +76,7 @@ export default function RadnoVrijeme() {
       <Poruka tekst={poruka} onZatvori={() => setPoruka('')} />
       <Card padding={false} className="p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Period">
+          <div className="flex gap-1 bg-border/60 rounded-xl p-1" role="group" aria-label="Period">
             {([['sedmica', 'Ova sedmica'], ['mjesec', 'Ovaj mjesec'], ['prosli', 'Prošli mjesec']] as [Preset, string][]).map(([k, n]) => (
               <button key={k} onClick={() => izaberi(k)} className={`px-3 py-1.5 text-sm rounded-md ${preset === k ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{n}</button>
             ))}

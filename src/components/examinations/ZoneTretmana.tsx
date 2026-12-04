@@ -99,7 +99,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                 );
               })}
             </div>
-            <div className="flex bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Figura">
+            <div className="flex bg-border/60 rounded-xl p-1" role="group" aria-label="Figura">
               {([['z', 'Ženska'], ['m', 'Muška']] as [PolFigure, string][]).map(([k, natpis]) => (
                 <button
                   key={k}
@@ -201,7 +201,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               <div className="space-y-2">
                 {poGrupama.map((g) => (
                   <div key={g.grupa} className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-bold text-gray-700 uppercase tracking-wider me-1">{g.grupa}</span>
+                    <span className="text-xs font-bold text-gray-700 uppercase tracking-[0.08em] me-1">{g.grupa}</span>
                     {g.zone.map((z) => (
                       <span key={z.oznaka} className="inline-flex items-center ps-2.5 rounded-full border border-primary-200 bg-primary-50 text-xs text-primary-900">
                         {z.naziv}

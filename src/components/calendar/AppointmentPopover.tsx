@@ -131,7 +131,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
 
           {/* Status promjena */}
           <div>
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">
               Promijeni status
             </label>
             <div className="flex flex-wrap gap-1 mt-1">

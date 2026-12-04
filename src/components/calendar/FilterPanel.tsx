@@ -22,7 +22,7 @@ export default function FilterPanel() {
     <div className="kartica p-4 mb-4 space-y-4">
       {/* Izvor boje */}
       <div>
-        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-2">
           Boja termina
         </label>
         <div className="flex gap-1">
@@ -45,7 +45,7 @@ export default function FilterPanel() {
       {/* Ljekari */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">
             Ljekari
           </label>
           <div className="flex gap-2">
@@ -90,7 +90,7 @@ export default function FilterPanel() {
 
       {/* Ordinacije */}
       <div>
-        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-2">
           Ordinacije / Oprema
         </label>
         <div className="flex flex-wrap gap-1">

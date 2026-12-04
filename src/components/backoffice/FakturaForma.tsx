@@ -44,7 +44,7 @@ interface Props {
   onOdustani?: () => void;
 }
 
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+const POLJE = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
 export default function FakturaForma({ dobavljaci, kategorije, fakture, pocetni, onSacuvano, onDuplikat, onOdustani }: Props) {
   const { user } = useAuth();

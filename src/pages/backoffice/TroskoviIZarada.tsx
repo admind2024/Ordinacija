@@ -104,7 +104,7 @@ export default function TroskoviIZarada() {
         <select value={godina} onChange={(e) => setGodina(Number(e.target.value))} aria-label="Godina" className="px-3 py-1.5 border border-control rounded-lg bg-white text-sm">
           {godine.map((g) => <option key={g} value={g}>{g}.</option>)}
         </select>
-        <div className="flex flex-wrap gap-1 bg-gray-100 rounded-lg p-0.5" role="group" aria-label="Mjesec">
+        <div className="flex flex-wrap gap-1 bg-border/60 rounded-xl p-1" role="group" aria-label="Mjesec">
           <button onClick={() => setMjesec(null)} className={`px-3 py-1.5 text-sm rounded-md ${mjesec === null ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>Cijela godina</button>
           {MJESECI.map((m, i) => (
             <button key={m} onClick={() => setMjesec(i)} className={`px-2.5 py-1.5 text-sm rounded-md ${mjesec === i ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>{m}</button>

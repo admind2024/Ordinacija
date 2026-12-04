@@ -89,7 +89,7 @@ export default function CalendarToolbar({ onNewAppointment, onNewEvent, onToggle
 
       {/* Red 2: view toggle + filter */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex bg-gray-100 rounded-lg p-0.5 overflow-x-auto">
+        <div className="flex bg-border/60 rounded-xl p-1 overflow-x-auto">
           {(Object.keys(viewLabels) as CalendarView[]).map((v) => (
             <button
               key={v}

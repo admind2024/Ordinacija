@@ -692,7 +692,7 @@ function IstorijaView({
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span
-                        className="text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"
+                        className="text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-[0.08em]"
                         style={{
                           backgroundColor: (APPOINTMENT_STATUS_COLORS[apt.status] || '#888') + '20',
                           color: APPOINTMENT_STATUS_COLORS[apt.status] || '#888',
@@ -826,7 +826,7 @@ function ExamReadOnly({ exam }: { exam: Examination }) {
   const popunjena = polja.filter(([, v]) => v && v.trim());
   return (
     <div className="bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-700 space-y-1.5">
-      <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">
+      <p className="text-xs uppercase tracking-[0.08em] font-semibold text-gray-500">
         {exam.status === 'zavrsen' ? 'Završen pregled' : 'Pregled u toku (nacrt)'}
         {exam.trajanje_min ? ` · ${exam.trajanje_min} min` : ''}
       </p>
@@ -858,7 +858,7 @@ function DijagnozeView({ exams, doctors }: { exams: Examination[]; doctors: Doct
         return (
           <div key={e.id} className="kartica px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-wider">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-[0.08em]">
                 Dijagnoza
               </span>
               <span className="text-xs text-gray-500">
@@ -891,7 +891,7 @@ function TerapijaView({ exams, doctors }: { exams: Examination[]; doctors: Docto
         return (
           <div key={e.id} className="kartica px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 uppercase tracking-wider">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 uppercase tracking-[0.08em]">
                 Terapija
               </span>
               <span className="text-xs text-gray-500">

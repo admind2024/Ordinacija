@@ -12,7 +12,7 @@ import { SIMBOL, VALUTA } from '../../lib/brend';
 // PDV za odbitak je podrazumijevano isključen (uvozni PDV se plaća na carini).
 
 const VALUTE = [VALUTA, ...['EUR', 'USD', 'GBP', 'CHF', 'RSD', 'BAM', 'CNY', 'TRY', 'JPY', 'SEK', 'NOK', 'PLN', 'CZK', 'HUF'].filter((v) => v !== VALUTA)];
-const POLJE = 'w-full px-3 py-2 border border-border rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+const POLJE = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
 interface Props {
   dobavljaci: Dobavljac[];

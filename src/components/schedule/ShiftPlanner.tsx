@@ -255,8 +255,8 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Važi za</p>
-              <div className="grid grid-cols-3 gap-1 bg-gray-100 rounded-lg p-0.5">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-1.5">Važi za</p>
+              <div className="grid grid-cols-3 gap-1 bg-border/60 rounded-xl p-1">
                 {([['dan', 'Samo ovaj dan'], ['radna', 'Pon–pet'], ['sedmica', 'Cijelu sedmicu']] as [Opseg, string][]).map(([id, naziv]) => (
                   <button
                     key={id}

@@ -115,7 +115,7 @@ export default function ShiftReport() {
     });
   }
 
-  const inp = 'px-3 py-2 border border-border rounded-lg text-sm bg-white';
+  const inp = 'min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white';
 
   return (
     <div>

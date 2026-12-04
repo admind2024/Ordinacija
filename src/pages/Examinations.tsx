@@ -481,11 +481,11 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         <div className="flex items-center gap-3 ml-auto">
           <div className="text-center px-4 py-2 bg-primary-50 rounded-xl border border-primary-100">
             <p className="text-2xl font-bold text-primary-700">{todayCount}</p>
-            <p className="text-xs uppercase tracking-wider text-primary-700 font-medium">Danas</p>
+            <p className="text-xs uppercase tracking-[0.08em] text-primary-700 font-medium">Danas</p>
           </div>
           <div className="text-center px-4 py-2 bg-gray-50 rounded-xl border border-gray-200">
             <p className="text-2xl font-bold text-gray-700">{doctorPatients.length}</p>
-            <p className="text-xs uppercase tracking-wider text-gray-500 font-medium">Ukupno</p>
+            <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-medium">Ukupno</p>
           </div>
         </div>
       </div>
@@ -495,7 +495,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-3">
             <Clock size={16} className="text-primary-700" />
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">
               Raspored za danas ({todayAppointments.length})
             </h3>
           </div>
@@ -549,10 +549,10 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       {/* ====== SVI PACIJENTI ====== */}
       <div className="mb-4 flex items-center gap-2">
         <Users size={16} className="text-gray-500" />
-        <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">
           {searchQuery.trim() ? 'Rezultati pretrage — svi pacijenti' : 'Svi moji pacijenti'} ({filteredPatients.length})
         </h3>
-        <div className="ml-auto flex items-center gap-1 bg-gray-100 rounded-lg p-0.5">
+        <div className="ml-auto flex items-center gap-1 bg-border/60 rounded-xl p-1">
           <button
             onClick={() => setShowOnlyToday(false)}
             className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${!showOnlyToday ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}

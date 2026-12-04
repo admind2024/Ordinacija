@@ -214,7 +214,7 @@ export default function Vouchers() {
     });
   }
 
-  const inp = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus';
+  const inp = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <div>
@@ -285,7 +285,7 @@ export default function Vouchers() {
               {shown.map((v) => {
                 const [lbl, ton] = STATUS_STIL[statusOf(v)];
                 return (
-                  <tr key={v.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openDetail(v)}>
+                  <tr key={v.id} className="hover:bg-background cursor-pointer" onClick={() => openDetail(v)}>
                     <td className="px-4 py-2">
                       <button className="font-mono text-primary-700 hover:underline" onClick={(e) => { e.stopPropagation(); openDetail(v); }}>{v.broj}</button>
                       <span className="block text-xs text-gray-500">{v.tip === 'placeni' ? 'Plaćeni' : 'Poklon'}</span>
@@ -399,7 +399,7 @@ export default function Vouchers() {
             </div>
             {detail.napomena && <p className="text-sm text-gray-600 bg-gray-50 rounded-lg px-3 py-2">{detail.napomena}</p>}
             <div>
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Istorija</h3>
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em] mb-2">Istorija</h3>
               <ul className="divide-y divide-border border border-border rounded-lg text-sm">
                 {promjene.length === 0 && <li className="px-3 py-2 text-gray-500">Učitavanje…</li>}
                 {promjene.map((p) => (

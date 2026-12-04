@@ -293,7 +293,7 @@ export default function Notifications() {
       )}
 
       {/* Tabovi */}
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit mb-6 flex-wrap">
+      <div className="flex gap-1 bg-border/60 rounded-xl p-1 w-fit mb-6 flex-wrap">
         {[
           { key: 'config' as const, label: 'Konfiguracija' },
           { key: 'reminders' as const, label: 'Podsjetnici' },
@@ -315,7 +315,7 @@ export default function Notifications() {
       {tab === 'config' && (
         <div className="space-y-6">
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS API konfiguracija</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">SMS API konfiguracija</h3>
             <div className="space-y-4 max-w-md">
               <Input
                 label="API ključ *"
@@ -362,7 +362,7 @@ export default function Notifications() {
 
           {/* Test SMS slanje */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Pošalji test SMS</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Pošalji test SMS</h3>
             <div className="space-y-4 max-w-md">
               <Input
                 label="Broj telefona *"
@@ -396,7 +396,7 @@ export default function Notifications() {
           {/* Omni Messaging (Viber) konfiguracija */}
           <Card>
             <div className="flex items-center gap-2 mb-4">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Omni Messaging (Viber) — konfiguracija</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Omni Messaging (Viber) — konfiguracija</h3>
               <span className="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium">Viber Business</span>
             </div>
             <p className="text-xs text-gray-500 mb-4">
@@ -461,7 +461,7 @@ export default function Notifications() {
 
           {/* Test Viber slanje */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Pošalji test Viber poruku</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Pošalji test Viber poruku</h3>
             <div className="space-y-4 max-w-md">
               <Input
                 label="Broj telefona *"
@@ -502,7 +502,7 @@ export default function Notifications() {
         <div className="space-y-6">
           {/* Aktivne notifikacije */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Aktivne notifikacije</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Aktivne notifikacije</h3>
             <div className="space-y-3">
               {[
                 { name: 'Potvrda zakazivanja', active: configured, kanal: 'SMS pri kreiranju termina' },
@@ -527,7 +527,7 @@ export default function Notifications() {
           <Card>
             <div className="flex items-center gap-2 mb-4">
               <Clock size={18} className="text-blue-600" />
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Automatski SMS podsjetnici</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Automatski SMS podsjetnici</h3>
             </div>
 
             <div className="space-y-4 max-w-md">
@@ -605,7 +605,7 @@ export default function Notifications() {
 
           {/* Status podsjetnika */}
           <Card>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Status</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Status</h3>
             <div className="flex items-center gap-3 mb-3">
               <div className={`w-2 h-2 rounded-full ${reminderEnabled && configured ? 'bg-green-500 animate-pulse' : 'bg-gray-300'}`} />
               <p className="text-sm text-gray-700">
@@ -638,7 +638,7 @@ export default function Notifications() {
 
       {tab === 'templates' && (
         <Card>
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">SMS šabloni</h3>
+          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">SMS šabloni</h3>
           <div className="space-y-3">
             {[
               { name: 'Potvrda zakazivanja', text: 'Postovani/a {ime}, vas termin je zakazan za {datum} u {vrijeme}h. Ljekar: {doctor}.' },
@@ -658,7 +658,7 @@ export default function Notifications() {
       {tab === 'log' && (
         <Card padding={false}>
           <div className="px-6 py-4 border-b border-border">
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Log poslanih poruka</h3>
+            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Log poslanih poruka</h3>
           </div>
           {smsLog.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-gray-500">
@@ -725,7 +725,7 @@ export default function Notifications() {
           <Card>
             <div className="flex items-center gap-2 mb-4">
               <BarChart3 size={18} className="text-blue-600" />
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Po tipu poruke</h3>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Po tipu poruke</h3>
             </div>
             <div className="space-y-3">
               {Object.entries(stats.byTip).map(([tip, data]) => (
@@ -761,7 +761,7 @@ export default function Notifications() {
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-2">
                   <Filter size={16} className="text-gray-500" />
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Detaljan izvještaj</h3>
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Detaljan izvještaj</h3>
                 </div>
                 <div className="flex gap-2 flex-wrap items-center">
                   <input

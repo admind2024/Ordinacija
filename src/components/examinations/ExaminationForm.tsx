@@ -241,7 +241,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
 
       {/* ================= Sa strane: prethodna posjeta i dodaci iz kartona ================= */}
       {(previousExam || bocno) && (
-        <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 flex flex-col gap-4">
+        <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 xl:sticky xl:top-1 flex flex-col gap-4">
           {previousExam && (
             <section aria-labelledby={`${uid}-prethodna`} className="kartica p-5">
               <div className="flex items-baseline justify-between gap-3">

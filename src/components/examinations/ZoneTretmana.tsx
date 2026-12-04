@@ -112,8 +112,8 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
             </div>
           </div>
 
-          <div className="flex flex-col @2xl:flex-row gap-4">
-            <div className="flex flex-wrap gap-3 @2xl:max-w-[calc(100%-15rem)]">
+          <div className="flex flex-col @xl:flex-row gap-4">
+            <div className="flex flex-wrap gap-3 @xl:max-w-[calc(100%-15rem)]">
               {pogledi.map((p) => {
                 const opis = POGLEDI[figura][p];
                 const [ix, iy, iw, ih] = opis.isjecak;

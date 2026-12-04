@@ -9,9 +9,11 @@ interface HeaderProps {
   onOpenMenu?: () => void;
   /** Stranica sama ispisuje naslov (Početna): ovdje ostaje samo za čitače ekrana. */
   tihNaslov?: boolean;
+  /** Element u koji stranica upisuje svoju radnju (createPortal). */
+  akcijeRef?: (el: HTMLElement | null) => void;
 }
 
-export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, tihNaslov }: HeaderProps) {
+export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, tihNaslov, akcijeRef }: HeaderProps) {
   const { user } = useAuth();
   const { establishments, aktivnaJedinicaId, aktivnaJedinica, mozeBiratiJedinicu, setAktivnaJedinica } = useCalendar();
 
@@ -37,6 +39,7 @@ export default function Header({ sectionName = BREND.kratkiNaziv, onOpenMenu, ti
       </div>
 
       <div className="flex items-center gap-1.5 xs:gap-2 shrink-0">
+        <div ref={akcijeRef} className="contents" />
         {/* Poslovna jedinica: admin bira, radnik samo vidi svoju */}
         {establishments.length > 1 && (
           mozeBiratiJedinicu ? (

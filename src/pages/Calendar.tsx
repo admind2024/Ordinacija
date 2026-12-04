@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCalendar } from '../contexts/CalendarContext';
 import CalendarToolbar from '../components/calendar/CalendarToolbar';
 import FilterPanel from '../components/calendar/FilterPanel';
@@ -44,6 +45,16 @@ function CalendarContent() {
     setDefaultTime(undefined);
     setModalOpen(true);
   }, []);
+
+  // Sa Pocetne ("Novi termin") stizemo sa nalogom da odmah otvorimo formu
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if ((location.state as { noviTermin?: boolean } | null)?.noviTermin) {
+      handleNewAppointment();
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.state, location.pathname, navigate, handleNewAppointment]);
 
   const handleSlotClick = useCallback((date: Date, time: string) => {
     setEditingAppointment(null);

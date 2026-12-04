@@ -8,6 +8,8 @@ import { BREND } from '../../lib/brend';
 export default function Layout() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Mjesto u zaglavlju u koje stranica upisuje svoju glavnu radnju (npr. Novi termin na Pocetnoj)
+  const [akcijeCilj, setAkcijeCilj] = useState<HTMLElement | null>(null);
   const location = useLocation();
 
   // Zatvori mobile drawer pri promjeni rute
@@ -38,11 +40,12 @@ export default function Layout() {
           sectionName={sectionName}
           onOpenMenu={() => setMobileOpen(true)}
           tihNaslov={location.pathname === '/'}
+          akcijeRef={setAkcijeCilj}
         />
 
         {/* Donji padding = BottomNav visina + safe-area na mobilnom; obicno na desktopu */}
         <main className="p-3 md:ps-[18px] md:pe-8 md:pt-0 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-7">
-          <Outlet />
+          <Outlet context={{ akcijeCilj }} />
         </main>
       </div>
 

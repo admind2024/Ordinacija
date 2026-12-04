@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 
 import { Phone, Search, Users, Clock } from 'lucide-react';
@@ -249,6 +250,21 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       }
     }
   }, [appointments, loggedDoctor.id]);
+
+  // Sa Pocetne ("Otvori karton") stizemo sa pacijentom i terminom: otvori karton odmah
+  const location = useLocation();
+  const navigate = useNavigate();
+  const ulaz = location.state as { patientId?: string; appointmentId?: string } | null;
+  const ulazPacijent = ulaz?.patientId;
+  const ulazTermin = ulaz?.appointmentId;
+  useEffect(() => {
+    if (!ulazPacijent) return;
+    const apt = ulazTermin ? appointments.find((a) => a.id === ulazTermin) : undefined;
+    if (ulazTermin && !apt && appointments.length === 0) return; // termini se jos ucitavaju
+    void loadPatientData(ulazPacijent, apt);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [ulazPacijent, ulazTermin, appointments, loadPatientData, navigate, location.pathname]);
+
 
   async function handleSave(data: Partial<Examination>, finish: boolean, print: boolean = false) {
     if (!selectedAppointment || !patient) return;

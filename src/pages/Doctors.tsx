@@ -83,7 +83,7 @@ export default function Doctors() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="space-y-6">
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-3">Kontakt</h3>
+              <h3 className="text-base font-semibold text-gray-900 mb-3">Kontakt</h3>
               <div className="space-y-2 text-sm">
                 {selected.telefon && (
                   <a href={`tel:${selected.telefon}`} className="flex items-center gap-2 text-primary-700">
@@ -99,7 +99,7 @@ export default function Doctors() {
             </Card>
 
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-3">Ordinacije</h3>
+              <h3 className="text-base font-semibold text-gray-900 mb-3">Ordinacije</h3>
               <div className="space-y-1">
                 {rooms.map((room) => (
                   <div key={room.id} className="flex items-center gap-2 text-sm text-gray-600">

@@ -473,8 +473,8 @@ export default function SurveyPage() {
             </div>
           ) : (
             <Card padding={false}>
-              <div className="px-6 py-4 border-b border-border bg-gray-50">
-                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">Odgovori</h3>
+              <div className="px-[18px] md:px-6 py-4 border-b border-border">
+                <h3 className="text-base font-semibold text-gray-900">Odgovori</h3>
               </div>
               <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
                 {filteredResponses.map((r) => {

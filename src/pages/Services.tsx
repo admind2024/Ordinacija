@@ -152,10 +152,11 @@ export default function Services() {
         className="max-w-sm mb-4"
       />
 
-      <div className="grid grid-cols-3 gap-3 mb-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
         <Stat naslov="Usluga" vrijednost={services.length} />
         <Stat naslov="Kategorija" vrijednost={serviceCategories.length} />
         <Stat
+          className="col-span-2 sm:col-span-1"
           naslov="Prosječna cijena"
           vrijednost={iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
           ton="teal"

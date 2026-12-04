@@ -148,7 +148,7 @@ export default function Establishment() {
         <Card>
           <div className="flex items-center gap-2 mb-4">
             <Building2 size={18} className="text-primary-700" />
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Podaci o ustanovi</h3>
+            <h3 className="text-base font-semibold text-gray-900">Podaci o ustanovi</h3>
           </div>
           <div className="space-y-4">
             <Input label="Naziv ustanove *" value={form.naziv} onChange={(e) => update('naziv', e.target.value)} />
@@ -181,7 +181,7 @@ export default function Establishment() {
 
         {/* Ordinacije i oprema */}
         <Card>
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-4">Ordinacije i oprema</h3>
+          <h3 className="text-base font-semibold text-gray-900 mb-4">Ordinacije i oprema</h3>
           <p className="text-xs text-gray-500 mb-3">Klikni na naziv da ga promijeniš, pa Sačuvaj.</p>
           <div className="space-y-2">
             {rooms.map((room) => {

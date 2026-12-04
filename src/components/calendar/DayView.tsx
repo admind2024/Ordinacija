@@ -117,7 +117,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
         <div className="flex bg-border/60 rounded-xl p-1" role="group" aria-label="Kolone dnevnog prikaza">
           {([['ljekari', 'Ljekari'], ['ordinacije', 'Ordinacije / oprema']] as [Kolone, string][]).map(([k, l]) => (
             <button key={k} onClick={() => promijeniKolone(k)} aria-pressed={kolone === k}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${kolone === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
+              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${kolone === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>
               {l}
             </button>
           ))}

@@ -24,7 +24,7 @@ export default function ServiceCatalog() {
   return (
     <Card padding={false}>
       <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em]">Katalog usluga</h3>
+        <h3 className="text-base font-semibold text-gray-900">Katalog usluga</h3>
         <span className="text-xs text-gray-500">{services.length} usluga</span>
       </div>
 

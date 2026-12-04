@@ -264,7 +264,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                     aria-pressed={opseg === id}
                     onClick={() => setOpseg(id)}
                     className={`px-2 py-2 text-xs font-medium rounded-md transition-colors ${
-                      opseg === id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                      opseg === id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     {naziv}

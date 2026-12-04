@@ -33,7 +33,7 @@ export default function Stat({ naslov, vrijednost, jedinica, opis, ton = 'bez', 
         {vrijednost}
         {jedinica && <span className="text-sm font-medium tracking-normal text-gray-600 ms-1">{jedinica}</span>}
       </p>
-      {opis && <p className="text-[13px] text-gray-600 mt-0.5 truncate">{opis}</p>}
+      {opis && <p className="text-[13px] leading-snug text-gray-600 mt-0.5 line-clamp-2">{opis}</p>}
     </div>
   );
 }

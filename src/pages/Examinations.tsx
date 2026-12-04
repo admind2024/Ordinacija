@@ -495,7 +495,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-3">
             <Clock size={16} className="text-primary-700" />
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">
+            <h3 className="text-base font-semibold text-gray-900">
               Raspored za danas ({todayAppointments.length})
             </h3>
           </div>
@@ -549,7 +549,7 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
       {/* ====== SVI PACIJENTI ====== */}
       <div className="mb-4 flex items-center gap-2">
         <Users size={16} className="text-gray-500" />
-        <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">
+        <h3 className="text-base font-semibold text-gray-900">
           {searchQuery.trim() ? 'Rezultati pretrage — svi pacijenti' : 'Svi moji pacijenti'} ({filteredPatients.length})
         </h3>
         <div className="ml-auto flex items-center gap-1 bg-border/60 rounded-xl p-1">

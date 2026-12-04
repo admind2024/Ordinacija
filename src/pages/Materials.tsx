@@ -323,7 +323,7 @@ export default function Materials() {
 
           {usageSummary.length > 0 && (
             <Card>
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-[0.08em] mb-3">Ukupan utrošak po materijalu</h3>
+              <h3 className="text-base font-semibold text-gray-900 mb-3">Ukupan utrošak po materijalu</h3>
               <div className="space-y-2">
                 {usageSummary.map((s) => (
                   <div key={s.naziv} className="flex items-center justify-between py-2 border-b border-border last:border-0">
@@ -336,7 +336,7 @@ export default function Materials() {
           )}
 
           <Card padding={false}>
-            <div className="px-6 py-3 border-b border-border bg-gray-50 flex items-center gap-4 text-xs font-semibold text-gray-500 uppercase">
+            <div className="px-[18px] md:px-6 py-3 border-b border-border flex items-center gap-4 text-xs font-semibold text-gray-500 uppercase">
               <span className="w-24">Datum</span>
               <span className="flex-1">Materijal</span>
               <span className="w-20 text-center">Količina</span>

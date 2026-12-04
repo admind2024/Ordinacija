@@ -9,7 +9,7 @@ interface TabsProps<T extends string> {
 export default function Tabs<T extends string>({ tabs, active, onChange, label }: TabsProps<T>) {
   return (
     <div className="-mx-3 md:mx-0 px-3 md:px-0 overflow-x-auto mb-6">
-      <div role="tablist" aria-label={label} className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-max md:w-fit">
+      <div role="tablist" aria-label={label} className="flex gap-1 bg-border/60 rounded-xl p-1 w-max md:w-fit">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -17,7 +17,7 @@ export default function Tabs<T extends string>({ tabs, active, onChange, label }
             type="button"
             aria-selected={active === t.id}
             onClick={() => onChange(t.id)}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap
+            className={`px-4 py-1.5 text-sm font-medium rounded-[9px] transition-colors whitespace-nowrap
               focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
               ${active === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >

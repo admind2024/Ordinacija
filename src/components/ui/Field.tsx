@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 // Zajednicki izgled polja za unos (Input, Select, Textarea).
-export const poljeKlase = `w-full px-3 py-2 border rounded-lg text-sm transition-colors
+export const poljeKlase = `w-full min-h-10 px-3 py-2 border rounded-xl text-sm transition-colors
   bg-white border-control
   focus:outline-none focus:ring-2 focus:ring-focus focus:border-primary-500
   placeholder:text-gray-400

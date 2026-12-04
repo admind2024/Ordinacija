@@ -35,7 +35,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
         tabIndex={-1}
         data-bijela-podloga
         className={`relative bg-surface shadow-xl w-full flex flex-col focus:outline-none
-          h-full md:h-auto md:max-h-[90vh] md:rounded-xl md:mx-4 md:my-4
+          h-full md:h-auto md:max-h-[90vh] md:rounded-[1.25rem] md:overflow-hidden md:mx-4 md:my-4
           ${sizeClasses[size]} safe-top safe-bottom`}
       >
         <div className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 border-b border-border sticky top-0 bg-surface z-10">

@@ -69,7 +69,7 @@ export default function KartonAkcije({ patient }: { patient: Patient }) {
               {radi && <Loader2 size={13} className="animate-spin" />}{radi && radi !== 'stampa' && radi !== 'zip' && radi !== 'email' ? radi : radi ? 'Pripremam…' : poruka}
             </p>
           )}
-          <p className="px-3 pt-1 pb-2 text-[11px] text-gray-500 flex items-center gap-1"><FileDown size={12} /> Sve akcije se bilježe u logu.</p>
+          <p className="px-3 pt-1 pb-2 text-xs text-gray-500 flex items-center gap-1"><FileDown size={12} /> Sve akcije se bilježe u logu.</p>
         </div>
       )}
     </div>

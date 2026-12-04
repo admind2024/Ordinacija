@@ -73,7 +73,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                         <p className="text-sm font-semibold text-gray-900">
                           {format(parseISO(apt.pocetak), 'HH:mm')}
                         </p>
-                        <p className="text-[10px] md:text-xs text-gray-500">{duration} min</p>
+                        <p className="text-xs text-gray-500">{duration} min</p>
                       </div>
 
                       {/* Status bar */}
@@ -89,7 +89,7 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                             {patient ? `${patient.ime} ${patient.prezime}` : 'Nepoznat'}
                           </p>
                           <span
-                            className="text-[10px] px-1.5 md:px-2 py-0.5 rounded-full font-medium shrink-0"
+                            className="text-xs px-1.5 md:px-2 py-0.5 rounded-full font-medium shrink-0"
                             style={{
                               backgroundColor: APPOINTMENT_STATUS_COLORS[apt.status] + '20',
                               color: APPOINTMENT_STATUS_COLORS[apt.status],
@@ -100,12 +100,12 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                         </div>
 
                         {apt.services && apt.services.length > 0 && (
-                          <p className="text-[11px] md:text-xs text-gray-500 mt-0.5 truncate">
+                          <p className="text-xs text-gray-500 mt-0.5 truncate">
                             {apt.services.map((s) => s.naziv).join(', ')}
                           </p>
                         )}
 
-                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-[10px] md:text-xs text-gray-500 flex-wrap">
+                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-xs text-gray-500 flex-wrap">
                           {doctor && (
                             <span className="flex items-center gap-1 truncate">
                               <Stethoscope size={11} className="shrink-0" />

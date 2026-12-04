@@ -374,7 +374,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                         </span>
                       </div>
                       <span
-                        className="text-[10px] px-2 py-0.5 rounded-full font-medium"
+                        className="text-xs px-2 py-0.5 rounded-full font-medium"
                         style={{
                           backgroundColor: APPOINTMENT_STATUS_COLORS[apt.status] + '20',
                           color: APPOINTMENT_STATUS_COLORS[apt.status],
@@ -391,7 +391,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                         </span>
                       )}
                       {room && <span>· {room.naziv}</span>}
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 font-medium text-[11px]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 font-medium text-xs">
                         <MapPin size={10} /> {jedinicaNaziv(apt.establishment_id)}
                       </span>
                       {total > 0 && (
@@ -401,7 +401,7 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                     {apt.services && apt.services.length > 0 && (
                       <div className="flex flex-wrap gap-1 mb-2">
                         {apt.services.map((s, i) => (
-                          <span key={i} className="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">
+                          <span key={i} className="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">
                             {s.naziv}
                           </span>
                         ))}
@@ -493,9 +493,9 @@ export default function PatientCard({ patient, appointments, onBack, onEdit, onD
                       <p className={`text-sm font-semibold ${isActive ? 'text-red-700' : 'text-gray-500'}`}>
                         {iznos(Number(d.preostalo), 2)}
                       </p>
-                      <p className="text-[10px] text-gray-500">od {iznos(Number(d.iznos), 2)}</p>
+                      <p className="text-xs text-gray-500">od {iznos(Number(d.iznos), 2)}</p>
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${isActive ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
                       {isActive ? 'Aktivan' : 'Placen'}
                     </span>
                   </div>
@@ -536,7 +536,7 @@ function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string;
     <div className="flex items-start gap-2 text-gray-600">
       <span className="text-gray-500 mt-0.5">{icon}</span>
       <div className="flex-1 min-w-0">
-        <p className="text-[11px] text-gray-500">{label}</p>
+        <p className="text-xs text-gray-500">{label}</p>
         <p className="text-sm">{value}</p>
       </div>
     </div>

@@ -72,7 +72,7 @@ export default function BackofficeLayout() {
       >
         <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-white/55">{BREND.kratkiNaziv}</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-white/55">{BREND.kratkiNaziv}</p>
             <p className="font-semibold text-sm truncate">Backoffice</p>
           </div>
           <button
@@ -100,7 +100,7 @@ export default function BackofficeLayout() {
             if (!vidljive.length) return null;
             return (
               <div key={grupa.naziv} className="px-2 mb-5">
-                <p className="px-3 mb-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/45">{grupa.naziv}</p>
+                <p className="px-3 mb-1.5 text-xs font-medium uppercase tracking-[0.12em] text-white/45">{grupa.naziv}</p>
                 <ul className="space-y-1">
                   {vidljive.map((s) => (
                     <li key={s.putanja}>

@@ -272,7 +272,7 @@ export default function SurveyPage() {
               ${tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
             <t.icon size={14} /> {t.label}
             {t.key === 'odgovori' && responses.length > 0 && (
-              <span className="text-[10px] px-1.5 py-0.5 bg-primary-100 text-primary-700 rounded-full font-semibold">{responses.length}</span>
+              <span className="text-xs px-1.5 py-0.5 bg-primary-100 text-primary-700 rounded-full font-semibold">{responses.length}</span>
             )}
           </button>
         ))}
@@ -333,7 +333,7 @@ export default function SurveyPage() {
                       <h3 className="text-sm font-semibold text-gray-900 truncate">{s.naziv}</h3>
                       {s.opis && <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{s.opis}</p>}
                     </div>
-                    <span className={`shrink-0 ml-2 text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                    <span className={`shrink-0 ml-2 text-xs px-2 py-0.5 rounded-full font-semibold ${
                       s.aktivan ? 'bg-primary-50 text-primary-700' : 'bg-gray-100 text-gray-600'
                     }`}>
                       {s.aktivan ? 'Aktivna' : 'Neaktivna'}
@@ -481,7 +481,7 @@ export default function SurveyPage() {
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-medium text-gray-900">{r.patient_ime || 'Anonimno'}</span>
-                          {survey && <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary-50 text-primary-700 font-medium">{survey.naziv}</span>}
+                          {survey && <span className="text-xs px-2 py-0.5 rounded-full bg-primary-50 text-primary-700 font-medium">{survey.naziv}</span>}
                         </div>
                         <span className="text-xs text-gray-500">
                           {new Date(r.created_at).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}
@@ -527,9 +527,9 @@ export default function SurveyPage() {
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-semibold text-gray-700">Pitanja ({formPitanja.length})</label>
               <div className="flex gap-1">
-                <button onClick={() => addQuestion('rating')} className="px-2 py-1 text-[10px] font-medium rounded bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100">+ Ocjena</button>
-                <button onClick={() => addQuestion('yesno')} className="px-2 py-1 text-[10px] font-medium rounded bg-primary-50 text-primary-700 border border-primary-100 hover:bg-primary-100">+ Da/Ne</button>
-                <button onClick={() => addQuestion('text')} className="px-2 py-1 text-[10px] font-medium rounded bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100">+ Tekst</button>
+                <button onClick={() => addQuestion('rating')} className="px-2 py-1 text-xs font-medium rounded bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100">+ Ocjena</button>
+                <button onClick={() => addQuestion('yesno')} className="px-2 py-1 text-xs font-medium rounded bg-primary-50 text-primary-700 border border-primary-100 hover:bg-primary-100">+ Da/Ne</button>
+                <button onClick={() => addQuestion('text')} className="px-2 py-1 text-xs font-medium rounded bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100">+ Tekst</button>
               </div>
             </div>
             <div className="space-y-2">
@@ -539,7 +539,7 @@ export default function SurveyPage() {
                   <div className="flex-1 min-w-0">
                     <input value={q.text} onChange={(e) => updateQuestion(q.id, e.target.value)}
                       className="w-full px-2 py-1.5 bg-white border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-focus" />
-                    <span className="text-[10px] text-gray-500 mt-0.5 inline-block">{typeLabels[q.type]}</span>
+                    <span className="text-xs text-gray-500 mt-0.5 inline-block">{typeLabels[q.type]}</span>
                   </div>
                   <button onClick={() => removeQuestion(q.id)} className="text-gray-500 hover:text-red-500 mt-1.5 shrink-0">
                     <Trash2 size={14} />
@@ -590,7 +590,7 @@ export default function SurveyPage() {
               <button onClick={() => copyLink(previewSurvey)} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors">
                 <Copy size={12} /> Kopiraj link za pacijente
               </button>
-              <span className="text-[11px] text-gray-500 truncate">{getSurveyLink(previewSurvey)}</span>
+              <span className="text-xs text-gray-500 truncate">{getSurveyLink(previewSurvey)}</span>
             </div>
           </div>
         </Modal>

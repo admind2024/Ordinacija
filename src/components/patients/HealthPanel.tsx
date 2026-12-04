@@ -133,7 +133,7 @@ export default function HealthPanel({ patientId, data, error, onChanged }: Props
             <li key={a.id} className="py-2 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-gray-900">{a.naziv}
-                  <span className={`ml-2 text-[11px] px-1.5 py-0.5 rounded ${a.tezina === 'teska' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'}`}>{TEZINA_LABELS[a.tezina]}</span>
+                  <span className={`ml-2 text-xs px-1.5 py-0.5 rounded ${a.tezina === 'teska' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'}`}>{TEZINA_LABELS[a.tezina]}</span>
                 </p>
                 {a.reakcija && <p className="text-xs text-gray-500">{a.reakcija}</p>}
               </div>

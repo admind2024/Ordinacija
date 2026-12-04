@@ -168,11 +168,11 @@ export default function NoticeBoard() {
               {n.oznake.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1">
                   {n.oznake.map((o) => (
-                    <button key={o} onClick={() => setOznakaFilter(o)} className="text-[11px] px-1.5 py-0.5 rounded bg-white/70 text-gray-600 hover:bg-white">#{o}</button>
+                    <button key={o} onClick={() => setOznakaFilter(o)} className="text-xs px-1.5 py-0.5 rounded bg-white/70 text-gray-600 hover:bg-white">#{o}</button>
                   ))}
                 </div>
               )}
-              <footer className="mt-auto pt-3 flex items-center justify-between gap-2 text-[11px] text-gray-500">
+              <footer className="mt-auto pt-3 flex items-center justify-between gap-2 text-xs text-gray-500">
                 <span className="truncate">
                   {n.dodijeljeno_user_id ? <>za <strong className="text-gray-700">{imeKorisnika(n.dodijeljeno_user_id)}</strong> · </> : null}
                   {formatDistanceToNow(parseISO(n.created_at), { locale: sr, addSuffix: true })}

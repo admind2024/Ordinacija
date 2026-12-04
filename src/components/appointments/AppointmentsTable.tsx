@@ -216,11 +216,11 @@ export default function AppointmentsTable() {
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: APPOINTMENT_STATUS_COLORS[r.a.status] }} />
                       {APPOINTMENT_STATUS_LABELS[r.a.status]}
                     </span>
-                    {r.a.confirmed_at && <span className="block text-[11px] text-success">potvrdio pacijent</span>}
+                    {r.a.confirmed_at && <span className="block text-xs text-success">potvrdio pacijent</span>}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">
                     {eur(r.ukupno)}
-                    {r.popust > 0 && <span className="block text-[11px] text-gray-500">popust {eur(r.popust)}</span>}
+                    {r.popust > 0 && <span className="block text-xs text-gray-500">popust {eur(r.popust)}</span>}
                   </td>
                   <td className={`px-3 py-2 text-right tabular-nums ${r.stanjeNaplate === 'neplaceno' ? 'text-danger' : r.stanjeNaplate === 'djelimicno' ? 'text-warning' : 'text-gray-700'}`}>
                     {eur(r.placeno)}

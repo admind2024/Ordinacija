@@ -432,7 +432,7 @@ export default function Dashboard() {
         </div>
         <div className="px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 bg-primary-50 border border-primary-100 rounded-xl shrink-0 text-center">
           <p className="fluid-small font-semibold text-primary-700 whitespace-nowrap">{format(new Date(), 'd. MMM', { locale: sr })}</p>
-          <p className="text-[9px] md:text-[10px] text-primary-700 uppercase tracking-wider">{format(new Date(), 'EEEE', { locale: sr })}</p>
+          <p className="text-xs text-primary-700 uppercase tracking-wider">{format(new Date(), 'EEEE', { locale: sr })}</p>
         </div>
       </div>
 
@@ -496,7 +496,7 @@ export default function Dashboard() {
                           </span>
                         )}
                         <span
-                          className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold"
+                          className="text-xs px-1.5 py-0.5 rounded-full font-semibold"
                           style={{
                             backgroundColor: (APPOINTMENT_STATUS_COLORS[apt.status] || '#888') + '20',
                             color: APPOINTMENT_STATUS_COLORS[apt.status] || '#888',
@@ -541,7 +541,7 @@ export default function Dashboard() {
                           : 'hover:bg-gray-50 text-gray-600'
                     }`}
                   >
-                    <p className="text-[10px] uppercase">{format(day, 'EEE', { locale: sr })}</p>
+                    <p className="text-xs uppercase">{format(day, 'EEE', { locale: sr })}</p>
                     <p className={`text-lg font-bold ${isSelected ? 'text-white' : ''}`}>{format(day, 'd')}</p>
                     {hasApts && !isSelected && <div className="w-1 h-1 rounded-full bg-primary-500 mx-auto mt-0.5" />}
                   </button>
@@ -628,7 +628,7 @@ export default function Dashboard() {
                         <p className="text-sm font-medium text-gray-900 truncate">
                           {exam.patient ? `${exam.patient.ime} ${exam.patient.prezime}` : '—'}
                         </p>
-                        <p className="text-[11px] md:text-xs text-gray-500 truncate">
+                        <p className="text-xs text-gray-500 truncate">
                           {exam.doctor ? `${exam.doctor.titula || 'Dr'} ${exam.doctor.ime} ${exam.doctor.prezime}` : ''}
                           {exam.appointmentServices && exam.appointmentServices.length > 0
                             ? ` — ${exam.appointmentServices.map((s: any) => s.naziv).join(', ')}`
@@ -646,7 +646,7 @@ export default function Dashboard() {
                                 <span className="text-gray-500 font-normal">/</span>
                                 <span className="text-gray-600">{iznos(total, 2)}</span>
                               </span>
-                              <p className="text-[9px] text-orange-600 font-semibold mt-0.5 uppercase tracking-wider">
+                              <p className="text-xs text-orange-600 font-semibold mt-0.5 uppercase tracking-wider">
                                 Dug {iznos(remainingDebt, 2)}
                               </p>
                             </>
@@ -658,7 +658,7 @@ export default function Dashboard() {
                                 {iznos(total, 2)}
                               </span>
                               {!isFullyPaid && (
-                                <p className="text-[9px] text-amber-600 font-semibold mt-0.5 uppercase tracking-wider">Nije naplaceno</p>
+                                <p className="text-xs text-amber-600 font-semibold mt-0.5 uppercase tracking-wider">Nije naplaceno</p>
                               )}
                             </>
                           )}
@@ -798,7 +798,7 @@ export default function Dashboard() {
                 {payExam.patient ? `${payExam.patient.ime} ${payExam.patient.prezime}` : 'Pacijent'}
               </p>
               {payExam.patient?.popust && payExam.patient.popust > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-100">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-100">
                   Stalni popust {payExam.patient.popust}%
                 </span>
               )}
@@ -841,7 +841,7 @@ export default function Dashboard() {
                       }}
                       className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-focus focus:border-primary-500 tabular-nums"
                     />
-                    <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none">%</span>
+                    <span className="absolute right-1 top-1/2 -translate-y-1/2 text-xs text-gray-500 pointer-events-none">%</span>
                   </div>
                   {payExam.patient?.popust && payExam.patient.popust > 0 && payPopust !== payExam.patient.popust && (
                     <button
@@ -851,7 +851,7 @@ export default function Dashboard() {
                         setPayPopust(val);
                         setPayAmount(Math.max(0, payBruto * (1 - val / 100)));
                       }}
-                      className="text-[10px] text-primary-700 hover:text-primary-800 underline"
+                      className="text-xs text-primary-700 hover:text-primary-800 underline"
                     >
                       stalni {payExam.patient.popust}%
                     </button>
@@ -937,7 +937,7 @@ export default function Dashboard() {
                   <p className={`text-sm font-medium ${payFiskalizuj ? 'text-amber-900' : 'text-gray-700'}`}>
                     Fiskalizacija
                   </p>
-                  <p className="text-[11px] text-gray-500">Izdaj fiskalni racun</p>
+                  <p className="text-xs text-gray-500">Izdaj fiskalni racun</p>
                 </div>
               </div>
               <div className={`w-9 h-5 rounded-full transition-colors relative ${payFiskalizuj ? 'bg-amber-500' : 'bg-gray-300'}`}>
@@ -953,7 +953,7 @@ export default function Dashboard() {
                   <p className="text-sm font-semibold text-red-700">
                     Preostaje dug: {iznosSaKodom((payZaNaplatu - payAmount), 2)}
                   </p>
-                  <p className="text-[11px] text-red-600 mt-0.5">
+                  <p className="text-xs text-red-600 mt-0.5">
                     Kreirace se dugovanje za {payExam.patient?.ime} {payExam.patient?.prezime}.
                   </p>
                 </div>
@@ -1066,7 +1066,7 @@ function KpiCard({ icon, label, value, bg, iconColor }: {
       </div>
       <div className="min-w-0 flex-1">
         <p className="fluid-h2 font-bold text-gray-900 truncate leading-tight">{value}</p>
-        <p className="text-[10px] xs:text-[11px] md:text-xs text-gray-500 truncate">{label}</p>
+        <p className="text-xs text-gray-500 truncate">{label}</p>
       </div>
     </div>
   );

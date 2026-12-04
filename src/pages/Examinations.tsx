@@ -454,11 +454,11 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
         <div className="flex items-center gap-3 ml-auto">
           <div className="text-center px-4 py-2 bg-primary-50 rounded-xl border border-primary-100">
             <p className="text-2xl font-bold text-primary-700">{todayCount}</p>
-            <p className="text-[10px] uppercase tracking-wider text-primary-700 font-medium">Danas</p>
+            <p className="text-xs uppercase tracking-wider text-primary-700 font-medium">Danas</p>
           </div>
           <div className="text-center px-4 py-2 bg-gray-50 rounded-xl border border-gray-200">
             <p className="text-2xl font-bold text-gray-700">{doctorPatients.length}</p>
-            <p className="text-[10px] uppercase tracking-wider text-gray-500 font-medium">Ukupno</p>
+            <p className="text-xs uppercase tracking-wider text-gray-500 font-medium">Ukupno</p>
           </div>
         </div>
       </div>
@@ -504,12 +504,12 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
                       {t.ime} {t.prezime}
                     </p>
                     {t.services && (
-                      <p className="text-[11px] text-gray-500 truncate">{t.services}</p>
+                      <p className="text-xs text-gray-500 truncate">{t.services}</p>
                     )}
                   </div>
                   {/* Iznos */}
                   {/* Status badge — prominentniji za završene */}
-                  <span className={`text-[10px] px-2.5 py-1 rounded-full font-bold shrink-0 ${sc.cls}`}>
+                  <span className={`text-xs px-2.5 py-1 rounded-full font-bold shrink-0 ${sc.cls}`}>
                     {sc.label}
                   </span>
                 </button>
@@ -571,12 +571,12 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
                     </p>
                   </div>
                   {hasToday && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold shrink-0">
+                    <span className="text-xs px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold shrink-0">
                       Danas
                     </span>
                   )}
                 </div>
-                <div className="flex items-center justify-between text-[11px] pl-11">
+                <div className="flex items-center justify-between text-xs pl-11">
                   {dp.telefon ? (
                     <span className="flex items-center gap-1 text-gray-500 truncate">
                       <Phone size={10} /> {dp.telefon}

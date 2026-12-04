@@ -156,7 +156,7 @@ export default function WaitingList({ onCountChange }: { onCountChange?: (n: num
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold text-gray-900 truncate">{ime(s)}</p>
-                    {!s.patient_id && <span className="text-[11px] px-1.5 py-0.5 rounded bg-accent-100 text-accent-800">bez kartona</span>}
+                    {!s.patient_id && <span className="text-xs px-1.5 py-0.5 rounded bg-accent-100 text-accent-800">bez kartona</span>}
                     <span className="text-xs text-gray-500">čeka {formatDistanceToNow(parseISO(s.created_at), { locale: sr })}</span>
                   </div>
                   <p className="text-sm text-gray-600 mt-0.5">

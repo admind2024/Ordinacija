@@ -174,7 +174,7 @@ export default function DocumentsPanel({ patientId }: { patientId: string }) {
             <button type="button" onClick={() => fileRef.current?.click()} className="mt-1 text-sm font-medium text-primary-700 hover:underline">izaberite sa računara</button>
             <input ref={fileRef} type="file" multiple className="sr-only" aria-label="Izaberi fajlove"
               accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx" onChange={(e) => izaberi(e.target.files)} />
-            <p className="mt-2 text-[11px] text-gray-500">PDF, slike, Word · do 20 MB po fajlu</p>
+            <p className="mt-2 text-xs text-gray-500">PDF, slike, Word · do 20 MB po fajlu</p>
             {files.length > 0 && (
               <ul className="mt-3 text-sm text-gray-700 text-left space-y-0.5">
                 {files.map((f) => <li key={f.name} className="truncate">• {f.name} <span className="text-gray-500">{velicina(f.size)}</span></li>)}

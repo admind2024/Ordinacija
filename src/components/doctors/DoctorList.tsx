@@ -37,8 +37,8 @@ export default function DoctorList({ onSelect }: DoctorListProps) {
       {grouped.map(({ role, label, members }) => (
         <div key={role}>
           <div className="flex items-center gap-2 mb-3">
-            <h3 className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">{label}</h3>
-            <span className="text-[11px] text-gray-500">({members.length})</span>
+            <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold">{label}</h3>
+            <span className="text-xs text-gray-500">({members.length})</span>
             <div className="flex-1 h-px bg-border" />
           </div>
 
@@ -89,7 +89,7 @@ export default function DoctorList({ onSelect }: DoctorListProps) {
 
                 {/* Status + arrow */}
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                     doctor.aktivan ? 'bg-primary-50 text-primary-700' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {doctor.aktivan ? 'Aktivan' : 'Neaktivan'}

@@ -91,7 +91,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                     {patient.ime} {patient.prezime}
                   </p>
                   {dug > 0 && (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-[10px]">
+                    <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold text-xs">
                       {iznos(dug, 0)}
                     </span>
                   )}
@@ -102,7 +102,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                     {patient.tagovi.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium ${tagColors[tag] || 'bg-gray-100 text-gray-600'}`}
+                        className={`px-1.5 py-0.5 rounded-full text-xs font-medium ${tagColors[tag] || 'bg-gray-100 text-gray-600'}`}
                       >
                         {tag}
                       </span>
@@ -159,9 +159,9 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
                             {patient.ime} {patient.prezime}
                           </p>
                           {patient.email ? (
-                            <p className="text-[11px] text-gray-500 truncate">{patient.email}</p>
+                            <p className="text-xs text-gray-500 truncate">{patient.email}</p>
                           ) : patient.ime_roditelja ? (
-                            <p className="text-[11px] text-gray-500 truncate">Roditelj: {patient.ime_roditelja}</p>
+                            <p className="text-xs text-gray-500 truncate">Roditelj: {patient.ime_roditelja}</p>
                           ) : null}
                         </div>
                       </div>
@@ -213,7 +213,7 @@ export default function PatientList({ onSelect, onNew }: PatientListProps) {
       {/* Paginacija — unified mobile + desktop */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between mt-4 px-3 md:px-4 py-2 md:py-3 border border-border rounded-xl bg-gray-50">
-          <span className="text-[11px] md:text-xs text-gray-500">
+          <span className="text-xs text-gray-500">
             {page * PAGE_SIZE + 1}-{Math.min((page + 1) * PAGE_SIZE, filteredPatients.length)} / {filteredPatients.length}
           </span>
           <div className="flex items-center gap-1">

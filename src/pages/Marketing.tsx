@@ -404,49 +404,49 @@ function IzvjestajTab() {
           {/* Summary stats — 2 kartice po redu na mobilnom, 3/6 na desktopu */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 xs:gap-3">
             <div className="bg-white border border-border rounded-xl p-3 md:p-4">
-              <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Ukupno</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider">Ukupno</p>
               <p className="fluid-h2 font-bold text-gray-900 leading-tight">{stats.total}</p>
-              <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{campaigns.length} kamp.</p>
+              <p className="text-xs text-gray-500 mt-0.5">{campaigns.length} kamp.</p>
             </div>
             <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <CheckCircle size={12} className="text-purple-600" />
-                <p className="text-[10px] xs:text-xs text-purple-700 font-semibold uppercase tracking-wider">Viber ✓</p>
+                <p className="text-xs text-purple-700 font-semibold uppercase tracking-wider">Viber ✓</p>
               </div>
               <p className="fluid-h2 font-bold text-purple-700 leading-tight">{stats.viberDelivered}</p>
-              <p className="text-[10px] xs:text-xs text-purple-600/70 mt-0.5">{pct(stats.viberDelivered, stats.total)}% uk.</p>
+              <p className="text-xs text-purple-600/70 mt-0.5">{pct(stats.viberDelivered, stats.total)}% uk.</p>
             </div>
             <div className="bg-green-50 border border-green-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <Eye size={12} className="text-green-600" />
-                <p className="text-[10px] xs:text-xs text-green-700 font-semibold uppercase tracking-wider">Seen</p>
+                <p className="text-xs text-green-700 font-semibold uppercase tracking-wider">Seen</p>
               </div>
               <p className="fluid-h2 font-bold text-green-700 leading-tight">{stats.seen}</p>
-              <p className="text-[10px] xs:text-xs text-green-600/70 mt-0.5">{pct(stats.seen, stats.viberDelivered)}% isp.</p>
+              <p className="text-xs text-green-600/70 mt-0.5">{pct(stats.seen, stats.viberDelivered)}% isp.</p>
             </div>
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <MousePointer size={12} className="text-blue-600" />
-                <p className="text-[10px] xs:text-xs text-blue-700 font-semibold uppercase tracking-wider">Klik</p>
+                <p className="text-xs text-blue-700 font-semibold uppercase tracking-wider">Klik</p>
               </div>
               <p className="fluid-h2 font-bold text-blue-700 leading-tight">{stats.clicked}</p>
-              <p className="text-[10px] xs:text-xs text-blue-600/70 mt-0.5">{pct(stats.clicked, stats.viberDelivered)}% isp.</p>
+              <p className="text-xs text-blue-600/70 mt-0.5">{pct(stats.clicked, stats.viberDelivered)}% isp.</p>
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <Send size={12} className="text-amber-600" />
-                <p className="text-[10px] xs:text-xs text-amber-700 font-semibold uppercase tracking-wider">Fallback</p>
+                <p className="text-xs text-amber-700 font-semibold uppercase tracking-wider">Fallback</p>
               </div>
               <p className="fluid-h2 font-bold text-amber-700 leading-tight">{stats.fallback}</p>
-              <p className="text-[10px] xs:text-xs text-amber-600/70 mt-0.5">{pct(stats.fallback, stats.total)}% uk.</p>
+              <p className="text-xs text-amber-600/70 mt-0.5">{pct(stats.fallback, stats.total)}% uk.</p>
             </div>
             <div className="bg-sky-50 border border-sky-200 rounded-xl p-3 md:p-4">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <CheckCircle size={12} className="text-sky-600" />
-                <p className="text-[10px] xs:text-xs text-sky-700 font-semibold uppercase tracking-wider">SMS ✓</p>
+                <p className="text-xs text-sky-700 font-semibold uppercase tracking-wider">SMS ✓</p>
               </div>
               <p className="fluid-h2 font-bold text-sky-700 leading-tight">{stats.smsDelivered}</p>
-              <p className="text-[10px] xs:text-xs text-sky-600/70 mt-0.5">isporuceno</p>
+              <p className="text-xs text-sky-600/70 mt-0.5">isporuceno</p>
             </div>
           </div>
 
@@ -467,7 +467,7 @@ function IzvjestajTab() {
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-gray-500 mt-3">
+            <p className="text-xs text-gray-500 mt-3">
               Za sve nabrojane razloge koji su u kampanji <strong>Viber + SMS fallback</strong>, SMS je automatski poslat preko rakunat-a.
               Kolona "Fallback" gore pokazuje koliko ih je realno prebaceno.
             </p>
@@ -513,7 +513,7 @@ function IzvjestajTab() {
                 {/* Desktop: tabelarni prikaz (overflow-x-auto da ne kida layout) */}
                 <div className="hidden md:block divide-y divide-border max-h-[500px] overflow-y-auto overflow-x-auto">
                   <div className="min-w-[860px]">
-                    <div className="px-4 py-2 bg-gray-50 text-[10px] text-gray-500 font-medium flex items-center gap-2 sticky top-0 z-10">
+                    <div className="px-4 py-2 bg-gray-50 text-xs text-gray-500 font-medium flex items-center gap-2 sticky top-0 z-10">
                       <span className="w-28">Vrijeme</span>
                       <span className="w-36">Primalac</span>
                       <span className="w-28">Telefon</span>
@@ -541,22 +541,22 @@ function IzvjestajTab() {
                           </span>
                           <span className="w-36 font-medium text-gray-900 truncate">{m.primalac}</span>
                           <span className="w-28 text-gray-600 font-mono truncate">{m.telefon}</span>
-                          <span className={`w-16 px-1.5 py-0.5 rounded text-[10px] font-medium text-center ${
+                          <span className={`w-16 px-1.5 py-0.5 rounded text-xs font-medium text-center ${
                             m.kanal === 'viber' ? 'bg-purple-100 text-purple-700'
                             : m.kanal === 'sms' ? 'bg-sky-100 text-sky-700'
                             : 'bg-gray-100 text-gray-600'
                           }`}>{m.kanal}</span>
-                          <span className={`w-20 px-1.5 py-0.5 rounded text-[10px] font-medium text-center truncate ${dlrColor}`}>
+                          <span className={`w-20 px-1.5 py-0.5 rounded text-xs font-medium text-center truncate ${dlrColor}`}>
                             {dlr}
                           </span>
                           <span className="w-14 text-center">
                             {m.viber_message_status === 'seen' ? <Eye size={12} className="text-green-600 inline" /> : <span className="text-gray-300">—</span>}
                           </span>
                           <span className="w-16 text-center">
-                            {m.fallbacked ? <span className="text-[10px] text-amber-700 bg-amber-100 px-1 py-0.5 rounded">SMS</span> : <span className="text-gray-300">—</span>}
+                            {m.fallbacked ? <span className="text-xs text-amber-700 bg-amber-100 px-1 py-0.5 rounded">SMS</span> : <span className="text-gray-300">—</span>}
                           </span>
                           <span className="flex-1 min-w-0">
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded mr-1 ${
+                            <span className={`text-xs px-1.5 py-0.5 rounded mr-1 ${
                               m.source === 'kampanja' ? 'bg-purple-100 text-purple-700'
                               : m.source === 'podsjetnik' ? 'bg-blue-100 text-blue-700'
                               : m.source === 'potvrda' ? 'bg-green-100 text-green-700'
@@ -589,38 +589,38 @@ function IzvjestajTab() {
                         {/* Red 1: ime + iznos/dlr */}
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-medium text-sm text-gray-900 truncate">{m.primalac}</p>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium whitespace-nowrap shrink-0 ${dlrColor}`}>
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap shrink-0 ${dlrColor}`}>
                             {dlr}
                           </span>
                         </div>
                         {/* Red 2: izvor badge + kanal + telefon + vrijeme */}
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded ${
+                          <span className={`text-xs px-1.5 py-0.5 rounded ${
                             m.source === 'kampanja' ? 'bg-purple-100 text-purple-700'
                             : m.source === 'podsjetnik' ? 'bg-blue-100 text-blue-700'
                             : m.source === 'potvrda' ? 'bg-green-100 text-green-700'
                             : m.source === 'test' ? 'bg-gray-100 text-gray-700'
                             : 'bg-gray-100 text-gray-600'
                           }`}>{m.source_label}</span>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium uppercase ${
+                          <span className={`text-xs px-1.5 py-0.5 rounded font-medium uppercase ${
                             m.kanal === 'viber' ? 'bg-purple-100 text-purple-700'
                             : m.kanal === 'sms' ? 'bg-sky-100 text-sky-700'
                             : 'bg-gray-100 text-gray-600'
                           }`}>{m.kanal}</span>
                           {m.fallbacked && (
-                            <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded font-medium">SMS fallback</span>
+                            <span className="text-xs text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded font-medium">SMS fallback</span>
                           )}
                           {m.viber_message_status === 'seen' && (
-                            <span className="text-[10px] text-green-700 bg-green-100 px-1.5 py-0.5 rounded font-medium flex items-center gap-0.5">
+                            <span className="text-xs text-green-700 bg-green-100 px-1.5 py-0.5 rounded font-medium flex items-center gap-0.5">
                               <Eye size={10} /> seen
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center justify-between mt-1 text-[11px] text-gray-500">
+                        <div className="flex items-center justify-between mt-1 text-xs text-gray-500">
                           <span className="font-mono truncate">{m.telefon}</span>
                           <span className="shrink-0 ml-2">{new Date(m.datum).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}</span>
                         </div>
-                        {m.error && <p className="text-[11px] text-red-600 mt-1 truncate">⚠ {m.error}</p>}
+                        {m.error && <p className="text-xs text-red-600 mt-1 truncate">⚠ {m.error}</p>}
                       </div>
                     );
                   })}
@@ -650,7 +650,7 @@ function IzvjestajTab() {
                 {/* Desktop: tabelarni prikaz — overflow-x-auto sprecava kidanje */}
                 <div className="hidden md:block divide-y divide-border overflow-x-auto">
                   <div className="min-w-[720px]">
-                    <div className="px-4 py-2 bg-gray-50 text-[11px] text-gray-500 font-medium flex items-center gap-3">
+                    <div className="px-4 py-2 bg-gray-50 text-xs text-gray-500 font-medium flex items-center gap-3">
                       <span className="flex-1">Naziv</span>
                       <span className="w-16 text-right">Poslato</span>
                       <span className="w-16 text-right">Viber ✓</span>
@@ -694,7 +694,7 @@ function IzvjestajTab() {
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-sm text-gray-900 truncate">{c.naziv}</p>
-                          <p className="text-[11px] text-gray-500 mt-0.5">
+                          <p className="text-xs text-gray-500 mt-0.5">
                             {c.channel_mode} · {new Date(c.created_at).toLocaleDateString('sr-Latn-ME')}
                           </p>
                         </div>
@@ -707,27 +707,27 @@ function IzvjestajTab() {
                       <div className="grid grid-cols-3 gap-1.5 text-center">
                         <div className="bg-purple-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-purple-700">{c.viber_delivered_count || 0}</p>
-                          <p className="text-[9px] text-purple-600/70 uppercase tracking-wider">Viber</p>
+                          <p className="text-xs text-purple-600/70 uppercase tracking-wider">Viber</p>
                         </div>
                         <div className="bg-green-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-green-700">{c.seen_count || 0}</p>
-                          <p className="text-[9px] text-green-600/70 uppercase tracking-wider">Seen</p>
+                          <p className="text-xs text-green-600/70 uppercase tracking-wider">Seen</p>
                         </div>
                         <div className="bg-blue-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-blue-700">{c.clicked_count || 0}</p>
-                          <p className="text-[9px] text-blue-600/70 uppercase tracking-wider">Click</p>
+                          <p className="text-xs text-blue-600/70 uppercase tracking-wider">Click</p>
                         </div>
                         <div className="bg-amber-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-amber-700">{c.fallback_count || 0}</p>
-                          <p className="text-[9px] text-amber-600/70 uppercase tracking-wider">Fallback</p>
+                          <p className="text-xs text-amber-600/70 uppercase tracking-wider">Fallback</p>
                         </div>
                         <div className="bg-sky-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-sky-700">{c.sms_delivered_count || 0}</p>
-                          <p className="text-[9px] text-sky-600/70 uppercase tracking-wider">SMS</p>
+                          <p className="text-xs text-sky-600/70 uppercase tracking-wider">SMS</p>
                         </div>
                         <div className="bg-red-50 rounded-lg py-1.5 px-1">
                           <p className="text-sm font-bold text-red-700">{c.failed_count || 0}</p>
-                          <p className="text-[9px] text-red-600/70 uppercase tracking-wider">Failed</p>
+                          <p className="text-xs text-red-600/70 uppercase tracking-wider">Failed</p>
                         </div>
                       </div>
                     </div>
@@ -1248,7 +1248,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
           </div>
           <div>
             <p className="text-xs font-semibold text-gray-800">Ordinacija</p>
-            <p className="text-[10px] text-gray-500">Business account</p>
+            <p className="text-xs text-gray-500">Business account</p>
           </div>
         </div>
 
@@ -1309,13 +1309,13 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
                 <div className="bg-purple-600 text-white text-center text-sm font-medium py-2 rounded-lg">
                   {caption}
                 </div>
-                <p className="text-[10px] text-gray-500 text-center mt-1 truncate">{actionUrl}</p>
+                <p className="text-xs text-gray-500 text-center mt-1 truncate">{actionUrl}</p>
               </div>
             )}
 
             {/* Timestamp (as Viber shows) */}
             <div className="px-3 pb-2 text-right">
-              <span className="text-[10px] text-gray-500">
+              <span className="text-xs text-gray-500">
                 {new Date().toLocaleTimeString('sr-Latn-ME', { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
@@ -1324,7 +1324,7 @@ function ViberPreview({ viberType = 'text_image_button', text, caption, actionUr
       </div>
 
       {/* Cena estimate info */}
-      <p className="text-[11px] text-gray-500 mt-2">
+      <p className="text-xs text-gray-500 mt-2">
         Viber poruka kod Omni-ja: ~€0.003 · ograniceno na 1000 karaktera · validity 5 min (za fallback) ili 60 min (Viber only)
       </p>
     </div>
@@ -1696,7 +1696,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
               </div>
               <div className="border border-border rounded-lg max-h-72 overflow-y-auto">
                 {/* Header */}
-                <div className="px-3 py-2 bg-gray-50 text-[10px] font-semibold uppercase tracking-wider text-gray-500 flex items-center gap-2 sticky top-0 z-10">
+                <div className="px-3 py-2 bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-500 flex items-center gap-2 sticky top-0 z-10">
                   <span className="w-5" />
                   <span className="flex-1">Ime</span>
                   <span className="w-24 text-center">Telefon</span>
@@ -1704,7 +1704,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                 </div>
 
                 {/* Pacijenti */}
-                <div className="px-3 py-1.5 bg-primary-50/50 text-[10px] font-semibold text-primary-700 uppercase tracking-wider">Pacijenti</div>
+                <div className="px-3 py-1.5 bg-primary-50/50 text-xs font-semibold text-primary-700 uppercase tracking-wider">Pacijenti</div>
                 {patients
                   .filter((p) => !memberSearch || `${p.ime} ${p.prezime}`.toLowerCase().includes(memberSearch.toLowerCase()))
                   .slice(0, 50)
@@ -1735,7 +1735,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(p.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
+                              className="px-1 py-0.5 text-xs border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>
@@ -1748,7 +1748,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                   })}
 
                 {/* Kontakti */}
-                <div className="px-3 py-1.5 bg-accent-50/50 text-[10px] font-semibold text-accent-700 uppercase tracking-wider">Kontakti</div>
+                <div className="px-3 py-1.5 bg-accent-50/50 text-xs font-semibold text-accent-700 uppercase tracking-wider">Kontakti</div>
                 {contacts
                   .filter((c) => !memberSearch || `${c.ime} ${c.prezime || ''}`.toLowerCase().includes(memberSearch.toLowerCase()))
                   .slice(0, 50)
@@ -1779,7 +1779,7 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                                 else m.delete(c.id);
                                 setRecipientChannels(m);
                               }}
-                              className="px-1 py-0.5 text-[10px] border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
+                              className="px-1 py-0.5 text-xs border border-gray-200 rounded bg-white focus:outline-none focus:ring-1 focus:ring-focus"
                             >
                               <option value="">Auto</option>
                               <option value="sms">SMS</option>
@@ -1913,7 +1913,7 @@ function KampanjeTab() {
           </div>
         ) : (
           <div className="divide-y divide-border">
-            <div className="px-4 py-2 bg-gray-50 text-[11px] text-gray-500 font-medium flex items-center gap-2">
+            <div className="px-4 py-2 bg-gray-50 text-xs text-gray-500 font-medium flex items-center gap-2">
               <span className="flex-1">Naziv</span>
               <span className="w-24 text-center">Status</span>
               <span className="w-12 text-right" title="Ukupno primalaca">∑</span>
@@ -1934,11 +1934,11 @@ function KampanjeTab() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 truncate">{c.naziv}</p>
-                  <p className="text-[11px] text-gray-500 truncate">{c.channel_mode}{c.viber_type ? ` · ${c.viber_type}` : ''}</p>
-                  {c.error && <p className="text-[11px] text-red-700 truncate">{c.error}</p>}
+                  <p className="text-xs text-gray-500 truncate">{c.channel_mode}{c.viber_type ? ` · ${c.viber_type}` : ''}</p>
+                  {c.error && <p className="text-xs text-red-700 truncate">{c.error}</p>}
                 </div>
                 <div className="w-24 text-center">
-                  <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${statusColors[c.status] || 'bg-gray-100'}`}>
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${statusColors[c.status] || 'bg-gray-100'}`}>
                     {statusLabels[c.status] || c.status}
                   </span>
                 </div>
@@ -1949,7 +1949,7 @@ function KampanjeTab() {
                 <span className="w-14 text-right text-sm text-amber-700 font-medium">{c.fallback_count || 0}</span>
                 <span className="w-12 text-right text-sm text-sky-700 font-medium">{c.sms_delivered_count || 0}</span>
                 <span className="w-12 text-right text-sm text-red-700 font-medium">{c.failed_count || 0}</span>
-                <div className="w-28 text-right text-[11px] text-gray-500">
+                <div className="w-28 text-right text-xs text-gray-500">
                   {new Date(c.created_at).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' })}
                 </div>
                 <div className="w-20 flex justify-end gap-1">
@@ -2072,7 +2072,7 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
                   return (
                     <div
                       key={k}
-                      className={`${colorMap[k] || 'bg-gray-300'} flex items-center justify-center text-[10px] text-white font-medium`}
+                      className={`${colorMap[k] || 'bg-gray-300'} flex items-center justify-center text-xs text-white font-medium`}
                       style={{ width: `${pctVal}%` }}
                       title={`${k}: ${v} (${Math.round(pctVal)}%)`}
                     >
@@ -2081,7 +2081,7 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
                   );
                 })}
               </div>
-              <div className="flex flex-wrap gap-2 mt-2 text-[11px]">
+              <div className="flex flex-wrap gap-2 mt-2 text-xs">
                 {Object.entries(dlrGroups).map(([k, v]: [string, any]) => (
                   <span key={k} className="px-2 py-0.5 bg-gray-100 rounded">
                     <strong>{k}:</strong> {v}

@@ -287,7 +287,7 @@ export default function Vouchers() {
                   <tr key={v.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openDetail(v)}>
                     <td className="px-4 py-2">
                       <button className="font-mono text-primary-700 hover:underline" onClick={(e) => { e.stopPropagation(); openDetail(v); }}>{v.broj}</button>
-                      <span className="block text-[11px] text-gray-500">{v.tip === 'placeni' ? 'Plaćeni' : 'Poklon'}</span>
+                      <span className="block text-xs text-gray-500">{v.tip === 'placeni' ? 'Plaćeni' : 'Poklon'}</span>
                     </td>
                     <td className="px-4 py-2 max-w-[16rem]">
                       <p className="truncate text-gray-800">{ime(v.patient_id) || '—'}</p>

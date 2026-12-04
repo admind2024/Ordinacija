@@ -47,12 +47,12 @@ export default function DoctorScheduleView({ doctor }: DoctorScheduleProps) {
               <div key={dan} className={`rounded-lg border p-2 text-center ${cls}`}>
                 <p className="text-xs font-semibold">{dan}</p>
                 {st.status === 'radi' ? (
-                  <div className="mt-2 text-[11px] leading-tight">
+                  <div className="mt-2 text-xs leading-tight">
                     <Clock size={12} className="mx-auto mb-1" />
                     {st.pocetak}<br />{st.kraj}
                   </div>
                 ) : (
-                  <p className="mt-2 text-[11px] leading-tight">
+                  <p className="mt-2 text-xs leading-tight">
                     {st.status === 'odsustvo' ? RAZLOZI_ODSUSTVA[st.razlog]
                       : st.status === 'ne_radi' ? 'Slobodan' : 'Nije uneseno'}
                   </p>

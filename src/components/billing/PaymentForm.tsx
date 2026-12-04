@@ -201,7 +201,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
             {patient ? `${patient.ime} ${patient.prezime}` : 'Pacijent'}
           </p>
           {patient && patient.popust > 0 && (
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-100">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-100">
               Stalni popust {patient.popust}%
             </span>
           )}
@@ -248,7 +248,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                   }}
                   className="w-full px-1.5 py-0.5 pr-4 text-right text-sm font-semibold text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-focus focus:border-primary-500 tabular-nums"
                 />
-                <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[11px] text-gray-500 pointer-events-none">%</span>
+                <span className="absolute right-1 top-1/2 -translate-y-1/2 text-xs text-gray-500 pointer-events-none">%</span>
               </div>
               {patient && patient.popust > 0 && popust !== patient.popust && (
                 <button
@@ -260,7 +260,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                     const newPreostalo = Math.max(0, newZaNaplatu - balance.paid);
                     setIznos(newPreostalo);
                   }}
-                  className="text-[10px] text-primary-700 hover:text-primary-800 underline"
+                  className="text-xs text-primary-700 hover:text-primary-800 underline"
                 >
                   stalni {patient.popust}%
                 </button>

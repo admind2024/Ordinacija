@@ -61,7 +61,7 @@ export default function NormsTab({ materials }: { materials: Material[] }) {
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between gap-2
                   ${s.id === serviceId ? 'bg-primary-50 text-primary-800 font-medium' : 'text-gray-700 hover:bg-gray-50'}`}>
                 <span className="truncate">{s.naziv}</span>
-                {brojNormi.get(s.id) ? <span className="text-[11px] text-primary-700 tabular-nums">{brojNormi.get(s.id)}</span> : null}
+                {brojNormi.get(s.id) ? <span className="text-xs text-primary-700 tabular-nums">{brojNormi.get(s.id)}</span> : null}
               </button>
             </li>
           ))}

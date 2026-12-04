@@ -166,7 +166,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                   <div key={i} aria-hidden="true"
                     className="absolute left-0 right-0 pointer-events-none bg-gray-100/70 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgba(0,0,0,0.035)_6px_12px)]"
                     style={{ top: `${topZa(b.od)}px`, height: `${((b.do - b.od) / 30) * SLOT_HEIGHT}px` }}>
-                    {b.tekst && <span className="sticky top-1 block px-2 pt-1 text-[11px] text-gray-500">{b.tekst}</span>}
+                    {b.tekst && <span className="sticky top-1 block px-2 pt-1 text-xs text-gray-500">{b.tekst}</span>}
                   </div>
                 ))}
 
@@ -174,10 +174,10 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                   <button key={ev.id} type="button" onClick={() => onEventClick?.(ev)}
                     style={{ ...getAppointmentStyle(ev), borderLeftColor: ev.boja }}
                     className="absolute left-0.5 right-0.5 z-10 text-left rounded-md border border-l-4 border-gray-300 bg-white/95 px-2 py-1 shadow-sm overflow-hidden hover:shadow-md focus:outline-none focus:ring-2 focus:ring-focus">
-                    <span className="flex items-center gap-1 text-[11px] font-semibold text-gray-800 truncate">
+                    <span className="flex items-center gap-1 text-xs font-semibold text-gray-800 truncate">
                       <CalendarOff size={11} className="shrink-0" /> {ev.naslov}
                     </span>
-                    <span className="block text-[10px] text-gray-500">
+                    <span className="block text-xs text-gray-500">
                       {format(parseISO(ev.pocetak), 'HH:mm')}–{format(parseISO(ev.kraj), 'HH:mm')}
                     </span>
                   </button>

@@ -176,7 +176,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                   if (st.status === 'odsustvo') {
                     return (
                       <td key={iso} className="px-1 py-1">
-                        <div title={st.napomena || RAZLOZI_ODSUSTVA[st.razlog]} className="h-11 rounded-lg bg-red-50 text-red-700 flex items-center justify-center text-[11px] font-medium px-1 text-center leading-tight">
+                        <div title={st.napomena || RAZLOZI_ODSUSTVA[st.razlog]} className="h-11 rounded-lg bg-red-50 text-red-700 flex items-center justify-center text-xs font-medium px-1 text-center leading-tight">
                           {RAZLOZI_ODSUSTVA[st.razlog]}
                         </div>
                       </td>
@@ -201,7 +201,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                     sadrzaj = (
                       <>
                         <span className="font-semibold leading-tight truncate max-w-full">{s?.naziv || 'Posebno'}</span>
-                        <span className="text-[10px] text-gray-600 tabular-nums leading-tight">{red.pocetak}–{red.kraj}</span>
+                        <span className="text-xs text-gray-600 tabular-nums leading-tight">{red.pocetak}–{red.kraj}</span>
                       </>
                     );
                     opis = `${s?.naziv || 'posebno radno vrijeme'} ${red.pocetak}–${red.kraj}`;
@@ -210,7 +210,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                     sadrzaj = (
                       <>
                         <span className="tabular-nums leading-tight">{st.pocetak}–{st.kraj}</span>
-                        <span className="text-[10px] text-gray-500 leading-tight">šablon</span>
+                        <span className="text-xs text-gray-500 leading-tight">šablon</span>
                       </>
                     );
                     opis = `po šablonu ${st.pocetak}–${st.kraj}`;
@@ -228,7 +228,7 @@ export default function ShiftPlanner({ doctors, data, onSaved }: Props) {
                         onClick={() => otvori(doc, d)}
                         aria-label={`${doc.ime} ${doc.prezime}, ${danNaziv(d)}: ${opis}. Promijeni`}
                         style={stil}
-                        className={`w-full h-11 rounded-lg px-1 flex flex-col items-center justify-center text-[11px] transition-colors cursor-pointer ${cls}`}
+                        className={`w-full h-11 rounded-lg px-1 flex flex-col items-center justify-center text-xs transition-colors cursor-pointer ${cls}`}
                       >
                         {sadrzaj}
                       </button>

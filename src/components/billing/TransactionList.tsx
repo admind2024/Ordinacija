@@ -167,62 +167,62 @@ export default function TransactionList() {
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <FileText size={14} className="text-gray-500" />
-            <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider">Fakturisano</p>
           </div>
           <p className="fluid-h2 font-bold text-gray-900 leading-tight">{iznos(totalFakturisano, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{examCount} pregleda</p>
+          <p className="text-xs text-gray-500 mt-0.5">{examCount} pregleda</p>
         </div>
 
         {/* Naplaceno ukupno */}
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <CreditCard size={14} className="text-green-500" />
-            <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider">Naplaceno</p>
           </div>
           <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(totalNaplaceno, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{paymentCount} uplata</p>
+          <p className="text-xs text-gray-500 mt-0.5">{paymentCount} uplata</p>
         </div>
 
         {/* Fiskalizovano */}
         <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <Receipt size={14} className="text-emerald-600" />
-            <p className="text-[10px] xs:text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
+            <p className="text-xs text-emerald-700 uppercase tracking-wider font-medium">Fiskalizovano</p>
           </div>
           <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(totalFiskal, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-emerald-600/70 mt-0.5">{fiskalPayments.length} uplata</p>
+          <p className="text-xs text-emerald-600/70 mt-0.5">{fiskalPayments.length} uplata</p>
         </div>
 
         {/* Bez fiskala */}
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <ReceiptText size={14} className="text-amber-600" />
-            <p className="text-[10px] xs:text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
+            <p className="text-xs text-amber-700 uppercase tracking-wider font-medium">Bez fiskala</p>
           </div>
           <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(totalNeFiskal, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-amber-600/70 mt-0.5">{neFiskalPayments.length} uplata</p>
+          <p className="text-xs text-amber-600/70 mt-0.5">{neFiskalPayments.length} uplata</p>
         </div>
 
         {/* Ukupan dug */}
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <Wallet size={14} className="text-red-500" />
-            <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Dug</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider">Dug</p>
           </div>
           <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(debtSummary.totalDug, 0)}</p>
-          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
+          <p className="text-xs text-gray-500 mt-0.5">{debtSummary.aktivnihDuznika} duznika</p>
         </div>
 
         {/* Prosjecna naplata */}
         <div className="bg-white border border-border rounded-xl p-3 md:p-4">
           <div className="flex items-center gap-2 mb-1">
             <TrendingUp size={14} className="text-primary-700" />
-            <p className="text-[10px] xs:text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>
+            <p className="text-xs text-gray-500 uppercase tracking-wider">Prosjek</p>
           </div>
           <p className="fluid-h2 font-bold text-gray-900 leading-tight">
             {iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)}
           </p>
-          <p className="text-[10px] xs:text-xs text-gray-500 mt-0.5">po pregledu</p>
+          <p className="text-xs text-gray-500 mt-0.5">po pregledu</p>
         </div>
       </div>
 
@@ -299,7 +299,7 @@ export default function TransactionList() {
               <button
                 key={key}
                 onClick={() => setPaymentFilter(key)}
-                className={`px-2.5 md:px-3 py-1 md:py-1.5 text-[11px] md:text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                className={`px-2.5 md:px-3 py-1 md:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   paymentFilter === key
                     ? key === 'fiskal'
                       ? 'bg-emerald-100 text-emerald-700'
@@ -332,8 +332,8 @@ export default function TransactionList() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 truncate">{p.patient_ime || 'Nepoznat pacijent'}</p>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] md:text-xs text-gray-500">{METODA_LABELS[p.metoda.replace('_fiskalni', '')] || p.metoda.replace('_fiskalni', '')}</span>
-                    <span className={`text-[9px] md:text-[10px] px-1.5 py-0.5 rounded-full font-medium uppercase tracking-wider ${
+                    <span className="text-xs text-gray-500">{METODA_LABELS[p.metoda.replace('_fiskalni', '')] || p.metoda.replace('_fiskalni', '')}</span>
+                    <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium uppercase tracking-wider ${
                       p.fiskalizovano ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
                     }`}>
                       {p.fiskalizovano ? 'fiskal' : 'bez fiskala'}
@@ -342,7 +342,7 @@ export default function TransactionList() {
                 </div>
                 <div className="text-right shrink-0">
                   <p className={`text-sm font-bold ${p.fiskalizovano ? 'text-emerald-700' : 'text-amber-700'}`}>{iznos(p.iznos, 2)}</p>
-                  <p className="text-[10px] md:text-xs text-gray-500">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
+                  <p className="text-xs text-gray-500">{format(new Date(p.datum), 'dd.MM HH:mm')}</p>
                 </div>
               </div>
             ))

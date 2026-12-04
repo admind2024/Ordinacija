@@ -164,7 +164,7 @@ export default function PatientKarton(props: PatientKartonProps) {
           </p>
 
           {loggedDoctor && (
-            <p className="text-[11px] text-white/40 mt-2">
+            <p className="text-xs text-white/40 mt-2">
               Dr. {loggedDoctor.ime} {loggedDoctor.prezime}
             </p>
           )}
@@ -175,8 +175,8 @@ export default function PatientKarton(props: PatientKartonProps) {
           <div className="mx-3 mt-3 px-3 py-2.5 bg-amber-500/15 border border-amber-500/20 rounded-lg flex items-start gap-2">
             <AlertCircle size={14} className="text-amber-400 shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider font-semibold text-amber-300 mb-0.5">Napomena</p>
-              <p className="text-[11px] text-amber-100 leading-snug">{patient.napomena}</p>
+              <p className="text-xs uppercase tracking-wider font-semibold text-amber-300 mb-0.5">Napomena</p>
+              <p className="text-xs text-amber-100 leading-snug">{patient.napomena}</p>
             </div>
           </div>
         )}
@@ -190,7 +190,7 @@ export default function PatientKarton(props: PatientKartonProps) {
             ['JMBG', patient.jmbg || '—'],
             ['Osiguranje', patient.osiguranje || '—'],
           ].map(([k, v]) => (
-            <div key={k} className="flex justify-between items-center py-1 text-[11px]">
+            <div key={k} className="flex justify-between items-center py-1 text-xs">
               <span className="text-white/40">{k}</span>
               <span className="font-semibold text-white text-right max-w-[130px] truncate" title={String(v)}>
                 {v}
@@ -203,7 +203,7 @@ export default function PatientKarton(props: PatientKartonProps) {
         {patient.tagovi.length > 0 && (
           <div className="px-4 py-3 border-b border-white/10 flex flex-wrap gap-1.5">
             {patient.tagovi.map((t) => (
-              <span key={t} className="px-2 py-0.5 text-[10px] font-medium bg-white/10 text-white/80 rounded-full">
+              <span key={t} className="px-2 py-0.5 text-xs font-medium bg-white/10 text-white/80 rounded-full">
                 {t}
               </span>
             ))}
@@ -232,7 +232,7 @@ export default function PatientKarton(props: PatientKartonProps) {
 
         {/* Nav — isti stil kao glavni sidebar */}
         <nav className="flex-1 px-2 py-3">
-          <div className="text-[10px] uppercase tracking-wider text-white/30 font-semibold mb-2 px-3">
+          <div className="text-xs uppercase tracking-wider text-white/30 font-semibold mb-2 px-3">
             Sadržaj kartona
           </div>
           {NAV_ITEMS.map((item) => {
@@ -368,7 +368,7 @@ function KpiCell({ icon, label, value, color }: { icon: React.ReactNode; label: 
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] text-gray-500 uppercase tracking-wider">{label}</p>
+        <p className="text-xs text-gray-500 uppercase tracking-wider">{label}</p>
         <p className={`text-sm font-bold ${color || 'text-gray-900'} truncate`}>{value}</p>
       </div>
     </div>
@@ -421,12 +421,12 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {n > 0 && (
-            <span className="text-[11px] px-2.5 py-1 rounded-lg font-semibold bg-accent-100 text-accent-800">
+            <span className="text-xs px-2.5 py-1 rounded-lg font-semibold bg-accent-100 text-accent-800">
               {broj} od {n}
             </span>
           )}
           <span
-            className="text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider"
+            className="text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider"
             style={{
               backgroundColor: (APPOINTMENT_STATUS_COLORS[apt.status] || '#888') + '20',
               color: APPOINTMENT_STATUS_COLORS[apt.status] || '#888',
@@ -478,7 +478,7 @@ function AgendaPanel({ apt, services }: { apt: Appointment; services: any[] }) {
                       {s.naziv}{s.kolicina > 1 ? ` × ${s.kolicina}` : ''}
                     </span>
                     <span
-                      className={`block text-[11px] mt-0.5 font-medium ${
+                      className={`block text-xs mt-0.5 font-medium ${
                         done ? 'text-primary-700' : sljedeci ? 'text-accent-700' : 'text-gray-500'
                       }`}
                     >
@@ -536,7 +536,7 @@ function PregledView({
             {currentExam ? (currentExam.status === 'zavrsen' ? 'Završen pregled' : 'Nastavi pregled') : 'Novi pregled'}
           </h3>
           {currentExam?.status === 'zavrsen' && (
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">Završen</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">Završen</span>
           )}
         </div>
         <ExaminationForm
@@ -588,7 +588,7 @@ function IstorijaView({
     <div className="px-6 py-5">
       {years.map((y) => (
         <div key={y} className="mb-6">
-          <div className="text-[11px] uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
+          <div className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
             {y}
           </div>
           <div className="space-y-2.5">
@@ -610,7 +610,7 @@ function IstorijaView({
                 <div key={apt.id} className="grid grid-cols-[48px_1fr] gap-3">
                   <div className="text-center pt-2">
                     <div className="text-xl font-bold text-gray-900 leading-none">{dan}</div>
-                    <div className="text-[10px] text-gray-500 uppercase mt-1">{mj}</div>
+                    <div className="text-xs text-gray-500 uppercase mt-1">{mj}</div>
                   </div>
 
                   <div
@@ -621,7 +621,7 @@ function IstorijaView({
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span
-                        className="text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"
+                        className="text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"
                         style={{
                           backgroundColor: (APPOINTMENT_STATUS_COLORS[apt.status] || '#888') + '20',
                           color: APPOINTMENT_STATUS_COLORS[apt.status] || '#888',
@@ -629,7 +629,7 @@ function IstorijaView({
                       >
                         {APPOINTMENT_STATUS_LABELS[apt.status]}
                       </span>
-                      <span className="flex items-center gap-2 text-[11px] text-gray-500">
+                      <span className="flex items-center gap-2 text-xs text-gray-500">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 font-medium">
                           <MapPin size={10} /> {jedinicaNaziv(apt.establishment_id)}
                         </span>
@@ -637,7 +637,7 @@ function IstorijaView({
                       </span>
                     </div>
                     <div className="text-sm font-semibold text-gray-900 mb-1">{naslov}</div>
-                    <div className="text-[11px] text-gray-500">{kratko}</div>
+                    <div className="text-xs text-gray-500">{kratko}</div>
 
                     {isOpen && (
                       <div className="mt-3 pt-3 border-t border-border">
@@ -649,13 +649,13 @@ function IstorijaView({
                         {exam ? (
                           <div className="mb-3"><ExamReadOnly exam={exam} /></div>
                         ) : (
-                          <p className="text-[11px] text-gray-500 mb-3">Za ovaj termin nije upisan pregled.</p>
+                          <p className="text-xs text-gray-500 mb-3">Za ovaj termin nije upisan pregled.</p>
                         )}
 
                         {apt.services && apt.services.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mb-3">
                             {apt.services.map((s, i) => (
-                              <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                              <span key={i} className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
                                 {s.naziv}
                               </span>
                             ))}
@@ -682,7 +682,7 @@ function IstorijaView({
 
       {preglediBezTermina.length > 0 && (
         <div className="mb-6">
-          <div className="text-[11px] uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
+          <div className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
             Pregledi bez termina
           </div>
           <div className="space-y-2.5">
@@ -695,7 +695,7 @@ function IstorijaView({
                     <span className="text-sm font-semibold text-gray-900">
                       {e.datum ? format(parseISO(e.datum), 'dd.MM.yyyy.') : '—'}
                     </span>
-                    <span className="flex items-center gap-2 text-[11px] text-gray-500">
+                    <span className="flex items-center gap-2 text-xs text-gray-500">
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-50 text-accent-800 border border-accent-200 font-medium">
                         <MapPin size={10} /> {jedinicaNaziv(e.establishment_id)}
                       </span>
@@ -712,7 +712,7 @@ function IstorijaView({
 
       {ranije.length > 0 && (
         <div className="mb-6">
-          <div className="text-[11px] uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
+          <div className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
             Ranija evidencija ({ranije.length})
           </div>
           <div className="space-y-2">
@@ -720,12 +720,12 @@ function IstorijaView({
               <div key={r.id} className="bg-white border border-gray-200 rounded-xl px-4 py-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold text-gray-900">{r.procedura || 'Procedura'}</span>
-                  <span className="text-[11px] text-gray-500 whitespace-nowrap">
+                  <span className="text-xs text-gray-500 whitespace-nowrap">
                     {r.datum ? format(parseISO(r.datum), 'dd.MM.yyyy.') : '—'}
                   </span>
                 </div>
                 {(r.doctor_name || r.napomena) && (
-                  <p className="text-[11px] text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-500 mt-0.5">
                     {[r.doctor_name, r.napomena].filter(Boolean).join(' · ')}
                   </p>
                 )}
@@ -754,7 +754,7 @@ function ExamReadOnly({ exam }: { exam: Examination }) {
   const popunjena = polja.filter(([, v]) => v && v.trim());
   return (
     <div className="bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-700 space-y-1.5">
-      <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+      <p className="text-xs uppercase tracking-wider font-semibold text-gray-500">
         {exam.status === 'zavrsen' ? 'Završen pregled' : 'Pregled u toku (nacrt)'}
         {exam.trajanje_min ? ` · ${exam.trajanje_min} min` : ''}
       </p>
@@ -786,15 +786,15 @@ function DijagnozeView({ exams, doctors }: { exams: Examination[]; doctors: Doct
         return (
           <div key={e.id} className="bg-white border border-gray-200 rounded-xl px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-wider">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-wider">
                 Dijagnoza
               </span>
-              <span className="text-[11px] text-gray-500">
+              <span className="text-xs text-gray-500">
                 {new Date(e.datum).toLocaleDateString('sr-Latn-ME')}
               </span>
             </div>
             <p className="text-sm text-gray-900 mb-1 whitespace-pre-wrap">{e.nalaz}</p>
-            <p className="text-[11px] text-gray-500">
+            <p className="text-xs text-gray-500">
               {doctor ? `${doctor.titula || ''} ${doctor.ime} ${doctor.prezime}`.trim() : '—'}
             </p>
           </div>
@@ -819,15 +819,15 @@ function TerapijaView({ exams, doctors }: { exams: Examination[]; doctors: Docto
         return (
           <div key={e.id} className="bg-white border border-gray-200 rounded-xl px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 uppercase tracking-wider">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 uppercase tracking-wider">
                 Terapija
               </span>
-              <span className="text-[11px] text-gray-500">
+              <span className="text-xs text-gray-500">
                 {new Date(e.datum).toLocaleDateString('sr-Latn-ME')}
               </span>
             </div>
             <p className="text-sm text-gray-900 mb-1 whitespace-pre-wrap">{e.terapija}</p>
-            <p className="text-[11px] text-gray-500">
+            <p className="text-xs text-gray-500">
               {doctor ? `${doctor.titula || ''} ${doctor.ime} ${doctor.prezime}`.trim() : '—'}
             </p>
           </div>

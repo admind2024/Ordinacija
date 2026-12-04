@@ -40,7 +40,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
     };
   }
 
-  const sectionLabel = 'block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1';
+  const sectionLabel = 'block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1';
   const labelRow = 'flex items-center justify-between gap-2 mb-1';
 
   const prethodnaPolja: { key: keyof Examination; label: string; set: (v: string) => void; cur: string }[] = [
@@ -94,10 +94,10 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
               {prethodnaPolja.filter((f) => previousExam[f.key]).map((f) => (
                 <div key={f.key} className="bg-white border border-border rounded-md p-2.5">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] font-bold text-gray-600 uppercase tracking-wider">{f.label}</span>
+                    <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">{f.label}</span>
                     <button type="button"
                       onClick={() => { const t = String(previousExam[f.key]); f.set(f.cur.trim() ? `${f.cur.trimEnd()}\n${t}` : t); }}
-                      className="inline-flex items-center gap-1 text-[11px] text-primary-700 hover:underline">
+                      className="inline-flex items-center gap-1 text-xs text-primary-700 hover:underline">
                       <Copy size={11} /> Prepiši
                     </button>
                   </div>

@@ -58,7 +58,7 @@ export default function TemplatePicker({ polje, doctorId, value, onInsert }: Pro
   return (
     <div ref={ref} className="relative inline-flex items-center gap-1">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="inline-flex items-center gap-0.5 text-[11px] font-medium text-primary-700 hover:bg-primary-50 px-1.5 py-0.5 rounded">
+        className="inline-flex items-center gap-0.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-1.5 py-0.5 rounded">
         Šabloni <ChevronDown size={12} />
       </button>
       <button type="button" onClick={sacuvaj} title="Sačuvaj tekst kao šablon" aria-label="Sačuvaj tekst kao šablon"

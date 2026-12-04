@@ -424,7 +424,7 @@ export default function Settings() {
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="text-sm font-semibold text-gray-700">
                           {labels[tip]}
-                          <span className={`ml-2 text-[9px] px-1.5 py-0.5 rounded-full uppercase ${
+                          <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full uppercase ${
                             activeTemplateKanal === 'sms' ? 'bg-sky-50 text-sky-700' : 'bg-purple-50 text-purple-700'
                           }`}>
                             {activeTemplateKanal}
@@ -433,7 +433,7 @@ export default function Settings() {
                         {!isDefault && (
                           <button
                             onClick={() => resetTemplate(activeTemplateKanal, tip)}
-                            className="text-[10px] text-gray-500 hover:text-gray-600 uppercase tracking-wider"
+                            className="text-xs text-gray-500 hover:text-gray-600 uppercase tracking-wider"
                           >
                             Vrati na podrazumjevano
                           </button>
@@ -445,7 +445,7 @@ export default function Settings() {
                         rows={3}
                         className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus font-mono"
                       />
-                      <p className="text-[10px] text-gray-500 mt-0.5">{value.length} karaktera</p>
+                      <p className="text-xs text-gray-500 mt-0.5">{value.length} karaktera</p>
                     </div>
                   );
                 })}

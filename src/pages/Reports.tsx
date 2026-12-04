@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
-import {
-  Calendar, TrendingUp, CreditCard, Users, FileText, Package,
-  Printer, Download, Receipt, ReceiptText, Wallet,
-} from 'lucide-react';
+import { Printer, Download } from 'lucide-react';
 import Card from '../components/ui/Card';
+import Stat from '../components/ui/Stat';
+import Button from '../components/ui/Button';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 import { useCalendar } from '../contexts/CalendarContext';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -388,139 +388,76 @@ function IzvjestajPoslovanja() {
 
   return (
     <div>
-      {/* Filters + Export */}
-      <div className="flex items-center justify-end mb-6 flex-wrap gap-4">
-        <div className="flex gap-2 flex-wrap items-center">
-          <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)}
-            className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
-          <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)}
-            className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus" />
-          <select value={selectedDoctor} onChange={(e) => setSelectedDoctor(e.target.value)}
-            className="px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus">
-            <option value="all">Svi ljekari</option>
-            {doctors.map((d) => (
-              <option key={d.id} value={d.id}>{d.titula} {d.ime} {d.prezime}</option>
-            ))}
-          </select>
-          <div className="h-6 w-px bg-gray-200 mx-1" />
-          <button
-            onClick={handlePrintPdf}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
-            title="Štampaj izvještaj kao PDF"
-          >
-            <Printer size={13} /> PDF
-          </button>
-          <button
-            onClick={handleExportExcel}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-primary-700 text-white hover:bg-primary-800 transition-colors"
-            title="Preuzmi izvještaj kao Excel"
-          >
-            <Download size={13} /> Excel
-          </button>
-        </div>
+      <GlavnaRadnja className="mb-4">
+        <Button variant="secondary" onClick={handlePrintPdf} title="Štampaj izvještaj kao PDF">
+          <Printer size={15} aria-hidden="true" /> PDF
+        </Button>
+        <Button variant="secondary" onClick={handleExportExcel} title="Preuzmi izvještaj kao Excel">
+          <Download size={15} aria-hidden="true" /> Excel
+        </Button>
+      </GlavnaRadnja>
+
+      {/* Filteri */}
+      <div className="flex gap-2 flex-wrap items-center mb-5">
+        <input type="date" aria-label="Od datuma" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus" />
+        <input type="date" aria-label="Do datuma" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus" />
+        <select aria-label="Ljekar" value={selectedDoctor} onChange={(e) => setSelectedDoctor(e.target.value)} className="min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus">
+          <option value="all">Svi ljekari</option>
+          {doctors.map((d) => (
+            <option key={d.id} value={d.id}>{d.titula} {d.ime} {d.prezime}</option>
+          ))}
+        </select>
       </div>
 
-      {/* Sumarne metrike — primary teal + accent peach iz brand palete */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-6">
-        <KpiTile icon={<Calendar size={18} />}   label="Termini"         value={stats.total}                              variant="primary" />
-        <KpiTile icon={<TrendingUp size={18} />} label="Realizovano"     value={stats.completed}                          variant="primary" />
-        <KpiTile icon={<CreditCard size={18} />} label="Prihod"          value={`${iznos(stats.revenue, 0)}`}          variant="accent"  />
-        <KpiTile icon={<Calendar size={18} />}   label="Ukupno zakazano" value={`${iznos(stats.allRevenue, 0)}`}       variant="primary" />
-        <KpiTile icon={<Users size={18} />}      label="Pacijenata"      value={stats.uniquePatients}                     variant="primary" />
-        <KpiTile icon={<FileText size={18} />}   label="Pregleda"        value={examCount}                                variant="primary" />
+      {/* Zbirni brojevi */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-3">
+        <Stat naslov="Termini" vrijednost={stats.total} />
+        <Stat naslov="Realizovano" vrijednost={stats.completed} />
+        <Stat naslov="Prihod" vrijednost={iznos(stats.revenue, 0)} ton="teal" />
+        <Stat naslov="Ukupno zakazano" vrijednost={iznos(stats.allRevenue, 0)} />
+        <Stat naslov="Pacijenata" vrijednost={stats.uniquePatients} />
+        <Stat naslov="Pregleda" vrijednost={examCount} />
       </div>
 
-      {/* Realizacija + prosjek + materijali ukupno */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <Card>
-          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Stopa realizacije</p>
-          <div className="flex items-end gap-2">
-            <p className="text-2xl font-bold text-gray-900">{stats.realizationRate}%</p>
-          </div>
-          <div className="w-full bg-primary-50 rounded-full h-1.5 mt-2">
-            <div className="bg-primary-500 h-1.5 rounded-full" style={{ width: `${stats.realizationRate}%` }} />
-          </div>
-        </Card>
-        <Card>
-          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Prosj. vrijednost termina</p>
-          <p className="text-2xl font-bold text-primary-700">{iznos(stats.avgValue)}</p>
-        </Card>
-        <Card>
-          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Otkazano / No-show</p>
-          <p className="text-2xl font-bold text-gray-900">
-            {stats.cancelled} <span className="text-gray-300 font-normal">/</span> {stats.noShow}
-          </p>
-        </Card>
-        <Card>
-          <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-1">Materijali (vrijednost)</p>
-          <p className="text-2xl font-bold text-accent-600">{iznos(materialTotals.ukupnoVrijednost, 0)}</p>
-          <p className="text-xs text-gray-500 mt-1">{materialTotals.ukupnoStavki} stavki</p>
-        </Card>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <Stat
+          naslov="Stopa realizacije"
+          vrijednost={`${stats.realizationRate}%`}
+          opis={
+            <span className="block w-full bg-primary-100 rounded-full h-1.5 mt-1.5" aria-hidden="true">
+              <span className="block bg-primary-700 h-1.5 rounded-full" style={{ width: `${stats.realizationRate}%` }} />
+            </span>
+          }
+        />
+        <Stat naslov="Prosjek po terminu" vrijednost={iznos(stats.avgValue)} />
+        <Stat naslov="Otkazano / nije došao" vrijednost={`${stats.cancelled} / ${stats.noShow}`} />
+        <Stat naslov="Materijali" vrijednost={iznos(materialTotals.ukupnoVrijednost, 0)} opis={`${materialTotals.ukupnoStavki} stavki`} />
       </div>
 
-      {/* ====== NAPLATA: Fiskal / Bez fiskala / Dug ====== */}
+      {/* Naplata: fiskalno, bez fiskala, dug */}
       <div className="mb-6">
-        <h3 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-2">Naplata u periodu</h3>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-3">
-          {/* Ukupno naplaceno */}
-          <div className="kartica p-3 md:p-4">
-            <div className="flex items-center gap-2 mb-1">
-              <CreditCard size={14} className="text-green-500" />
-              <p className="text-xs text-gray-500 uppercase tracking-[0.08em]">Naplaćeno</p>
-            </div>
-            <p className="fluid-h2 font-bold text-green-600 leading-tight">{iznos(paymentsAgg.total, 0)}</p>
-            <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.count} uplata</p>
-          </div>
-
-          {/* Fiskalizovano */}
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 md:p-4">
-            <div className="flex items-center gap-2 mb-1">
-              <Receipt size={14} className="text-emerald-600" />
-              <p className="text-xs text-emerald-700 uppercase tracking-[0.08em] font-medium">Fiskalizovano</p>
-            </div>
-            <p className="fluid-h2 font-bold text-emerald-700 leading-tight">{iznos(paymentsAgg.fiskalTotal, 0)}</p>
-            <p className="text-xs text-emerald-600/70 mt-0.5">{paymentsAgg.fiskalCount} uplata</p>
-          </div>
-
-          {/* Bez fiskala */}
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 md:p-4">
-            <div className="flex items-center gap-2 mb-1">
-              <ReceiptText size={14} className="text-amber-600" />
-              <p className="text-xs text-amber-700 uppercase tracking-[0.08em] font-medium">Bez fiskala</p>
-            </div>
-            <p className="fluid-h2 font-bold text-amber-700 leading-tight">{iznos(paymentsAgg.neFiskalTotal, 0)}</p>
-            <p className="text-xs text-amber-600/70 mt-0.5">{paymentsAgg.neFiskalCount} uplata</p>
-          </div>
-
-          {/* Dug */}
-          <div className="kartica p-3 md:p-4">
-            <div className="flex items-center gap-2 mb-1">
-              <Wallet size={14} className="text-red-500" />
-              <p className="text-xs text-gray-500 uppercase tracking-[0.08em]">Dug (aktuelni)</p>
-            </div>
-            <p className="fluid-h2 font-bold text-red-600 leading-tight">{iznos(paymentsAgg.dug, 0)}</p>
-            <p className="text-xs text-gray-500 mt-0.5">{paymentsAgg.duznika} dužnika</p>
-          </div>
+        <h3 className="text-base font-semibold text-gray-900 mb-3">Naplata u periodu</h3>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Stat naslov="Naplaćeno" vrijednost={iznos(paymentsAgg.total, 0)} opis={`${paymentsAgg.count} uplata`} ton="zelena" />
+          <Stat naslov="Fiskalizovano" vrijednost={iznos(paymentsAgg.fiskalTotal, 0)} opis={`${paymentsAgg.fiskalCount} uplata`} />
+          <Stat naslov="Bez fiskala" vrijednost={iznos(paymentsAgg.neFiskalTotal, 0)} opis={`${paymentsAgg.neFiskalCount} uplata`} ton={paymentsAgg.neFiskalTotal > 0 ? 'zuta' : 'bez'} />
+          <Stat naslov="Dug (aktuelni)" vrijednost={iznos(paymentsAgg.dug, 0)} opis={`${paymentsAgg.duznika} dužnika`} ton={paymentsAgg.dug > 0 ? 'crvena' : 'bez'} />
         </div>
 
-        {/* Proporcije fiskal/bez */}
         {paymentsAgg.total > 0 && (
-          <div className="mt-3 kartica p-3">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs text-gray-500 uppercase tracking-[0.08em]">Udio fiskalizacije</span>
-              <span className="text-xs font-semibold text-gray-900">
+          <div className="mt-3 kartica px-[18px] py-3.5">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[13px] font-semibold text-gray-900">Udio fiskalizacije</span>
+              <span className="text-sm font-semibold text-gray-900 tabular-nums">
                 {((paymentsAgg.fiskalTotal / paymentsAgg.total) * 100).toFixed(0)}%
               </span>
             </div>
-            <div className="flex h-2 rounded-full overflow-hidden bg-amber-100">
-              <div
-                className="bg-emerald-500"
-                style={{ width: `${(paymentsAgg.fiskalTotal / paymentsAgg.total) * 100}%` }}
-              />
+            <div className="flex h-2 rounded-full overflow-hidden bg-warning-surface" aria-hidden="true">
+              <div className="bg-primary-700" style={{ width: `${(paymentsAgg.fiskalTotal / paymentsAgg.total) * 100}%` }} />
             </div>
-            <div className="flex justify-between mt-1 text-xs text-gray-500">
-              <span>fiskalno</span>
-              <span>bez fiskala</span>
+            <div className="flex justify-between mt-1.5 text-xs text-gray-600">
+              <span>Fiskalno</span>
+              <span>Bez fiskala</span>
             </div>
           </div>
         )}
@@ -530,7 +467,7 @@ function IzvjestajPoslovanja() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
         {/* Pie: Status termina */}
         <Card>
-          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Raspodjela statusa</h4>
+          <h4 className="text-[13px] font-semibold text-gray-900 mb-3">Raspodjela statusa</h4>
           {statusChartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -562,7 +499,7 @@ function IzvjestajPoslovanja() {
 
         {/* Bar: Prihod po ljekaru */}
         <Card>
-          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Prihod po ljekaru</h4>
+          <h4 className="text-[13px] font-semibold text-gray-900 mb-3">Prihod po ljekaru</h4>
           {doctorBarData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={doctorBarData} layout="vertical" margin={{ left: 0, right: 10, top: 0, bottom: 0 }}>
@@ -580,7 +517,7 @@ function IzvjestajPoslovanja() {
 
         {/* Area: Dnevni prihod */}
         <Card>
-          <h4 className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold mb-3">Dnevni prihod ({VALUTA})</h4>
+          <h4 className="text-[13px] font-semibold text-gray-900 mb-3">Dnevni prihod ({VALUTA})</h4>
           {dailyRevenueData.length > 1 ? (
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={dailyRevenueData} margin={{ left: 0, right: 10, top: 5, bottom: 0 }}>
@@ -613,16 +550,16 @@ function IzvjestajPoslovanja() {
       {/* Top usluge */}
       {topServices.length > 0 && (
         <Card padding={false} className="mb-6">
-          <div className="px-6 py-4 border-b border-border bg-primary-50/30">
-            <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-[0.08em]">Top usluge po prihodu</h3>
+          <div className="px-[18px] md:px-6 py-4 border-b border-border">
+            <h3 className="text-base font-semibold text-gray-900">Top usluge po prihodu</h3>
           </div>
           <div className="divide-y divide-border">
             {topServices.map((svc, i) => (
-              <div key={svc.naziv} className="px-6 py-3 flex items-center gap-4">
+              <div key={svc.naziv} className="px-[18px] md:px-6 py-3 flex items-center gap-4">
                 <span className={`text-xs font-bold w-6 ${i < 3 ? 'text-primary-700' : 'text-gray-500'}`}>{i + 1}.</span>
                 <span className="text-sm font-medium text-gray-900 flex-1 truncate">{svc.naziv}</span>
                 <span className="text-xs text-gray-500 whitespace-nowrap">{svc.count}x</span>
-                <span className="text-sm font-bold text-primary-700 whitespace-nowrap tabular-nums">{iznos(svc.revenue, 0)}</span>
+                <span className="text-sm font-semibold text-gray-900 whitespace-nowrap tabular-nums">{iznos(svc.revenue, 0)}</span>
               </div>
             ))}
           </div>
@@ -631,13 +568,10 @@ function IzvjestajPoslovanja() {
 
       {/* Materijali (NOVO) */}
       <Card padding={false} className="mb-6">
-        <div className="px-6 py-4 border-b border-border bg-accent-50/40 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Package size={16} className="text-accent-600" />
-            <h3 className="text-sm font-semibold text-accent-700 uppercase tracking-[0.08em]">Utrošeni materijali</h3>
-          </div>
-          <span className="text-xs text-gray-500">
-            Ukupno: <strong className="text-accent-700">{iznos(materialTotals.ukupnoVrijednost, 2)}</strong> · {materialTotals.ukupnoStavki} stavki
+        <div className="px-[18px] md:px-6 py-4 border-b border-border flex items-baseline justify-between gap-3 flex-wrap">
+          <h3 className="text-base font-semibold text-gray-900">Utrošeni materijali</h3>
+          <span className="text-[13px] text-gray-600 tabular-nums">
+            Ukupno: <strong className="text-gray-900">{iznos(materialTotals.ukupnoVrijednost, 2)}</strong> · {materialTotals.ukupnoStavki} stavki
           </span>
         </div>
         {materialLoading ? (
@@ -682,8 +616,8 @@ function IzvjestajPoslovanja() {
 
       {/* Komparativna tabela ljekara */}
       <Card padding={false} className="mb-6">
-        <div className="px-6 py-4 border-b border-border bg-primary-50/30">
-          <h3 className="text-sm font-semibold text-primary-700 uppercase tracking-[0.08em]">Komparativni izvještaj — ljekari</h3>
+        <div className="px-[18px] md:px-6 py-4 border-b border-border">
+          <h3 className="text-base font-semibold text-gray-900">Poređenje ljekara</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -731,42 +665,6 @@ function IzvjestajPoslovanja() {
           </table>
         </div>
       </Card>
-    </div>
-  );
-}
-
-// ============================================================
-// KPI tile — brand boje (primary teal ili accent peach)
-// ============================================================
-function KpiTile({ icon, label, value, variant = 'primary' }: {
-  icon: React.ReactNode;
-  label: string;
-  value: string | number;
-  variant?: 'primary' | 'accent';
-}) {
-  const styles = variant === 'accent'
-    ? {
-        iconBg: 'bg-accent-50',
-        iconText: 'text-accent-600',
-        valueText: 'text-accent-700',
-        border: 'border-accent-100',
-      }
-    : {
-        iconBg: 'bg-primary-50',
-        iconText: 'text-primary-700',
-        valueText: 'text-primary-700',
-        border: 'border-primary-100',
-      };
-
-  return (
-    <div className={`@container bg-white border ${styles.border} rounded-xl px-4 py-3 flex items-center gap-3`}>
-      <div className={`w-10 h-10 rounded-lg ${styles.iconBg} ${styles.iconText} hidden @[9.5rem]:flex items-center justify-center shrink-0`} aria-hidden="true">
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold leading-tight">{label}</p>
-        <p className={`text-xl font-bold ${styles.valueText} truncate`}>{value}</p>
-      </div>
     </div>
   );
 }

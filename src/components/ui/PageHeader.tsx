@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import GlavnaRadnja from '../layout/GlavnaRadnja';
 
 interface PageHeaderProps {
   title: ReactNode;
   subtitle?: ReactNode;
-  /** Dugmad stranice. Na uskom ekranu prelaze ispod naslova umjesto da izlaze van ekrana. */
+  /** Dugmad stranice. Na računaru stoje u zaglavlju aplikacije, uz naslov; na telefonu ispod naslova. */
   actions?: ReactNode;
   className?: string;
 }
@@ -17,7 +18,7 @@ export default function PageHeader({ title, subtitle, actions, className = 'mb-6
         <h2 className="naslov-stranice md:sr-only">{title}</h2>
         {subtitle && <p className="text-sm md:text-[15px] text-gray-600 mt-1 md:mt-0">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <GlavnaRadnja className="flex-wrap">{actions}</GlavnaRadnja>}
     </div>
   );
 }

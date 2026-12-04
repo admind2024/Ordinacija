@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Plus, Edit, Trash2, Tag, Clock, Loader2, Save, Search } from 'lucide-react';
+import { Plus, Edit, Trash2, Clock, Loader2, Save } from 'lucide-react';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -10,6 +10,8 @@ import { VALUTA, iznosSaKodom } from '../lib/brend';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 import Select from '../components/ui/Select';
 import PageHeader from '../components/ui/PageHeader';
+import Pretraga from '../components/ui/Pretraga';
+import Stat from '../components/ui/Stat';
 
 export default function Services() {
   const {
@@ -142,76 +144,63 @@ export default function Services() {
         }
       />
 
-      {/* Pretraga */}
-      <div className="relative max-w-md mb-6">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-        <input
-          type="text"
-          placeholder="Pretraži usluge..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+      <Pretraga
+        value={searchQuery}
+        onChange={setSearchQuery}
+        placeholder="Naziv usluge"
+        oznaka="Pretraga usluga"
+        className="max-w-sm mb-4"
+      />
+
+      <div className="grid grid-cols-3 gap-3 mb-5">
+        <Stat naslov="Usluga" vrijednost={services.length} />
+        <Stat naslov="Kategorija" vrijednost={serviceCategories.length} />
+        <Stat
+          naslov="Prosječna cijena"
+          vrijednost={iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
+          ton="teal"
         />
       </div>
 
-      {/* Statistika */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <Card>
-          <p className="text-sm text-gray-500">Ukupno usluga</p>
-          <p className="text-2xl font-bold text-gray-900">{services.length}</p>
-        </Card>
-        <Card>
-          <p className="text-sm text-gray-500">Kategorija</p>
-          <p className="text-2xl font-bold text-gray-900">{serviceCategories.length}</p>
-        </Card>
-        <Card>
-          <p className="text-sm text-gray-500">Prosječna cijena</p>
-          <p className="text-2xl font-bold text-primary-700">
-            {iznosSaKodom(services.length > 0 ? services.reduce((s, svc) => s + svc.cijena, 0) / services.length : 0, 0)}
-          </p>
-        </Card>
-      </div>
-
       {/* Kategorije sa uslugama */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {grouped.map((cat) => (
           <Card key={cat.id} padding={false}>
-            <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-gray-50">
-              <div className="flex items-center gap-2">
-                <Tag size={16} className="text-primary-700" />
-                <h3 className="text-sm font-semibold text-gray-700">{cat.naziv}</h3>
-                <span className="text-xs text-gray-500">{cat.items.length} usluga</span>
+            <div className="ps-[18px] pe-3 md:ps-6 md:pe-4 py-3 border-b border-border flex items-center justify-between gap-3">
+              <div className="flex items-baseline gap-2.5 min-w-0">
+                <h3 className="text-base font-semibold text-gray-900 truncate">{cat.naziv}</h3>
+                <span className="text-[13px] text-gray-600 tabular-nums shrink-0">{cat.items.length}</span>
               </div>
-              <div className="flex gap-1">
-                <button onClick={() => openCatForm(cat)} className="p-1.5 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg" title="Izmijeni">
-                  <Edit size={14} />
+              <div className="flex gap-0.5 shrink-0">
+                <button onClick={() => openCatForm(cat)} className={IKONA_DUGME} aria-label={`Izmijeni kategoriju ${cat.naziv}`} title="Izmijeni kategoriju">
+                  <Edit size={15} aria-hidden="true" />
                 </button>
-                <button onClick={() => handleDeleteCat(cat)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Obriši">
-                  <Trash2 size={14} />
+                <button onClick={() => handleDeleteCat(cat)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši kategoriju ${cat.naziv}`} title="Obriši kategoriju">
+                  <Trash2 size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
             {cat.items.length === 0 ? (
-              <p className="px-6 py-4 text-sm text-gray-500">Nema usluga u ovoj kategoriji</p>
+              <p className="px-[18px] md:px-6 py-4 text-sm text-gray-600">U ovoj kategoriji još nema usluga.</p>
             ) : (
               <div className="divide-y divide-border">
                 {cat.items.map((svc) => (
-                  <div key={svc.id} className="px-6 py-3 flex items-center gap-4">
+                  <div key={svc.id} className="ps-[18px] pe-3 md:ps-6 md:pe-4 py-2.5 flex items-center gap-3 md:gap-4">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900">{svc.naziv}</p>
                       <div className="flex items-center gap-3 mt-0.5">
-                        <span className="text-xs text-gray-500 flex items-center gap-1">
-                          <Clock size={12} /> {svc.trajanje} min
+                        <span className="text-[13px] text-gray-600 flex items-center gap-1 tabular-nums">
+                          <Clock size={12} aria-hidden="true" /> {svc.trajanje} min
                         </span>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-gray-900">{iznosSaKodom(svc.cijena, 2)}</span>
-                    <div className="flex gap-1 shrink-0">
-                      <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-500 hover:text-primary-700 hover:bg-primary-50 rounded-lg">
-                        <Edit size={14} />
+                    <span className="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">{iznosSaKodom(svc.cijena, 2)}</span>
+                    <div className="flex gap-0.5 shrink-0">
+                      <button onClick={() => openSvcForm(svc)} className={IKONA_DUGME} aria-label={`Izmijeni uslugu ${svc.naziv}`} title="Izmijeni">
+                        <Edit size={15} aria-hidden="true" />
                       </button>
-                      <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg">
-                        <Trash2 size={14} />
+                      <button onClick={() => handleDeleteSvc(svc)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši">
+                        <Trash2 size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -223,17 +212,17 @@ export default function Services() {
 
         {uncategorized.length > 0 && (
           <Card padding={false}>
-            <div className="px-6 py-4 border-b border-border bg-gray-50">
-              <h3 className="text-sm font-semibold text-gray-500">Bez kategorije</h3>
+            <div className="px-[18px] md:px-6 py-3.5 border-b border-border">
+              <h3 className="text-base font-semibold text-gray-900">Bez kategorije</h3>
             </div>
             <div className="divide-y divide-border">
               {uncategorized.map((svc) => (
-                <div key={svc.id} className="px-6 py-3 flex items-center gap-4">
-                  <div className="flex-1"><p className="text-sm font-medium text-gray-900">{svc.naziv}</p></div>
-                  <span className="text-sm font-semibold">{iznosSaKodom(svc.cijena, 2)}</span>
-                  <div className="flex gap-1 shrink-0">
-                    <button onClick={() => openSvcForm(svc)} className="p-1.5 text-gray-500 hover:text-primary-700 rounded-lg"><Edit size={14} /></button>
-                    <button onClick={() => handleDeleteSvc(svc)} className="p-1.5 text-gray-500 hover:text-red-600 rounded-lg"><Trash2 size={14} /></button>
+                <div key={svc.id} className="ps-[18px] pe-3 md:ps-6 md:pe-4 py-2.5 flex items-center gap-3 md:gap-4">
+                  <div className="flex-1 min-w-0"><p className="text-sm font-medium text-gray-900">{svc.naziv}</p></div>
+                  <span className="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">{iznosSaKodom(svc.cijena, 2)}</span>
+                  <div className="flex gap-0.5 shrink-0">
+                    <button onClick={() => openSvcForm(svc)} className={IKONA_DUGME} aria-label={`Izmijeni uslugu ${svc.naziv}`} title="Izmijeni"><Edit size={15} aria-hidden="true" /></button>
+                    <button onClick={() => handleDeleteSvc(svc)} className={`${IKONA_DUGME} hover:text-danger-ink hover:bg-danger-surface`} aria-label={`Obriši uslugu ${svc.naziv}`} title="Obriši"><Trash2 size={15} aria-hidden="true" /></button>
                   </div>
                 </div>
               ))}
@@ -287,3 +276,5 @@ export default function Services() {
     </div>
   );
 }
+
+const IKONA_DUGME = 'inline-flex items-center justify-center size-9 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';

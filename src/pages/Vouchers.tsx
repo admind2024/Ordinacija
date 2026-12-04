@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { addMonths, format, parseISO } from 'date-fns';
-import { Plus, Search, Ticket, Printer, Ban, Download } from 'lucide-react';
+import { Plus, Ticket, Printer, Ban, Download } from 'lucide-react';
 import Button from '../components/ui/Button';
-import Card from '../components/ui/Card';
+import Stat from '../components/ui/Stat';
+import Pretraga from '../components/ui/Pretraga';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 import Modal from '../components/ui/Modal';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -214,52 +216,35 @@ export default function Vouchers() {
     });
   }
 
+  const isticu = aktivni.filter((v) => v.vazi_do && v.vazi_do <= format(addMonths(new Date(), 1), 'yyyy-MM-dd')).length;
+
   const inp = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
   return (
     <div>
+      <GlavnaRadnja className="mb-4">
+        <Button variant="secondary" onClick={handleExport} disabled={!shown.length}><Download size={15} aria-hidden="true" /> Excel</Button>
+        <Button onClick={() => { setF(PRAZAN); setPatientQuery(''); setFormError(''); setOpen(true); }}>
+          <Plus size={16} aria-hidden="true" /> Novi vaučer
+        </Button>
+      </GlavnaRadnja>
+
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-5">
-        <Card padding={false} className="p-4">
-          <p className="text-xs text-gray-500">Aktivnih vaučera</p>
-          <p className="text-2xl font-bold text-gray-900 tabular-nums">{aktivni.length}</p>
-        </Card>
-        <Card padding={false} className="p-4">
-          <p className="text-xs text-gray-500">Neiskorišćeno (obaveza prema klijentima)</p>
-          <p className="text-2xl font-bold text-primary-700 tabular-nums">{eur(obaveza)}</p>
-        </Card>
-        <Card padding={false} className="p-4 col-span-2 md:col-span-1">
-          <p className="text-xs text-gray-500">Ističu u narednih 30 dana</p>
-          <p className="text-2xl font-bold text-warning tabular-nums">
-            {aktivni.filter((v) => v.vazi_do && v.vazi_do <= format(addMonths(new Date(), 1), 'yyyy-MM-dd')).length}
-          </p>
-        </Card>
+        <Stat naslov="Aktivnih vaučera" vrijednost={aktivni.length} />
+        <Stat naslov="Neiskorišćeno" vrijednost={eur(obaveza)} opis="Obaveza prema klijentima" ton="teal" />
+        <Stat naslov="Ističu uskoro" vrijednost={isticu} opis="U narednih 30 dana" ton={isticu > 0 ? 'zuta' : 'bez'} className="col-span-2 md:col-span-1" />
       </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-        <div className="flex flex-wrap gap-3">
-          <div>
-            <label htmlFor="v-status" className="block text-xs font-medium text-gray-500 mb-1">Status</label>
-            <select id="v-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="px-3 py-2 border border-control rounded-lg text-sm bg-white">
-              <option value="">Svi</option>
-              {Object.entries(STATUS_STIL).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="v-q" className="block text-xs font-medium text-gray-500 mb-1">Pretraga</label>
-            <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-              <input id="v-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Broj, kupac, za koga"
-                className="pl-8 pr-3 py-2 border border-control rounded-lg text-sm w-64 max-w-full" />
-            </div>
-          </div>
+      <div className="flex flex-wrap items-end gap-3 mb-4">
+        <div>
+          <label htmlFor="v-status" className="block text-xs font-medium text-gray-600 mb-1">Status</label>
+          <select id="v-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+            className="min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus">
+            <option value="">Svi</option>
+            {Object.entries(STATUS_STIL).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}
+          </select>
         </div>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={handleExport} disabled={!shown.length}><Download size={14} /> Excel</Button>
-          <Button onClick={() => { setF(PRAZAN); setPatientQuery(''); setFormError(''); setOpen(true); }}>
-            <Plus size={16} /> Novi vaučer
-          </Button>
-        </div>
+        <Pretraga value={q} onChange={setQ} placeholder="Broj, kupac, za koga" oznaka="Pretraga vaučera" className="flex-1 min-w-[12rem] max-w-sm" />
       </div>
 
       {error && <div role="alert" className="mb-4 px-4 py-3 rounded-lg bg-red-50 text-sm text-red-700">{error}</div>}

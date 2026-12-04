@@ -1,9 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { format, parseISO } from 'date-fns';
 import { srLatn as sr } from 'date-fns/locale';
-import { Wallet, Search, Plus, ChevronRight, ChevronDown, Banknote, X, Check, Trash2, Stethoscope, Receipt, FileText } from 'lucide-react';
+import { Wallet, Plus, ChevronRight, ChevronDown, Banknote, X, Check, Trash2, Stethoscope, Receipt, FileText } from 'lucide-react';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import Stat from '../components/ui/Stat';
+import Pretraga from '../components/ui/Pretraga';
+import Segmenti from '../components/ui/Segmenti';
+import GlavnaRadnja from '../components/layout/GlavnaRadnja';
 import { supabase } from '../lib/supabase';
 import type { Dugovanje, UplataDuga } from '../types';
 import { BREND, VALUTA, iznos, iznosSaKodom } from '../lib/brend';
@@ -228,59 +232,39 @@ export default function Debts() {
 
   return (
     <div>
-      {/* KPI cards */}
-      <div className="mb-6 flex items-center justify-end flex-wrap gap-4">
-        <div className="flex items-center gap-3">
-          <div className="text-center px-4 py-2 bg-red-50 rounded-xl border border-red-100">
-            <p className="text-2xl font-bold text-red-700">{BREND.valuta === 'RSD' ? Math.round(totalDug).toLocaleString(BREND.locale) : totalDug.toFixed(0)}<span className="text-sm font-medium ml-0.5">{VALUTA}</span></p>
-            <p className="text-xs uppercase tracking-[0.08em] text-red-700 font-medium">Ukupan dug</p>
-          </div>
-          <div className="text-center px-4 py-2 bg-amber-50 rounded-xl border border-amber-100">
-            <p className="text-2xl font-bold text-amber-700">{aktivnihDuznika}</p>
-            <p className="text-xs uppercase tracking-[0.08em] text-amber-500 font-medium">Dužnika</p>
-          </div>
-        </div>
+      <GlavnaRadnja className="mb-4">
+        <Button onClick={() => setShowNewDebt(true)}>
+          <Plus size={16} aria-hidden="true" /> Novi dug
+        </Button>
+      </GlavnaRadnja>
+
+      <div className="grid grid-cols-2 gap-3 mb-5 max-w-xl">
+        <Stat naslov="Ukupan dug" vrijednost={iznos(totalDug, 0)} opis="Aktivna dugovanja" ton={totalDug > 0 ? 'crvena' : 'bez'} />
+        <Stat naslov="Dužnika" vrijednost={aktivnihDuznika} opis={aktivnihDuznika > 0 ? 'Sa aktivnim dugom' : 'Nema dužnika'} ton={aktivnihDuznika > 0 ? 'zuta' : 'bez'} />
       </div>
 
-      {/* Toolbar */}
+      {/* Alatna traka */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Pretraži po imenu..."
-            className="w-full pl-9 pr-3 py-2.5 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
-          />
-        </div>
-        <div className="flex gap-1.5">
-          {(['aktivan', 'placen', 'svi'] as FilterStatus[]).map((s) => (
-            <button
-              key={s}
-              onClick={() => setFilterStatus(s)}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors
-                ${filterStatus === s
-                  ? 'bg-primary-100 text-primary-700'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-            >
-              {s === 'aktivan' ? 'Aktivni' : s === 'placen' ? 'Plaćeni' : 'Svi'}
-            </button>
-          ))}
-        </div>
-        <Button size="sm" onClick={() => setShowNewDebt(true)}>
-          <Plus size={14} /> Novi dug
-        </Button>
+        <Pretraga value={searchQuery} onChange={setSearchQuery} placeholder="Ime ili prezime pacijenta" oznaka="Pretraga dugovanja" className="flex-1 min-w-[200px] max-w-sm" />
+        <Segmenti
+          label="Status duga"
+          value={filterStatus}
+          onChange={setFilterStatus}
+          opcije={[
+            { id: 'aktivan', label: 'Aktivni' },
+            { id: 'placen', label: 'Plaćeni' },
+            { id: 'svi', label: 'Svi' },
+          ]}
+        />
       </div>
 
       {/* Novi dug modal */}
       {showNewDebt && (
-        <Card className="mb-4 border-primary-200 bg-primary-50/30">
+        <Card className="mb-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-[0.08em]">Novi dug</h3>
-            <button onClick={() => setShowNewDebt(false)} className="text-gray-500 hover:text-gray-600">
-              <X size={16} />
+            <h3 className="text-base font-semibold text-gray-900">Novi dug</h3>
+            <button onClick={() => setShowNewDebt(false)} aria-label="Zatvori unos duga" className="inline-flex items-center justify-center size-9 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-background">
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -364,13 +348,13 @@ export default function Debts() {
 
       {/* Lista */}
       {loading ? (
-        <div className="text-center py-16 text-gray-500">Učitavanje...</div>
+        <div className="text-center py-16 text-gray-600" role="status">Učitavanje…</div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
-          <Wallet size={48} className="mx-auto mb-4 text-gray-200" />
-          <p className="text-gray-500 font-medium">Nema dugovanja</p>
-          <p className="text-sm text-gray-300 mt-1">
-            {searchQuery ? 'Probajte drugi pojam' : filterStatus === 'placen' ? 'Nema plaćenih dugova' : 'Svi dugovi su plaćeni'}
+          <Wallet size={32} className="mx-auto mb-3 text-control" aria-hidden="true" />
+          <p className="text-gray-900 font-medium">Nema dugovanja</p>
+          <p className="text-sm text-gray-600 mt-1">
+            {searchQuery ? 'Probajte drugo ime.' : filterStatus === 'placen' ? 'Još nema plaćenih dugova.' : 'Svi dugovi su plaćeni.'}
           </p>
         </div>
       ) : (
@@ -381,27 +365,26 @@ export default function Debts() {
             const debtUplate = uplate[debt.id] || [];
 
             return (
-              <div key={debt.id} className={`bg-white rounded-xl border overflow-hidden transition-colors ${
-                isExpanded ? 'border-primary-300 shadow-sm' : 'border-border'
-              }`}>
+              <div key={debt.id} className={`kartica overflow-hidden ${isExpanded ? 'ring-1 ring-primary-200' : ''}`}>
                 {/* Header row */}
                 <button
                   onClick={() => toggleExpand(debt)}
-                  className="w-full text-left flex items-stretch hover:bg-gray-50/60 transition-colors"
+                  aria-expanded={isExpanded}
+                  className="w-full text-left flex items-stretch hover:bg-background transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
                 >
                   {/* Status traka lijevo umjesto kruga sa inicijalima */}
-                  <div className={`w-1 shrink-0 ${debt.status === 'placen' ? 'bg-green-500' : 'bg-red-400'}`} />
-                  <div className="flex-1 min-w-0 px-5 py-4 flex items-center gap-4">
+                  <div aria-hidden="true" className={`w-1 shrink-0 ${debt.status === 'placen' ? 'bg-success-ink/70' : 'bg-danger-ink/70'}`} />
+                  <div className="flex-1 min-w-0 px-4 md:px-5 py-3.5 flex items-center gap-3 md:gap-4">
                   <div className="flex-1 min-w-0">
                     <p className="text-[15px] font-semibold text-gray-900 truncate">
                       {debt.patient?.ime} {debt.patient?.prezime}
                     </p>
-                    <p className="text-xs text-gray-500 truncate mt-0.5">
+                    <p className="text-[13px] text-gray-600 truncate mt-0.5">
                       {(debt.opis || 'Bez opisa').replace(/\s*—\s*placeno\s+[\d.,]+e?\s+od\s+[\d.,]+e?/gi, '').trim() || 'Bez opisa'}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className={`text-lg font-bold tabular-nums ${debt.status === 'placen' ? 'text-green-600' : 'text-gray-900'}`}>
+                    <p className={`text-lg font-semibold tabular-nums ${debt.status === 'placen' ? 'text-success-ink' : 'text-gray-900'}`}>
                       {BREND.valuta === 'RSD' ? Math.round(debt.preostalo).toLocaleString(BREND.locale) : debt.preostalo.toFixed(2)} <span className="text-xs font-medium text-gray-500">{VALUTA}</span>
                     </p>
                     {debt.preostalo !== debt.iznos && (
@@ -409,8 +392,8 @@ export default function Debts() {
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-semibold uppercase tracking-[0.08em]
-                      ${debt.status === 'placen' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
+                    <span className={`hidden xs:inline text-xs px-2 py-0.5 rounded-full font-medium
+                      ${debt.status === 'placen' ? 'bg-success-surface text-success-ink' : 'bg-warning-surface text-warning-ink'}`}>
                       {debt.status === 'placen' ? 'Plaćen' : 'Aktivan'}
                     </span>
                     {isExpanded ? <ChevronDown size={16} className="text-gray-500" /> : <ChevronRight size={16} className="text-gray-500" />}

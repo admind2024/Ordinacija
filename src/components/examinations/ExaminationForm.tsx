@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { Save, CheckCircle, Loader2, ShoppingBag, Printer, X, History, Copy } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { Save, CheckCircle, Loader2, ShoppingBag, Printer, X, Copy, Plus } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import TemplatePicker from './TemplatePicker';
 import ZoneTretmana from './ZoneTretmana';
 import Button from '../ui/Button';
 import { useDialog } from '../ui/useDialog';
+import { opisZona } from '../../lib/zoneTretmana';
 import type { Examination, AppointmentService } from '../../types';
 
 interface ExaminationFormProps {
@@ -17,10 +18,12 @@ interface ExaminationFormProps {
   previousExam?: Partial<Examination> | null; // posljednji zavrseni pregled pacijenta
   pol?: string | null; // pol pacijenta, bira figuru za zone tretmana
   predlozeneGrupeZona?: string[]; // grupe zona koje odgovaraju zakazanim uslugama
+  vrh?: ReactNode; // sadrzaj na vrhu kartice nalaza (dnevni red termina)
+  bocno?: ReactNode; // dodatne kartice u koloni sa strane
 }
 
-export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam, pol, predlozeneGrupeZona }: ExaminationFormProps) {
-  const [showPrev, setShowPrev] = useState(false);
+export default function ExaminationForm({ initialData, onSave, saving, appointmentServices, appointmentNapomena, doctorId, previousExam, pol, predlozeneGrupeZona, vrh, bocno }: ExaminationFormProps) {
+  const uid = useId();
   const [confirmFinish, setConfirmFinish] = useState(false);
   const potvrdaPanel = useDialog<HTMLDivElement>(confirmFinish, () => { if (!saving) setConfirmFinish(false); });
   const [razlogDolaska, setRazlogDolaska] = useState(initialData?.razlog_dolaska || '');
@@ -31,6 +34,11 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
   const [kontrolniPregled, setKontrolniPregled] = useState(initialData?.kontrolni_pregled || '');
   const [napomena, setNapomena] = useState(initialData?.napomena || '');
   const [zone, setZone] = useState<string[]>(Array.isArray(initialData?.zone_tretmana) ? initialData.zone_tretmana : []);
+  // Rezultati i interna napomena se rjedje pisu: polje se vidi tek kad zatreba ili kad vec ima tekst.
+  const [prikaziRezultate, setPrikaziRezultate] = useState(!!initialData?.rezultati);
+  const [prikaziNapomenu, setPrikaziNapomenu] = useState(!!initialData?.napomena);
+  const [otvorenoKlikom, setOtvorenoKlikom] = useState<'' | 'rezultati' | 'napomena'>('');
+  const redNatpisa = 'flex items-center justify-between gap-2 min-h-7 mb-1';
 
   function getData(): Partial<Examination> {
     return {
@@ -46,193 +54,235 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
     };
   }
 
-  const sectionLabel = 'block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1';
-  const labelRow = 'flex items-center justify-between gap-2 mb-1';
+  const natpis = 'text-sm font-semibold text-gray-900';
+  const polje = 'w-full px-3 py-2.5 border border-control rounded-xl text-sm leading-relaxed bg-white focus:outline-none focus:ring-2 focus:ring-focus';
+  const dodaj = 'flex items-center gap-2.5 w-full min-h-10 px-3 py-2 rounded-xl border border-dashed border-control text-sm font-medium text-gray-600 text-start transition-colors hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus';
 
   const prethodnaPolja: { key: keyof Examination; label: string; set: (v: string) => void; cur: string }[] = [
     { key: 'razlog_dolaska', label: 'Anamneza', set: setRazlogDolaska, cur: razlogDolaska },
     { key: 'nalaz', label: 'Klinički nalaz', set: setNalaz, cur: nalaz },
-    { key: 'rezultati', label: 'Rezultati', set: setRezultati, cur: rezultati },
+    { key: 'rezultati', label: 'Rezultati', set: (v) => { setRezultati(v); setPrikaziRezultate(true); }, cur: rezultati },
     { key: 'terapija', label: 'Terapija', set: setTerapija, cur: terapija },
     { key: 'preporuke', label: 'Preporuke', set: setPreporuke, cur: preporuke },
   ];
-  const taCls = 'w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus resize-none';
+  const prethodnaPopunjena = previousExam ? prethodnaPolja.filter((f) => previousExam[f.key]) : [];
+  const prethodneZone = previousExam ? opisZona(previousExam.zone_tretmana) : '';
 
   return (
-    <div className="space-y-5">
-      {/* Usluge iz termina */}
-      {appointmentServices && appointmentServices.length > 0 && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-          <div className="flex items-center gap-2 mb-2">
-            <ShoppingBag size={14} className="text-blue-600" />
-            <span className="text-xs font-semibold text-blue-700 uppercase">Zakazane usluge</span>
-          </div>
-          <div className="space-y-1">
-            {appointmentServices.map((svc) => (
-              <div key={svc.id} className="text-sm">
-                <span className="text-blue-800">{svc.naziv} {svc.kolicina > 1 ? `x${svc.kolicina}` : ''}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+    <div className="flex flex-col xl:flex-row gap-5 items-start">
+      {/* ================= Nalaz ================= */}
+      <section aria-label="Nalaz" className="kartica flex-1 min-w-0 w-full p-5 lg:p-6 space-y-5">
+        {vrh}
 
-      {/* Napomena iz zakazivanja */}
-      {appointmentNapomena && (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
-          <p className="text-xs font-semibold text-amber-700 uppercase mb-1">Napomena iz zakazivanja</p>
-          <p className="text-sm text-amber-800">{appointmentNapomena}</p>
-        </div>
-      )}
-
-      {/* Prethodni pregled — za kontrole: vidi i prepisi sta je bilo prosli put */}
-      {previousExam && (
-        <div className="border border-primary-200 bg-primary-50/50 rounded-lg">
-          <button type="button" onClick={() => setShowPrev((v) => !v)} aria-expanded={showPrev}
-            className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium text-primary-800">
-            <span className="flex items-center gap-2"><History size={14} /> Prethodni pregled
-              {previousExam.datum && <span className="font-normal text-primary-700">· {format(parseISO(previousExam.datum), 'dd.MM.yyyy.')}</span>}
-            </span>
-            <span className="text-xs">{showPrev ? 'Sakrij' : 'Prikaži'}</span>
-          </button>
-          {showPrev && (
-            <div className="px-4 pb-3 space-y-2">
-              {prethodnaPolja.filter((f) => previousExam[f.key]).map((f) => (
-                <div key={f.key} className="bg-white border border-border rounded-md p-2.5">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">{f.label}</span>
-                    <button type="button"
-                      onClick={() => { const t = String(previousExam[f.key]); f.set(f.cur.trim() ? `${f.cur.trimEnd()}\n${t}` : t); }}
-                      className="inline-flex items-center gap-1 text-xs text-primary-700 hover:underline">
-                      <Copy size={11} /> Prepiši
-                    </button>
-                  </div>
-                  <p className="text-sm text-gray-700 whitespace-pre-wrap">{String(previousExam[f.key])}</p>
+        {/* Usluge iz termina */}
+        {appointmentServices && appointmentServices.length > 0 && (
+          <div className="bg-info-surface rounded-xl p-3">
+            <div className="flex items-center gap-2 mb-2">
+              <ShoppingBag size={14} className="text-info-ink" aria-hidden="true" />
+              <span className="text-xs font-semibold text-info-ink">Zakazane usluge</span>
+            </div>
+            <div className="space-y-1">
+              {appointmentServices.map((svc) => (
+                <div key={svc.id} className="text-sm text-gray-900">
+                  {svc.naziv} {svc.kolicina > 1 ? `x${svc.kolicina}` : ''}
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* Napomena iz zakazivanja */}
+        {appointmentNapomena && (
+          <div className="bg-warning-surface rounded-xl p-3">
+            <p className="text-xs font-semibold text-warning-ink mb-1">Napomena iz zakazivanja</p>
+            <p className="text-sm text-gray-900">{appointmentNapomena}</p>
+          </div>
+        )}
+
+        <div>
+          <div className={redNatpisa}>
+            <label htmlFor={`${uid}-razlog`} className={natpis}>Razlog dolaska i anamneza</label>
+            <TemplatePicker polje="razlog_dolaska" doctorId={doctorId} value={razlogDolaska} onInsert={setRazlogDolaska} />
+          </div>
+          <textarea
+            id={`${uid}-razlog`}
+            value={razlogDolaska}
+            onChange={(e) => setRazlogDolaska(e.target.value)}
+            rows={3}
+            placeholder="Zašto je pacijent došao, heteroanamneza, tegobe…"
+            className={`${polje} resize-none`}
+          />
+        </div>
+
+        <div>
+          <div className={redNatpisa}>
+            <label htmlFor={`${uid}-nalaz`} className={natpis}>Klinički nalaz</label>
+            <TemplatePicker polje="nalaz" doctorId={doctorId} value={nalaz} onInsert={setNalaz} />
+          </div>
+          <textarea
+            id={`${uid}-nalaz`}
+            value={nalaz}
+            onChange={(e) => setNalaz(e.target.value)}
+            rows={5}
+            placeholder="Pri pregledu svijestan, orjentisan… opis po regijama…"
+            className={`${polje} resize-none`}
+          />
+        </div>
+
+        <div>
+          <div className={redNatpisa}>
+            <label htmlFor={`${uid}-terapija`} className={natpis}>Terapija</label>
+            <TemplatePicker polje="terapija" doctorId={doctorId} value={terapija} onInsert={setTerapija} />
+          </div>
+          <textarea
+            id={`${uid}-terapija`}
+            value={terapija}
+            onChange={(e) => setTerapija(e.target.value)}
+            rows={3}
+            placeholder="Prepisana terapija, lijekovi, doziranje…"
+            className={`${polje} resize-none`}
+          />
+        </div>
+
+        <ZoneTretmana vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
+
+        <div className="grid grid-cols-1 md:grid-cols-[1.7fr_1fr] gap-4 items-start">
+          <div>
+            <div className={redNatpisa}>
+              <label htmlFor={`${uid}-preporuke`} className={natpis}>Preporuke</label>
+              <TemplatePicker polje="preporuke" doctorId={doctorId} value={preporuke} onInsert={setPreporuke} />
+            </div>
+            <textarea
+              id={`${uid}-preporuke`}
+              value={preporuke}
+              onChange={(e) => setPreporuke(e.target.value)}
+              rows={3}
+              placeholder="Preporuke za pacijenta, njega…"
+              className={`${polje} resize-none`}
+            />
+          </div>
+          <div>
+            <div className={redNatpisa}>
+              <label htmlFor={`${uid}-kontrola`} className={natpis}>Kontrolni pregled</label>
+            </div>
+            <input
+              id={`${uid}-kontrola`}
+              type="text"
+              value={kontrolniPregled}
+              onChange={(e) => setKontrolniPregled(e.target.value)}
+              placeholder="npr. za 2 nedjelje"
+              className={polje}
+            />
+          </div>
+        </div>
+
+        {/* Rjedja polja: otvaraju se na zahtjev, ili odmah ako vec imaju tekst */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+          {prikaziRezultate ? (
+            <div className="md:col-span-2">
+              <div className={redNatpisa}>
+                <label htmlFor={`${uid}-rezultati`} className={natpis}>Rezultati (laboratorijski i RTG)</label>
+                <TemplatePicker polje="rezultati" doctorId={doctorId} value={rezultati} onInsert={setRezultati} />
+              </div>
+              <textarea
+                id={`${uid}-rezultati`}
+                value={rezultati}
+                onChange={(e) => setRezultati(e.target.value)}
+                rows={4}
+                autoFocus={otvorenoKlikom === 'rezultati'}
+                placeholder="RTG, laboratorijski nalazi, ultrazvuk…"
+                className={`${polje} resize-none`}
+              />
+            </div>
+          ) : (
+            <button type="button" className={dodaj} onClick={() => { setPrikaziRezultate(true); setOtvorenoKlikom('rezultati'); }}>
+              <Plus size={15} aria-hidden="true" /> Rezultati (laboratorijski i RTG)
+            </button>
+          )}
+          {prikaziNapomenu ? (
+            <div className="md:col-span-2">
+              <div className={redNatpisa}>
+                <label htmlFor={`${uid}-napomena`} className={natpis}>
+                  Interna napomena <span className="font-normal text-gray-600">(ne štampa se)</span>
+                </label>
+              </div>
+              <textarea
+                id={`${uid}-napomena`}
+                value={napomena}
+                onChange={(e) => setNapomena(e.target.value)}
+                rows={2}
+                autoFocus={otvorenoKlikom === 'napomena'}
+                placeholder="Interne bilješke…"
+                className={`${polje} resize-none bg-warning-surface/40`}
+              />
+            </div>
+          ) : (
+            <button type="button" className={dodaj} onClick={() => { setPrikaziNapomenu(true); setOtvorenoKlikom('napomena'); }}>
+              <Plus size={15} aria-hidden="true" /> Interna napomena
+            </button>
           )}
         </div>
+
+        <div className="flex flex-wrap gap-3 pt-1">
+          <Button onClick={() => onSave(getData(), false)} disabled={saving}>
+            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+            Sačuvaj
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => setConfirmFinish(true)}
+            disabled={saving}
+          >
+            <CheckCircle size={16} />
+            Završi pregled
+          </Button>
+        </div>
+      </section>
+
+      {/* ================= Sa strane: prethodna posjeta i dodaci iz kartona ================= */}
+      {(previousExam || bocno) && (
+        <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 flex flex-col gap-4">
+          {previousExam && (
+            <section aria-labelledby={`${uid}-prethodna`} className="kartica p-5">
+              <div className="flex items-baseline justify-between gap-3">
+                <h4 id={`${uid}-prethodna`} className="text-sm font-semibold text-gray-900">Prethodna posjeta</h4>
+                {previousExam.datum && (
+                  <span className="text-xs text-gray-600 tabular-nums">{format(parseISO(previousExam.datum), 'dd.MM.yyyy.')}</span>
+                )}
+              </div>
+              {prethodnaPopunjena.length === 0 && !prethodneZone ? (
+                <p className="mt-3 text-sm text-gray-600">Prethodni pregled nema upisanih podataka.</p>
+              ) : (
+                <dl className="mt-3 space-y-3 text-sm">
+                  {prethodnaPopunjena.map((f) => (
+                    <div key={f.key}>
+                      <dt className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-gray-600">{f.label}</span>
+                        <button
+                          type="button"
+                          aria-label={`Prepiši u nalaz: ${f.label}`}
+                          onClick={() => { const t = String(previousExam[f.key]); f.set(f.cur.trim() ? `${f.cur.trimEnd()}\n${t}` : t); }}
+                          className="inline-flex items-center gap-1 min-h-6 px-1.5 -me-1.5 rounded-md text-xs font-medium text-primary-700 transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        >
+                          <Copy size={12} aria-hidden="true" /> Prepiši
+                        </button>
+                      </dt>
+                      <dd className="mt-0.5 text-gray-900 whitespace-pre-wrap">{String(previousExam[f.key])}</dd>
+                    </div>
+                  ))}
+                  {prethodneZone && (
+                    <div>
+                      <dt className="text-xs font-semibold text-gray-600">Zone tretmana</dt>
+                      <dd className="mt-0.5 text-gray-900">{prethodneZone}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+            </section>
+          )}
+          {bocno}
+        </aside>
       )}
-
-      {/* ANAMNEZA I KLINICKI NALAZ */}
-      <div className="border border-border rounded-lg p-4 bg-white">
-        <h4 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3 pb-2 border-b border-border">
-          Anamneza i klinički nalaz
-        </h4>
-        <div className="space-y-3">
-          <div>
-            <div className={labelRow}>
-              <label className={`${sectionLabel} !mb-0`}>Razlog dolaska / Anamneza</label>
-              <TemplatePicker polje="razlog_dolaska" doctorId={doctorId} value={razlogDolaska} onInsert={setRazlogDolaska} />
-            </div>
-            <textarea
-              value={razlogDolaska}
-              onChange={(e) => setRazlogDolaska(e.target.value)}
-              rows={3}
-              placeholder="Zašto je pacijent došao, heteroanamneza, tegobe..."
-              className={taCls}
-            />
-          </div>
-          <div>
-            <div className={labelRow}>
-              <label className={`${sectionLabel} !mb-0`}>Klinički nalaz</label>
-              <TemplatePicker polje="nalaz" doctorId={doctorId} value={nalaz} onInsert={setNalaz} />
-            </div>
-            <textarea
-              value={nalaz}
-              onChange={(e) => setNalaz(e.target.value)}
-              rows={5}
-              placeholder="Pri pregledu svijestan, orjentisan... opis po regijama..."
-              className={taCls}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* REZULTATI (LABORATORIJSKI I RTG) */}
-      <div className="border border-border rounded-lg p-4 bg-white">
-        <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-border">
-          <h4 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Rezultati (laboratorijski i RTG)</h4>
-          <TemplatePicker polje="rezultati" doctorId={doctorId} value={rezultati} onInsert={setRezultati} />
-        </div>
-        <textarea
-          value={rezultati}
-          onChange={(e) => setRezultati(e.target.value)}
-          rows={4}
-          placeholder="RTG, laboratorijski nalazi, ultrazvuk..."
-          className={taCls}
-        />
-      </div>
-
-      {/* TERAPIJA */}
-      <div className="border border-border rounded-lg p-4 bg-white">
-        <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-border">
-          <h4 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Terapija</h4>
-          <TemplatePicker polje="terapija" doctorId={doctorId} value={terapija} onInsert={setTerapija} />
-        </div>
-        <textarea
-          value={terapija}
-          onChange={(e) => setTerapija(e.target.value)}
-          rows={3}
-          placeholder="Prepisana terapija, lijekovi, doziranje..."
-          className={taCls}
-        />
-      </div>
-
-      <ZoneTretmana vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
-
-      {/* Preporuke + kontrolni — manje vazno, kompaktnije */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <div className={labelRow}>
-            <label className={`${sectionLabel} !mb-0`}>Preporuke</label>
-            <TemplatePicker polje="preporuke" doctorId={doctorId} value={preporuke} onInsert={setPreporuke} />
-          </div>
-          <textarea
-            value={preporuke}
-            onChange={(e) => setPreporuke(e.target.value)}
-            rows={3}
-            placeholder="Preporuke za pacijenta, njega..."
-            className={taCls}
-          />
-        </div>
-        <div>
-          <label className={sectionLabel}>Kontrolni pregled</label>
-          <input
-            type="text"
-            value={kontrolniPregled}
-            onChange={(e) => setKontrolniPregled(e.target.value)}
-            placeholder="npr. za 2 nedjelje"
-            className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
-          />
-          <label className={`${sectionLabel} mt-3`}>
-            Interna napomena <span className="text-gray-500 font-normal normal-case">(ne štampa se)</span>
-          </label>
-          <textarea
-            value={napomena}
-            onChange={(e) => setNapomena(e.target.value)}
-            rows={2}
-            placeholder="Interne bilješke..."
-            className={`${taCls} bg-amber-50`}
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-3 pt-2">
-        <Button onClick={() => onSave(getData(), false)} disabled={saving}>
-          {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-          Sačuvaj
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => setConfirmFinish(true)}
-          disabled={saving}
-        >
-          <CheckCircle size={16} />
-          Završi pregled
-        </Button>
-      </div>
 
       {/* Confirm dialog — zavrsi + opcija stampe */}
       {confirmFinish && (
@@ -270,7 +320,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
                 disabled={saving}
               >
                 {saving ? <Loader2 size={16} className="animate-spin" /> : <Printer size={16} />}
-                Da, stampaj i zatvori
+                Da, štampaj i zatvori
               </Button>
             </div>
           </div>

@@ -53,16 +53,16 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
   const brojUGrupi = (gid: string) => vrijednost.filter((o) => o.startsWith(`${gid}.`)).length;
 
   return (
-    <div className="border border-border rounded-lg bg-white">
+    <div className="border border-border rounded-xl bg-white">
       <h4>
         <button
           type="button"
           onClick={() => setOtvoreno((v) => !v)}
           aria-expanded={otvoreno}
           aria-controls={otvoreno ? `${id}-sadrzaj` : undefined}
-          className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
-          <span className="text-sm font-bold text-gray-900 uppercase tracking-wider">Zone tretmana</span>
+          <span className="text-sm font-semibold text-gray-900">Zone tretmana</span>
           <span className="flex items-center gap-2 text-xs text-gray-600">
             {vrijednost.length > 0 && <span className="tabular-nums">Izabrano: {vrijednost.length}</span>}
             <ChevronDown size={16} aria-hidden="true" className={otvoreno ? 'rotate-180' : ''} />

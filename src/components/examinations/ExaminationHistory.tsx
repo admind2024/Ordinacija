@@ -14,7 +14,7 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
 
   if (examinations.length === 0) {
     return (
-      <div className="text-center py-6 text-gray-500">
+      <div className="text-center py-6 text-gray-600">
         <FileText size={32} className="mx-auto mb-2" />
         <p className="text-sm">Nema prethodnih pregleda</p>
       </div>
@@ -31,16 +31,16 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
           : '';
 
         return (
-          <div key={exam.id} className="border border-border rounded-lg overflow-hidden">
+          <div key={exam.id} className="border border-border rounded-xl overflow-hidden">
             <button
               onClick={() => setExpandedId(isExpanded ? null : exam.id)}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 transition-colors text-left"
+              className="w-full flex items-center justify-between px-4 py-3 bg-background hover:bg-border/50 transition-colors text-left"
             >
               <div className="flex items-center gap-3">
                 {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 <div>
                   <p className="text-sm font-medium text-gray-900">{datumStr}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-600">
                     {doctor ? `${doctor.titula || ''} ${doctor.ime} ${doctor.prezime}`.trim() : ''}
                     {exam.razlog_dolaska ? ` — ${exam.razlog_dolaska.slice(0, 60)}${exam.razlog_dolaska.length > 60 ? '...' : ''}` : ''}
                   </p>
@@ -57,43 +57,43 @@ export default function ExaminationHistory({ examinations, doctors }: Examinatio
               <div className="px-4 py-3 space-y-3 text-sm">
                 {exam.razlog_dolaska && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Razlog dolaska</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Razlog dolaska</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.razlog_dolaska}</p>
                   </div>
                 )}
                 {exam.nalaz && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Klinički nalaz</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Klinički nalaz</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.nalaz}</p>
                   </div>
                 )}
                 {exam.rezultati && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Rezultati (lab. i RTG)</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Rezultati (lab. i RTG)</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.rezultati}</p>
                   </div>
                 )}
                 {exam.terapija && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Terapija</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Terapija</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.terapija}</p>
                   </div>
                 )}
                 {opisZona(exam.zone_tretmana) && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Zone tretmana</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Zone tretmana</p>
                     <p className="text-gray-700">{opisZona(exam.zone_tretmana)}</p>
                   </div>
                 )}
                 {exam.preporuke && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Preporuke</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Preporuke</p>
                     <p className="text-gray-700 whitespace-pre-wrap">{exam.preporuke}</p>
                   </div>
                 )}
                 {exam.kontrolni_pregled && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Kontrolni pregled</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Kontrolni pregled</p>
                     <p className="text-gray-700">{exam.kontrolni_pregled}</p>
                   </div>
                 )}

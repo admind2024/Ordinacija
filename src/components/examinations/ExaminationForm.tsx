@@ -325,13 +325,13 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           <div ref={potvrdaPanel} role="dialog" aria-modal="true" tabIndex={-1} aria-labelledby="zavrsi-pregled-naslov" className="bg-white rounded-xl shadow-xl w-full max-w-md focus:outline-none" onClick={(e) => e.stopPropagation()}>
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle size={18} className="text-green-600" />
+                <CheckCircle size={18} className="text-success-ink" />
                 <h3 id="zavrsi-pregled-naslov" className="font-semibold text-gray-900">Završi pregled</h3>
               </div>
               <button
                 onClick={() => !saving && setConfirmFinish(false)}
                 aria-label="Zatvori"
-                className="text-gray-500 hover:text-gray-600"
+                className="text-gray-600 hover:text-gray-900"
                 disabled={saving}
               >
                 <X size={18} />
@@ -339,7 +339,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
             </div>
             <div className="px-5 py-4">
               <p className="text-sm text-gray-700">Želite li da štampate nalaz?</p>
-              <p className="text-xs text-gray-500 mt-1">Pregled se u oba slučaja čuva i zatvara.</p>
+              <p className="text-[13px] text-gray-600 mt-1">Pregled se u oba slučaja čuva i zatvara.</p>
             </div>
             <div className="px-5 py-3 border-t border-border flex flex-wrap gap-2 justify-end">
               <Button

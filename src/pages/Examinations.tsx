@@ -2,8 +2,13 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 
-import { Phone, Search, Users, Clock } from 'lucide-react';
+import { Users, ChevronRight } from 'lucide-react';
 import DoctorLogin from '../components/ui/DoctorLogin';
+import Stat from '../components/ui/Stat';
+import Badge, { type BadgeTon } from '../components/ui/Badge';
+import Button from '../components/ui/Button';
+import Segmenti from '../components/ui/Segmenti';
+import Pretraga from '../components/ui/Pretraga';
 import PatientKarton from '../components/examinations/PatientKarton';
 import { openPrintReport, napraviIzvjestajHtml } from '../components/examinations/PrintReport';
 import { posaljiEmail } from '../lib/email';
@@ -11,7 +16,18 @@ import { useCalendar } from '../contexts/CalendarContext';
 import { usePatients } from '../contexts/PatientsContext';
 import { supabase } from '../lib/supabase';
 import { obavijesti } from '../components/ui/dijalozi';
-import type { Appointment, Doctor, Examination, Patient, Establishment } from '../types';
+import { APPOINTMENT_STATUS_LABELS } from '../types';
+import type { Appointment, AppointmentStatus, Doctor, Examination, Patient, Establishment } from '../types';
+
+const TON_STATUSA: Record<AppointmentStatus, BadgeTon> = {
+  zakazan: 'warning',
+  potvrdjen: 'info',
+  stigao: 'brand',
+  u_toku: 'brand',
+  zavrsen: 'success',
+  otkazan: 'neutral',
+  nije_dosao: 'danger',
+};
 
 interface UsedMaterial {
   id: string;
@@ -203,7 +219,8 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
     });
   }, [doctorPatients, allPatients, searchQuery, showOnlyToday]);
 
-  const todayCount = doctorPatients.filter((p) => p.todayAppointment).length;
+  const zavrsenoDanas = todayAppointments.filter((t) => t.done).length;
+  const trazi = searchQuery.trim();
 
   const loadPatientData = useCallback(async (patientId: string, apt?: Appointment) => {
     setSelectedPatientId(patientId);
@@ -466,162 +483,123 @@ function ExaminationsContent({ loggedDoctor }: { loggedDoctor: Doctor }) {
 
   return (
     <div className="print:hidden">
-      {/* ====== PRETRAGA + KPI — na vrhu ====== */}
-      <div className="mb-6 flex items-center gap-4 flex-wrap">
-        <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Pretraži sve pacijente po imenu ili telefonu..."
-            className="w-full pl-9 pr-3 py-2.5 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus bg-white"
-          />
-        </div>
-        <div className="flex items-center gap-3 ml-auto">
-          <div className="text-center px-4 py-2 bg-primary-50 rounded-xl border border-primary-100">
-            <p className="text-2xl font-bold text-primary-700">{todayCount}</p>
-            <p className="text-xs uppercase tracking-[0.08em] text-primary-700 font-medium">Danas</p>
-          </div>
-          <div className="text-center px-4 py-2 bg-gray-50 rounded-xl border border-gray-200">
-            <p className="text-2xl font-bold text-gray-700">{doctorPatients.length}</p>
-            <p className="text-xs uppercase tracking-[0.08em] text-gray-500 font-medium">Ukupno</p>
-          </div>
-        </div>
+      {/* ====== BROJEVI ZA DANAS ====== */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <Stat naslov="Danas zakazano" vrijednost={todayAppointments.length} ton="teal" opis={todayAppointments.length === 0 ? 'Nema termina za danas' : 'u vašem rasporedu'} />
+        <Stat naslov="Završeno" vrijednost={zavrsenoDanas} ton={zavrsenoDanas > 0 ? 'zelena' : 'bez'} opis="pregleda danas" />
+        <Stat naslov="Preostalo" vrijednost={todayAppointments.length - zavrsenoDanas} opis="do kraja dana" />
+        <Stat naslov="Moji pacijenti" vrijednost={doctorPatients.length} opis="ukupno do sada" />
       </div>
 
-      {/* ====== RASPORED ZA DANAS — kompaktna tabela ====== */}
-      {todayAppointments.length > 0 && (
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-3">
-            <Clock size={16} className="text-primary-700" />
-            <h3 className="text-base font-semibold text-gray-900">
-              Raspored za danas ({todayAppointments.length})
-            </h3>
-          </div>
-          <div className="kartica divide-y divide-border overflow-hidden">
-            {todayAppointments.map((t) => {
-              const sc = {
-                zavrsen:   { label: 'Završen',    cls: 'bg-emerald-100 text-emerald-800' },
-                potvrdjen: { label: 'Potvrđen',   cls: 'bg-blue-50 text-blue-700' },
-                zakazan:   { label: 'Zakazan',    cls: 'bg-sky-50 text-sky-700' },
-                otkazan:   { label: 'Otkazan',    cls: 'bg-gray-100 text-gray-600' },
-                nije_dosao:{ label: 'Nije došao', cls: 'bg-red-50 text-red-700' },
-              }[t.status] || { label: t.status, cls: 'bg-gray-100 text-gray-600' };
+      {/* Pretraga je na vrhu: traži među svim pacijentima ordinacije, rezultati se prikazuju odmah ispod */}
+      <Pretraga
+        value={searchQuery}
+        onChange={setSearchQuery}
+        placeholder="Pretraži sve pacijente — ime ili telefon"
+        oznaka="Pretraga svih pacijenata po imenu ili telefonu"
+        className="mb-5 md:max-w-md"
+      />
 
+      {/* ====== RASPORED ZA DANAS ====== */}
+      {todayAppointments.length > 0 && !trazi && (
+        <section className="mb-6" aria-labelledby="pregled-danas">
+          <h3 id="pregled-danas" className="text-base font-semibold text-gray-900 mb-2 px-1">
+            Raspored za danas
+          </h3>
+          <div className="kartica divide-y divide-border overflow-hidden">
+            {todayAppointments.map((t) => (
+              <button
+                key={t.appointment.id}
+                type="button"
+                onClick={() => loadPatientData(t.patient_id, t.appointment)}
+                className="w-full text-left px-4 py-3 min-h-14 flex items-center gap-3 md:gap-4 hover:bg-background transition-colors
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
+              >
+                <span className={`w-12 shrink-0 text-[15px] font-semibold tabular-nums ${t.done ? 'text-gray-600' : 'text-gray-900'}`}>{t.time}</span>
+                <span className="size-9 rounded-full bg-primary-100 text-primary-800 flex items-center justify-center text-xs font-semibold shrink-0" aria-hidden="true">
+                  {t.ime.charAt(0)}{t.prezime.charAt(0)}
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-semibold text-gray-900 truncate">{t.ime} {t.prezime}</span>
+                  {t.services && <span className="block text-[13px] text-gray-600 truncate">{t.services}</span>}
+                </span>
+                <Badge ton={t.done ? 'success' : TON_STATUSA[t.status as AppointmentStatus] ?? 'neutral'} className="shrink-0">
+                  {t.done ? 'Završen' : APPOINTMENT_STATUS_LABELS[t.status as AppointmentStatus] ?? t.status}
+                </Badge>
+                <ChevronRight size={16} className="text-gray-500 shrink-0 hidden sm:block" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ====== PACIJENTI ====== */}
+      <section aria-labelledby="pregled-pacijenti">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 id="pregled-pacijenti" className="text-base font-semibold text-gray-900 px-1 me-auto">
+            {trazi ? 'Rezultati pretrage' : 'Moji pacijenti'}
+            <span className="ms-2 text-sm font-normal text-gray-600 tabular-nums">{filteredPatients.length}</span>
+          </h3>
+          {!trazi && (
+            <Segmenti
+              label="Koji pacijenti"
+              value={showOnlyToday ? 'danas' : 'svi'}
+              onChange={(v) => setShowOnlyToday(v === 'danas')}
+              opcije={[{ id: 'danas', label: 'Samo danas' }, { id: 'svi', label: 'Svi' }]}
+            />
+          )}
+        </div>
+
+        {filteredPatients.length === 0 ? (
+          <div className="kartica text-center px-6 py-12">
+            <Users size={28} strokeWidth={1.5} className="mx-auto mb-3 text-gray-500" aria-hidden="true" />
+            <p className="text-sm font-semibold text-gray-900">
+              {trazi ? `Nema pacijenata za „${trazi}”` : showOnlyToday ? 'Danas nemate zakazanih pacijenata' : 'Još nemate pacijenata'}
+            </p>
+            <p className="text-[13px] text-gray-600 mt-1">
+              {trazi
+                ? 'Provjerite kako je ime napisano ili pretražite po telefonu.'
+                : showOnlyToday ? 'Svi vaši pacijenti su pod „Svi”.' : 'Pacijent se pojavljuje ovdje kad mu se zakaže termin kod vas.'}
+            </p>
+            {!trazi && showOnlyToday && doctorPatients.length > 0 && (
+              <Button variant="secondary" size="sm" className="mt-4" onClick={() => setShowOnlyToday(false)}>Prikaži sve pacijente</Button>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {filteredPatients.map((dp) => {
+              const hasToday = !!dp.todayAppointment;
               return (
                 <button
-                  key={t.appointment.id}
-                  onClick={() => loadPatientData(t.patient_id, t.appointment)}
-                  className={`w-full text-left px-4 py-3 flex items-center gap-4 hover:bg-gray-50 transition-colors border-l-4 ${
-                    t.done ? 'bg-emerald-50/40 border-l-emerald-400' : 'border-l-primary-400'
-                  }`}
+                  key={dp.patient_id}
+                  type="button"
+                  onClick={() => loadPatientData(dp.patient_id, dp.todayAppointment)}
+                  className="kartica text-left px-4 py-3 flex items-center gap-3 min-w-0 transition-shadow hover:shadow-md
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
-                  {/* Vrijeme */}
-                  <div className="w-14 shrink-0 text-center">
-                    <p className="text-base font-bold text-gray-900">{t.time}</p>
-                  </div>
-                  {/* Avatar */}
-                  <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">
-                    {t.ime.charAt(0)}{t.prezime.charAt(0)}
-                  </div>
-                  {/* Ime + usluga */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 truncate">
-                      {t.ime} {t.prezime}
-                    </p>
-                    {t.services && (
-                      <p className="text-xs text-gray-500 truncate">{t.services}</p>
-                    )}
-                  </div>
-                  {/* Iznos */}
-                  {/* Status badge — prominentniji za završene */}
-                  <span className={`text-xs px-2.5 py-1 rounded-full font-bold shrink-0 ${sc.cls}`}>
-                    {sc.label}
+                  <span className="size-10 rounded-full bg-primary-100 text-primary-800 flex items-center justify-center text-[13px] font-semibold shrink-0" aria-hidden="true">
+                    {dp.ime.charAt(0)}{dp.prezime.charAt(0)}
                   </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-gray-900 truncate">{dp.ime} {dp.prezime}</span>
+                      {hasToday && <Badge ton="brand" className="shrink-0">Danas</Badge>}
+                    </span>
+                    <span className="block text-[13px] text-gray-600 truncate tabular-nums">
+                      {dp.telefon || 'Bez telefona'}
+                      <span aria-hidden="true"> · </span>
+                      {dp.bezTerminaKodLjekara
+                        ? 'bez termina kod vas'
+                        : `${dp.appointmentCount} ${dp.appointmentCount === 1 ? 'termin' : 'termina'}`}
+                    </span>
+                  </span>
+                  <ChevronRight size={16} className="text-gray-500 shrink-0" aria-hidden="true" />
                 </button>
               );
             })}
           </div>
-        </div>
-      )}
-
-      {/* ====== SVI PACIJENTI ====== */}
-      <div className="mb-4 flex items-center gap-2">
-        <Users size={16} className="text-gray-500" />
-        <h3 className="text-base font-semibold text-gray-900">
-          {searchQuery.trim() ? 'Rezultati pretrage — svi pacijenti' : 'Svi moji pacijenti'} ({filteredPatients.length})
-        </h3>
-        <div className="ml-auto flex items-center gap-1 bg-border/60 rounded-xl p-1">
-          <button
-            onClick={() => setShowOnlyToday(false)}
-            className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${!showOnlyToday ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-          >
-            Svi
-          </button>
-          <button
-            onClick={() => setShowOnlyToday(true)}
-            className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${showOnlyToday ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-          >
-            Samo danas
-          </button>
-        </div>
-      </div>
-
-      {filteredPatients.length === 0 ? (
-        <div className="text-center py-16 text-gray-300 kartica">
-          <Users size={40} className="mx-auto mb-3" />
-          <p className="text-sm font-medium text-gray-500">Nema pacijenata</p>
-          <p className="text-xs text-gray-500 mt-1">
-            {searchQuery ? 'Probajte drugi pojam za pretragu' : 'Nema zakazanih termina'}
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
-          {filteredPatients.map((dp) => {
-            const hasToday = !!dp.todayAppointment;
-            return (
-              <button
-                key={dp.patient_id}
-                onClick={() => loadPatientData(dp.patient_id, dp.todayAppointment)}
-                className={`text-left px-4 py-3 bg-white rounded-lg border transition-all group hover:shadow-md hover:border-primary-400 ${
-                  hasToday ? 'border-l-4 border-l-primary-500 border-border' : 'border-border'
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-1">
-                  <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">
-                    {dp.ime.charAt(0)}{dp.prezime.charAt(0)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 truncate">
-                      {dp.ime} {dp.prezime}
-                    </p>
-                  </div>
-                  {hasToday && (
-                    <span className="text-xs px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold shrink-0">
-                      Danas
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center justify-between text-xs pl-11">
-                  {dp.telefon ? (
-                    <span className="flex items-center gap-1 text-gray-500 truncate">
-                      <Phone size={10} /> {dp.telefon}
-                    </span>
-                  ) : (
-                    <span className="text-gray-500">—</span>
-                  )}
-                  <span className="text-gray-500 shrink-0 ml-2">
-                    {dp.bezTerminaKodLjekara
-                      ? 'bez termina kod vas'
-                      : `uk. ${dp.appointmentCount} ${dp.appointmentCount === 1 ? 'termin' : 'termina'}`}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
+        )}
+      </section>
 
       {/* ================= FULL-SCREEN KARTON ================= */}
       {/* Prikazuje se preko cijele aplikacije (uklj. lijevi meni) kad je pacijent odabran. */}

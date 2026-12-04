@@ -82,23 +82,26 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
   if (loggedDoctor) {
     return (
       <div>
-        <div className="mb-4 bg-primary-50 border border-primary-200 rounded-xl px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style={{ backgroundColor: loggedDoctor.boja || '#2BA5A5' }}>
+        <div className="kartica mb-4 px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="size-10 rounded-full flex items-center justify-center bg-primary-100 text-primary-800 font-semibold text-sm shrink-0" aria-hidden="true">
               {loggedDoctor.ime.charAt(0)}{loggedDoctor.prezime.charAt(0)}
             </div>
-            <div>
-              <p className="text-sm font-semibold text-gray-900">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Prijavljeni ljekar</p>
+              <p className="text-sm font-semibold text-gray-900 truncate">
                 {loggedDoctor.titula} {loggedDoctor.ime} {loggedDoctor.prezime}
+                {loggedDoctor.specijalizacija && <span className="font-normal text-gray-600"> · {loggedDoctor.specijalizacija}</span>}
               </p>
-              <p className="text-xs text-gray-500">{loggedDoctor.specijalizacija}</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => { setLoggedDoctor(null); setDigits(Array(PIN_LENGTH).fill('')); }}
-            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 transition-colors px-3 py-1.5 rounded-lg hover:bg-red-50"
+            className="inline-flex items-center gap-2 min-h-10 px-3.5 text-sm font-medium rounded-xl border border-border bg-white text-gray-900 hover:bg-gray-50 transition-colors shrink-0
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
           >
-            <LogOut size={14} /> Odjavi se
+            <LogOut size={16} aria-hidden="true" /> Odjavi se
           </button>
         </div>
         {children(loggedDoctor)}
@@ -111,11 +114,11 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
       <div className="w-full max-w-sm text-center">
         {/* Icon */}
         <div className="w-14 h-14 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-          <Stethoscope size={28} className="text-primary-700" />
+          <Stethoscope size={28} className="text-primary-700" aria-hidden="true" />
         </div>
 
-        <h2 className="text-xl font-bold text-gray-900 mb-1">Prijava ljekara</h2>
-        <p className="text-sm text-gray-500 mb-8">Unesite PIN za pristup</p>
+        <h2 className="text-xl font-semibold tracking-[-0.01em] text-gray-900 mb-1">Prijava ljekara</h2>
+        <p className="text-sm text-gray-600 mb-8">Unesite svoj PIN od {PIN_LENGTH} cifre</p>
 
         {/* 4 digit boxes */}
         <div className="flex justify-center gap-3 mb-4" onPaste={handlePaste}>
@@ -130,7 +133,9 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
               onChange={(e) => handleDigitChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               autoComplete="off"
-              className={`w-14 h-14 text-center text-2xl font-bold rounded-xl border-2 transition-all focus:outline-none
+              aria-label={`${i + 1}. cifra PIN-a`}
+              aria-invalid={error ? true : undefined}
+              className={`w-14 h-14 text-center text-2xl font-semibold rounded-xl border-2 transition-colors focus:outline-none
                 ${error
                   ? 'border-red-300 bg-red-50 text-red-700 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                   : digit
@@ -143,12 +148,12 @@ export default function DoctorLogin({ children }: DoctorLoginProps) {
 
         {/* Error */}
         {error && (
-          <p className="text-sm text-red-600 mb-4 animate-pulse">{error}</p>
+          <p role="alert" className="text-sm font-medium text-danger-ink mb-4">{error}. Pokušajte ponovo.</p>
         )}
 
         {/* Hint */}
-        <p className="text-xs text-gray-300 mt-6">
-          PIN se automatski šalje nakon unosa 4 cifre
+        <p className="text-[13px] text-gray-600 mt-6">
+          Prijava se pokreće sama čim unesete posljednju cifru.
         </p>
       </div>
     </div>

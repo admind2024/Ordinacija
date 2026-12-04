@@ -63,24 +63,24 @@ export default function TemplatePicker({ polje, doctorId, value, onInsert }: Pro
         <FileText size={14} aria-hidden="true" /> Šablon
       </button>
       <button type="button" onClick={sacuvaj} title="Sačuvaj tekst kao šablon" aria-label="Sačuvaj tekst kao šablon"
-        className="p-0.5 text-gray-500 hover:text-primary-700 rounded">
+        className="p-0.5 text-gray-600 hover:text-primary-700 rounded">
         <BookmarkPlus size={13} />
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-1 z-20 w-72 bg-white border border-border rounded-lg shadow-lg py-1 normal-case tracking-normal">
+        <div className="absolute right-0 top-full mt-1 z-20 w-72 bg-white border border-border rounded-xl shadow-lg py-1 normal-case tracking-normal">
           {list === null ? (
-            <p className="px-3 py-2 text-xs text-gray-500">Učitavanje…</p>
+            <p className="px-3 py-2 text-[13px] text-gray-600">Učitavanje…</p>
           ) : list.length === 0 ? (
-            <p className="px-3 py-2 text-xs text-gray-500">Nema šablona. Upišite tekst i kliknite ikonicu pored da ga sačuvate.</p>
+            <p className="px-3 py-2 text-[13px] text-gray-600">Nema šablona. Upišite tekst i kliknite ikonicu pored da ga sačuvate.</p>
           ) : (
             <ul className="max-h-64 overflow-y-auto">
               {list.map((s) => (
                 <li key={s.id} className="group flex items-start">
                   <button type="button" onClick={() => ubaci(s)} className="flex-1 text-left px-3 py-2 hover:bg-gray-50 min-w-0">
                     <span className="block text-sm font-medium text-gray-800 truncate">{s.naziv}{s.doctor_id ? '' : ' · zajednički'}</span>
-                    <span className="block text-xs font-normal text-gray-500 line-clamp-2">{s.tekst}</span>
+                    <span className="block text-[13px] font-normal text-gray-600 line-clamp-2">{s.tekst}</span>
                   </button>
-                  <button type="button" onClick={() => obrisi(s)} className="p-2 text-gray-500 hover:text-danger opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label={`Obriši šablon ${s.naziv}`}>
+                  <button type="button" onClick={() => obrisi(s)} className="p-2 text-gray-600 hover:text-danger opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label={`Obriši šablon ${s.naziv}`}>
                     <Trash2 size={12} />
                   </button>
                 </li>

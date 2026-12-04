@@ -43,7 +43,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
       {/* Header */}
       <div className="grid grid-cols-7 border-b border-border">
         {dayNames.map((name) => (
-          <div key={name} className="px-2 py-2 text-center text-xs font-semibold text-gray-500 uppercase">
+          <div key={name} className="px-2 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">
             {name}
           </div>
         ))}
@@ -86,7 +86,7 @@ export default function MonthView({ onAppointmentClick, onDayClick }: MonthViewP
                     />
                   ))}
                   {dayApts.length > MAX_VISIBLE && (
-                    <p className="text-xs text-gray-500 pl-1">
+                    <p className="text-xs text-gray-600 pl-1">
                       +{dayApts.length - MAX_VISIBLE} još
                     </p>
                   )}

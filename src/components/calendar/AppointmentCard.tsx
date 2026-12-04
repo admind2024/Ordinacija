@@ -9,6 +9,8 @@ interface AppointmentCardProps {
   appointment: Appointment;
   onClick: (appointment: Appointment) => void;
   compact?: boolean;
+  /** Uska traka (više termina u isto vrijeme): oznaka statusa ide uz ime, da ne prekrije vrijeme. */
+  uzak?: boolean;
 }
 
 // Vizualni modifikator po statusu — ne dira boju (ona ide iz getAppointmentColor),
@@ -53,7 +55,7 @@ function getStatusBadge(appointment: Appointment): BadgeSpec | null {
   }
 }
 
-export default function AppointmentCard({ appointment, onClick, compact = false }: AppointmentCardProps) {
+export default function AppointmentCard({ appointment, onClick, compact = false, uzak = false }: AppointmentCardProps) {
   const { getAppointmentColor, doctors } = useCalendar();
   const { patients } = usePatients();
   const color = getAppointmentColor(appointment);
@@ -100,7 +102,7 @@ export default function AppointmentCard({ appointment, onClick, compact = false 
             className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full"
             style={{ backgroundColor: badge.bg, color: badge.fg, width: '14px', height: '14px' }}
           >
-            <badge.icon size={10} strokeWidth={3} />
+            <badge.icon size={10} strokeWidth={3} aria-hidden="true" />
           </span>
         )}
       </button>
@@ -111,8 +113,10 @@ export default function AppointmentCard({ appointment, onClick, compact = false 
     <button
       onClick={() => onClick(appointment)}
       title={tooltip}
-      className="absolute left-1 right-1 rounded-lg px-2 py-1 text-left overflow-hidden cursor-pointer
-        transition-all hover:shadow-md hover:z-10 border border-transparent hover:border-white/50"
+      className={`absolute rounded-lg py-1 text-left overflow-hidden cursor-pointer
+        transition-shadow hover:shadow-md hover:z-10 border border-transparent hover:border-white/50
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
+        ${uzak ? 'left-0.5 right-0.5 px-1.5' : 'left-1 right-1 px-2'}`}
       style={{
         backgroundColor: color + '18',
         borderLeftColor: color,
@@ -121,35 +125,48 @@ export default function AppointmentCard({ appointment, onClick, compact = false 
         textDecoration: visual.lineThrough ? 'line-through' : 'none',
       }}
     >
-      {badge && (
+      {badge && !uzak && (
         <span
           className="absolute top-1 right-1 flex items-center justify-center rounded-full shadow-sm"
           style={{ backgroundColor: badge.bg, color: badge.fg, width: '20px', height: '20px' }}
         >
-          <badge.icon size={12} strokeWidth={3} />
+          <badge.icon size={12} strokeWidth={3} aria-hidden="true" />
         </span>
       )}
-      <div className="flex items-center gap-1">
-        <span className="text-xs font-semibold" style={{ color }}>
+      <div className={`flex items-center gap-1 min-w-0 ${badge && !uzak ? 'pr-5' : ''}`}>
+        <span className="text-xs font-semibold tabular-nums" style={{ color }}>
           {timeStr}
         </span>
-        {duration > 20 && (
-          <span className="text-xs text-gray-500">{duration} min</span>
+        {duration > 20 && !uzak && (
+          <span className="text-xs text-gray-600 truncate">{duration} min</span>
         )}
+        {uzak && badge && !(duration > 15 && patient) && <ZnakStatusa badge={badge} />}
       </div>
       {duration > 15 && patient && (
-        <p className="text-xs font-medium text-gray-800 truncate pr-4">
-          {patient.ime} {patient.prezime}
+        <p className="flex items-center gap-1 text-xs font-medium text-gray-900">
+          {uzak && badge && <ZnakStatusa badge={badge} />}
+          <span className="truncate">{patient.ime} {patient.prezime}</span>
         </p>
       )}
       {duration > 30 && serviceName && (
-        <p className="text-xs text-gray-500 truncate">{serviceName}</p>
+        <p className="text-xs text-gray-600 truncate">{serviceName}</p>
       )}
       {duration > 40 && doctor && (
-        <p className="text-xs text-gray-500 truncate">
+        <p className="text-xs text-gray-600 truncate">
           {doctor.titula} {doctor.ime} {doctor.prezime.charAt(0)}.
         </p>
       )}
     </button>
+  );
+}
+
+function ZnakStatusa({ badge }: { badge: BadgeSpec }) {
+  return (
+    <span
+      className="inline-flex items-center justify-center size-3.5 rounded-full shrink-0"
+      style={{ backgroundColor: badge.bg, color: badge.fg }}
+    >
+      <badge.icon size={9} strokeWidth={3} aria-hidden="true" />
+    </span>
   );
 }

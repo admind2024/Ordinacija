@@ -45,15 +45,15 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
         return (
           <div key={day.toISOString()} className="kartica overflow-hidden">
             {/* Dan header */}
-            <div className={`px-4 py-2 border-b border-border ${isToday ? 'bg-primary-50' : 'bg-gray-50'}`}>
-              <span className={`text-sm font-semibold ${isToday ? 'text-primary-700' : 'text-gray-700'}`}>
+            <div className={`px-4 py-2.5 border-b border-border ${isToday ? 'bg-primary-50' : ''}`}>
+              <span className={`inline-block text-sm font-semibold first-letter:uppercase ${isToday ? 'text-primary-800' : 'text-gray-900'}`}>
                 {format(day, 'EEEE, d. MMMM', { locale: sr })}
-                {isToday && <span className="ml-2 text-xs bg-primary-700 text-white px-2 py-0.5 rounded-full">Danas</span>}
+                {isToday && <span className="ml-2 text-xs font-medium bg-primary-100 text-primary-800 px-2 py-0.5 rounded-full">Danas</span>}
               </span>
             </div>
 
             {dayApts.length === 0 ? (
-              <div className="px-4 py-3 text-sm text-gray-500">Nema zakazanih termina</div>
+              <div className="px-4 py-3 text-sm text-gray-600">Nema zakazanih termina</div>
             ) : (
               <div className="divide-y divide-border">
                 {dayApts.map((apt) => {
@@ -66,14 +66,14 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                     <button
                       key={apt.id}
                       onClick={(e) => onAppointmentClick(apt, e)}
-                      className="w-full text-left px-3 md:px-4 py-3 hover:bg-gray-50 active:bg-gray-100 transition-colors flex items-start gap-2 md:gap-4"
+                      className="w-full text-left px-3 md:px-4 py-3 hover:bg-background active:bg-border/50 transition-colors flex items-start gap-2 md:gap-4"
                     >
                       {/* Vrijeme */}
                       <div className="w-12 md:w-16 shrink-0 text-center">
                         <p className="text-sm font-semibold text-gray-900">
                           {format(parseISO(apt.pocetak), 'HH:mm')}
                         </p>
-                        <p className="text-xs text-gray-500">{duration} min</p>
+                        <p className="text-xs text-gray-600">{duration} min</p>
                       </div>
 
                       {/* Status bar */}
@@ -100,12 +100,12 @@ export default function AgendaView({ onAppointmentClick }: AgendaViewProps) {
                         </div>
 
                         {apt.services && apt.services.length > 0 && (
-                          <p className="text-xs text-gray-500 mt-0.5 truncate">
+                          <p className="text-xs text-gray-600 mt-0.5 truncate">
                             {apt.services.map((s) => s.naziv).join(', ')}
                           </p>
                         )}
 
-                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-xs text-gray-500 flex-wrap">
+                        <div className="flex items-center gap-2 md:gap-3 mt-1 text-xs text-gray-600 flex-wrap">
                           {doctor && (
                             <span className="flex items-center gap-1 truncate">
                               <Stethoscope size={11} className="shrink-0" />

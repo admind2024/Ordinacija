@@ -101,11 +101,11 @@ export default function EventModal({ isOpen, onClose, onSaved, edit, defaultDate
             <option value="">Bez blokade ordinacije</option>
             {rooms.map((r) => <option key={r.id} value={r.id}>{r.naziv}</option>)}
           </select>
-          {roomId && <p className="mt-1 text-xs text-gray-500">U tom periodu se ova ordinacija ne može zakazati.</p>}
+          {roomId && <p className="mt-1 text-xs text-gray-600">U tom periodu se ova ordinacija ne može zakazati.</p>}
         </div>
         <fieldset>
-          <legend className="block text-sm font-medium text-gray-700 mb-1">Učesnici <span className="text-gray-500 font-normal">({ucesnici.length})</span></legend>
-          <div className="max-h-40 overflow-y-auto border border-border rounded-lg p-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <legend className="block text-sm font-medium text-gray-700 mb-1">Učesnici <span className="text-gray-600 font-normal">({ucesnici.length})</span></legend>
+          <div className="max-h-40 overflow-y-auto border border-border rounded-xl p-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
             {doctors.map((d) => (
               <label key={d.id} className="flex items-center gap-2 text-sm px-2 py-1 rounded hover:bg-gray-50">
                 <input type="checkbox" checked={ucesnici.includes(d.id)} onChange={() => toggle(d.id)} className="w-4 h-4 accent-primary-600" />

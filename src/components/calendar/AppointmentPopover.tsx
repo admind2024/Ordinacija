@@ -40,7 +40,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
         ref={panel}
         role="dialog" aria-modal="true" tabIndex={-1}
         aria-label="Detalji termina"
-        className="bg-surface rounded-xl shadow-2xl border border-border w-96 max-h-[80vh] overflow-y-auto overscroll-contain focus:outline-none"
+        className="bg-surface rounded-2xl shadow-2xl border border-border w-[calc(100vw-2rem)] max-w-96 max-h-[80vh] overflow-y-auto overscroll-contain focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -54,8 +54,8 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
               {APPOINTMENT_STATUS_LABELS[appointment.status]}
             </span>
           </div>
-          <button onClick={onClose} aria-label="Zatvori" className="p-1 text-gray-500 hover:text-gray-600 rounded">
-            <X size={16} />
+          <button onClick={onClose} aria-label="Zatvori" className="inline-flex items-center justify-center size-9 -mr-1.5 rounded-lg text-gray-600 hover:bg-border/50 hover:text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -71,7 +71,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
                 href={`tel:${patient.telefon}`}
                 className="flex items-center gap-1 text-sm text-primary-700 hover:text-primary-800"
               >
-                <Phone size={14} />
+                <Phone size={14} aria-hidden="true" />
                 {patient.telefon}
               </a>
             </div>
@@ -80,22 +80,22 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
           {/* Detalji */}
           <div className="grid grid-cols-2 gap-2 text-sm">
             <div>
-              <span className="text-gray-500">Datum:</span>
+              <span className="text-gray-600">Datum:</span>
               <p className="font-medium">{format(parseISO(appointment.pocetak), 'dd.MM.yyyy.')}</p>
             </div>
             <div>
-              <span className="text-gray-500">Vrijeme:</span>
+              <span className="text-gray-600">Vrijeme:</span>
               <p className="font-medium">
                 {format(parseISO(appointment.pocetak), 'HH:mm')} - {format(parseISO(appointment.kraj), 'HH:mm')}
               </p>
             </div>
             <div>
-              <span className="text-gray-500">Trajanje:</span>
+              <span className="text-gray-600">Trajanje:</span>
               <p className="font-medium">{duration} min</p>
             </div>
             {room && (
               <div>
-                <span className="text-gray-500">Ordinacija:</span>
+                <span className="text-gray-600">Ordinacija:</span>
                 <p className="font-medium">{room.naziv}</p>
               </div>
             )}
@@ -104,7 +104,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
           {/* Ljekar */}
           {doctor && (
             <div className="text-sm">
-              <span className="text-gray-500">Ljekar:</span>
+              <span className="text-gray-600">Ljekar:</span>
               <p className="font-medium">{doctor.titula} {doctor.ime} {doctor.prezime}</p>
             </div>
           )}
@@ -112,7 +112,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
           {/* Usluge */}
           {appointment.services && appointment.services.length > 0 && (
             <div className="text-sm">
-              <span className="text-gray-500">Usluge:</span>
+              <span className="text-gray-600">Usluge:</span>
               {appointment.services.map((svc) => (
                 <div key={svc.id} className="flex justify-between mt-1">
                   <span>{svc.naziv}</span>
@@ -124,25 +124,25 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
 
           {/* Napomena */}
           {appointment.napomena && (
-            <div className="text-sm bg-amber-50 border border-amber-100 rounded-lg p-2">
-              <span className="text-amber-700">{appointment.napomena}</span>
-            </div>
+            <p className="text-sm bg-warning-surface text-warning-ink rounded-lg px-3 py-2">{appointment.napomena}</p>
           )}
 
           {/* Status promjena */}
-          <div>
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-[0.08em]">
+          <div role="group" aria-label="Promijeni status">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">
               Promijeni status
-            </label>
-            <div className="flex flex-wrap gap-1 mt-1">
+            </p>
+            <div className="flex flex-wrap gap-1.5 mt-2">
               {statusOptions.map((s) => (
                 <button
                   key={s}
+                  type="button"
+                  aria-pressed={appointment.status === s}
                   onClick={() => handleStatusChange(s)}
-                  className={`px-2 py-1 text-xs rounded-full transition-colors
+                  className={`min-h-8 px-3 text-[13px] font-medium rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1
                     ${appointment.status === s
                       ? 'text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      : 'bg-background text-gray-600 hover:bg-border/60 hover:text-gray-900'
                     }`}
                   style={
                     appointment.status === s
@@ -158,7 +158,7 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
         </div>
 
         {/* Akcije */}
-        <div className="flex items-center gap-2 px-4 py-3 border-t border-border bg-gray-50 rounded-b-xl">
+        <div className="flex items-center gap-2 px-4 py-3 border-t border-border bg-background rounded-b-2xl">
           {appointment.services && appointment.services.length > 0 && (
             <Button size="sm" onClick={() => setShowPayment(true)}>
               <Banknote size={14} />
@@ -170,8 +170,9 @@ export default function AppointmentPopover({ appointment, onClose, onEdit }: App
             Izmijeni
           </Button>
           <Button
-            variant="danger"
+            variant="dangerQuiet"
             size="sm"
+            className="ml-auto"
             onClick={async () => {
               if (!(await potvrdi('Obrisati ovaj termin?', { potvrdi: 'Obriši termin', opasno: true }))) return;
               const result = await deleteAppointment(appointment.id);

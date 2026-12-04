@@ -3,6 +3,7 @@ import { parseISO, differenceInMinutes, isSameDay, format } from 'date-fns';
 import { CalendarOff } from 'lucide-react';
 import { useCalendar } from '../../contexts/CalendarContext';
 import AppointmentCard from './AppointmentCard';
+import Segmenti from '../ui/Segmenti';
 import { loadDogadjaji, type Dogadjaj } from '../../lib/events';
 import { danStatus, loadRaspored, RAZLOZI_ODSUSTVA, type RasporedPodaci } from '../../lib/schedule';
 import type { Appointment } from '../../types';
@@ -113,15 +114,13 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
   return (
     <div className="kartica overflow-hidden">
       <div className="flex items-center justify-end gap-2 px-3 py-2 border-b border-border">
-        <span className="text-xs text-gray-500">Kolone:</span>
-        <div className="flex bg-border/60 rounded-xl p-1" role="group" aria-label="Kolone dnevnog prikaza">
-          {([['ljekari', 'Ljekari'], ['ordinacije', 'Ordinacije / oprema']] as [Kolone, string][]).map(([k, l]) => (
-            <button key={k} onClick={() => promijeniKolone(k)} aria-pressed={kolone === k}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${kolone === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>
-              {l}
-            </button>
-          ))}
-        </div>
+        <span className="text-[13px] text-gray-600" aria-hidden="true">Kolone</span>
+        <Segmenti<Kolone>
+          label="Kolone dnevnog prikaza"
+          value={kolone}
+          onChange={promijeniKolone}
+          opcije={[{ id: 'ljekari', label: 'Ljekari' }, { id: 'ordinacije', label: 'Ordinacije i oprema' }]}
+        />
       </div>
 
       <div className="overflow-x-auto">
@@ -134,10 +133,10 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                 <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.boja }} />
                 <span className="text-sm font-medium text-gray-900 truncate">{c.naslov}</span>
               </div>
-              <p className="text-xs text-gray-500 truncate">{c.podnaslov}</p>
+              <p className="text-xs text-gray-600 truncate">{c.podnaslov}</p>
             </div>
           ))}
-          {columns.length === 0 && <div className="p-2 text-sm text-gray-500 border-l border-border">Nijedna kolona nije izabrana u filterima.</div>}
+          {columns.length === 0 && <div className="p-2 text-sm text-gray-600 border-l border-border">Nijedna kolona nije izabrana u filterima.</div>}
         </div>
 
         {/* Grid */}
@@ -145,7 +144,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
           <div className="grid" style={grid}>
             <div className="border-r border-border">
               {hours.map((hour) => (
-                <div key={hour} className="border-b border-border text-right pr-2 text-xs text-gray-500 flex items-start justify-end" style={{ height: `${HOUR_HEIGHT}px` }}>
+                <div key={hour} className="border-b border-border text-right pr-2 text-xs text-gray-600 flex items-start justify-end" style={{ height: `${HOUR_HEIGHT}px` }}>
                   <span className="relative -top-2 select-none">{String(hour).padStart(2, '0')}:00</span>
                 </div>
               ))}
@@ -157,16 +156,16 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                   <div key={hour} style={{ height: `${HOUR_HEIGHT}px` }}>
                     <div className="border-b border-border h-1/2 hover:bg-primary-50 cursor-pointer transition-colors"
                       onClick={() => onSlotClick(selectedDate, `${String(hour).padStart(2, '0')}:00`)} />
-                    <div className="border-b border-dashed border-gray-100 h-1/2 hover:bg-primary-50 cursor-pointer transition-colors"
+                    <div className="border-b border-dashed border-border/60 h-1/2 hover:bg-primary-50 cursor-pointer transition-colors"
                       onClick={() => onSlotClick(selectedDate, `${String(hour).padStart(2, '0')}:30`)} />
                   </div>
                 ))}
 
                 {kolone === 'ljekari' && neradniBlokovi(c.id).map((b, i) => (
                   <div key={i} aria-hidden="true"
-                    className="absolute left-0 right-0 pointer-events-none bg-gray-100/70 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgba(0,0,0,0.035)_6px_12px)]"
+                    className="absolute left-0 right-0 pointer-events-none bg-border/40 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgba(0,0,0,0.035)_6px_12px)]"
                     style={{ top: `${topZa(b.od)}px`, height: `${((b.do - b.od) / 30) * SLOT_HEIGHT}px` }}>
-                    {b.tekst && <span className="sticky top-1 block px-2 pt-1 text-xs text-gray-500">{b.tekst}</span>}
+                    {b.tekst && <span className="sticky top-1 block px-2 pt-1 text-xs text-gray-600">{b.tekst}</span>}
                   </div>
                 ))}
 
@@ -177,7 +176,7 @@ export default function DayView({ onAppointmentClick, onSlotClick, onEventClick,
                     <span className="flex items-center gap-1 text-xs font-semibold text-gray-800 truncate">
                       <CalendarOff size={11} className="shrink-0" /> {ev.naslov}
                     </span>
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-gray-600">
                       {format(parseISO(ev.pocetak), 'HH:mm')}–{format(parseISO(ev.kraj), 'HH:mm')}
                     </span>
                   </button>

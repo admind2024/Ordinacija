@@ -80,25 +80,25 @@ export default function CalendarToolbar({ onNewAppointment, onNewEvent, onToggle
         </Button>
       </GlavnaRadnja>
 
-      {/* Prikaz i filteri */}
-      <div className="flex items-center justify-between gap-2 w-full md:w-auto">
+      {/* Filteri, pa izbor prikaza — na telefonu izbor prikaza ide u svoj red da stanu sve četiri opcije */}
+      <button
+        type="button"
+        onClick={onToggleFilters}
+        aria-expanded={filtersOpen}
+        className={`ml-auto md:ml-0 inline-flex items-center justify-center gap-2 min-h-10 px-3.5 text-sm font-medium rounded-xl border transition-colors
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2
+          ${filtersOpen ? 'bg-primary-50 border-primary-200 text-primary-800' : 'bg-white border-border text-gray-900 hover:bg-gray-50'}`}
+      >
+        <Filter size={16} aria-hidden="true" />
+        Filteri
+      </button>
+      <div className="w-full md:w-auto">
         <Segmenti
           label="Prikaz kalendara"
           value={view}
           onChange={setView}
           opcije={(Object.keys(viewLabels) as CalendarView[]).map((v) => ({ id: v, label: viewLabels[v] }))}
         />
-        <button
-          type="button"
-          onClick={onToggleFilters}
-          aria-expanded={filtersOpen}
-          className={`inline-flex items-center justify-center gap-2 min-h-10 px-3.5 text-sm font-medium rounded-xl border transition-colors
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2
-            ${filtersOpen ? 'bg-primary-50 border-primary-200 text-primary-800' : 'bg-white border-border text-gray-900 hover:bg-gray-50'}`}
-        >
-          <Filter size={16} aria-hidden="true" />
-          Filteri
-        </button>
       </div>
     </div>
   );

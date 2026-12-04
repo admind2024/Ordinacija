@@ -339,10 +339,10 @@ export default function AppointmentModal({
                   setShowPatientList(true);
                 }}
                 onFocus={() => setShowPatientList(true)}
-                className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+                className="w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus"
               />
               {showPatientList && (
-                <div className="absolute z-10 w-full mt-1 bg-surface border border-border rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-surface border border-border rounded-xl shadow-lg max-h-48 overflow-y-auto">
                   {filteredPatients.map((p) => (
                     <button
                       key={p.id}
@@ -355,11 +355,11 @@ export default function AppointmentModal({
                       className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 flex justify-between"
                     >
                       <span className="font-medium">{p.ime} {p.prezime}</span>
-                      <span className="text-gray-500">{p.telefon}</span>
+                      <span className="text-gray-600">{p.telefon}</span>
                     </button>
                   ))}
                   {filteredPatients.length === 0 && (
-                    <p className="px-3 py-2 text-sm text-gray-500">Nema rezultata</p>
+                    <p className="px-3 py-2 text-sm text-gray-600">Nema rezultata</p>
                   )}
                 </div>
               )}
@@ -435,10 +435,10 @@ export default function AppointmentModal({
               onFocus={() => setShowServiceList(true)}
               onBlur={() => setTimeout(() => setShowServiceList(false), 150)}
               placeholder="Pretraži uslugu..."
-              className="w-full px-3 py-2 border border-control rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-focus"
+              className="w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus"
             />
             {showServiceList && (
-              <div className="absolute z-50 left-0 right-0 bottom-full mb-1 bg-white border border-border rounded-lg shadow-lg max-h-52 overflow-y-auto">
+              <div className="absolute z-50 left-0 right-0 bottom-full mb-1 bg-white border border-border rounded-xl shadow-lg max-h-52 overflow-y-auto">
                 {filteredServiceResults.length > 0 ? (
                   filteredServiceResults.map((s) => (
                     <button
@@ -452,11 +452,11 @@ export default function AppointmentModal({
                       className="w-full text-left px-3 py-2 text-sm hover:bg-primary-50 flex items-center justify-between gap-2"
                     >
                       <span className="font-medium text-gray-800">{s.naziv}</span>
-                      <span className="text-xs text-gray-500 shrink-0">{iznosSaKodom(s.cijena)} · {s.trajanje} min</span>
+                      <span className="text-xs text-gray-600 shrink-0">{iznosSaKodom(s.cijena)} · {s.trajanje} min</span>
                     </button>
                   ))
                 ) : (
-                  <p className="px-3 py-2 text-sm text-gray-500">Nema rezultata</p>
+                  <p className="px-3 py-2 text-sm text-gray-600">Nema rezultata</p>
                 )}
               </div>
             )}
@@ -465,7 +465,7 @@ export default function AppointmentModal({
           {selectedServices.length > 0 && (
             <div className="mt-2 space-y-1">
               {selectedServices.map((svc) => (
-                <div key={svc.id} className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2 gap-2">
+                <div key={svc.id} className="flex items-center justify-between bg-background rounded-lg px-3 py-2 gap-2">
                   <span className="text-sm flex-1 min-w-0 truncate">{svc.naziv}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <div className="flex items-center gap-1">
@@ -475,10 +475,11 @@ export default function AppointmentModal({
                         max={100}
                         value={svc.popust}
                         onChange={(e) => updateServiceDiscount(svc.service_id, Number(e.target.value))}
-                        className="w-14 px-1.5 py-1 border border-control rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
+                        className="w-14 min-h-8 px-1.5 border border-control rounded-lg text-[13px] text-center tabular-nums bg-white focus:outline-none focus:ring-2 focus:ring-focus"
+                        aria-label={`Popust u procentima za ${svc.naziv}`}
                         title="Popust %"
                       />
-                      <span className="text-xs text-gray-500">%</span>
+                      <span className="text-[13px] text-gray-600" aria-hidden="true">%</span>
                     </div>
                     <span className="text-sm font-medium w-20 text-right">{iznosSaKodom(svc.ukupno, 2)}</span>
                     <button
@@ -486,9 +487,9 @@ export default function AppointmentModal({
                       onClick={() => removeService(svc.service_id)}
                       title="Ukloni uslugu"
                       aria-label={`Ukloni uslugu ${svc.naziv}`}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-red-200 bg-white text-red-600 text-xs font-medium hover:bg-red-50"
+                      className="inline-flex items-center gap-1 min-h-8 px-2.5 rounded-lg border border-border bg-white text-danger-ink text-[13px] font-medium hover:bg-danger-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
-                      <X size={13} /> Ukloni
+                      <X size={13} aria-hidden="true" /> Ukloni
                     </button>
                   </div>
                 </div>
@@ -518,8 +519,8 @@ export default function AppointmentModal({
           {selectedMaterials.length > 0 && (
             <div className="mt-2 space-y-1">
               {selectedMaterials.map((mat) => (
-                <div key={mat.material_id} className="flex items-center justify-between bg-purple-50 rounded-lg px-3 py-2 gap-2">
-                  <span className="text-sm text-purple-800 flex-1 min-w-0 truncate">{mat.naziv}</span>
+                <div key={mat.material_id} className="flex items-center justify-between bg-background rounded-lg px-3 py-2 gap-2">
+                  <span className="text-sm text-gray-900 flex-1 min-w-0 truncate">{mat.naziv}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <input
                       type="number"
@@ -527,17 +528,18 @@ export default function AppointmentModal({
                       step={0.1}
                       value={mat.kolicina}
                       onChange={(e) => updateMaterialQty(mat.material_id, Number(e.target.value))}
-                      className="w-16 px-1.5 py-1 border border-control rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-focus"
+                      className="w-16 min-h-8 px-1.5 border border-control rounded-lg text-[13px] text-center tabular-nums bg-white focus:outline-none focus:ring-2 focus:ring-focus"
+                      aria-label={`Količina za ${mat.naziv}`}
                     />
-                    <span className="text-xs text-purple-600">{mat.jedinica}</span>
+                    <span className="text-[13px] text-gray-600">{mat.jedinica}</span>
                     <button
                       type="button"
                       onClick={() => removeMaterial(mat.material_id)}
                       title="Ukloni materijal"
                       aria-label={`Ukloni materijal ${mat.naziv}`}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-red-200 bg-white text-red-600 text-xs font-medium hover:bg-red-50"
+                      className="inline-flex items-center gap-1 min-h-8 px-2.5 rounded-lg border border-border bg-white text-danger-ink text-[13px] font-medium hover:bg-danger-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
-                      <X size={13} /> Ukloni
+                      <X size={13} aria-hidden="true" /> Ukloni
                     </button>
                   </div>
                 </div>

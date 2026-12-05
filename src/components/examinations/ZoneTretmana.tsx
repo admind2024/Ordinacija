@@ -1,16 +1,19 @@
 import { useId, useMemo, useState, type MouseEvent } from 'react';
 import { format, parseISO } from 'date-fns';
 import { srLatn as sr } from 'date-fns/locale';
-import { Check, ChevronDown, Plus, Trash2, X } from 'lucide-react';
+import { ChevronDown, Plus, RotateCcw, Trash2, X, Check } from 'lucide-react';
 import liceZ from '../../assets/zone/lice-z.webp';
 import liceM from '../../assets/zone/lice-m.webp';
 import tijeloZ from '../../assets/zone/tijelo-z.webp';
 import tijeloM from '../../assets/zone/tijelo-m.webp';
 import {
   GRUPE_ZONA, POGLEDI, NATPIS_POGLEDA, oznakaZone, polozajTacke, figuraZaPol, zonePoGrupama, opisZona, nadjiZonu, oznakaStrane, rastaviOznaku, tackeOznake, nazivOznake, nazivStrane,
-  dodatneTacke, zapisiTacku, nazivTacke,
+  dodatneTacke, zapisiTacku, nazivTacke, jeDodatnaTacka,
   type PolFigure, type Pogled, type Zona, type Tacka, type OpisPogleda,
 } from '../../lib/zoneTretmana';
+
+const DUGME_ZONA = `inline-flex items-center gap-2 min-h-10 px-3.5 rounded-xl border border-border bg-white text-sm font-medium text-gray-900
+  transition-colors hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-focus`;
 
 const SLIKE: Record<PolFigure, Record<'lice' | 'tijelo', string>> = {
   z: { lice: liceZ, tijelo: tijeloZ },
@@ -100,7 +103,11 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
     () => predlozeneGrupe[0] || GRUPE_ZONA.find((g) => vrijednost.some((o) => o.startsWith(`${g.id}.`)))?.id || GRUPE_ZONA[0].id,
   );
 
-  const [dodajem, setDodajem] = useState(false);
+  // Cista slika sa doktorovim tackama: predlozene tacke su sklonjene, klik na sliku dodaje tacku.
+  // Ako je ranije radio samo svoje tacke, prozor se otvara tako, da se predlozene ne vrate same.
+  const [dodajem, setDodajem] = useState(
+    () => dodatneTacke(vrijednost).length > 0 && vrijednost.every(jeDodatnaTacka),
+  );
 
   const grupa = GRUPE_ZONA.find((g) => g.id === grupaId) || GRUPE_ZONA[0];
   const tacke = useMemo(() => dodatneTacke(vrijednost), [vrijednost]);
@@ -141,6 +148,12 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
     else strane.add(strana);
     const nove = strane.size === n ? [v.oznaka] : [...strane].sort().map((i) => oznakaStrane(v.oznaka, i));
     onChange([...bezZone(v.oznaka), ...nove]);
+  }
+
+  // Brise predlozene zone ove grupe (i izabrane) i ostavlja cistu sliku za doktorove tacke.
+  function obrisiPredlozene() {
+    onChange(vrijednost.filter((o) => !o.startsWith(`${grupa.id}.`)));
+    setDodajem(true);
   }
 
   function ukloniOznaku(oznaka: string) {
@@ -226,19 +239,27 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <button
-              type="button"
-              onClick={() => setDodajem((v) => !v)}
-              aria-pressed={dodajem}
-              className={`inline-flex items-center gap-2 min-h-10 px-3.5 rounded-xl border text-sm font-medium transition-colors
-                focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
-                ${dodajem ? 'bg-accent-50 border-accent-300 text-accent-800' : 'bg-white border-border text-gray-900 hover:bg-background'}`}
-            >
-              {dodajem ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-              {dodajem ? 'Završi dodavanje tačaka' : 'Dodaj svoju tačku'}
-            </button>
+            {dodajem ? (
+              <button type="button" onClick={() => setDodajem(false)} className={DUGME_ZONA}>
+                <RotateCcw size={16} aria-hidden="true" />
+                Vrati predložene tačke
+              </button>
+            ) : (
+              <>
+                <button type="button" onClick={() => setDodajem(true)} className={DUGME_ZONA}>
+                  <Plus size={16} aria-hidden="true" />
+                  Dodaj svoju tačku
+                </button>
+                <button type="button" onClick={obrisiPredlozene} className={DUGME_ZONA}>
+                  <Trash2 size={16} aria-hidden="true" />
+                  Obriši predložene tačke
+                </button>
+              </>
+            )}
             <p className="text-[13px] text-gray-600" aria-live="polite">
-              {dodajem ? 'Kliknite na sliku gdje želite tačku. Možete dodati više tačaka zaredom.' : 'Za mjesto koje nije u spisku dodajte svoju tačku na čistoj slici.'}
+              {dodajem
+                ? 'Predložene tačke su sklonjene. Kliknite na sliku gdje želite svoju tačku, možete dodati više zaredom.'
+                : 'Predložene tačke možete obrisati i na čistoj slici staviti svoje.'}
             </p>
           </div>
 

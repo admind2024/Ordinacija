@@ -38,6 +38,8 @@ const TABELE_PO_JEDINICI = new Set([
   'examinations',
   // Backoffice — nabavka (dobavljaci i kategorije troskova su zajednicki, pa nisu ovdje)
   'ulazne_fakture', 'placanja_dobavljacima', 'avansi_dobavljaca',
+  // Backoffice — izlazne fakture (pravna_lica su zajednička za sve jedinice klinike)
+  'fakture',
 ]);
 
 let jedinicaZaUpite = '';
@@ -107,7 +109,7 @@ const TABELE_PO_KLINICI = new Set([
   'survey_responses', 'service_materials', 'popis_stavke', 'pacijent_rizici', 'pacijent_dijagnoze', 'odsustva',
   'kategorije_troskova', 'dobavljaci', 'zakljucenja_dana', 'popisi', 'pacijenti_nisu_duplikati', 'pacijent_alergije',
   'material_kretanja', 'contact_group_members', 'campaign_recipients', 'procedure_log', 'placanja_dobavljacima',
-  'korisnicke_akcije', 'avansi_dobavljaca',
+  'korisnicke_akcije', 'avansi_dobavljaca', 'pravna_lica', 'fakture', 'faktura_stavke',
 ]);
 
 function dodajKliniku(input: string, init?: RequestInit): [string, RequestInit] {

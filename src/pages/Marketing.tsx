@@ -276,16 +276,16 @@ function TabelaKampanja({ campaigns, onOpen, onCancel, onDelete }: {
     <>
       {/* Računar: tabela */}
       <div className="hidden md:block overflow-x-auto">
-        <table className="w-full min-w-[860px] text-sm">
+        <table className="w-full min-w-[800px] text-sm">
           <thead>
             <tr className="border-b border-border">
               <th scope="col" className="px-4 py-2.5 text-left">Kampanja</th>
-              <th scope="col" className="px-3 py-2.5 text-left">Status</th>
+              <th scope="col" className="px-2 py-2.5 text-left">Status</th>
               {BROJEVI_KAMPANJE.map((b) => (
-                <th key={b.naziv} scope="col" className="px-3 py-2.5 text-right" title={b.opis}>{b.naziv}</th>
+                <th key={b.naziv} scope="col" className="px-2 py-2.5 text-right" title={b.opis}>{b.naziv}</th>
               ))}
-              <th scope="col" className="px-3 py-2.5 text-right">Napravljena</th>
-              {imaRadnje && <th scope="col" className="px-4 py-2.5"><span className="sr-only">Radnje</span></th>}
+              <th scope="col" className="px-2 py-2.5 text-right">Napravljena</th>
+              {imaRadnje && <th scope="col" className="pl-1 pr-3 py-2.5"><span className="sr-only">Radnje</span></th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -302,18 +302,18 @@ function TabelaKampanja({ campaigns, onOpen, onCancel, onDelete }: {
                   <p className="text-[13px] text-gray-600 truncate">{NACIN_SLANJA[c.channel_mode] ?? c.channel_mode}</p>
                   {c.error && <p className="text-[13px] text-danger-ink truncate" title={c.error}>{c.error}</p>}
                 </td>
-                <td className="px-3 py-2.5">
+                <td className="px-2 py-2.5">
                   <Badge ton={TON_KAMPANJE[c.status] ?? 'neutral'}>{statusLabels[c.status] || c.status}</Badge>
                 </td>
                 {BROJEVI_KAMPANJE.map((b) => {
                   const v = b.vrijednost(c);
                   return (
-                    <td key={b.naziv} className={`px-3 py-2.5 text-right tabular-nums ${b.lose && v > 0 ? 'text-danger-ink font-medium' : v === 0 ? 'text-gray-600' : 'text-gray-900'}`}>{v}</td>
+                    <td key={b.naziv} className={`px-2 py-2.5 text-right tabular-nums ${b.lose && v > 0 ? 'text-danger-ink font-medium' : v === 0 ? 'text-gray-600' : 'text-gray-900'}`}>{v}</td>
                   );
                 })}
-                <td className="px-3 py-2.5 text-right text-[13px] text-gray-600 whitespace-nowrap tabular-nums">{datumVrijeme(c.created_at)}</td>
+                <td className="px-2 py-2.5 text-right text-[13px] text-gray-600 whitespace-nowrap tabular-nums">{datumVrijeme(c.created_at)}</td>
                 {imaRadnje && (
-                  <td className="px-4 py-1.5">
+                  <td className="pl-1 pr-3 py-1.5">
                     <div className="flex justify-end gap-1">{radnje(c)}</div>
                   </td>
                 )}
@@ -609,7 +609,7 @@ function IzvjestajTab() {
             <Stat naslov="Viber isporučeno" vrijednost={stats.viberDelivered} opis={`${pct(stats.viberDelivered, stats.total)}% poslatih`} />
             <Stat naslov="Viđeno" vrijednost={stats.seen} opis={`${pct(stats.seen, stats.viberDelivered)}% isporučenih`} />
             <Stat naslov="Klik na link" vrijednost={stats.clicked} opis={`${pct(stats.clicked, stats.viberDelivered)}% isporučenih`} />
-            <Stat naslov="Prebačeno na SMS" vrijednost={stats.fallback} opis={`${pct(stats.fallback, stats.total)}% poslatih`} />
+            <Stat naslov="Prešlo na SMS" vrijednost={stats.fallback} opis={`${pct(stats.fallback, stats.total)}% poslatih`} />
             <Stat naslov="SMS isporučeno" vrijednost={stats.smsDelivered} opis="kao SMS poruka" />
           </div>
 
@@ -631,14 +631,14 @@ function IzvjestajTab() {
               ))}
             </dl>
             <p className="text-[13px] text-gray-600 mt-3 max-w-[70ch]">
-              Kod kampanja „Viber, pa SMS” poruka se u ovim slučajevima sama šalje kao SMS. Koliko ih je prebačeno piše na pločici „Prebačeno na SMS”.
+              Kod kampanja „Viber, pa SMS” poruka se u ovim slučajevima sama šalje kao SMS. Koliko ih je tako poslato piše na pločici „Prešlo na SMS”.
             </p>
           </Card>
 
           {/* Sve poruke: kampanje, podsjetnici, potvrde, probne */}
           <Card padding={false} className="overflow-hidden">
             <div className="px-4 py-3 border-b border-border flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h3 className={`${NASLOV_KARTICE} me-auto`}>
+              <h3 className={`${NASLOV_KARTICE} w-full sm:w-auto sm:me-auto`}>
                 Sve poruke
                 <span className="ms-2 text-sm font-normal text-gray-600 tabular-nums">{unifiedMessages.length}</span>
               </h3>
@@ -1756,14 +1756,14 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
               <Pretraga value={memberSearch} onChange={setMemberSearch} placeholder="Pretražite po imenu" oznaka="Pretraga pacijenata i kontakata" />
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px] text-gray-600">
                 <span className="tabular-nums" aria-live="polite">Izabrano: {selectedPatients.size} {oblik(selectedPatients.size, 'pacijent', 'pacijenta', 'pacijenata')} i {selectedContacts.size} {oblik(selectedContacts.size, 'kontakt', 'kontakta', 'kontakata')}</span>
-                <span>Kanal „Auto” znači: {NACIN_SLANJA[channelMode].toLowerCase()}</span>
+                <span>Kanal „Auto” prati kampanju: {NACIN_SLANJA[channelMode]}</span>
               </div>
               <div className="border border-border rounded-xl max-h-72 overflow-y-auto overscroll-contain">
                 {/* Header */}
                 <div className={`px-3 py-2 bg-surface border-b border-border flex items-center gap-2 sticky top-0 z-10 ${OZNAKA}`}>
                   <span className="w-5" />
                   <span className="flex-1">Ime</span>
-                  <span className="w-28 text-center">Telefon</span>
+                  <span className="hidden sm:block w-28 text-center">Telefon</span>
                   <span className="w-20 text-center">Kanal</span>
                 </div>
 
@@ -1788,8 +1788,11 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                           aria-label={`${p.ime} ${p.prezime}`}
                           className="size-4 accent-primary-700"
                         />
-                        <span className="flex-1 truncate text-gray-900">{p.ime} {p.prezime}</span>
-                        <span className="w-28 text-center text-[13px] text-gray-600 tabular-nums truncate">{p.telefon}</span>
+                        <span className="flex-1 min-w-0 py-1.5">
+                          <span className="block truncate text-gray-900">{p.ime} {p.prezime}</span>
+                          <span className="block sm:hidden text-[13px] text-gray-600 tabular-nums truncate">{p.telefon}</span>
+                        </span>
+                        <span className="hidden sm:block w-28 text-center text-[13px] text-gray-600 tabular-nums truncate">{p.telefon}</span>
                         <div className="w-20 flex justify-center">
                           {checked && (
                             <select
@@ -1834,8 +1837,11 @@ function NovaKampanjaTab({ onDone }: { onDone: () => void }) {
                           aria-label={`${c.ime} ${c.prezime || ''}`}
                           className="size-4 accent-primary-700"
                         />
-                        <span className="flex-1 truncate text-gray-900">{c.ime} {c.prezime || ''}</span>
-                        <span className="w-28 text-center text-[13px] text-gray-600 tabular-nums truncate">{c.telefon}</span>
+                        <span className="flex-1 min-w-0 py-1.5">
+                          <span className="block truncate text-gray-900">{c.ime} {c.prezime || ''}</span>
+                          <span className="block sm:hidden text-[13px] text-gray-600 tabular-nums truncate">{c.telefon}</span>
+                        </span>
+                        <span className="hidden sm:block w-28 text-center text-[13px] text-gray-600 tabular-nums truncate">{c.telefon}</span>
                         <div className="w-20 flex justify-center">
                           {checked && (
                             <select
@@ -2042,7 +2048,7 @@ function CampaignDetails({ campaignId, onClose }: { campaignId: string; onClose:
             const v = b.vrijednost(campaign);
             return (
               <div key={b.naziv} className="rounded-xl bg-background px-3 py-2.5" title={b.opis}>
-                <dt className="text-[13px] text-gray-600">{b.naziv === 'Poslato' ? 'Primalaca' : b.naziv === 'Viber' ? 'Viber isporučeno' : b.naziv === 'SMS' ? 'SMS isporučeno' : b.naziv === 'Na SMS' ? 'Prebačeno na SMS' : b.naziv}</dt>
+                <dt className="text-[13px] text-gray-600">{b.naziv === 'Poslato' ? 'Primalaca' : b.naziv === 'Viber' ? 'Viber isporučeno' : b.naziv === 'SMS' ? 'SMS isporučeno' : b.naziv === 'Na SMS' ? 'Prešlo na SMS' : b.naziv}</dt>
                 <dd className={`text-xl font-semibold tabular-nums ${b.lose && v > 0 ? 'text-danger-ink' : 'text-gray-900'}`}>{v}</dd>
               </div>
             );

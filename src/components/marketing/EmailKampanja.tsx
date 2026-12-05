@@ -100,12 +100,12 @@ export default function EmailKampanja() {
           <input value={naslov} onChange={(e) => setNaslov(e.target.value)} placeholder="npr. Novogodišnja ponuda" className={POLJE} /></label>
         <label className="block text-sm"><span className="block text-gray-700 font-medium mb-1">Tekst</span>
           <textarea rows={10} value={tekst} onChange={(e) => setTekst(e.target.value)} className={POLJE} />
-          <span className="block text-xs text-gray-500 mt-1">{'{ime}'} se zamjenjuje imenom primaoca. Prazan red = novi pasus. Linkovi postaju klikabilni.</span></label>
+          <span className="block text-[13px] text-gray-600 mt-1">{'{ime}'} se zamjenjuje imenom primaoca. Prazan red = novi pasus. Linkovi postaju klikabilni.</span></label>
         {potvrda ? (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm">
-            <span className="text-amber-900">Poslati „{naslov}” na {primaoci.length} adresa?</span>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-warning-surface text-warning-ink px-3 py-2 text-sm">
+            <span>Poslati „{naslov}” na {primaoci.length} adresa?</span>
             <Button size="sm" onClick={() => void posalji()} loading={radi}>Da, pošalji</Button>
-            <Button size="sm" variant="ghost" onClick={() => setPotvrda(false)}>Ne</Button>
+            <Button size="sm" variant="ghost" onClick={() => setPotvrda(false)}>Ne šalji</Button>
           </div>
         ) : (
           <Button onClick={() => setPotvrda(true)} disabled={!primaoci.length || !naslov.trim() || tekst.trim().length < 10}><Send size={15} /> Pošalji email</Button>
@@ -114,13 +114,13 @@ export default function EmailKampanja() {
       </Card>
 
       <Card>
-        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Mail size={16} className="text-gray-500" /> Pregled</h3>
-        <div className="rounded-lg border border-border bg-gray-50 p-4">
+        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Mail size={16} className="text-gray-600" aria-hidden="true" /> Pregled</h3>
+        <div className="rounded-xl bg-background p-4">
           <p className="text-sm font-medium text-gray-900 mb-3">{naslov || '(bez naslova)'}</p>
           <div className="prose-sm text-sm text-gray-700 space-y-3 [&_a]:text-primary-700 [&_a]:underline"
             dangerouslySetInnerHTML={{ __html: tekstUHtml(tekst.replaceAll('{ime}', primjer)) }} />
         </div>
-        <p className="text-xs text-gray-500 mt-2">Potpis iz Podešavanja → Email dodaje se na dno svakog mejla.</p>
+        <p className="text-[13px] text-gray-600 mt-2">Potpis iz Podešavanja → Email dodaje se na dno svakog mejla.</p>
       </Card>
     </div>
   );

@@ -1,6 +1,7 @@
 // Zone tretmana: koje se zone nude za koju grupu tretmana i gdje stoje na figuri.
 // Tacke oznacavaju regiju (ne mjesto uboda) i postavljene su po cjenovniku i uputstvima proizvodjaca.
 // U bazi se cuva niz oznaka "grupa.zona" (examinations.zone_tretmana).
+// Zona sa dvije tacke moze biti upisana i samo za jednu stranu: "grupa.zona@0" ili "grupa.zona@1".
 // Tacke koje doktor sam doda na sliku idu u isti niz kao "tacka:figura:pogled:x:y:naziv".
 
 export type PolFigure = 'z' | 'm';
@@ -224,12 +225,48 @@ export function oznakaZone(grupaId: string, zonaId: string): string {
   return `${grupaId}.${zonaId}`;
 }
 
-// Grupa i zona za upisanu oznaku ("botoks.celo"); null ako je spisak vise ne poznaje.
-export function nadjiZonu(oznaka: string): { grupa: GrupaZona; zona: Zona } | null {
-  const i = oznaka.indexOf('.');
-  const grupa = GRUPE_ZONA.find((g) => g.id === oznaka.slice(0, i));
-  const zona = grupa?.zone.find((z) => z.id === oznaka.slice(i + 1));
-  return grupa && zona ? { grupa, zona } : null;
+// Oznaka jedne strane zone sa dvije tacke: "botoks.oko-ociju@1".
+export function oznakaStrane(oznaka: string, strana: number): string {
+  return `${oznaka}@${strana}`;
+}
+
+// "botoks.oko-ociju@1" -> osnova zone i strana; bez "@" strana je null (cijela zona).
+export function rastaviOznaku(oznaka: string): { osnova: string; strana: number | null } {
+  const m = /^(.*)@(\d+)$/.exec(oznaka);
+  return m ? { osnova: m[1], strana: Number(m[2]) } : { osnova: oznaka, strana: null };
+}
+
+// Grupa i zona za upisanu oznaku ("botoks.celo" ili "botoks.celo@0"); null ako je spisak vise ne poznaje.
+export function nadjiZonu(oznaka: string): { grupa: GrupaZona; zona: Zona; strana: number | null } | null {
+  const { osnova, strana } = rastaviOznaku(oznaka);
+  const i = osnova.indexOf('.');
+  const grupa = GRUPE_ZONA.find((g) => g.id === osnova.slice(0, i));
+  const zona = grupa?.zone.find((z) => z.id === osnova.slice(i + 1));
+  if (!grupa || !zona) return null;
+  if (strana !== null && !Object.values(zona.t).some((t) => t && t.length > 1 && strana < t.length)) return null;
+  return { grupa, zona, strana };
+}
+
+// Tacke upisane oznake na datoj figuri: sve tacke zone, ili samo izabrana strana.
+export function tackeOznake(zona: Zona, strana: number | null, figura: PolFigure): Tacka[] {
+  const t = zona.t[figura] || [];
+  return strana === null ? t : t[strana] ? [t[strana]] : [];
+}
+
+// Strana pacijenta za tacku zone sa dvije tacke. Sprijeda je desna strana pacijenta lijevo na slici, straga obrnuto.
+export function nazivStrane(zona: Zona, strana: number): string {
+  const figura: PolFigure = zona.t.z ? 'z' : 'm';
+  const t = zona.t[figura]?.[strana];
+  if (!t) return '';
+  const [ix, , iw] = POGLEDI[figura][zona.pogled].isjecak;
+  const lijevoNaSlici = t[0] < ix + iw / 2;
+  const desnaStrana = zona.pogled === 'nazad' ? !lijevoNaSlici : lijevoNaSlici;
+  return desnaStrana ? 'desna strana' : 'lijeva strana';
+}
+
+// Naziv za spisak: "Oko očiju" ili "Oko očiju, lijeva strana".
+export function nazivOznake(zona: Zona, strana: number | null): string {
+  return strana === null ? zona.naziv : `${zona.naziv}, ${nazivStrane(zona, strana)}`;
 }
 
 // Tacka izvorne slike kao procenat isjecka koji se prikazuje.
@@ -248,9 +285,15 @@ export function zonePoGrupama(oznake: string[] | null | undefined): { grupa: str
   const skup = new Set(oznake);
   const rez: { grupa: string; zone: { oznaka: string; naziv: string }[] }[] = [];
   for (const g of GRUPE_ZONA) {
-    const zone = g.zone
-      .map((z) => ({ oznaka: oznakaZone(g.id, z.id), naziv: z.naziv }))
-      .filter((z) => skup.delete(z.oznaka));
+    const zone: { oznaka: string; naziv: string }[] = [];
+    for (const z of g.zone) {
+      const osnova = oznakaZone(g.id, z.id);
+      if (skup.delete(osnova)) zone.push({ oznaka: osnova, naziv: z.naziv });
+      for (const strana of [0, 1]) {
+        const o = oznakaStrane(osnova, strana);
+        if (skup.delete(o)) zone.push({ oznaka: o, naziv: nazivOznake(z, strana) });
+      }
+    }
     if (zone.length) rez.push({ grupa: g.naziv, zone });
   }
   const tacke = dodatneTacke(oznake);

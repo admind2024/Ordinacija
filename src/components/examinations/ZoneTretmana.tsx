@@ -7,7 +7,7 @@ import liceM from '../../assets/zone/lice-m.webp';
 import tijeloZ from '../../assets/zone/tijelo-z.webp';
 import tijeloM from '../../assets/zone/tijelo-m.webp';
 import {
-  GRUPE_ZONA, POGLEDI, NATPIS_POGLEDA, oznakaZone, polozajTacke, figuraZaPol, zonePoGrupama, opisZona, nadjiZonu,
+  GRUPE_ZONA, POGLEDI, NATPIS_POGLEDA, oznakaZone, polozajTacke, figuraZaPol, zonePoGrupama, opisZona, nadjiZonu, oznakaStrane, rastaviOznaku, tackeOznake, nazivOznake, nazivStrane,
   dodatneTacke, zapisiTacku, nazivTacke,
   type PolFigure, type Pogled, type Zona, type Tacka, type OpisPogleda,
 } from '../../lib/zoneTretmana';
@@ -90,7 +90,7 @@ interface ZoneTretmanaProps {
   bezOkvira?: boolean; // samo sadrzaj, uvijek otvoren (u prozoru za biranje)
 }
 
-interface VidljivaZona { zona: Zona; oznaka: string; broj: number; izabrana: boolean }
+interface VidljivaZona { zona: Zona; oznaka: string; broj: number; strane: Set<number>; izabrana: boolean; djelimicno: boolean }
 
 export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrupe = [], bezOkvira = false }: ZoneTretmanaProps) {
   const id = useId();
@@ -108,18 +108,43 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
   const izabrane = useMemo(() => new Set(vrijednost), [vrijednost]);
   const poGrupama = useMemo(() => zonePoGrupama(vrijednost), [vrijednost]);
 
+  // Koje tacke zone su izabrane: cijela zona ("grupa.zona") ili pojedine strane ("grupa.zona@1").
+  const izabraneStrane = (oznaka: string, n: number): Set<number> => {
+    if (izabrane.has(oznaka)) return new Set(Array.from({ length: n }, (_, i) => i));
+    return new Set(Array.from({ length: n }, (_, i) => i).filter((i) => izabrane.has(oznakaStrane(oznaka, i))));
+  };
+
   // Zone koje ova figura ima, sa brojem koji ih veze za tacku na slici.
   const vidljive: VidljivaZona[] = grupa.zone
     .filter((z) => z.t[figura])
     .map((zona, i) => {
       const oznaka = oznakaZone(grupa.id, zona.id);
-      return { zona, oznaka, broj: i + 1, izabrana: izabrane.has(oznaka) };
+      const strane = izabraneStrane(oznaka, zona.t[figura]!.length);
+      return { zona, oznaka, broj: i + 1, strane, izabrana: strane.size > 0, djelimicno: strane.size > 0 && strane.size < zona.t[figura]!.length };
     });
   // Pogledi grupe, i oni na kojima vec stoje dodatne tacke ove figure.
   const pogledi = RED_POGLEDA.filter((p) => vidljive.some((v) => v.zona.pogled === p) || tackeFigure.some((t) => t.tacka.pogled === p));
 
-  function prebaci(oznaka: string) {
-    onChange(izabrane.has(oznaka) ? vrijednost.filter((o) => o !== oznaka) : [...vrijednost, oznaka]);
+  const bezZone = (oznaka: string) => vrijednost.filter((o) => rastaviOznaku(o).osnova !== oznaka);
+
+  // Spisak: cijela zona se ukljucuje, ili se uklanja sa svim stranama.
+  function prebaci(v: VidljivaZona) {
+    onChange(v.izabrana ? bezZone(v.oznaka) : [...vrijednost, v.oznaka]);
+  }
+
+  // Tacka na slici: samo ta strana se ukljucuje ili uklanja.
+  function prebaciStranu(v: VidljivaZona, strana: number) {
+    const n = v.zona.t[figura]?.length || 1;
+    if (n < 2) return prebaci(v);
+    const strane = new Set(v.strane);
+    if (strane.has(strana)) strane.delete(strana);
+    else strane.add(strana);
+    const nove = strane.size === n ? [v.oznaka] : [...strane].sort().map((i) => oznakaStrane(v.oznaka, i));
+    onChange([...bezZone(v.oznaka), ...nove]);
+  }
+
+  function ukloniOznaku(oznaka: string) {
+    onChange(vrijednost.filter((o) => o !== oznaka));
   }
 
   function dodajTacku(e: MouseEvent<HTMLDivElement>, pogled: Pogled) {
@@ -234,19 +259,20 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       <SlikaPogleda figura={figura} opis={opis} alt={opis.opis} />
                       {/* Dok doktor dodaje svoje tacke slika je cista: bez zona usluge, samo njegove tacke. */}
                       {!dodajem && vidljive.filter((v) => v.zona.pogled === p).flatMap((v) =>
-                        (v.zona.t[figura] || []).map((tacka, i) => (
-                          // Tacke su precica za mis i dodir; tastaturom se iste zone biraju u spisku pored.
+                        (v.zona.t[figura] || []).map((tacka, i, sve) => (
+                          // Tacke su precica za mis i dodir; svaka strana se bira i uklanja posebno. Tastaturom se zone biraju u spisku pored.
                           <button
                             key={`${v.oznaka}-${i}`}
                             type="button"
                             tabIndex={-1}
-                            onClick={() => prebaci(v.oznaka)}
-                            aria-pressed={v.izabrana}
-                            aria-label={`${v.broj}, ${v.zona.naziv}`}
+                            onClick={() => prebaciStranu(v, i)}
+                            aria-pressed={v.strane.has(i)}
+                            aria-label={`${v.broj}, ${sve.length > 1 ? nazivOznake(v.zona, i) : v.zona.naziv}`}
+                            title={v.strane.has(i) ? 'Dodirnite da uklonite ovu tačku' : 'Dodirnite da izaberete ovu tačku'}
                             style={polozajTacke(opis, tacka)}
                             className={`absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-2 flex items-center justify-center
                               text-xs font-semibold tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
-                              ${v.izabrana ? 'bg-primary-700 border-white text-white shadow-md' : 'bg-white/90 border-primary-700 text-primary-800 hover:bg-primary-50'}`}
+                              ${v.strane.has(i) ? 'bg-primary-700 border-white text-white shadow-md' : 'bg-white/90 border-primary-700 text-primary-800 hover:bg-primary-50'}`}
                           >
                             {v.broj}
                           </button>
@@ -277,8 +303,8 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                   <li key={v.oznaka}>
                     <button
                       type="button"
-                      onClick={() => prebaci(v.oznaka)}
-                      aria-pressed={v.izabrana}
+                      onClick={() => prebaci(v)}
+                      aria-pressed={v.djelimicno ? 'mixed' : v.izabrana}
                       className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-sm text-start transition-colors
                         focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
                         ${v.izabrana ? 'border-primary-700 bg-primary-50 text-primary-900 font-medium' : 'border-control bg-white text-gray-800 hover:bg-gray-50'}`}
@@ -292,7 +318,11 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       </span>
                       <span className="flex-1 min-w-0">
                         {v.zona.naziv}
-                        {(v.zona.t[figura]?.length || 0) > 1 && <span className="ms-1.5 text-xs font-normal text-gray-600">obje strane</span>}
+                        {(v.zona.t[figura]?.length || 0) > 1 && (
+                          <span className="ms-1.5 text-xs font-normal text-gray-600">
+                            {v.djelimicno ? `samo ${nazivStrane(v.zona, [...v.strane][0])}` : 'obje strane'}
+                          </span>
+                        )}
                       </span>
                       {v.izabrana && <Check size={16} aria-hidden="true" className="shrink-0 text-primary-700" />}
                     </button>
@@ -301,6 +331,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               </ul>
               <p className="mt-3 text-xs text-gray-600">Usluge: {grupa.usluge}</p>
               <p className="mt-1 text-xs text-gray-600">Tačka označava regiju, ne mjesto uboda.</p>
+              <p className="mt-1 text-xs text-gray-600">Na slici svaku tačku birate i uklanjate posebno, npr. samo jednu stranu.</p>
               </>)}
               {dodajem && tacke.length === 0 && (
                 <p className="text-sm text-gray-600">Još nema vaših tačaka. Kliknite na sliku da dodate prvu.</p>
@@ -356,7 +387,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                         {z.naziv}
                         <button
                           type="button"
-                          onClick={() => prebaci(z.oznaka)}
+                          onClick={() => ukloniOznaku(z.oznaka)}
                           aria-label={`Ukloni zonu ${z.naziv}`}
                           className="w-6 h-6 inline-flex items-center justify-center rounded-full text-primary-800 hover:bg-primary-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                         >
@@ -386,7 +417,7 @@ const MJERA_GLAVE: Record<PolFigure, { osa: number; vrh: number; k: number }> = 
   m: { osa: 265, vrh: 139, k: 0.456 },
 };
 
-interface Oznacena { oznaka: string; danas: boolean; kada: string; zona: Zona }
+interface Oznacena { oznaka: string; danas: boolean; kada: string; zona: Zona; naziv: string; t: Tacka[] }
 interface OznacenaTacka { kljuc: string; danas: boolean; kada: string; naziv: string; pogled: Pogled; t: Tacka }
 
 export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onIzmijeni }: {
@@ -406,9 +437,10 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
   const dodaj = (oznake: string[], jeDanas: boolean, dan: string) => {
     for (const oznaka of oznake) {
       const n = nadjiZonu(oznaka);
-      if (!n || !n.zona.t[figura] || vidjene.has(oznaka)) continue;
+      const t = n ? tackeOznake(n.zona, n.strana, figura) : [];
+      if (!n || t.length === 0 || vidjene.has(oznaka)) continue;
       vidjene.add(oznaka);
-      stavke.push({ oznaka, danas: jeDanas, kada: `${dan} · ${n.grupa.naziv.toLowerCase()}`, zona: n.zona });
+      stavke.push({ oznaka, danas: jeDanas, kada: `${dan} · ${n.grupa.naziv.toLowerCase()}`, zona: n.zona, naziv: nazivOznake(n.zona, n.strana), t });
     }
   };
   const danKratko = (datum: string) => format(parseISO(datum), 'd. MMM', { locale: sr });
@@ -434,7 +466,7 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
 
   const naGlavi = (p: Pogled) => p === 'lice' || p === 'liceVrat';
   const glava = stavke.filter((s) => naGlavi(s.zona.pogled)).map((s) => {
-    const tacke = (s.zona.t[figura] || []).map(([x, y]) => [138 + (x - mjera.osa) * mjera.k, 26 + (y - mjera.vrh) * mjera.k] as [number, number]);
+    const tacke = s.t.map(([x, y]) => [138 + (x - mjera.osa) * mjera.k, 26 + (y - mjera.vrh) * mjera.k] as [number, number]);
     const sidro = tacke.reduce((a, b) => (b[0] > a[0] ? b : a));
     return { ...s, tacke, sidro };
   });
@@ -460,7 +492,7 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
 
   // Natpisi pored tacaka staju samo kad je sve na glavi, kad ih je malo i kad su rijeci kratke.
   const saNatpisima = stavke.length > 0 && stavke.length <= 4 && !naTijelu && tackeD.length === 0
-    && stavke.every((s) => s.zona.naziv.split(' ').every((r) => r.length <= 11));
+    && stavke.every((s) => s.naziv.split(' ').every((r) => r.length <= 11));
   const prazno = stavke.length === 0 && tackeD.length === 0 && !predlog;
 
   // Strana natpisa: tacke desno od ose idu desno, one na osi na stranu na kojoj je manje natpisa.
@@ -468,7 +500,7 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
   const natpisi = [...glava].sort((a, b) => a.sidro[1] - b.sidro[1]).map((s) => {
     const desno = s.sidro[0] > 142 || naStrani.desno < naStrani.lijevo;
     naStrani[desno ? 'desno' : 'lijevo']++;
-    return { ...s, desno, vrh: s.sidro[1] - 18, visina: 18 + Math.ceil(s.zona.naziv.length / 11) * 18 };
+    return { ...s, desno, vrh: s.sidro[1] - 18, visina: 18 + Math.ceil(s.naziv.length / 11) * 18 };
   });
   for (const strana of [false, true]) {
     let dno = -Infinity;
@@ -485,9 +517,9 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
     if (red) red.nazivi.push(naziv);
     else redovi.push({ kada, danas: jeDanas, tacka, nazivi: [naziv] });
   };
-  for (const s of stavke.filter((x) => x.danas)) uRed(s.kada, true, false, s.zona.naziv);
+  for (const s of stavke.filter((x) => x.danas)) uRed(s.kada, true, false, s.naziv);
   for (const t of tackeD.filter((x) => x.danas)) uRed(t.kada, true, true, t.naziv);
-  for (const s of stavke.filter((x) => !x.danas)) uRed(s.kada, false, false, s.zona.naziv);
+  for (const s of stavke.filter((x) => !x.danas)) uRed(s.kada, false, false, s.naziv);
   for (const t of tackeD.filter((x) => !x.danas)) uRed(t.kada, false, true, t.naziv);
 
   const crtezGlave = (
@@ -563,7 +595,7 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
               style={{ top: n.vrh, left: n.desno ? 214 : 0 }}
             >
               <p className={`text-xs whitespace-nowrap ${n.danas ? 'font-semibold text-primary-700' : 'text-gray-600'}`}>{n.kada}</p>
-              <p className="text-[15px] font-semibold text-gray-900">{n.zona.naziv}</p>
+              <p className="text-[15px] font-semibold text-gray-900">{n.naziv}</p>
             </div>
           ))}
           {prazno && (
@@ -588,7 +620,7 @@ export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onI
                       className="absolute -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-primary-700 bg-white/80"
                     />
                   )))}
-                  {stavke.filter((s) => naOvom(s.zona.pogled)).flatMap((s) => (s.zona.t[figura] || []).map((t, i) => (
+                  {stavke.filter((s) => naOvom(s.zona.pogled)).flatMap((s) => s.t.map((t, i) => (
                     <span
                       key={`${s.oznaka}-${i}`}
                       style={polozajTacke(opis, t)}

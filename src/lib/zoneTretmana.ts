@@ -333,11 +333,15 @@ export function predloziGrupe(usluge: { naziv: string; kategorija?: string | nul
     else if (/em ?sculpt/.test(oba)) nadjene.add('emsculpt');
     else if (/exion/.test(oba)) nadjene.add(/body|tijelo/.test(oba) ? 'exion-tijelo' : 'exion-lice');
     else if (/harmony/.test(k)) nadjene.add('exion-lice');
-    else if (/epilacij|soprano/.test(oba)) nadjene.add('epilacija');
-    if (/masaz|preso|limfn|hiperhidroz|hiperdidroz/.test(oba)) nadjene.add('masaze');
-    if (/botox|botoks|nefertiti|moa glam/.test(n)) nadjene.add('botoks');
-    if (/fil+er|korekcija nosa|moa glam/.test(n)) nadjene.add('fileri');
-    if (/profhilo|jalupro|\bprp\b|egzozom/.test(n)) nadjene.add('bio');
+    // "Paketi po regijama" i "Pojedinacni tretmani" su epilacija, iako naziv to ne kaze.
+    else if (/epilacij|soprano|paketi po regijama|pojedinacni tretmani/.test(oba)) nadjene.add('epilacija');
+    // Botoks pazuha ili dlanova je hiperhidroza, ne botoks lica.
+    const hiperhidroza = /hiperhidroz|hiperdidroz/.test(oba) || (/botox|botoks|botulinum/.test(n) && /pazuh|dlan/.test(n));
+    if (hiperhidroza || /masaz|preso|limfn/.test(oba)) nadjene.add('masaze');
+    if (!hiperhidroza && /botox|botoks|botulinum|\bbtx\b|nefertiti|moa glam/.test(n)) nadjene.add('botoks');
+    if (/fil+er|korekcija nosa|moa glam|hijaluronidaz/.test(n)) nadjene.add('fileri');
+    if (/profhilo|jalupro|\bprp\b|egzozom|biorevitalizacij|skin booster|\bmeso\b|polinukleotid|vis[ck]oderm|presen[st]a|kolagen stimulator/.test(n)
+      && !/\bkose\b/.test(n)) nadjene.add('bio');
   }
   return GRUPE_ZONA.filter((g) => nadjene.has(g.id)).map((g) => g.id);
 }

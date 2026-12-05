@@ -271,7 +271,8 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
           )}
         </div>
 
-        {akcijeCilj === undefined && <div className="flex flex-wrap gap-2 pt-1">{akcije}</div>}
+        {/* Na kraju popunjavanja: iste radnje kao u zaglavlju, da doktor ne trazi dugme gore */}
+        <div className="flex flex-wrap justify-end gap-2 pt-4 border-t border-border">{akcije}</div>
       </section>
 
       {/* ================= Sa strane: zone, prethodna posjeta i dodaci iz kartona ================= */}

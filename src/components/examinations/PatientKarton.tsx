@@ -367,7 +367,11 @@ export default function PatientKarton(props: PatientKartonProps) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setNav(item.id)}
+                onClick={(e) => {
+                  setNav(item.id);
+                  // Na telefonu je sadrzaj vodoravni red: izabrana stavka ostaje u vidu.
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                }}
                 disabled={disabled}
                 aria-current={active ? 'page' : undefined}
                 className={`flex items-center justify-between gap-2.5 h-9 shrink-0 ps-3 pe-2.5 rounded-[10px] text-sm text-start whitespace-nowrap transition-colors max-md:border max-md:border-border max-md:bg-white
@@ -396,7 +400,7 @@ export default function PatientKarton(props: PatientKartonProps) {
       {/* ================= MAIN ================= */}
       <main className="flex flex-col min-w-0 md:overflow-hidden">
         <div className="px-4 pt-5 pb-4 md:ps-3 md:pe-8 md:pt-6 md:pb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3 shrink-0">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 basis-full md:basis-0 md:flex-1">
             <p className="text-sm text-gray-600 first-letter:uppercase truncate" title={podnaslov}>{podnaslov}</p>
             <h3 className="text-[28px] md:text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-gray-900 mt-0.5">{activeNavLabel}</h3>
           </div>

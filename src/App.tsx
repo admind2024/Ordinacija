@@ -35,6 +35,10 @@ import TroskoviIZarada from './pages/backoffice/TroskoviIZarada';
 import DuplikatiPacijenata from './pages/backoffice/DuplikatiPacijenata';
 import IzvozPodataka from './pages/backoffice/IzvozPodataka';
 import RadnoVrijeme from './pages/backoffice/RadnoVrijeme';
+import Fakture from './pages/backoffice/Fakture';
+import FakturaUredi from './pages/backoffice/FakturaUredi';
+import FakturaPregled from './pages/backoffice/FakturaPregled';
+import PravnaLica from './pages/backoffice/PravnaLica';
 import DijaloziHost from './components/ui/DijaloziHost';
 import NovaVerzijaTraka from './components/ui/NovaVerzijaTraka';
 
@@ -160,6 +164,11 @@ function AppRoutes() {
       >
         <Route index element={<Navigate to="/backoffice/troskovi" replace />} />
         <Route path="troskovi" element={<TroskoviIZarada />} />
+        <Route path="fakture" element={<Fakture />} />
+        <Route path="fakture/nova" element={<FakturaUredi />} />
+        <Route path="fakture/:id" element={<FakturaPregled />} />
+        <Route path="fakture/:id/uredi" element={<FakturaUredi />} />
+        <Route path="pravna-lica" element={<PravnaLica />} />
         <Route path="ulazne-fakture" element={<UlazneFakture />} />
         <Route path="dobavljaci" element={<Dobavljaci />} />
         <Route path="dobavljaci/:id" element={<KarticaDobavljaca />} />

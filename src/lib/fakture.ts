@@ -9,6 +9,7 @@
 import { supabase } from './supabase';
 import { BREND } from './brend';
 import { ocistiPib } from './nabavka';
+import type { BadgeTon } from '../components/ui/Badge';
 
 export type Drzava = 'ME' | 'RS';
 export type NacinPlacanja = 'virman' | 'kartica' | 'gotovina';
@@ -43,6 +44,13 @@ export const STATUS_NAZIV: Record<StatusFakture, string> = {
   ceka_fiskalizaciju: 'Čeka fiskalizaciju',
   fiskalizovana: 'Fiskalizovana',
   probna: 'Probna (test)',
+};
+
+export const TON_STATUSA: Record<StatusFakture, BadgeTon> = {
+  nacrt: 'neutral',
+  ceka_fiskalizaciju: 'warning',
+  fiskalizovana: 'success',
+  probna: 'info',
 };
 
 export interface PravnoLice {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowLeft, Clock, Copy, DatabaseBackup, FileText, History, PieChart, Truck, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, Building2, Clock, Copy, DatabaseBackup, FileText, History, PieChart, ReceiptText, Truck, X, type LucideIcon } from 'lucide-react';
 import Header from '../layout/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import type { UserRole } from '../../types';
@@ -23,6 +23,13 @@ interface GrupaMenija {
 }
 
 const backofficeMeni: GrupaMenija[] = [
+  {
+    naziv: 'Prodaja',
+    stavke: [
+      { naziv: 'Fakture', putanja: '/backoffice/fakture', ikona: ReceiptText, uloge: ['admin', 'menadzer'] },
+      { naziv: 'Pravna lica', putanja: '/backoffice/pravna-lica', ikona: Building2, uloge: ['admin', 'menadzer'] },
+    ],
+  },
   {
     naziv: 'Nabavka i troškovi',
     stavke: [
@@ -134,7 +141,7 @@ export default function BackofficeLayout() {
         <div className="print:hidden">
         <Header sectionName={trenutna?.naziv || 'Backoffice'} onOpenMenu={() => setMobilniOtvoren(true)} akcijeRef={setAkcijeCilj} />
         </div>
-        <main className="p-3 md:ps-[18px] md:pe-8 md:pt-0 pb-[calc(2rem+env(safe-area-inset-bottom))] md:pb-7">
+        <main className="p-3 md:ps-[18px] md:pe-8 md:pt-0 pb-[calc(2rem+env(safe-area-inset-bottom))] md:pb-7 print:p-0">
           <Outlet context={{ akcijeCilj }} />
         </main>
       </div>

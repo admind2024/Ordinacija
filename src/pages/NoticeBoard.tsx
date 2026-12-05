@@ -283,7 +283,7 @@ export default function NoticeBoard() {
             </Select>
             <fieldset>
               <legend className="block text-sm font-medium text-gray-700 mb-1">Boja</legend>
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {BOJE.map((b) => (
                   <button key={b} type="button" onClick={() => setF({ ...f, boja: b })} aria-label={NAZIV_BOJE[b] ?? b} title={NAZIV_BOJE[b] ?? b} aria-pressed={f.boja === b}
                     className={`inline-flex items-center justify-center size-8 rounded-full border border-control text-gray-900 transition-shadow
@@ -297,6 +297,7 @@ export default function NoticeBoard() {
             </fieldset>
           </div>
           <div>
+            <label htmlFor="ot-oznaka" className="block text-sm font-medium text-gray-700 mb-1">Oznake</label>
             {f.oznake.length > 0 && (
               <ul className="flex flex-wrap gap-1.5 mb-2" aria-label="Dodate oznake">
                 {f.oznake.map((o) => (
@@ -310,7 +311,7 @@ export default function NoticeBoard() {
                 ))}
               </ul>
             )}
-            <Input id="ot-oznaka" label="Oznake" value={oznakaInput} onChange={(e) => setOznakaInput(e.target.value)}
+            <Input id="ot-oznaka" value={oznakaInput} onChange={(e) => setOznakaInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); dodajOznaku(); } }}
               onBlur={dodajOznaku}
               list="ot-oznake" placeholder="npr. nabavka" aria-describedby="ot-oznaka-pomoc" />

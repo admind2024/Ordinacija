@@ -364,7 +364,7 @@ export default function SurveyPage() {
             Još nema anketa. Anketa je kratak upitnik koji pacijent dobije poslije pregleda.
           </EmptyState>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
             {surveys.map((s) => {
               const rCount = responses.filter((r) => r.survey_id === s.id).length;
               return (

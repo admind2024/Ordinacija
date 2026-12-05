@@ -832,16 +832,18 @@ export default function Dashboard() {
             opis={`${zavrsenoDanas} od ${todayAppointments.length} ${oblik(todayAppointments.length, 'termina', 'termina', 'termina')}`}
             onClick={mozeNa('/izvjestaji') ? () => navigate('/izvjestaji') : undefined}
           >
-            <svg aria-hidden="true" width="100%" height="58" viewBox="0 0 160 58" className="block">
-              <path d="M24 54 A56 56 0 0 1 136 54" fill="none" stroke="var(--color-border)" strokeWidth="7" strokeLinecap="round" />
+            {/* Cijeli luk stoji unutar okvira crteža (vrh na y=8, debljina 8), pa se vrh ne odsijeca */}
+            <svg aria-hidden="true" width="100%" height="64" viewBox="0 0 160 64" className="block">
+              <path d="M30 58 A50 50 0 0 1 130 58" fill="none" stroke="var(--color-border)" strokeWidth="8" strokeLinecap="round" />
               {Number(realizationRate) > 0 && (
                 <path
-                  d="M24 54 A56 56 0 0 1 136 54"
+                  d="M30 58 A50 50 0 0 1 130 58"
+                  pathLength={100}
                   fill="none"
                   stroke="var(--color-primary-700)"
-                  strokeWidth="7"
+                  strokeWidth="8"
                   strokeLinecap="round"
-                  strokeDasharray={`${(Number(realizationRate) / 100) * 175.93} 200`}
+                  strokeDasharray={`${Math.min(100, Number(realizationRate))} 100`}
                 />
               )}
             </svg>

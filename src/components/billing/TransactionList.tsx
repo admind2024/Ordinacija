@@ -180,7 +180,7 @@ export default function TransactionList() {
         <Stat naslov="Fakturisano" vrijednost={iznos(totalFakturisano, 0)} opis={`${examCount} ${oblik(examCount, 'pregled', 'pregleda', 'pregleda')}`} />
         <Stat naslov="Naplaćeno" vrijednost={iznos(totalNaplaceno, 0)} opis={`${paymentCount} ${oblik(paymentCount, 'uplata', 'uplate', 'uplata')}`} ton="zelena" />
         <Stat naslov="Fiskalizovano" vrijednost={iznos(totalFiskal, 0)} opis={`${fiskalPayments.length} ${oblik(fiskalPayments.length, 'uplata', 'uplate', 'uplata')}`} />
-        <Stat naslov="Bez fiskala" vrijednost={iznos(totalNeFiskal, 0)} opis={`${neFiskalPayments.length} ${oblik(neFiskalPayments.length, 'uplata', 'uplate', 'uplata')}`} ton={totalNeFiskal > 0 ? 'zuta' : 'bez'} />
+        <Stat naslov="F2" vrijednost={iznos(totalNeFiskal, 0)} opis={`${neFiskalPayments.length} ${oblik(neFiskalPayments.length, 'uplata', 'uplate', 'uplata')}`} ton={totalNeFiskal > 0 ? 'zuta' : 'bez'} />
         <Stat naslov="Dug" vrijednost={iznos(debtSummary.totalDug, 0)} opis={`${debtSummary.aktivnihDuznika} ${oblik(debtSummary.aktivnihDuznika, 'dužnik', 'dužnika', 'dužnika')}`} ton={debtSummary.totalDug > 0 ? 'crvena' : 'bez'} />
         <Stat naslov="Prosjek" vrijednost={iznos(examCount > 0 ? totalFakturisano / examCount : 0, 0)} opis="po pregledu" />
       </div>
@@ -239,7 +239,7 @@ export default function TransactionList() {
             opcije={[
               { id: 'sve', label: 'Sve', count: paymentsList.length },
               { id: 'fiskal', label: 'Fiskalne', count: fiskalPayments.length },
-              { id: 'nefiskal', label: 'Bez fiskala', count: neFiskalPayments.length },
+              { id: 'nefiskal', label: 'F2', count: neFiskalPayments.length },
             ]}
           />
         </div>
@@ -265,7 +265,7 @@ export default function TransactionList() {
                     <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                       p.fiskalizovano ? 'bg-success-surface text-success-ink' : 'bg-warning-surface text-warning-ink'
                     }`}>
-                      {p.fiskalizovano ? 'Fiskalna' : 'Bez fiskala'}
+                      {p.fiskalizovano ? 'Fiskalna' : 'F2'}
                     </span>
                   </div>
                 </div>

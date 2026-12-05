@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, CheckCircle, Loader2, ShoppingBag, Printer, X, Copy, Plus } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
@@ -47,6 +47,24 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
   const [prikaziNapomenu, setPrikaziNapomenu] = useState(!!initialData?.napomena);
   const [otvorenoKlikom, setOtvorenoKlikom] = useState<'' | 'rezultati' | 'napomena'>('');
   const [biranjeZona, setBiranjeZona] = useState(false);
+  // Zone i tacke se snimaju cim doktor zatvori prozor (kao nacrt pregleda sa danasnjim datumom).
+  const zonePrijeBiranja = useRef<string[]>([]);
+  const [zoneSnimljene, setZoneSnimljene] = useState('');
+  function otvoriZone() {
+    zonePrijeBiranja.current = zone;
+    setBiranjeZona(true);
+  }
+  async function zatvoriZone() {
+    setBiranjeZona(false);
+    if (JSON.stringify(zone) === JSON.stringify(zonePrijeBiranja.current)) return;
+    // Zavrsen pregled se ne snima sam, jer bi ga nacrt vratio u rad.
+    if (initialData?.status === 'zavrsen') {
+      setZoneSnimljene('nesnimljeno');
+      return;
+    }
+    await onSave(getData(), false);
+    setZoneSnimljene(format(new Date(), 'HH:mm'));
+  }
   const redNatpisa = 'flex items-center justify-between gap-2 min-h-7 mb-1';
 
   function getData(): Partial<Examination> {
@@ -258,7 +276,14 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
 
       {/* ================= Sa strane: zone, prethodna posjeta i dodaci iz kartona ================= */}
       <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 xl:sticky xl:top-1 flex flex-col gap-4">
-        <ZoneKartica danas={zone} ranije={zoneRanije} pol={pol} predlozeneGrupe={predlozeneGrupeZona} onIzmijeni={() => setBiranjeZona(true)} />
+        <div>
+          <ZoneKartica danas={zone} ranije={zoneRanije} pol={pol} predlozeneGrupe={predlozeneGrupeZona} onIzmijeni={otvoriZone} />
+          <p role="status" className="empty:hidden mt-1.5 px-1 text-[13px] text-gray-600">
+            {zoneSnimljene === 'nesnimljeno'
+              ? 'Zone su promijenjene. Sačuvajte pregled da ostanu upisane.'
+              : zoneSnimljene && `Zone i tačke sačuvane danas u ${zoneSnimljene}.`}
+          </p>
+        </div>
 
         {previousExam && (
           <section aria-labelledby={`${uid}-prethodna`} className="kartica px-5 py-[18px]">
@@ -312,10 +337,10 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
 
       {akcijeCilj && createPortal(akcije, akcijeCilj)}
 
-      <Modal isOpen={biranjeZona} onClose={() => setBiranjeZona(false)} title="Zone tretmana" size="xl">
+      <Modal isOpen={biranjeZona} onClose={() => void zatvoriZone()} title="Zone tretmana" size="xl">
         <ZoneTretmana bezOkvira vrijednost={zone} onChange={setZone} pol={pol} predlozeneGrupe={predlozeneGrupeZona} />
         <div className="flex justify-end pt-4">
-          <Button onClick={() => setBiranjeZona(false)}>Gotovo</Button>
+          <Button onClick={() => void zatvoriZone()}>Sačuvaj zone</Button>
         </div>
       </Modal>
 

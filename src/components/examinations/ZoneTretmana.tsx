@@ -174,7 +174,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               {dodajem ? 'Završi dodavanje tačaka' : 'Dodaj svoju tačku'}
             </button>
             <p className="text-[13px] text-gray-600" aria-live="polite">
-              {dodajem ? 'Kliknite na sliku gdje želite tačku. Možete dodati više tačaka zaredom.' : 'Za mjesto koje nije u spisku dodajte svoju tačku na slici.'}
+              {dodajem ? 'Kliknite na sliku gdje želite tačku. Možete dodati više tačaka zaredom.' : 'Za mjesto koje nije u spisku dodajte svoju tačku na čistoj slici.'}
             </p>
           </div>
 
@@ -193,7 +193,8 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                       style={{ aspectRatio: `${iw} / ${ih}` }}
                     >
                       <SlikaPogleda figura={figura} opis={opis} alt={opis.opis} />
-                      {vidljive.filter((v) => v.zona.pogled === p).flatMap((v) =>
+                      {/* Dok doktor dodaje svoje tacke slika je cista: bez zona usluge, samo njegove tacke. */}
+                      {!dodajem && vidljive.filter((v) => v.zona.pogled === p).flatMap((v) =>
                         (v.zona.t[figura] || []).map((tacka, i) => (
                           // Tacke su precica za mis i dodir; tastaturom se iste zone biraju u spisku pored.
                           <button
@@ -206,7 +207,6 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                             style={polozajTacke(opis, tacka)}
                             className={`absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-2 flex items-center justify-center
                               text-xs font-semibold tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
-                              ${dodajem ? 'pointer-events-none' : ''}
                               ${v.izabrana ? 'bg-primary-700 border-white text-white shadow-md' : 'bg-white/90 border-primary-700 text-primary-800 hover:bg-primary-50'}`}
                           >
                             {v.broj}
@@ -232,6 +232,7 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
             </div>
 
             <div className="flex-1 min-w-0">
+              {!dodajem && (<>
               <ul className="space-y-1.5" aria-label={`Zone, ${grupa.naziv}`}>
                 {vidljive.map((v) => (
                   <li key={v.oznaka}>
@@ -261,9 +262,13 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               </ul>
               <p className="mt-3 text-xs text-gray-600">Usluge: {grupa.usluge}</p>
               <p className="mt-1 text-xs text-gray-600">Tačka označava regiju, ne mjesto uboda.</p>
+              </>)}
+              {dodajem && tacke.length === 0 && (
+                <p className="text-sm text-gray-600">Još nema vaših tačaka. Kliknite na sliku da dodate prvu.</p>
+              )}
 
               {tacke.length > 0 && (
-                <div className="mt-4">
+                <div className={dodajem ? '' : 'mt-4'}>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 mb-1.5">Vaše tačke</p>
                   <ul className="space-y-1.5">
                     {tacke.map((t) => (

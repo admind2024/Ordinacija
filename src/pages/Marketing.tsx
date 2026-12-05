@@ -20,6 +20,7 @@ import {
 } from '../lib/omniService';
 import { potvrdi, obavijesti } from '../components/ui/dijalozi';
 import Textarea from '../components/ui/Textarea';
+import { oblik } from '../lib/oblik';
 
 // ============================================================
 // Tipovi
@@ -134,15 +135,6 @@ function tonIsporuke(dlr: string): BadgeTon {
 
 function nazivKanala(kanal: string) {
   return kanal === 'viber' ? 'Viber' : kanal === 'sms' ? 'SMS' : kanal;
-}
-
-/** Oblik imenice uz broj: 1 kampanja, 2 kampanje, 5 kampanja. */
-function oblik(n: number, jedan: string, nekoliko: string, mnogo: string) {
-  const d = n % 10;
-  const s = n % 100;
-  if (d === 1 && s !== 11) return jedan;
-  if (d >= 2 && d <= 4 && (s < 12 || s > 14)) return nekoliko;
-  return mnogo;
 }
 
 const datumVrijeme = (iso: string) => new Date(iso).toLocaleString('sr-Latn-ME', { dateStyle: 'short', timeStyle: 'short' });

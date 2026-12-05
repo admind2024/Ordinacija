@@ -1,10 +1,11 @@
 // Zone tretmana: koje se zone nude za koju grupu tretmana i gdje stoje na figuri.
 // Tacke oznacavaju regiju (ne mjesto uboda) i postavljene su po cjenovniku i uputstvima proizvodjaca.
 // U bazi se cuva niz oznaka "grupa.zona" (examinations.zone_tretmana).
+// Tacke koje doktor sam doda na sliku idu u isti niz kao "tacka:figura:pogled:x:y:naziv".
 
 export type PolFigure = 'z' | 'm';
 export type Pogled = 'lice' | 'liceVrat' | 'naprijed' | 'nazad';
-type Tacka = [number, number]; // pikseli izvorne slike
+export type Tacka = [number, number]; // pikseli izvorne slike
 
 export interface Zona {
   id: string;
@@ -178,6 +179,47 @@ export const GRUPE_ZONA: GrupaZona[] = [
   },
 ];
 
+export const NATPIS_POGLEDA: Record<Pogled, string> = { lice: 'Lice', liceVrat: 'Lice, vrat i dekolte', naprijed: 'Sprijeda', nazad: 'Straga' };
+
+// ---------- Dodatne tacke koje doktor postavi sam ----------
+export interface DodatnaTacka { figura: PolFigure; pogled: Pogled; x: number; y: number; naziv: string }
+
+const PREFIKS_TACKE = 'tacka:';
+
+export function jeDodatnaTacka(oznaka: string): boolean {
+  return oznaka.startsWith(PREFIKS_TACKE);
+}
+
+export function zapisiTacku(t: DodatnaTacka): string {
+  return `${PREFIKS_TACKE}${t.figura}:${t.pogled}:${Math.round(t.x)}:${Math.round(t.y)}:${encodeURIComponent(t.naziv)}`;
+}
+
+export function procitajTacku(oznaka: string): DodatnaTacka | null {
+  if (!jeDodatnaTacka(oznaka)) return null;
+  const [, figura, pogled, x, y, ...ostatak] = oznaka.split(':');
+  if ((figura !== 'z' && figura !== 'm') || !(pogled in POGLEDI.z)) return null;
+  const nx = Number(x);
+  const ny = Number(y);
+  if (!Number.isFinite(nx) || !Number.isFinite(ny)) return null;
+  let naziv = ostatak.join(':');
+  try { naziv = decodeURIComponent(naziv); } catch { /* ostaje kako je upisano */ }
+  return { figura, pogled: pogled as Pogled, x: nx, y: ny, naziv };
+}
+
+// Dodatne tacke iz niza oznaka, sa rednim brojem (1, 2, 3…) i mjestom u nizu.
+export function dodatneTacke(oznake: string[] | null | undefined): { oznaka: string; indeks: number; broj: number; tacka: DodatnaTacka }[] {
+  const rez: { oznaka: string; indeks: number; broj: number; tacka: DodatnaTacka }[] = [];
+  (Array.isArray(oznake) ? oznake : []).forEach((oznaka, indeks) => {
+    const tacka = procitajTacku(oznaka);
+    if (tacka) rez.push({ oznaka, indeks, broj: rez.length + 1, tacka });
+  });
+  return rez;
+}
+
+export function nazivTacke(t: DodatnaTacka, broj: number): string {
+  return t.naziv.trim() || `Tačka ${broj}`;
+}
+
 export function oznakaZone(grupaId: string, zonaId: string): string {
   return `${grupaId}.${zonaId}`;
 }
@@ -210,6 +252,16 @@ export function zonePoGrupama(oznake: string[] | null | undefined): { grupa: str
       .map((z) => ({ oznaka: oznakaZone(g.id, z.id), naziv: z.naziv }))
       .filter((z) => skup.delete(z.oznaka));
     if (zone.length) rez.push({ grupa: g.naziv, zone });
+  }
+  const tacke = dodatneTacke(oznake);
+  if (tacke.length) {
+    rez.push({
+      grupa: 'Dodatne tačke',
+      zone: tacke.map((t) => {
+        skup.delete(t.oznaka);
+        return { oznaka: t.oznaka, naziv: `${nazivTacke(t.tacka, t.broj)} (${NATPIS_POGLEDA[t.tacka.pogled].toLowerCase()})` };
+      }),
+    });
   }
   if (skup.size) rez.push({ grupa: 'Ostalo', zone: [...skup].map((o) => ({ oznaka: o, naziv: o })) });
   return rez;

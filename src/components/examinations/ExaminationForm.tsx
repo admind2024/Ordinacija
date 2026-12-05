@@ -258,7 +258,7 @@ export default function ExaminationForm({ initialData, onSave, saving, appointme
 
       {/* ================= Sa strane: zone, prethodna posjeta i dodaci iz kartona ================= */}
       <aside aria-label="Uz pregled" className="w-full xl:w-[340px] xl:shrink-0 xl:sticky xl:top-1 flex flex-col gap-4">
-        <ZoneKartica danas={zone} ranije={zoneRanije} pol={pol} onIzmijeni={() => setBiranjeZona(true)} />
+        <ZoneKartica danas={zone} ranije={zoneRanije} pol={pol} predlozeneGrupe={predlozeneGrupeZona} onIzmijeni={() => setBiranjeZona(true)} />
 
         {previousExam && (
           <section aria-labelledby={`${uid}-prethodna`} className="kartica px-5 py-[18px]">

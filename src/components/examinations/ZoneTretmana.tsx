@@ -1,14 +1,15 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, type MouseEvent } from 'react';
 import { format, parseISO } from 'date-fns';
 import { srLatn as sr } from 'date-fns/locale';
-import { Check, ChevronDown, X } from 'lucide-react';
+import { Check, ChevronDown, Plus, Trash2, X } from 'lucide-react';
 import liceZ from '../../assets/zone/lice-z.webp';
 import liceM from '../../assets/zone/lice-m.webp';
 import tijeloZ from '../../assets/zone/tijelo-z.webp';
 import tijeloM from '../../assets/zone/tijelo-m.webp';
 import {
-  GRUPE_ZONA, POGLEDI, oznakaZone, polozajTacke, figuraZaPol, zonePoGrupama, opisZona, nadjiZonu,
-  type PolFigure, type Pogled, type Zona,
+  GRUPE_ZONA, POGLEDI, NATPIS_POGLEDA, oznakaZone, polozajTacke, figuraZaPol, zonePoGrupama, opisZona, nadjiZonu,
+  dodatneTacke, zapisiTacku, nazivTacke,
+  type PolFigure, type Pogled, type Zona, type Tacka, type OpisPogleda,
 } from '../../lib/zoneTretmana';
 
 const SLIKE: Record<PolFigure, Record<'lice' | 'tijelo', string>> = {
@@ -16,7 +17,31 @@ const SLIKE: Record<PolFigure, Record<'lice' | 'tijelo', string>> = {
   m: { lice: liceM, tijelo: tijeloM },
 };
 const RED_POGLEDA: Pogled[] = ['lice', 'liceVrat', 'naprijed', 'nazad'];
-const NATPIS_POGLEDA: Record<Pogled, string> = { lice: 'Lice', liceVrat: 'Lice, vrat i dekolte', naprijed: 'Sprijeda', nazad: 'Straga' };
+
+// Dodatna tacka (doktor je postavlja sam) je kvadratic u toploj boji, da se razlikuje od okruglih zona.
+const ZNAK_TACKE = 'rounded-md bg-accent-700 border-2 border-white text-white shadow-md';
+
+/** Isjecak izvorne slike za jedan pogled (lice, tijelo sprijeda…). */
+function SlikaPogleda({ figura, opis, alt = '' }: { figura: PolFigure; opis: OpisPogleda; alt?: string }) {
+  const [ix, iy, iw, ih] = opis.isjecak;
+  return (
+    <img
+      src={SLIKE[figura][opis.slika]}
+      alt={alt}
+      draggable={false}
+      decoding="async"
+      className="absolute max-w-none select-none pointer-events-none"
+      style={{ width: `${(opis.sirinaSlike / iw) * 100}%`, left: `${(-ix / iw) * 100}%`, top: `${(-iy / ih) * 100}%` }}
+    />
+  );
+}
+
+/** Mjesto klika na isjecku, preracunato u piksele izvorne slike. */
+function tackaIzKlika(e: MouseEvent<HTMLElement>, opis: OpisPogleda): Tacka {
+  const r = e.currentTarget.getBoundingClientRect();
+  const [ix, iy, iw, ih] = opis.isjecak;
+  return [ix + ((e.clientX - r.left) / r.width) * iw, iy + ((e.clientY - r.top) / r.height) * ih];
+}
 
 interface ZoneTretmanaProps {
   vrijednost: string[];
@@ -36,7 +61,11 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
     () => predlozeneGrupe[0] || GRUPE_ZONA.find((g) => vrijednost.some((o) => o.startsWith(`${g.id}.`)))?.id || GRUPE_ZONA[0].id,
   );
 
+  const [dodajem, setDodajem] = useState(false);
+
   const grupa = GRUPE_ZONA.find((g) => g.id === grupaId) || GRUPE_ZONA[0];
+  const tacke = useMemo(() => dodatneTacke(vrijednost), [vrijednost]);
+  const tackeFigure = tacke.filter((t) => t.tacka.figura === figura);
   const izabrane = useMemo(() => new Set(vrijednost), [vrijednost]);
   const poGrupama = useMemo(() => zonePoGrupama(vrijednost), [vrijednost]);
 
@@ -47,10 +76,27 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
       const oznaka = oznakaZone(grupa.id, zona.id);
       return { zona, oznaka, broj: i + 1, izabrana: izabrane.has(oznaka) };
     });
-  const pogledi = RED_POGLEDA.filter((p) => vidljive.some((v) => v.zona.pogled === p));
+  // Pogledi grupe, i oni na kojima vec stoje dodatne tacke ove figure.
+  const pogledi = RED_POGLEDA.filter((p) => vidljive.some((v) => v.zona.pogled === p) || tackeFigure.some((t) => t.tacka.pogled === p));
 
   function prebaci(oznaka: string) {
     onChange(izabrane.has(oznaka) ? vrijednost.filter((o) => o !== oznaka) : [...vrijednost, oznaka]);
+  }
+
+  function dodajTacku(e: MouseEvent<HTMLDivElement>, pogled: Pogled) {
+    if (!dodajem) return;
+    const [x, y] = tackaIzKlika(e, POGLEDI[figura][pogled]);
+    onChange([...vrijednost, zapisiTacku({ figura, pogled, x, y, naziv: '' })]);
+  }
+
+  function preimenujTacku(indeks: number, naziv: string) {
+    const t = tacke.find((x) => x.indeks === indeks);
+    if (!t) return;
+    onChange(vrijednost.map((o, i) => (i === indeks ? zapisiTacku({ ...t.tacka, naziv }) : o)));
+  }
+
+  function ukloniTacku(indeks: number) {
+    onChange(vrijednost.filter((_, i) => i !== indeks));
   }
 
   const brojUGrupi = (gid: string) => vrijednost.filter((o) => o.startsWith(`${gid}.`)).length;
@@ -115,26 +161,38 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <button
+              type="button"
+              onClick={() => setDodajem((v) => !v)}
+              aria-pressed={dodajem}
+              className={`inline-flex items-center gap-2 min-h-10 px-3.5 rounded-xl border text-sm font-medium transition-colors
+                focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
+                ${dodajem ? 'bg-accent-50 border-accent-300 text-accent-800' : 'bg-white border-border text-gray-900 hover:bg-background'}`}
+            >
+              {dodajem ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+              {dodajem ? 'Završi dodavanje tačaka' : 'Dodaj svoju tačku'}
+            </button>
+            <p className="text-[13px] text-gray-600" aria-live="polite">
+              {dodajem ? 'Kliknite na sliku gdje želite tačku. Možete dodati više tačaka zaredom.' : 'Za mjesto koje nije u spisku dodajte svoju tačku na slici.'}
+            </p>
+          </div>
+
           <div className="flex flex-col @xl:flex-row gap-4">
             <div className="flex flex-wrap gap-3 @xl:max-w-[calc(100%-15rem)]">
               {pogledi.map((p) => {
                 const opis = POGLEDI[figura][p];
-                const [ix, iy, iw, ih] = opis.isjecak;
+                const [, , iw, ih] = opis.isjecak;
                 const tijelo = opis.slika === 'tijelo';
                 return (
                   <figure key={p} className={`max-w-full ${tijelo ? 'w-[210px]' : 'w-[320px]'}`}>
                     <div
-                      className="relative overflow-hidden rounded-lg bg-white outline outline-1 -outline-offset-1 outline-black/10"
+                      onClick={(e) => dodajTacku(e, p)}
+                      className={`relative overflow-hidden rounded-lg bg-white outline -outline-offset-1 transition-[outline-color]
+                        ${dodajem ? 'outline-2 outline-accent-600 cursor-crosshair' : 'outline-1 outline-black/10'}`}
                       style={{ aspectRatio: `${iw} / ${ih}` }}
                     >
-                      <img
-                        src={SLIKE[figura][opis.slika]}
-                        alt={opis.opis}
-                        draggable={false}
-                        decoding="async"
-                        className="absolute max-w-none select-none"
-                        style={{ width: `${(opis.sirinaSlike / iw) * 100}%`, left: `${(-ix / iw) * 100}%`, top: `${(-iy / ih) * 100}%` }}
-                      />
+                      <SlikaPogleda figura={figura} opis={opis} alt={opis.opis} />
                       {vidljive.filter((v) => v.zona.pogled === p).flatMap((v) =>
                         (v.zona.t[figura] || []).map((tacka, i) => (
                           // Tacke su precica za mis i dodir; tastaturom se iste zone biraju u spisku pored.
@@ -148,12 +206,24 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
                             style={polozajTacke(opis, tacka)}
                             className={`absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-2 flex items-center justify-center
                               text-xs font-semibold tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus
+                              ${dodajem ? 'pointer-events-none' : ''}
                               ${v.izabrana ? 'bg-primary-700 border-white text-white shadow-md' : 'bg-white/90 border-primary-700 text-primary-800 hover:bg-primary-50'}`}
                           >
                             {v.broj}
                           </button>
                         )),
                       )}
+                      {tackeFigure.filter((t) => t.tacka.pogled === p).map((t) => (
+                        <span
+                          key={`tacka-${t.indeks}`}
+                          aria-hidden="true"
+                          title={nazivTacke(t.tacka, t.broj)}
+                          style={polozajTacke(opis, [t.tacka.x, t.tacka.y])}
+                          className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-[11px] font-semibold tabular-nums pointer-events-none ${ZNAK_TACKE}`}
+                        >
+                          {t.broj}
+                        </span>
+                      ))}
                     </div>
                     <figcaption className="mt-1.5 text-xs text-gray-600 text-center">{NATPIS_POGLEDA[p]}</figcaption>
                   </figure>
@@ -191,6 +261,41 @@ export default function ZoneTretmana({ vrijednost, onChange, pol, predlozeneGrup
               </ul>
               <p className="mt-3 text-xs text-gray-600">Usluge: {grupa.usluge}</p>
               <p className="mt-1 text-xs text-gray-600">Tačka označava regiju, ne mjesto uboda.</p>
+
+              {tacke.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 mb-1.5">Vaše tačke</p>
+                  <ul className="space-y-1.5">
+                    {tacke.map((t) => (
+                      <li key={`tacka-${t.indeks}`} className="flex items-center gap-2">
+                        <span aria-hidden="true" className={`shrink-0 w-6 h-6 flex items-center justify-center text-[11px] font-semibold tabular-nums ${ZNAK_TACKE} shadow-none border-accent-700`}>
+                          {t.broj}
+                        </span>
+                        <input
+                          value={t.tacka.naziv}
+                          onChange={(e) => preimenujTacku(t.indeks, e.target.value)}
+                          maxLength={40}
+                          placeholder={`Tačka ${t.broj}`}
+                          aria-label={`Naziv tačke ${t.broj}`}
+                          className="flex-1 min-w-0 min-h-9 px-2.5 py-1.5 border border-control rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-focus"
+                        />
+                        <span className="hidden sm:block shrink-0 text-[13px] text-gray-600">
+                          {NATPIS_POGLEDA[t.tacka.pogled]}{t.tacka.figura !== figura ? (t.tacka.figura === 'z' ? ', ženska' : ', muška') : ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => ukloniTacku(t.indeks)}
+                          aria-label={`Ukloni tačku ${nazivTacke(t.tacka, t.broj)}`}
+                          title="Ukloni tačku"
+                          className="shrink-0 inline-flex items-center justify-center size-9 rounded-lg text-gray-600 transition-colors hover:bg-danger-surface hover:text-danger-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
 
@@ -238,11 +343,13 @@ const MJERA_GLAVE: Record<PolFigure, { osa: number; vrh: number; k: number }> = 
 };
 
 interface Oznacena { oznaka: string; danas: boolean; kada: string; zona: Zona }
+interface OznacenaTacka { kljuc: string; danas: boolean; kada: string; naziv: string; pogled: Pogled; t: Tacka }
 
-export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
+export function ZoneKartica({ danas, ranije = [], pol, predlozeneGrupe = [], onIzmijeni }: {
   danas: string[];
   ranije?: ZoneIzPosjete[];
   pol?: string | null;
+  predlozeneGrupe?: string[]; // grupe za zakazane usluge: dok nista nije oznaceno, kartica pokazuje njihovu regiju
   onIzmijeni?: () => void;
 }) {
   const id = useId().replace(/:/g, '');
@@ -260,23 +367,47 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
       stavke.push({ oznaka, danas: jeDanas, kada: `${dan} · ${n.grupa.naziv.toLowerCase()}`, zona: n.zona });
     }
   };
+  const danKratko = (datum: string) => format(parseISO(datum), 'd. MMM', { locale: sr });
   dodaj(danas, true, 'Danas');
-  for (const r of ranije) dodaj(r.zone, false, format(parseISO(r.datum), 'd. MMM', { locale: sr }));
+  for (const r of ranije) dodaj(r.zone, false, danKratko(r.datum));
 
-  const naGlavi = (s: Oznacena) => s.zona.pogled === 'lice' || s.zona.pogled === 'liceVrat';
-  const glava = stavke.filter(naGlavi).map((s) => {
+  // Tacke koje je doktor sam postavio (samo one na figuri ovog pacijenta).
+  const tackeD: OznacenaTacka[] = [];
+  const dodajTacke = (oznake: string[], jeDanas: boolean, dan: string, kljuc: string) => {
+    for (const t of dodatneTacke(oznake)) {
+      if (t.tacka.figura !== figura) continue;
+      tackeD.push({ kljuc: `${kljuc}-${t.indeks}`, danas: jeDanas, kada: `${dan} · vaše tačke`, naziv: nazivTacke(t.tacka, t.broj), pogled: t.tacka.pogled, t: [t.tacka.x, t.tacka.y] });
+    }
+  };
+  dodajTacke(danas, true, 'Danas', 'd');
+  ranije.forEach((r, i) => dodajTacke(r.zone, false, danKratko(r.datum), `r${i}`));
+
+  // Dok nista nije oznaceno, a termin ima uslugu sa zonama: slika te regije sa zonama usluge kao predlogom.
+  const predlog = stavke.length === 0 && tackeD.length === 0
+    ? predlozeneGrupe.map((gid) => GRUPE_ZONA.find((g) => g.id === gid)).find((g) => g && g.zone.some((z) => z.t[figura]))
+    : undefined;
+  const predlozeneZone = predlog ? predlog.zone.filter((z) => z.t[figura]) : [];
+
+  const naGlavi = (p: Pogled) => p === 'lice' || p === 'liceVrat';
+  const glava = stavke.filter((s) => naGlavi(s.zona.pogled)).map((s) => {
     const tacke = (s.zona.t[figura] || []).map(([x, y]) => [138 + (x - mjera.osa) * mjera.k, 26 + (y - mjera.vrh) * mjera.k] as [number, number]);
     const sidro = tacke.reduce((a, b) => (b[0] > a[0] ? b : a));
     return { ...s, tacke, sidro };
   });
-  const pogledi = RED_POGLEDA.filter((p) => (p === 'naprijed' || p === 'nazad') && stavke.some((s) => s.zona.pogled === p));
+  const naTijelu = stavke.some((s) => !naGlavi(s.zona.pogled));
 
-  // Prave figure (kad crtez glave nije dovoljan): najvise dva pogleda, prvo oni sa danasnjim zonama.
-  const imaVrat = stavke.some((s) => s.zona.pogled === 'liceVrat');
-  const pogledStavke = (s: Oznacena): Pogled => (naGlavi(s) ? (imaVrat ? 'liceVrat' : 'lice') : s.zona.pogled);
+  // Prave figure (kad crtez glave nije dovoljan): najvise dva pogleda, prvo oni sa danasnjim oznakama.
+  const imaVrat = [...stavke.map((s) => s.zona.pogled), ...tackeD.map((t) => t.pogled), ...predlozeneZone.map((z) => z.pogled)].includes('liceVrat');
+  const prikazniPogled = (p: Pogled): Pogled => (naGlavi(p) ? (imaVrat ? 'liceVrat' : 'lice') : p);
+  const redPojavljivanja = [
+    ...stavke.filter((s) => s.danas).map((s) => s.zona.pogled),
+    ...tackeD.filter((t) => t.danas).map((t) => t.pogled),
+    ...stavke.filter((s) => !s.danas).map((s) => s.zona.pogled),
+    ...tackeD.filter((t) => !t.danas).map((t) => t.pogled),
+    ...predlozeneZone.map((z) => z.pogled),
+  ];
   const prikazani: Pogled[] = [];
-  for (const s of stavke) {
-    const p = pogledStavke(s);
+  for (const p of redPojavljivanja.map(prikazniPogled)) {
     if (!prikazani.includes(p) && prikazani.length < 2) prikazani.push(p);
   }
   // Zajednicka visina tako da figure zajedno stanu u 300 px sirine.
@@ -284,8 +415,9 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
   const visinaFigura = Math.round(Math.min(340, (300 - 12 * (prikazani.length - 1)) / (zbirOdnosa || 1)));
 
   // Natpisi pored tacaka staju samo kad je sve na glavi, kad ih je malo i kad su rijeci kratke.
-  const saNatpisima = stavke.length > 0 && stavke.length <= 4 && pogledi.length === 0
+  const saNatpisima = stavke.length > 0 && stavke.length <= 4 && !naTijelu && tackeD.length === 0
     && stavke.every((s) => s.zona.naziv.split(' ').every((r) => r.length <= 11));
+  const prazno = stavke.length === 0 && tackeD.length === 0 && !predlog;
 
   // Strana natpisa: tacke desno od ose idu desno, one na osi na stranu na kojoj je manje natpisa.
   const naStrani = { lijevo: 0, desno: 0 };
@@ -303,12 +435,16 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
   }
 
   // Ista posjeta i grupa u jednom redu spiska ispod figura.
-  const redovi: { kada: string; danas: boolean; nazivi: string[] }[] = [];
-  for (const s of stavke) {
-    const red = redovi.find((r) => r.kada === s.kada);
-    if (red) red.nazivi.push(s.zona.naziv);
-    else redovi.push({ kada: s.kada, danas: s.danas, nazivi: [s.zona.naziv] });
-  }
+  const redovi: { kada: string; danas: boolean; tacka: boolean; nazivi: string[] }[] = [];
+  const uRed = (kada: string, jeDanas: boolean, tacka: boolean, naziv: string) => {
+    const red = redovi.find((r) => r.kada === kada);
+    if (red) red.nazivi.push(naziv);
+    else redovi.push({ kada, danas: jeDanas, tacka, nazivi: [naziv] });
+  };
+  for (const s of stavke.filter((x) => x.danas)) uRed(s.kada, true, false, s.zona.naziv);
+  for (const t of tackeD.filter((x) => x.danas)) uRed(t.kada, true, true, t.naziv);
+  for (const s of stavke.filter((x) => !x.danas)) uRed(s.kada, false, false, s.zona.naziv);
+  for (const t of tackeD.filter((x) => !x.danas)) uRed(t.kada, false, true, t.naziv);
 
   const crtezGlave = (
     <svg aria-hidden="true" width="300" height="226" viewBox="0 0 300 226" className="block max-w-full h-auto">
@@ -373,7 +509,7 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
         )}
       </div>
 
-      {saNatpisima || stavke.length === 0 ? (
+      {saNatpisima || prazno ? (
         <div className="relative w-[300px] max-w-full mx-auto mt-1.5">
           {crtezGlave}
           {saNatpisima && natpisi.map((n) => (
@@ -386,33 +522,29 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
               <p className="text-[15px] font-semibold text-gray-900">{n.zona.naziv}</p>
             </div>
           ))}
-          {stavke.length === 0 && (
+          {prazno && (
             <p className="absolute inset-x-0 bottom-1 text-center text-[13px] text-gray-600">Još nema označenih zona.</p>
           )}
         </div>
       ) : (
         <>
-          {/* Vise zona ili zone na tijelu: samo prave figure, bez crteza, sto vece u sirini kartice */}
+          {/* Vise oznaka, zone na tijelu, vase tacke ili predlog za zakazanu uslugu: prave figure, sto vece u sirini kartice */}
           <div className="flex items-end justify-center gap-3 mt-2.5">
             {prikazani.map((p) => {
               const opis = POGLEDI[figura][p];
-              const [ix, iy, iw, ih] = opis.isjecak;
-              return (
-                <div
-                  key={p}
-                  aria-hidden="true"
-                  className="relative shrink-0 overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
-                  style={{ height: visinaFigura, aspectRatio: `${iw} / ${ih}` }}
-                >
-                  <img
-                    src={SLIKE[figura][opis.slika]}
-                    alt=""
-                    draggable={false}
-                    decoding="async"
-                    className="absolute max-w-none select-none"
-                    style={{ width: `${(opis.sirinaSlike / iw) * 100}%`, left: `${(-ix / iw) * 100}%`, top: `${(-iy / ih) * 100}%` }}
-                  />
-                  {stavke.filter((s) => pogledStavke(s) === p).flatMap((s) => (s.zona.t[figura] || []).map((t, i) => (
+              const [, , iw, ih] = opis.isjecak;
+              const naOvom = (q: Pogled) => prikazniPogled(q) === p;
+              const sadrzaj = (
+                <>
+                  <SlikaPogleda figura={figura} opis={opis} />
+                  {predlozeneZone.filter((z) => naOvom(z.pogled)).flatMap((z) => (z.t[figura] || []).map((t, i) => (
+                    <span
+                      key={`predlog-${z.id}-${i}`}
+                      style={polozajTacke(opis, t)}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-primary-700 bg-white/80"
+                    />
+                  )))}
+                  {stavke.filter((s) => naOvom(s.zona.pogled)).flatMap((s) => (s.zona.t[figura] || []).map((t, i) => (
                     <span
                       key={`${s.oznaka}-${i}`}
                       style={polozajTacke(opis, t)}
@@ -421,18 +553,58 @@ export function ZoneKartica({ danas, ranije = [], pol, onIzmijeni }: {
                       }`}
                     />
                   )))}
-                </div>
+                  {tackeD.filter((t) => naOvom(t.pogled)).map((t) => (
+                    <span
+                      key={t.kljuc}
+                      style={polozajTacke(opis, t.t)}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 ${
+                        t.danas ? 'w-4 h-4 rounded-[5px] bg-accent-700 border-white shadow' : 'w-3 h-3 rounded-[3px] bg-white border-accent-700'
+                      }`}
+                    />
+                  ))}
+                </>
+              );
+              const okvir = 'relative shrink-0 overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-black/10';
+              const velicina = { height: visinaFigura, aspectRatio: `${iw} / ${ih}` };
+              // Predlog vodi pravo na biranje zona: klik na sliku otvara prozor.
+              return predlog && onIzmijeni ? (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={onIzmijeni}
+                  aria-label={`Izaberi zone za uslugu ${predlog.naziv}`}
+                  className={`${okvir} transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2`}
+                  style={velicina}
+                >
+                  {sadrzaj}
+                </button>
+              ) : (
+                <div key={p} aria-hidden="true" className={okvir} style={velicina}>{sadrzaj}</div>
               );
             })}
           </div>
-          <ul className="mt-3 space-y-2">
-            {redovi.map((r) => (
-              <li key={r.kada} className="leading-tight">
-                <span className={`block text-xs ${r.danas ? 'font-semibold text-primary-700' : 'text-gray-600'}`}>{r.kada}</span>
-                <span className="block text-sm font-semibold text-gray-900">{r.nazivi.join(', ')}</span>
-              </li>
-            ))}
-          </ul>
+
+          {predlog ? (
+            <div className="mt-3 leading-tight">
+              <span className="block text-xs font-semibold text-primary-700">Zakazano · {predlog.naziv.toLowerCase()}</span>
+              <span className="block text-sm font-semibold text-gray-900">{predlozeneZone.map((z) => z.naziv).join(', ')}</span>
+              <p className="mt-1.5 text-[13px] leading-snug text-gray-600">
+                Na slici su zone ove usluge. Izaberite one koje radite danas ili dodajte svoju tačku.
+              </p>
+            </div>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {redovi.map((r) => (
+                <li key={r.kada} className="leading-tight">
+                  <span className={`flex items-center gap-1.5 text-xs ${r.danas ? 'font-semibold text-primary-700' : 'text-gray-600'}`}>
+                    <span aria-hidden="true" className={`size-2 shrink-0 ${r.tacka ? 'rounded-[2px] bg-accent-700' : 'rounded-full bg-primary-700'}`} />
+                    {r.kada}
+                  </span>
+                  <span className="block text-sm font-semibold text-gray-900">{r.nazivi.join(', ')}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </>
       )}
     </section>

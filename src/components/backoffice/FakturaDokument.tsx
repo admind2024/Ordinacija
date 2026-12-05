@@ -135,8 +135,10 @@ export default function FakturaDokument({ faktura, stavke }: { faktura: Faktura;
           {z.popust > 0 && <><dt className="text-gray-600">Popust</dt><dd className="text-end tabular-nums">−{novac(z.popust)}</dd></>}
           <dt className="text-gray-600">Osnovica</dt><dd className="text-end tabular-nums">{novac(z.osnovica)}</dd>
           <dt className="text-gray-600">PDV</dt><dd className="text-end tabular-nums">{novac(z.pdv)}</dd>
-          <dt className="mt-1 rounded-s-lg bg-primary-50 ps-3 py-2 font-semibold text-primary-800">Za uplatu</dt>
-          <dd className="mt-1 rounded-e-lg bg-primary-50 pe-3 py-2 text-end text-base font-bold tabular-nums text-primary-800">{novac(ukupno)}</dd>
+          <div className="col-span-2 mt-1 flex items-center justify-between gap-4 rounded-lg bg-primary-50 px-3 py-2 text-primary-800 print:[print-color-adjust:exact]">
+            <dt className="font-semibold">Za uplatu</dt>
+            <dd className="text-base font-bold tabular-nums">{novac(ukupno)}</dd>
+          </div>
         </dl>
       </div>
 

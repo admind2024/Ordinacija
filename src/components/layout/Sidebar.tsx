@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { NavLink, matchPath, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   CalendarDays,
@@ -23,6 +24,7 @@ import {
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
+  ChevronDown,
   X,
 } from 'lucide-react';
 import { BREND } from '../../lib/brend';
@@ -66,8 +68,30 @@ const ULOGE: Record<string, string> = {
   marketing: 'Marketing',
 };
 
+// Cjeline koje je korisnik uvukao pamte se u pregledaču, pa meni ostaje kako ga je ostavio.
+const KLJUC_ZATVORENIH = 'meni-zatvorene-grupe';
+
+function procitajZatvorene(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(KLJUC_ZATVORENIH) || '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Sidebar({ collapsed, setCollapsed, mobileOpen, onMobileClose }: SidebarProps) {
   const { user, signOut } = useAuth();
+  const { pathname } = useLocation();
+  const [zatvorene, setZatvorene] = useState<string[]>(procitajZatvorene);
+
+  function prebaci(naziv: string) {
+    setZatvorene((prije) => {
+      const nove = prije.includes(naziv) ? prije.filter((x) => x !== naziv) : [...prije, naziv];
+      try { localStorage.setItem(KLJUC_ZATVORENIH, JSON.stringify(nove)); } catch { /* privatni režim */ }
+      return nove;
+    });
+  }
 
   const visibleNav = navigation.filter(
     (item) => user && item.roles.includes(user.uloga)
@@ -129,18 +153,46 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, onMobileC
 
         {/* Navigacija */}
         <nav className={`flex-1 pb-2 overflow-y-auto overscroll-contain ${collapsed ? 'px-3.5 md:px-2' : 'px-3.5'}`} aria-label="Glavni meni">
-          {grupe.map((g) => (
+          {grupe.map((g) => {
+            const zatvorena = !!g.naziv && zatvorene.includes(g.naziv);
+            const imaAktivnu = g.stavke.some((i) => matchPath({ path: i.path, end: i.path === '/' }, pathname));
+            const idListe = `meni-grupa-${g.naziv || 'pocetna'}`;
+            return (
             <div key={g.naziv || 'pocetna'}>
               {g.naziv && (
                 <>
-                  <p className={`px-2.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 ${skriveno}`}>
-                    {g.naziv}
-                  </p>
+                  {/* Naslov cjeline je dugme: klik uvlači ili izvlači njene stavke */}
+                  <button
+                    type="button"
+                    onClick={() => prebaci(g.naziv)}
+                    aria-expanded={!zatvorena}
+                    aria-controls={idListe}
+                    className={`group w-full flex items-center gap-1.5 mt-2 px-2.5 h-10 md:h-8 rounded-lg text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 transition-colors hover:text-gray-900 hover:bg-border/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${skriveno}`}
+                  >
+                    <span className="truncate">{g.naziv}</span>
+                    {zatvorena && imaAktivnu && (
+                      <>
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary-700 shrink-0" aria-hidden="true" title="Otvorena stranica je u ovoj cjelini" />
+                        <span className="sr-only">, ovdje je otvorena stranica</span>
+                      </>
+                    )}
+                    <ChevronDown
+                      size={14}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className={`ms-auto shrink-0 text-gray-500 group-hover:text-gray-900 motion-safe:transition-transform duration-200 ${zatvorena ? '-rotate-90' : ''}`}
+                    />
+                  </button>
                   {/* Skupljen meni: umjesto naslova tanka linija razdvaja cjeline */}
                   <div className={`hidden mx-2 my-2 border-t border-border ${collapsed ? 'md:block' : ''}`} aria-hidden="true" />
                 </>
               )}
-              <ul className="flex flex-col gap-px" aria-label={g.naziv || undefined}>
+              {/* U uskom meniju (samo ikone) sve stavke ostaju vidljive */}
+              <ul
+                id={idListe}
+                className={`${zatvorena ? `hidden ${collapsed ? 'md:flex' : ''}` : 'flex'} flex-col gap-px`}
+                aria-label={g.naziv || undefined}
+              >
                 {g.stavke.map((item) => (
                   <li key={item.path}>
                     <NavLink
@@ -165,7 +217,8 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, onMobileC
                 ))}
               </ul>
             </div>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Prijavljeni korisnik i odjava */}

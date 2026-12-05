@@ -102,7 +102,7 @@ function dodajKorisnika(input: RequestInfo | URL, init?: RequestInit): RequestIn
 const TABELE_PO_KLINICI = new Set([
   'establishments', 'users', 'patients',
   'reminder_settings', 'payments', 'dugovanja', 'appointments', 'examinations', 'doctor_schedules',
-  'appointment_services', 'surveys', 'material_usage', 'campaigns', 'ulazne_fakture', 'radno_vrijeme_evidencija',
+  'appointment_services', 'surveys', 'material_usage', 'campaigns', 'ulazne_fakture', 'radno_vrijeme_evidencija', 'obracun_zarade',
   'notifications', 'contacts', 'vauceri', 'planirani_tretmani', 'contact_groups', 'vaucer_promjene', 'oglasna_tabla',
   'materials', 'kalendar_dogadjaji', 'doctors', 'zakljucenja_smjene', 'uplate_duga', 'smjene', 'services',
   'service_categories', 'rooms', 'pregled_sabloni', 'pacijent_dokumenti', 'lista_cekanja', 'survey_sms_queue',

@@ -426,7 +426,7 @@ export default function Dashboard() {
     return predloziGrupe((sljedeci.services || []).map((s) => ({ naziv: s.naziv, kategorija: kategorijaUsluge.get(s.service_id) })));
   }, [sljedeci, services, serviceCategories]);
   const slikaSljedeceg = grupeSljedeceg.length > 0 ? (
-    <SlikaRegije grupe={grupeSljedeceg} pol={sljedeciPacijent?.pol} />
+    <SlikaRegije grupe={grupeSljedeceg} pol={sljedeciPacijent?.pol} visinaLica={272} visinaTijela={300} />
   ) : null;
 
   // Alergije sljedećeg pacijenta — samo onima koji smiju u karton
@@ -579,11 +579,6 @@ export default function Dashboard() {
       : 'svi današnji termini su završeni';
 
   const noviTermin = () => navigate('/kalendar', { state: { noviTermin: true } });
-  const otvoriSljedeceg = () => {
-    if (!sljedeci) return;
-    if (mozeKarton) navigate('/pregled', { state: { patientId: sljedeci.patient_id, appointmentId: sljedeci.id } });
-    else navigate('/kalendar');
-  };
 
   // Osoblje danas sa terminima
   const todayStaff = useMemo(() =>
@@ -630,6 +625,39 @@ export default function Dashboard() {
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-7 lg:items-start">
         <section aria-labelledby="sljedeci-naslov" className="lg:flex-none lg:w-[340px] flex flex-col min-w-0">
           <p id="sljedeci-naslov" className="text-[13px] font-semibold text-gray-600">Sljedeći pacijent</p>
+          {sljedeci && slikaSljedeceg ? (
+            // Prava slika regije sa zonama zakazane usluge, podaci o terminu pored nje
+            <div className="flex items-center gap-4 mt-2">
+              <div aria-hidden="true" className="shrink-0 max-w-[60%]">{slikaSljedeceg}</div>
+              <dl className="flex-1 min-w-0 flex flex-col gap-4 leading-[1.25]">
+                <div>
+                  <dt className="text-xs text-gray-600">Usluga</dt>
+                  <dd className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em] line-clamp-3 break-words" title={sljedeci.services?.map((s) => s.naziv).join(', ')}>
+                    {sljedeci.services?.[0]?.naziv || 'Termin'}
+                  </dd>
+                  {(sljedeci.services?.length || 0) > 1 && (
+                    <dd className="text-xs text-gray-600">i još {sljedeci.services!.length - 1}</dd>
+                  )}
+                </div>
+                <div>
+                  <dt className="text-xs text-gray-600">Termin</dt>
+                  <dd className="text-xl font-semibold text-gray-900 tracking-[-0.01em] tabular-nums">{format(new Date(sljedeci.pocetak), 'HH:mm')}</dd>
+                  <dd className="text-xs text-gray-600">{doTermina}</dd>
+                </div>
+                {alergijeSljedeceg.length > 0 && (
+                  <div>
+                    <dt className="text-xs font-semibold text-danger-ink">Alergija</dt>
+                    <dd className="text-base font-semibold text-gray-900 tracking-[-0.01em] line-clamp-2 break-words" title={alergijeSljedeceg.join(', ')}>
+                      {alergijeSljedeceg[0]}
+                    </dd>
+                    {alergijeSljedeceg.length > 1 && (
+                      <dd className="text-xs text-gray-600">i još {alergijeSljedeceg.length - 1}</dd>
+                    )}
+                  </div>
+                )}
+              </dl>
+            </div>
+          ) : (
           <div className="relative h-[262px] w-full max-w-[340px] mt-1 overflow-hidden">
             <svg aria-hidden="true" width="340" height="262" viewBox="0 0 340 262" className="absolute top-0 left-1/2 -translate-x-1/2 block max-w-none">
               <defs>
@@ -650,14 +678,10 @@ export default function Dashboard() {
               </defs>
               <g opacity={sljedeci ? 1 : 0.55}>
                 <circle cx="170" cy="128" r="150" fill="url(#pocetna-sjaj)" />
-                {!slikaSljedeceg && (
-                  <>
-                    <path d="M146 150 q0 22 -12 28 q-62 16 -74 84 h220 q-12 -68 -74 -84 q-12 -6 -12 -28 z" fill="url(#pocetna-ramena)" />
-                    <ellipse cx="170" cy="96" rx="46" ry="56" fill="url(#pocetna-glava)" />
-                  </>
-                )}
+                <path d="M146 150 q0 22 -12 28 q-62 16 -74 84 h220 q-12 -68 -74 -84 q-12 -6 -12 -28 z" fill="url(#pocetna-ramena)" />
+                <ellipse cx="170" cy="96" rx="46" ry="56" fill="url(#pocetna-glava)" />
               </g>
-              {sljedeci && !slikaSljedeceg && (
+              {sljedeci && (
                 <>
                   <g fill="none" stroke="var(--color-primary-700)" strokeWidth="1" opacity="0.55">
                     <path d="M116 66 H158" />
@@ -681,15 +705,9 @@ export default function Dashboard() {
                 </>
               )}
             </svg>
-            {slikaSljedeceg && (
-              // Prava slika regije sa zonama zakazane usluge; natpisi ostaju lijevo i desno od nje
-              <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[140px] flex justify-center">
-                {slikaSljedeceg}
-              </div>
-            )}
             {sljedeci && (
               <>
-                <div className={`absolute left-0 top-[44px] ${slikaSljedeceg ? 'w-[96px]' : 'w-[112px]'} leading-[1.25]`}>
+                <div className={`absolute left-0 top-[44px] w-[112px] leading-[1.25]`}>
                   <p className="text-xs text-gray-600">Usluga</p>
                   <p className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em] line-clamp-2" title={sljedeci.services?.map((s) => s.naziv).join(', ')}>
                     {sljedeci.services?.[0]?.naziv || 'Termin'}
@@ -704,7 +722,7 @@ export default function Dashboard() {
                   <p className="text-xs text-gray-600">{doTermina}</p>
                 </div>
                 {alergijeSljedeceg.length > 0 && (
-                  <div className={`absolute left-0 top-[200px] ${slikaSljedeceg ? 'w-[96px]' : 'w-[120px]'} leading-[1.25]`}>
+                  <div className={`absolute left-0 top-[200px] w-[120px] leading-[1.25]`}>
                     <p className="text-xs font-semibold text-danger-ink">Alergija</p>
                     <p className="text-base font-semibold text-gray-900 tracking-[-0.01em] truncate" title={alergijeSljedeceg.join(', ')}>
                       {alergijeSljedeceg[0]}
@@ -717,21 +735,13 @@ export default function Dashboard() {
               </>
             )}
           </div>
+          )}
           {sljedeci ? (
             <>
               <h3 className="text-2xl font-semibold tracking-[-0.015em] leading-[1.2] text-gray-900 mt-3.5 break-words">
                 {sljedeciPacijent ? `${sljedeciPacijent.ime} ${sljedeciPacijent.prezime}` : 'Pacijent'}
               </h3>
               <p className="text-sm text-gray-600 mt-0.5">{sljedeciOpis}</p>
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={otvoriSljedeceg}
-                  className="h-[42px] px-5 rounded-xl border border-transparent bg-primary-700 text-white text-sm font-semibold hover:bg-primary-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                >
-                  {mozeKarton ? 'Otvori karton' : 'Otvori kalendar'}
-                </button>
-              </div>
             </>
           ) : (
             <>

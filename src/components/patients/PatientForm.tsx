@@ -63,7 +63,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.ime || !form.prezime || !form.telefon) return;
+    if (!form.ime || !form.prezime || !form.telefon || !form.pol) return;
 
     // Clean empty strings to null for Supabase
     const cleaned: Record<string, unknown> = {};
@@ -98,7 +98,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
             <Input label="Ime *" value={form.ime} onChange={(e) => update('ime', e.target.value)} required />
             <Input label="Prezime *" value={form.prezime} onChange={(e) => update('prezime', e.target.value)} required />
             <Input label="Datum rođenja" type="date" value={form.datum_rodjenja} onChange={(e) => update('datum_rodjenja', e.target.value)} />
-            <Select label="Pol" value={form.pol} onChange={(e) => update('pol', e.target.value)}>
+            <Select label="Pol *" value={form.pol} onChange={(e) => update('pol', e.target.value)} required>
               {polOptions.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}

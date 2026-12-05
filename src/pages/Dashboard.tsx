@@ -19,6 +19,8 @@ import VoucherField from '../components/billing/VoucherField';
 import type { Examination, Patient, Doctor, Establishment } from '../types';
 import { BREND, VALUTA, SIMBOL, iznos, iznosSaKodom } from '../lib/brend';
 import { loadZdravlje } from '../lib/karton';
+import { predloziGrupe } from '../lib/zoneTretmana';
+import { SlikaRegije } from '../components/examinations/ZoneTretmana';
 import { navigation } from '../components/layout/Sidebar';
 import { obavijesti } from '../components/ui/dijalozi';
 
@@ -29,7 +31,7 @@ function isLocalToday(isoStr: string): boolean {
 }
 
 export default function Dashboard() {
-  const { appointments, doctors, aktivnaJedinica } = useCalendar();
+  const { appointments, doctors, aktivnaJedinica, services, serviceCategories } = useCalendar();
   // Podaci ustanove na racunima/stampi = aktivna poslovna jedinica
   useEffect(() => { if (aktivnaJedinica) setEstablishment(aktivnaJedinica); }, [aktivnaJedinica]);
   const { patients } = usePatients();
@@ -416,6 +418,16 @@ export default function Dashboard() {
   }, [aktivniDanas, mojLjekarId, sada]);
   const sljedeciPacijent = sljedeci ? patients.find((p) => p.id === sljedeci.patient_id) : undefined;
   const sljedeciPacId = sljedeci?.patient_id;
+  // Regija zakazane usluge (botoks -> lice, EM Sculpt -> tijelo…), za pravu sliku umjesto crteza
+  const grupeSljedeceg = useMemo(() => {
+    if (!sljedeci) return [];
+    const kategorije = new Map(serviceCategories.map((k) => [k.id, k.naziv]));
+    const kategorijaUsluge = new Map(services.map((s) => [s.id, kategorije.get(s.kategorija_id)]));
+    return predloziGrupe((sljedeci.services || []).map((s) => ({ naziv: s.naziv, kategorija: kategorijaUsluge.get(s.service_id) })));
+  }, [sljedeci, services, serviceCategories]);
+  const slikaSljedeceg = grupeSljedeceg.length > 0 ? (
+    <SlikaRegije grupe={grupeSljedeceg} pol={sljedeciPacijent?.pol} />
+  ) : null;
 
   // Alergije sljedećeg pacijenta — samo onima koji smiju u karton
   const [alergije, setAlergije] = useState<{ id: string; lista: string[] } | null>(null);
@@ -638,10 +650,14 @@ export default function Dashboard() {
               </defs>
               <g opacity={sljedeci ? 1 : 0.55}>
                 <circle cx="170" cy="128" r="150" fill="url(#pocetna-sjaj)" />
-                <path d="M146 150 q0 22 -12 28 q-62 16 -74 84 h220 q-12 -68 -74 -84 q-12 -6 -12 -28 z" fill="url(#pocetna-ramena)" />
-                <ellipse cx="170" cy="96" rx="46" ry="56" fill="url(#pocetna-glava)" />
+                {!slikaSljedeceg && (
+                  <>
+                    <path d="M146 150 q0 22 -12 28 q-62 16 -74 84 h220 q-12 -68 -74 -84 q-12 -6 -12 -28 z" fill="url(#pocetna-ramena)" />
+                    <ellipse cx="170" cy="96" rx="46" ry="56" fill="url(#pocetna-glava)" />
+                  </>
+                )}
               </g>
-              {sljedeci && (
+              {sljedeci && !slikaSljedeceg && (
                 <>
                   <g fill="none" stroke="var(--color-primary-700)" strokeWidth="1" opacity="0.55">
                     <path d="M116 66 H158" />
@@ -665,9 +681,15 @@ export default function Dashboard() {
                 </>
               )}
             </svg>
+            {slikaSljedeceg && (
+              // Prava slika regije sa zonama zakazane usluge; natpisi ostaju lijevo i desno od nje
+              <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[140px] flex justify-center">
+                {slikaSljedeceg}
+              </div>
+            )}
             {sljedeci && (
               <>
-                <div className="absolute left-0 top-[44px] w-[112px] leading-[1.25]">
+                <div className={`absolute left-0 top-[44px] ${slikaSljedeceg ? 'w-[96px]' : 'w-[112px]'} leading-[1.25]`}>
                   <p className="text-xs text-gray-600">Usluga</p>
                   <p className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em] line-clamp-2" title={sljedeci.services?.map((s) => s.naziv).join(', ')}>
                     {sljedeci.services?.[0]?.naziv || 'Termin'}
@@ -682,7 +704,7 @@ export default function Dashboard() {
                   <p className="text-xs text-gray-600">{doTermina}</p>
                 </div>
                 {alergijeSljedeceg.length > 0 && (
-                  <div className="absolute left-0 top-[200px] w-[120px] leading-[1.25]">
+                  <div className={`absolute left-0 top-[200px] ${slikaSljedeceg ? 'w-[96px]' : 'w-[120px]'} leading-[1.25]`}>
                     <p className="text-xs font-semibold text-danger-ink">Alergija</p>
                     <p className="text-base font-semibold text-gray-900 tracking-[-0.01em] truncate" title={alergijeSljedeceg.join(', ')}>
                       {alergijeSljedeceg[0]}

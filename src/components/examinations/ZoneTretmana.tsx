@@ -36,6 +36,45 @@ function SlikaPogleda({ figura, opis, alt = '' }: { figura: PolFigure; opis: Opi
   );
 }
 
+/**
+ * Slika regije za zakazanu uslugu, sa zonama te usluge kao predlogom (npr. na Pocetnoj).
+ * Vraca null kad nijedna grupa nema zona za figuru pacijenta.
+ */
+export function SlikaRegije({ grupe, pol, visinaLica = 180, visinaTijela = 250, className = '' }: {
+  grupe: string[];
+  pol?: string | null;
+  visinaLica?: number;
+  visinaTijela?: number;
+  className?: string;
+}) {
+  const figura = figuraZaPol(pol);
+  const grupa = grupe.map((gid) => GRUPE_ZONA.find((g) => g.id === gid)).find((g) => g && g.zone.some((z) => z.t[figura]));
+  if (!grupa) return null;
+  const zone = grupa.zone.filter((z) => z.t[figura]);
+  // Kao na kartici u kartonu: kad neka zona ide do vrata, lice se prikazuje sa vratom.
+  const naGlavi = (p: Pogled) => p === 'lice' || p === 'liceVrat';
+  const imaVrat = zone.some((z) => z.pogled === 'liceVrat');
+  const prikazni = (p: Pogled): Pogled => (naGlavi(p) ? (imaVrat ? 'liceVrat' : 'lice') : p);
+  const pogled = prikazni(RED_POGLEDA.find((p) => zone.some((z) => z.pogled === p)) || zone[0].pogled);
+  const opis = POGLEDI[figura][pogled];
+  const [, , iw, ih] = opis.isjecak;
+  return (
+    <div
+      className={`relative overflow-hidden rounded-2xl bg-white outline outline-1 -outline-offset-1 outline-black/10 ${className}`}
+      style={{ height: opis.slika === 'tijelo' ? visinaTijela : visinaLica, aspectRatio: `${iw} / ${ih}` }}
+    >
+      <SlikaPogleda figura={figura} opis={opis} />
+      {zone.filter((z) => prikazni(z.pogled) === pogled).flatMap((z) => (z.t[figura] || []).map((t, i) => (
+        <span
+          key={`${z.id}-${i}`}
+          style={polozajTacke(opis, t)}
+          className="absolute -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-primary-700 bg-white/80"
+        />
+      )))}
+    </div>
+  );
+}
+
 /** Mjesto klika na isjecku, preracunato u piksele izvorne slike. */
 function tackaIzKlika(e: MouseEvent<HTMLElement>, opis: OpisPogleda): Tacka {
   const r = e.currentTarget.getBoundingClientRect();

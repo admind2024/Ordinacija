@@ -239,101 +239,8 @@ export default function PatientKarton(props: PatientKartonProps) {
     </div>
   );
 
-  return (
-    // Fixed full-screen overlay preko cijele aplikacije (uklj. lijevi meni)
-    <div ref={okvir} role="dialog" aria-modal="true" tabIndex={-1} aria-label="Karton pacijenta" className="fixed inset-0 z-50 bg-background grid grid-cols-[272px_1fr] focus:outline-none">
-      {/* ================= LIJEVA KOLONA: pacijent i sadrzaj kartona ================= */}
-      <aside aria-label="Pacijent" className="flex flex-col overflow-y-auto ps-[22px] pe-4 pt-[22px] pb-5">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 self-start min-h-8 px-1.5 -ms-1.5 rounded-lg text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-        >
-          <ArrowLeft size={16} aria-hidden="true" /> {nazadNatpis}
-        </button>
-
-        <div className="flex items-center gap-3.5 mt-[18px]">
-          <span
-            aria-hidden="true"
-            className="w-16 h-16 rounded-full shrink-0 flex items-center justify-center text-xl font-semibold text-primary-800 bg-[radial-gradient(circle_at_30%_25%,var(--color-primary-50),var(--color-primary-200))]"
-          >
-            {initials || '?'}
-          </span>
-          <div className="min-w-0">
-            <h2 className="text-[22px] font-bold tracking-tight leading-[1.15] text-gray-900 break-words">
-              {patient.ime} {patient.prezime}
-            </h2>
-            <p className="text-sm text-gray-600 mt-[3px]">
-              {[polLabel !== '—' ? polLabel : null, godine !== null ? `${godine} ${godinaRijec(godine)}` : null].filter(Boolean).join(' · ') || '—'}
-            </p>
-          </div>
-        </div>
-
-        {/* Alergije i rizici — ljekar ih mora vidjeti prije procedure, na svakoj stavci kartona */}
-        {(alergije.length > 0 || rizici.length > 0) && (
-          <div role="alert" className="mt-[18px] flex flex-col gap-2">
-            {alergije.length > 0 && (
-              <div className="flex gap-2.5 px-3 py-2.5 rounded-[14px] bg-danger-surface text-danger-ink">
-                <AlertTriangle size={17} className="shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="min-w-0 text-sm leading-snug">
-                  <span className="block text-xs font-semibold">{alergije.length === 1 ? 'Alergija' : 'Alergije'}</span>
-                  <span className="block font-semibold text-gray-900">
-                    {alergije.map((a) => (a.tezina === 'teska' ? `${a.naziv} (teška)` : a.naziv)).join(', ')}
-                  </span>
-                </p>
-              </div>
-            )}
-            {rizici.length > 0 && (
-              <div className="flex gap-2.5 px-3 py-2.5 rounded-[14px] bg-warning-surface text-warning-ink">
-                <AlertTriangle size={17} className="shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="min-w-0 text-sm leading-snug">
-                  <span className="block text-xs font-semibold">{rizici.length === 1 ? 'Rizik' : 'Rizici'}</span>
-                  <span className="block font-semibold text-gray-900">{rizici.map((r) => RIZICI[r.tip] || r.tip).join(', ')}</span>
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {patient.napomena && (
-          <p className="mt-3.5 ps-3 border-s-2 border-border text-[13px] text-gray-600">{patient.napomena}</p>
-        )}
-
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 px-3 pt-[22px] pb-1.5">Karton</p>
-        <nav aria-label="Sadržaj kartona" className="flex flex-col gap-0.5">
-          {NAV_ITEMS.map((item) => {
-            const active = nav === item.id;
-            const disabled = item.id === 'pregled' && !selectedAppointment;
-            const broj = brojevi[item.id];
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setNav(item.id)}
-                disabled={disabled}
-                aria-current={active ? 'page' : undefined}
-                className={`flex items-center justify-between gap-2.5 h-9 shrink-0 ps-3 pe-2.5 rounded-[10px] text-sm text-start transition-colors
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
-                  active
-                    ? 'bg-border/70 text-gray-900 font-semibold'
-                    : disabled
-                      ? 'text-gray-400 cursor-not-allowed'
-                      : 'text-gray-600 hover:bg-border/40 hover:text-gray-900'
-                }`}
-              >
-                <span>{navNatpis(item.id)}</span>
-                {!!broj && (
-                  <span className="min-w-[22px] px-[7px] py-px rounded-full bg-white border border-border text-xs font-medium text-gray-600 text-center tabular-nums">
-                    {broj}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Kontakt; ostali podaci se otvaraju na zahtjev */}
-        <div className="mt-auto pt-5">
+  // Kontakt i ostali podaci pacijenta; na racunaru u bocnoj koloni, na telefonu na kraju stranice.
+  const kontakt = (mjesto: string) => (
           <div className="rounded-2xl bg-white border border-border px-3.5 pt-3.5 pb-3 text-[13px] flex flex-col gap-2">
             {patient.telefon && (
               <a href={`tel:${patient.telefon}`} className="flex items-center gap-2.5 text-gray-900 hover:text-primary-700">
@@ -346,7 +253,7 @@ export default function PatientKarton(props: PatientKartonProps) {
               </a>
             )}
             {sviPodaci && (
-              <div id="karton-svi-podaci" className="flex flex-col gap-2">
+              <div id={`karton-svi-podaci-${mjesto}`} className="flex flex-col gap-2">
                 {(patient.adresa || patient.grad) && (
                   <p className="flex items-start gap-2.5 text-gray-900">
                     <MapPin size={15} className="shrink-0 mt-0.5 text-gray-600" aria-hidden="true" />
@@ -381,24 +288,119 @@ export default function PatientKarton(props: PatientKartonProps) {
               type="button"
               onClick={() => setSviPodaci((v) => !v)}
               aria-expanded={sviPodaci}
-              aria-controls={sviPodaci ? 'karton-svi-podaci' : undefined}
+              aria-controls={sviPodaci ? `karton-svi-podaci-${mjesto}` : undefined}
               className="flex items-center justify-between mt-0.5 pt-2.5 border-t border-border font-medium text-primary-700 text-start rounded-b-md transition-colors hover:text-primary-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {sviPodaci ? 'Sakrij podatke' : 'Svi podaci pacijenta'}
               <ChevronRight size={15} aria-hidden="true" className={sviPodaci ? '-rotate-90' : ''} />
             </button>
           </div>
+  );
+
+  return (
+    // Fixed full-screen overlay preko cijele aplikacije (uklj. lijevi meni)
+    <div ref={okvir} role="dialog" aria-modal="true" tabIndex={-1} aria-label="Karton pacijenta" className="fixed inset-0 z-50 bg-background overflow-y-auto overscroll-contain md:overflow-hidden md:grid md:grid-cols-[272px_1fr] focus:outline-none">
+      {/* ================= LIJEVA KOLONA: pacijent i sadrzaj kartona ================= */}
+      <aside aria-label="Pacijent" className="flex flex-col px-4 pt-4 md:overflow-y-auto md:ps-[22px] md:pe-4 md:pt-[22px] md:pb-5">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 self-start min-h-8 px-1.5 -ms-1.5 rounded-lg text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <ArrowLeft size={16} aria-hidden="true" /> {nazadNatpis}
+        </button>
+
+        <div className="flex items-center gap-3.5 mt-3 md:mt-[18px]">
+          <span
+            aria-hidden="true"
+            className="size-12 md:size-16 rounded-full shrink-0 flex items-center justify-center text-xl font-semibold text-primary-800 bg-[radial-gradient(circle_at_30%_25%,var(--color-primary-50),var(--color-primary-200))]"
+          >
+            {initials || '?'}
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-[22px] font-bold tracking-tight leading-[1.15] text-gray-900 break-words">
+              {patient.ime} {patient.prezime}
+            </h2>
+            <p className="text-sm text-gray-600 mt-[3px]">
+              {[polLabel !== '—' ? polLabel : null, godine !== null ? `${godine} ${godinaRijec(godine)}` : null].filter(Boolean).join(' · ') || '—'}
+            </p>
+          </div>
         </div>
+
+        {/* Alergije i rizici — ljekar ih mora vidjeti prije procedure, na svakoj stavci kartona */}
+        {(alergije.length > 0 || rizici.length > 0) && (
+          <div role="alert" className="mt-3.5 md:mt-[18px] flex flex-col gap-2">
+            {alergije.length > 0 && (
+              <div className="flex gap-2.5 px-3 py-2.5 rounded-[14px] bg-danger-surface text-danger-ink">
+                <AlertTriangle size={17} className="shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="min-w-0 text-sm leading-snug">
+                  <span className="block text-xs font-semibold">{alergije.length === 1 ? 'Alergija' : 'Alergije'}</span>
+                  <span className="block font-semibold text-gray-900">
+                    {alergije.map((a) => (a.tezina === 'teska' ? `${a.naziv} (teška)` : a.naziv)).join(', ')}
+                  </span>
+                </p>
+              </div>
+            )}
+            {rizici.length > 0 && (
+              <div className="flex gap-2.5 px-3 py-2.5 rounded-[14px] bg-warning-surface text-warning-ink">
+                <AlertTriangle size={17} className="shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="min-w-0 text-sm leading-snug">
+                  <span className="block text-xs font-semibold">{rizici.length === 1 ? 'Rizik' : 'Rizici'}</span>
+                  <span className="block font-semibold text-gray-900">{rizici.map((r) => RIZICI[r.tip] || r.tip).join(', ')}</span>
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {patient.napomena && (
+          <p className="mt-3.5 ps-3 border-s-2 border-border text-[13px] text-gray-600">{patient.napomena}</p>
+        )}
+
+        <p className="hidden md:block text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600 px-3 pt-[22px] pb-1.5">Karton</p>
+        <nav aria-label="Sadržaj kartona" className="flex gap-1.5 mt-4 -mx-4 px-4 pb-1 overflow-x-auto md:flex-col md:gap-0.5 md:mt-0 md:mx-0 md:px-0 md:pb-0 md:overflow-visible">
+          {NAV_ITEMS.map((item) => {
+            const active = nav === item.id;
+            const disabled = item.id === 'pregled' && !selectedAppointment;
+            const broj = brojevi[item.id];
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setNav(item.id)}
+                disabled={disabled}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center justify-between gap-2.5 h-9 shrink-0 ps-3 pe-2.5 rounded-[10px] text-sm text-start whitespace-nowrap transition-colors max-md:border max-md:border-border max-md:bg-white
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
+                  active
+                    ? 'bg-border/70 text-gray-900 font-semibold'
+                    : disabled
+                      ? 'text-gray-400 cursor-not-allowed'
+                      : 'text-gray-600 hover:bg-border/40 hover:text-gray-900'
+                }`}
+              >
+                <span>{navNatpis(item.id)}</span>
+                {!!broj && (
+                  <span className="min-w-[22px] px-[7px] py-px rounded-full bg-white border border-border text-xs font-medium text-gray-600 text-center tabular-nums">
+                    {broj}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="hidden md:block mt-auto pt-5">{kontakt('bocno')}</div>
       </aside>
 
       {/* ================= MAIN ================= */}
-      <main className="flex flex-col overflow-hidden">
-        <div className="ps-3 pe-8 pt-6 pb-5 flex items-end justify-between gap-5 shrink-0">
+      <main className="flex flex-col min-w-0 md:overflow-hidden">
+        <div className="px-4 pt-5 pb-4 md:ps-3 md:pe-8 md:pt-6 md:pb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3 shrink-0">
           <div className="min-w-0 flex-1">
             <p className="text-sm text-gray-600 first-letter:uppercase truncate" title={podnaslov}>{podnaslov}</p>
-            <h3 className="text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-gray-900 mt-0.5">{activeNavLabel}</h3>
+            <h3 className="text-[28px] md:text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-gray-900 mt-0.5">{activeNavLabel}</h3>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {currentExam && currentExam.status === 'zavrsen' && (
               <button
                 type="button"
@@ -414,12 +416,12 @@ export default function PatientKarton(props: PatientKartonProps) {
               <SlanjeNalaza email={patient.email} onPosalji={() => onEmailExam(currentExam)} />
             )}
             {/* Ovdje forma pregleda postavlja Sacuvaj i Zavrsi pregled */}
-            <div ref={setAkcijeCilj} className={nav === 'pregled' && selectedAppointment ? 'flex items-center gap-2 ms-1.5' : 'hidden'} />
+            <div ref={setAkcijeCilj} className={nav === 'pregled' && selectedAppointment ? 'flex items-center gap-2 md:ms-1.5' : 'hidden'} />
           </div>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="md:flex-1 md:overflow-y-auto">
           {nav === 'pregled' && (
             <PregledView
               selectedAppointment={selectedAppointment}
@@ -476,6 +478,7 @@ export default function PatientKarton(props: PatientKartonProps) {
           {nav === 'plan' && <PlanTretmana patientId={patient.id} defaultDoctorId={loggedDoctor?.id} />}
           {nav === 'napomene' && <NapomeneView napomena={patient.napomena ?? null} />}
         </div>
+        <div className="md:hidden px-4 pb-6">{kontakt('dno')}</div>
       </main>
     </div>
   );
@@ -594,7 +597,7 @@ function PregledView({
   }
 
   return (
-    <div className="ps-3 pe-8 pb-7">
+    <div className="px-4 pb-7 md:ps-3 md:pe-8">
       <ExaminationForm
         key={currentExam?.id || selectedAppointment.id}
         initialData={currentExam || undefined}
@@ -648,7 +651,7 @@ function IstorijaView({
   const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
 
   return (
-    <div className="px-6 py-5">
+    <div className="px-4 md:px-6 py-5">
       {years.map((y) => (
         <div key={y} className="mb-6">
           <div className="text-xs uppercase tracking-[0.08em] text-gray-500 font-semibold pb-2 mb-3 border-b border-border">
@@ -852,7 +855,7 @@ function DijagnozeView({ exams, doctors }: { exams: Examination[]; doctors: Doct
     return <EmptyState icon={<ClipboardList size={40} />} label="Nema zabilježenih dijagnoza" />;
   }
   return (
-    <div className="px-6 py-5 space-y-2.5">
+    <div className="px-4 md:px-6 py-5 space-y-2.5">
       {withDx.map((e) => {
         const doctor = doctors.find((d) => d.id === e.doctor_id);
         return (
@@ -885,7 +888,7 @@ function TerapijaView({ exams, doctors }: { exams: Examination[]; doctors: Docto
     return <EmptyState icon={<Pill size={40} />} label="Nema zabilježenih terapija" />;
   }
   return (
-    <div className="px-6 py-5 space-y-2.5">
+    <div className="px-4 md:px-6 py-5 space-y-2.5">
       {withTx.map((e) => {
         const doctor = doctors.find((d) => d.id === e.doctor_id);
         return (
@@ -932,7 +935,7 @@ function MaterijaliView({
   }
 
   return (
-    <div className="px-6 py-5">
+    <div className="px-4 md:px-6 py-5">
       <div className="kartica p-4">
         <div className="flex gap-2 mb-3">
           <select
@@ -989,7 +992,7 @@ function NapomeneView({ napomena }: { napomena: string | null }) {
     return <EmptyState icon={<FileText size={40} />} label="Nema napomena za ovog pacijenta" />;
   }
   return (
-    <div className="px-6 py-5">
+    <div className="px-4 md:px-6 py-5">
       <div className="kartica p-4">
         <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{napomena}</p>
       </div>

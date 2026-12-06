@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CalendarProvider } from './contexts/CalendarContext';
 import { PatientsProvider } from './contexts/PatientsContext';
 import { BillingProvider } from './contexts/BillingContext';
+import { PrinterProvider } from './contexts/PrinterContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/layout/Layout';
 import Login from './pages/Login';
@@ -202,7 +203,9 @@ export default function App() {
               <CalendarProvider>
                 <PatientsProvider>
                   <BillingProvider>
-                    <AppRoutes />
+                    <PrinterProvider>
+                      <AppRoutes />
+                    </PrinterProvider>
                   </BillingProvider>
                 </PatientsProvider>
               </CalendarProvider>

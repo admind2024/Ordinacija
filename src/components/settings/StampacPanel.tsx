@@ -16,12 +16,20 @@ const BRIDGE_VERZIJA = '3.5.1';
 const IS_WINDOWS = typeof navigator !== 'undefined' && /Windows/i.test(navigator.userAgent);
 const POLJE = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-focus';
 
+type Gdje = 'bridge' | 'provjera';
+
+function Poruka({ poruka, gdje }: { poruka: { ok: boolean; tekst: string; gdje: Gdje } | null; gdje: Gdje }) {
+  if (poruka?.gdje !== gdje) return null;
+  return <p role="status" className={`text-sm mt-3 ${poruka.ok ? 'text-green-700' : 'text-red-700'}`}>{poruka.tekst}</p>;
+}
+
 // Podešavanja → Štampač: 80 mm POS štampač za fiskalne račune. Podešava se na svakom
 // računaru posebno (čuva se u ovom pregledaču), kao u biletarnici.
 export default function StampacPanel() {
   const p = usePrinter();
   const { refreshBridge, method } = p;
-  const [poruka, setPoruka] = useState<{ ok: boolean; tekst: string } | null>(null);
+  // Poruka se prikazuje u kartici u kojoj je radnja pokrenuta.
+  const [poruka, setPoruka] = useState<{ ok: boolean; tekst: string; gdje: 'bridge' | 'provjera' } | null>(null);
   const [osvjezava, setOsvjezava] = useState(false);
   const [ip, setIp] = useState(p.bridgeConfig?.ipAddress || '');
   const [port, setPort] = useState(String(p.bridgeConfig?.port || 9100));
@@ -32,7 +40,7 @@ export default function StampacPanel() {
     if (IS_WINDOWS || method === 'bridge') void refreshBridge();
   }, [method, refreshBridge]);
 
-  const javi = (ok: boolean, tekst: string) => { setPoruka({ ok, tekst }); setTimeout(() => setPoruka(null), 5000); };
+  const javi = (gdje: 'bridge' | 'provjera', ok: boolean, tekst: string) => { setPoruka({ ok, tekst, gdje }); setTimeout(() => setPoruka(null), 6000); };
 
   const bridgeIme = p.bridgeConfig?.displayName || p.bridgeConfig?.windowsPrinter || p.bridgeConfig?.ipAddress || '';
   const bridgeNeRadi = p.method === 'bridge' && !p.bridgeAvailable;
@@ -52,18 +60,18 @@ export default function StampacPanel() {
 
   async function probnaStampa() {
     const ok = await p.print(buildTestPage(80));
-    javi(ok, ok ? 'Probna strana je poslata na štampač.' : (p.lastError ?? 'Štampa nije uspjela.'));
+    javi('provjera', ok, ok ? 'Probna strana je poslata na štampač.' : (p.lastError ?? 'Štampa nije uspjela.'));
   }
 
   async function osvjezi() {
     setOsvjezava(true);
     const ok = await p.refreshBridge();
     setOsvjezava(false);
-    if (!ok) javi(false, 'Bridge se ne javlja na ovom računaru. Instalirajte ga ili ga pokrenite ponovo.');
+    if (!ok) javi('bridge', false, 'Bridge se ne javlja na ovom računaru. Instalirajte ga ili ga pokrenite ponovo.');
   }
 
   function sacuvajRucno() {
-    if (!ip.trim() && !winStampac.trim()) { javi(false, 'Upišite IP adresu ili ime Windows štampača.'); return; }
+    if (!ip.trim() && !winStampac.trim()) { javi('bridge', false, 'Upišite IP adresu ili ime Windows štampača.'); return; }
     p.saveBridgeConfig({
       station: 'ordinacija',
       ipAddress: ip.trim() || undefined,
@@ -72,7 +80,7 @@ export default function StampacPanel() {
       displayName: winStampac.trim() || ip.trim(),
       paperWidth: 80,
     });
-    javi(true, 'Štampač je sačuvan.');
+    javi('bridge', true, 'Štampač je sačuvan.');
   }
 
   return (
@@ -161,6 +169,7 @@ export default function StampacPanel() {
             <Button variant="secondary" onClick={sacuvajRucno}>Sačuvaj ručni unos</Button>
           </div>
         </details>
+        <Poruka poruka={poruka} gdje="bridge" />
       </Card>
 
       <Card>
@@ -187,9 +196,7 @@ export default function StampacPanel() {
           </Button>
           <Button variant="dangerQuiet" onClick={() => void p.disconnect()} disabled={!p.method}>Odspoji štampač</Button>
         </div>
-        {poruka && (
-          <p role="status" className={`text-sm mt-3 ${poruka.ok ? 'text-green-700' : 'text-red-700'}`}>{poruka.tekst}</p>
-        )}
+        <Poruka poruka={poruka} gdje="provjera" />
       </Card>
     </div>
   );

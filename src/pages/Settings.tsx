@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { CheckCircle, Loader2, Send, XCircle, Settings as SettingsIcon, MessageSquare, Bell, User as UserIcon, Smartphone, FileText, Mail } from 'lucide-react';
+import { CheckCircle, Loader2, Send, XCircle, Settings as SettingsIcon, MessageSquare, Bell, User as UserIcon, Smartphone, FileText, Mail, Printer } from 'lucide-react';
 import EmailPodesavanjaPanel from '../components/settings/EmailPodesavanjaPanel';
+import StampacPanel from '../components/settings/StampacPanel';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
@@ -21,7 +22,7 @@ import { obavijesti } from '../components/ui/dijalozi';
 import Select from '../components/ui/Select';
 import PageHeader from '../components/ui/PageHeader';
 
-type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'korisnik';
+type SettingsTab = 'sms' | 'viber' | 'email' | 'podsjetnici' | 'sabloni' | 'stampac' | 'korisnik';
 
 export default function Settings() {
   const { user } = useAuth();
@@ -217,6 +218,7 @@ export default function Settings() {
             { key: 'email' as const,       label: 'Email',         icon: Mail },
             { key: 'podsjetnici' as const, label: 'Podsjetnici',   icon: Bell },
             { key: 'sabloni' as const,     label: 'Šabloni poruka', icon: FileText },
+            ...(BREND.fiskalizacija ? [{ key: 'stampac' as const, label: 'Štampač', icon: Printer }] : []),
             { key: 'korisnik' as const,    label: 'Korisnik',      icon: UserIcon },
           ]).map((t) => (
             <button key={t.key} onClick={() => setTab(t.key)}
@@ -229,6 +231,7 @@ export default function Settings() {
         </div>
 
         {tab === 'email' && <EmailPodesavanjaPanel />}
+        {tab === 'stampac' && <StampacPanel />}
 
         {tab === 'sms' && (
           <div className="space-y-6">

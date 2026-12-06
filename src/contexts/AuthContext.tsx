@@ -4,18 +4,20 @@ import { loadSmsConfigFromDb } from '../lib/smsService';
 import { loadReminderSettingsFromDb, setReminderSettings } from '../lib/reminderSettings';
 import type { User, UserRole } from '../types';
 import { KLINIKA } from '../lib/brend';
+import { prijavaKarticom, prijavaLozinkom } from '../lib/pristup';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  /** Prijava karticom: UID koji je otkucao USB čitač. */
+  signInKarticom: (uid: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   hasRole: (roles: UserRole | UserRole[]) => boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const ALLOWED_PASSWORDS = ['2026', 'moa2026', '1519'];
 const LS_USER_KEY = 'moa_current_user';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -52,33 +54,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function signIn(email: string, password: string) {
-    if (!ALLOWED_PASSWORDS.includes(password)) {
-      return { error: 'Pogrešna šifra' };
-    }
-
-    // Look up user in Supabase users table
-    const { data, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('email', email)
-      .single();
-
-    if (error || !data) {
-      return { error: 'Korisnik nije pronadjen' };
-    }
-
-    const userData = data as User;
-    if (!userData.aktivan) {
-      return { error: 'Nalog je deaktiviran' };
-    }
-
+  function zavrsiPrijavu(userData: User, nacin: string) {
     postaviKorisnikaZaLog(userData);
     setUser(userData);
     localStorage.setItem(LS_USER_KEY, JSON.stringify(userData));
-    void supabase.rpc('zabiljezi_dogadjaj', { p_opis: 'Prijava u aplikaciju', p_tabela: 'prijava' });
+    void supabase.rpc('zabiljezi_dogadjaj', { p_opis: `Prijava u aplikaciju (${nacin})`, p_tabela: 'prijava' });
     // Odmah nakon login-a povuci SMS config iz baze (kljucno za nove uredjaje)
     void bootstrapUserConfig();
+  }
+
+  // Šifru provjerava baza (lična šifra radnika; zajednička samo dok radnik nema ličnu).
+  async function signIn(email: string, password: string) {
+    const r = await prijavaLozinkom(email, password);
+    if (!r.ok || !r.korisnik) return { error: r.greska || 'Prijava nije uspjela.' };
+    zavrsiPrijavu(r.korisnik, 'email');
+    return { error: null };
+  }
+
+  async function signInKarticom(uid: string) {
+    const r = await prijavaKarticom(uid);
+    if (!r.ok || !r.korisnik) return { error: r.greska || 'Prijava nije uspjela.' };
+    zavrsiPrijavu(r.korisnik, 'kartica');
     return { error: null };
   }
 
@@ -96,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut, hasRole }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signInKarticom, signOut, hasRole }}>
       {children}
     </AuthContext.Provider>
   );

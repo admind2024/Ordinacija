@@ -40,6 +40,7 @@ import Fakture from './pages/backoffice/Fakture';
 import FakturaUredi from './pages/backoffice/FakturaUredi';
 import FakturaPregled from './pages/backoffice/FakturaPregled';
 import PravnaLica from './pages/backoffice/PravnaLica';
+import Korisnici from './pages/backoffice/Korisnici';
 import DijaloziHost from './components/ui/DijaloziHost';
 import NovaVerzijaTraka from './components/ui/NovaVerzijaTraka';
 
@@ -173,6 +174,7 @@ function AppRoutes() {
         <Route path="ulazne-fakture" element={<UlazneFakture />} />
         <Route path="dobavljaci" element={<Dobavljaci />} />
         <Route path="dobavljaci/:id" element={<KarticaDobavljaca />} />
+        <Route path="korisnici" element={<ProtectedRoute roles={['admin']}><Korisnici /></ProtectedRoute>} />
         <Route path="radno-vrijeme" element={<RadnoVrijeme />} />
         <Route path="akcije" element={<KorisnickeAkcije />} />
         <Route path="duplikati" element={<DuplikatiPacijenata />} />

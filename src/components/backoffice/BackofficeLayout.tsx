@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowLeft, Building2, Clock, Copy, DatabaseBackup, FileText, History, PieChart, ReceiptText, Truck, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, Building2, Clock, Copy, DatabaseBackup, FileText, History, PieChart, ReceiptText, Truck, UserCog, X, type LucideIcon } from 'lucide-react';
 import Header from '../layout/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import type { UserRole } from '../../types';
@@ -41,6 +41,7 @@ const backofficeMeni: GrupaMenija[] = [
   {
     naziv: 'Kontrola',
     stavke: [
+      { naziv: 'Korisnici', putanja: '/backoffice/korisnici', ikona: UserCog, uloge: ['admin'] },
       { naziv: 'Radno vrijeme', putanja: '/backoffice/radno-vrijeme', ikona: Clock, uloge: ['admin', 'menadzer'] },
       { naziv: 'Korisničke akcije', putanja: '/backoffice/akcije', ikona: History, uloge: ['admin', 'menadzer'] },
       { naziv: 'Duplikati pacijenata', putanja: '/backoffice/duplikati', ikona: Copy, uloge: ['admin', 'menadzer'] },

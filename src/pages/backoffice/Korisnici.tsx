@@ -104,7 +104,7 @@ export default function Korisnici() {
                     </td>
                     <td className="px-3 py-2.5 text-gray-700">{nazivUloge(k.uloga)}</td>
                     <td className="px-3 py-2.5">{p?.ima_sifru ? <Badge ton="success">Lična</Badge> : <Badge ton="warning">Zajednička</Badge>}</td>
-                    <td className="px-3 py-2.5 text-gray-700 tabular-nums">{p?.kartica_kraj ? `•••• ${p.kartica_kraj}` : '—'}</td>
+                    <td className="px-3 py-2.5 text-gray-700 tabular-nums whitespace-nowrap">{p?.kartica_kraj ? `•••• ${p.kartica_kraj}` : '—'}</td>
                     <td className="px-3 py-2.5">{k.aktivan ? <Badge ton="success">Aktivan</Badge> : <Badge>Neaktivan</Badge>}</td>
                   </tr>
                 );

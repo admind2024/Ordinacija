@@ -7,7 +7,7 @@ import { Printer, CheckCircle, XCircle, Receipt, AlertTriangle, Tag, Plus, Arrow
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import { openPrintReport, type FiscalPrintData } from '../components/examinations/PrintReport';
-import { fiscalizeInvoice, loadTeconioCertificate, type FiscalResult } from '../lib/fiscalService';
+import { fiscalizeInvoice, type FiscalResult } from '../lib/fiscalService';
 import { usePrinter } from '../contexts/PrinterContext';
 import { stavkeZaFiskal as stavkeUsluga, stampajFiskalniRacun as stampajRacun, ljekarNaRacunu } from '../lib/fiskalniRacun';
 import { useCalendar } from '../contexts/CalendarContext';
@@ -305,8 +305,6 @@ export default function Dashboard() {
 
       setFiscalizing(payExam.id);
       try {
-        await loadTeconioCertificate();
-
         const items = fiskalStavke;
 
         const fiscalMethod = payMethod === 'kartica' ? 'CARD' : 'BANKNOTE';

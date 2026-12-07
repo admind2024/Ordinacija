@@ -14,7 +14,7 @@ import { obavijesti } from '../ui/dijalozi';
 import Textarea from '../ui/Textarea';
 import { useCalendar } from '../../contexts/CalendarContext';
 import { usePrinter } from '../../contexts/PrinterContext';
-import { fiscalizeInvoice, loadTeconioCertificate, type FiscalResult } from '../../lib/fiscalService';
+import { fiscalizeInvoice, type FiscalResult } from '../../lib/fiscalService';
 import { stavkeZaFiskal, stampajFiskalniRacun, ljekarNaRacunu } from '../../lib/fiskalniRacun';
 
 interface PaymentFormProps {
@@ -140,7 +140,6 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
         fiskal = { success: false, error: 'Termin nema usluga za fiskalni račun.' };
       } else {
         try {
-          await loadTeconioCertificate();
           fiskal = await fiscalizeInvoice(fiskalStavke, [{ method: nacinPlacanja === 'kartica' ? 'CARD' : 'BANKNOTE', amount: iznos }]);
         } catch (err) {
           fiskal = { success: false, error: err instanceof Error ? err.message : 'Greška pri fiskalizaciji' };

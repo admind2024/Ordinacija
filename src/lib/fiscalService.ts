@@ -1,3 +1,5 @@
+import { supabase } from './supabase';
+
 /**
  * MOA Fiscal Service
  * Poziva ConcertPOS fiscalize edge function za EFI fiskalizaciju
@@ -52,6 +54,12 @@ export interface FiscalResult {
     totalPrice: number;
   };
   error?: string;
+  /** Gotov termalni račun od Dinera (ESC/POS, base64) — štampa se takav kakav je. */
+  escposBase64?: string;
+  /** Račun je otišao offline po pravilu kase; Dinero ga naknadno fiskalizuje. */
+  naCekanju?: boolean;
+  /** Račun iz test okruženja poreske (testni ključ). */
+  probno?: boolean;
 }
 
 export interface FiscalConfig {
@@ -125,44 +133,9 @@ export function fileToBase64(file: File): Promise<string> {
   });
 }
 
-/**
- * Dohvati sljedeci broj racuna
- */
-async function getNextInvoiceNumber(tcrCode: string): Promise<number> {
-  try {
-    const res = await fetch(`${CONCERTPOS_URL}/rest/v1/rpc/get_next_invoice_number`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: CONCERTPOS_KEY,
-        Authorization: `Bearer ${CONCERTPOS_KEY}`,
-      },
-      body: JSON.stringify({ p_tcr_code: tcrCode }),
-    });
-    if (res.ok) return await res.json();
-  } catch { /* fallback */ }
-
-  // Fallback: dohvati max iz baze
-  try {
-    const res = await fetch(
-      `${CONCERTPOS_URL}/rest/v1/fiscal_invoices?tcr_code=eq.${tcrCode}&select=invoice_ord_num&order=invoice_ord_num.desc&limit=1`,
-      {
-        headers: {
-          apikey: CONCERTPOS_KEY,
-          Authorization: `Bearer ${CONCERTPOS_KEY}`,
-        },
-      }
-    );
-    if (res.ok) {
-      const data = await res.json();
-      return (data[0]?.invoice_ord_num || 0) + 1;
-    }
-  } catch { /* ignore */ }
-
-  return 1;
-}
 
 /**
+ * ZASTARJELO: certifikat je sada samo na serveru (Dinero CG API), pa se ovo vise ne zove pri naplati.
  * Dohvati Teconio test certifikat iz ConcertPOS baze (ako nema lokalno)
  */
 export async function loadTeconioCertificate(): Promise<boolean> {
@@ -189,82 +162,39 @@ export async function loadTeconioCertificate(): Promise<boolean> {
 }
 
 /**
- * Fiskalizuj racun
+ * Fiskalizuj racun pri naplati — preko edge funkcije moa-racun-fiskalizuj (Dinero CG API v1).
+ * Certifikat i podaci firme su na serveru; ovdje idu samo stavke i nacin placanja.
+ * `unitPriceWithVAT` je puna cijena bez popusta, popust ide kroz `rebatePercent`.
+ * `externalId` je id naplate: ponovljen poziv sa istim id-om vraca isti racun, nikad drugi.
  */
 export async function fiscalizeInvoice(
   items: FiscalItem[],
   payments: FiscalPayment[],
+  externalId: string = crypto.randomUUID(),
 ): Promise<FiscalResult> {
-  const config = loadFiscalConfig();
-  const pfxBase64 = loadCertificate();
-
-  if (!pfxBase64) {
-    return { success: false, error: 'Certifikat nije ucitan. Uploadujte P12 fajl u Fiscal podesavanjima.' };
-  }
-
   try {
-    // Dohvati sljedeci broj
-    const invoiceOrdNum = await getNextInvoiceNumber(config.tcrCode);
-
-    const body = {
-      sellerTIN: config.sellerTIN,
-      sellerName: config.sellerName,
-      businessUnitCode: config.businessUnitCode,
-      businessUnitAddress: config.businessUnitAddress,
-      businessUnitTown: config.businessUnitTown,
-      tcrCode: config.tcrCode,
-      softwareCode: config.softwareCode,
-      operatorCode: config.operatorCode,
-      invoiceOrdNum,
-      invoiceType: 'CASH',
-      items: items.map((item) => ({
-        name: item.name,
-        code: item.code || '',
-        unit: item.unit,
-        quantity: item.quantity,
-        unitPriceWithVAT: item.unitPriceWithVAT,
-        vatRate: item.vatRate,
-        rebatePercent: item.rebatePercent || 0,
-      })),
-      payments,
-      isProduction: config.isProduction,
-      pfxBase64,
-      pfxPassword: config.pfxPassword,
-    };
-
-    const res = await fetch(`${CONCERTPOS_URL}/functions/v1/fiscalize`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${CONCERTPOS_KEY}`,
+    const { data, error } = await supabase.functions.invoke('moa-racun-fiskalizuj', {
+      body: {
+        externalId,
+        metoda: payments[0]?.method === 'CARD' ? 'kartica' : 'gotovina',
+        stavke: items.map((i) => ({ naziv: i.name, cijena: i.unitPriceWithVAT, kolicina: i.quantity, popust: i.rebatePercent || 0 })),
       },
-      body: JSON.stringify(body),
     });
-
-    const text = await res.text();
-    let result: any;
-    try {
-      result = JSON.parse(text);
-    } catch {
-      return { success: false, error: `Neispravan odgovor: ${text.slice(0, 200)}` };
-    }
-
-    if (result.success) {
-      return {
-        success: true,
-        iic: result.iic,
-        fic: result.fic,
-        qrCodeUrl: result.qrCodeUrl,
-        invoiceNumber: result.invoiceNumber,
-        totals: result.totals,
-      };
-    }
-
+    if (error) return { success: false, error: `Fiskalni servis nije dostupan (${error.message}).` };
+    if (!data?.ok) return { success: false, error: data?.greska || 'Fiskalizacija nije uspjela' };
+    const r = data.racun;
     return {
-      success: false,
-      error: result.error?.message || result.rawResponse || 'Fiskalizacija nije uspjela',
+      success: true,
+      iic: r.iic,
+      fic: r.fic || undefined,
+      qrCodeUrl: r.qrUrl,
+      invoiceNumber: r.invoiceNumber,
+      totals: r.totals,
+      escposBase64: data.escposBase64 || undefined,
+      naCekanju: r.status === 'pending',
+      probno: !!r.probno,
     };
   } catch (err: any) {
-    return { success: false, error: err.message || 'Greska pri fiskalizaciji' };
+    return { success: false, error: err?.message || 'Greska pri fiskalizaciji' };
   }
 }

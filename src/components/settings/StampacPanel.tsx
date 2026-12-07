@@ -18,6 +18,63 @@ const POLJE = 'w-full min-h-10 px-3 py-2 border border-control rounded-xl text-s
 
 type Gdje = 'bridge' | 'provjera';
 
+// Zašto se Bridge ne javlja. Bridge sluša na http://127.0.0.1:9100, a noviji Chrome
+// stranici sa interneta to dozvoljava tek kad korisnik odobri pristup lokalnoj mreži.
+type BridgeRazlog = 'nije-windows' | 'zabranjeno' | 'trazi-dozvolu' | 'ne-javlja-se';
+
+// Ime dozvole se mijenjalo kroz verzije Chrome-a, pa probamo sva poznata.
+const LNA_DOZVOLE = ['loopback-network', 'local-network-access', 'local-network'];
+
+async function razlogBridge(): Promise<BridgeRazlog> {
+  if (!IS_WINDOWS) return 'nije-windows';
+  for (const ime of LNA_DOZVOLE) {
+    try {
+      const st = await navigator.permissions.query({ name: ime as PermissionName });
+      if (st.state === 'denied') return 'zabranjeno';
+      if (st.state === 'prompt') return 'trazi-dozvolu';
+      return 'ne-javlja-se';
+    } catch { /* ova verzija pregledača ne zna za to ime */ }
+  }
+  return 'ne-javlja-se';
+}
+
+const BRIDGE_HEALTH = 'http://127.0.0.1:9100/health';
+
+function BridgeRazlogPoruka({ razlog }: { razlog: BridgeRazlog }) {
+  return (
+    <div role="status" className="mb-4 border border-amber-200 bg-amber-50 rounded-lg p-4 flex items-start gap-2 text-sm text-amber-900">
+      <AlertTriangle size={18} className="mt-0.5 shrink-0" />
+      <div className="space-y-1">
+        {razlog === 'nije-windows' && (
+          <p>Bridge radi samo na Windows računaru. Na ovom računaru povežite štampač preko USB-a ili Bluetootha, u kartici ispod.</p>
+        )}
+        {razlog === 'zabranjeno' && (
+          <>
+            <p className="font-medium">Chrome ne dozvoljava ovoj stranici da se poveže sa Bridge-om.</p>
+            <p>Kliknite ikonicu lijevo od adrese stranice, otvorite „Podešavanja sajta“ i kod „Pristup lokalnoj mreži“ izaberite „Dozvoli“. Zatim osvježite stranicu.</p>
+          </>
+        )}
+        {razlog === 'trazi-dozvolu' && (
+          <>
+            <p className="font-medium">Chrome još nije dozvolio ovoj stranici da se poveže sa Bridge-om.</p>
+            <p>Kliknite „Provjeri Bridge“. Kad Chrome pita da li stranica smije da pristupi uređajima na lokalnoj mreži, izaberite „Dozvoli“.</p>
+          </>
+        )}
+        {razlog === 'ne-javlja-se' && (
+          <>
+            <p className="font-medium">Bridge se ne javlja na ovom računaru.</p>
+            <p>
+              Provjerite da li je zelena ikonica Bridge-a pored sata. Ako je nema, pokrenite <code>install.bat</code> ponovo kao administrator.
+              Ako je ikonica tu, otvorite <a href={BRIDGE_HEALTH} target="_blank" rel="noopener noreferrer" className="underline font-medium">adresu Bridge-a</a>.
+              Ako se pojavi tekst sa „ok“, Bridge radi, a vezu blokira Chrome: u „Podešavanjima sajta“ kod „Pristup lokalnoj mreži“ izaberite „Dozvoli“.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Poruka({ poruka, gdje }: { poruka: { ok: boolean; tekst: string; gdje: Gdje } | null; gdje: Gdje }) {
   if (poruka?.gdje !== gdje) return null;
   return <p role="status" className={`text-sm mt-3 ${poruka.ok ? 'text-green-700' : 'text-red-700'}`}>{poruka.tekst}</p>;
@@ -34,6 +91,15 @@ export default function StampacPanel() {
   const [ip, setIp] = useState(p.bridgeConfig?.ipAddress || '');
   const [port, setPort] = useState(String(p.bridgeConfig?.port || 9100));
   const [winStampac, setWinStampac] = useState(p.bridgeConfig?.windowsPrinter || '');
+  const [razlog, setRazlog] = useState<BridgeRazlog | null>(null);
+
+  // Dok se Bridge ne javlja, pokaži zašto: dozvola u Chrome-u ili Bridge nije pokrenut.
+  useEffect(() => {
+    if (p.bridgeAvailable) return;
+    let ziv = true;
+    void razlogBridge().then((r) => { if (ziv) setRazlog(r); });
+    return () => { ziv = false; };
+  }, [p.bridgeAvailable]);
 
   // Čim se ekran otvori, pitaj Bridge šta vidi na ovom računaru.
   useEffect(() => {
@@ -66,8 +132,8 @@ export default function StampacPanel() {
   async function osvjezi() {
     setOsvjezava(true);
     const ok = await p.refreshBridge();
+    if (!ok) setRazlog(await razlogBridge());
     setOsvjezava(false);
-    if (!ok) javi('bridge', false, 'Bridge se ne javlja na ovom računaru. Instalirajte ga ili ga pokrenite ponovo.');
   }
 
   function sacuvajRucno() {
@@ -142,6 +208,7 @@ export default function StampacPanel() {
           )
         ) : (
           <div className="mb-4 space-y-3">
+            {razlog && <BridgeRazlogPoruka razlog={razlog} />}
             <a href={BRIDGE_WINDOWS_ZIP} rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-xl text-sm font-medium bg-primary-700 text-white hover:bg-primary-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">
               <Download size={16} /> Preuzmi Bridge za Windows (v{BRIDGE_VERZIJA})

@@ -63,7 +63,7 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.ime || !form.prezime || !form.telefon || !form.pol) return;
+    if (!form.ime || !form.prezime || !form.telefon) return;
 
     // Clean empty strings to null for Supabase
     const cleaned: Record<string, unknown> = {};
@@ -98,11 +98,14 @@ export default function PatientForm({ isOpen, onClose, editPatient }: PatientFor
             <Input label="Ime *" value={form.ime} onChange={(e) => update('ime', e.target.value)} required />
             <Input label="Prezime *" value={form.prezime} onChange={(e) => update('prezime', e.target.value)} required />
             <Input label="Datum rođenja" type="date" value={form.datum_rodjenja} onChange={(e) => update('datum_rodjenja', e.target.value)} />
-            <Select label="Pol *" value={form.pol} onChange={(e) => update('pol', e.target.value)} required>
-              {polOptions.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </Select>
+            {/* Pol se ne traži pri prijavi pacijenta: pita se uz prvi termin (bira sliku za zone tretmana). */}
+            {isEdit && (
+              <Select label="Pol" value={form.pol} onChange={(e) => update('pol', e.target.value)}>
+                {polOptions.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </Select>
+            )}
             <Input label="Ime roditelja / staratelja" value={form.ime_roditelja} onChange={(e) => update('ime_roditelja', e.target.value)} />
             <Input label="JMBG" value={form.jmbg} onChange={(e) => update('jmbg', e.target.value)} />
           </div>

@@ -40,7 +40,7 @@ async function razlogBridge(): Promise<BridgeRazlog> {
 
 const BRIDGE_HEALTH = 'http://127.0.0.1:9100/health';
 
-function BridgeRazlogPoruka({ razlog }: { razlog: BridgeRazlog }) {
+function BridgeRazlogPoruka({ razlog, provjereno }: { razlog: BridgeRazlog; provjereno: string | null }) {
   return (
     <div role="status" className="mb-4 border border-amber-200 bg-amber-50 rounded-lg p-4 flex items-start gap-2 text-sm text-amber-900">
       <AlertTriangle size={18} className="mt-0.5 shrink-0" />
@@ -58,6 +58,7 @@ function BridgeRazlogPoruka({ razlog }: { razlog: BridgeRazlog }) {
           <>
             <p className="font-medium">Chrome još nije dozvolio ovoj stranici da se poveže sa Bridge-om.</p>
             <p>Kliknite „Provjeri Bridge“. Kad Chrome pita da li stranica smije da pristupi uređajima na lokalnoj mreži, izaberite „Dozvoli“.</p>
+            <p>Ako Chrome ne pita, kliknite ikonicu lijevo od adrese stranice, otvorite „Podešavanja sajta“ i kod „Pristup lokalnoj mreži“ izaberite „Dozvoli“.</p>
           </>
         )}
         {razlog === 'ne-javlja-se' && (
@@ -70,6 +71,7 @@ function BridgeRazlogPoruka({ razlog }: { razlog: BridgeRazlog }) {
             </p>
           </>
         )}
+        {provjereno && <p className="pt-1 font-medium">Provjereno u {provjereno}: Bridge se i dalje ne javlja.</p>}
       </div>
     </div>
   );
@@ -92,6 +94,8 @@ export default function StampacPanel() {
   const [port, setPort] = useState(String(p.bridgeConfig?.port || 9100));
   const [winStampac, setWinStampac] = useState(p.bridgeConfig?.windowsPrinter || '');
   const [razlog, setRazlog] = useState<BridgeRazlog | null>(null);
+  // Vrijeme zadnje ručne provjere, da se vidi da je klik na „Provjeri Bridge“ nešto uradio.
+  const [provjereno, setProvjereno] = useState<string | null>(null);
 
   // Dok se Bridge ne javlja, pokaži zašto: dozvola u Chrome-u ili Bridge nije pokrenut.
   useEffect(() => {
@@ -131,8 +135,14 @@ export default function StampacPanel() {
 
   async function osvjezi() {
     setOsvjezava(true);
+    const pocetak = Date.now();
     const ok = await p.refreshBridge();
-    if (!ok) setRazlog(await razlogBridge());
+    const r = ok ? null : await razlogBridge();
+    // Kratko vrti i kad Bridge odbije odmah, da se vidi da je provjera urađena.
+    const ostalo = 600 - (Date.now() - pocetak);
+    if (ostalo > 0) await new Promise((res) => setTimeout(res, ostalo));
+    setRazlog(r);
+    setProvjereno(ok ? null : new Intl.DateTimeFormat('sr-Latn-ME', { timeStyle: 'medium' }).format(new Date()));
     setOsvjezava(false);
   }
 
@@ -208,7 +218,7 @@ export default function StampacPanel() {
           )
         ) : (
           <div className="mb-4 space-y-3">
-            {razlog && <BridgeRazlogPoruka razlog={razlog} />}
+            {razlog && <BridgeRazlogPoruka razlog={razlog} provjereno={provjereno} />}
             <a href={BRIDGE_WINDOWS_ZIP} rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-xl text-sm font-medium bg-primary-700 text-white hover:bg-primary-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">
               <Download size={16} /> Preuzmi Bridge za Windows (v{BRIDGE_VERZIJA})

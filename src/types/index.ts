@@ -182,6 +182,9 @@ export interface Payment {
   napomena?: string;
   fiskalni_broj?: string;
   fiskalni_status?: 'pending' | 'success' | 'failed' | 'offline';
+  fic?: string;
+  iic?: string;
+  qr_code_url?: string;
   datum: string;
   vaucer_id?: string;
   naplatio_user_id?: string;

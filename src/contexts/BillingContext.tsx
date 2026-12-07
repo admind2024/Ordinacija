@@ -50,6 +50,10 @@ export function BillingProvider({ children }: { children: ReactNode }) {
       napomena: payment.napomena || null,
       datum: payment.datum,
       fiskalni_status: payment.fiskalni_status || null,
+      fiskalni_broj: payment.fiskalni_broj || null,
+      fic: payment.fic || null,
+      iic: payment.iic || null,
+      qr_code_url: payment.qr_code_url || null,
       vaucer_id: payment.vaucer_id || null,
       naplatio_user_id: payment.naplatio_user_id || null,
     }).select().single();

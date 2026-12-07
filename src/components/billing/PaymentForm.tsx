@@ -12,6 +12,10 @@ import { usePatients } from '../../contexts/PatientsContext';
 import { BREND, VALUTA, iznosSaKodom } from '../../lib/brend';
 import { obavijesti } from '../ui/dijalozi';
 import Textarea from '../ui/Textarea';
+import { useCalendar } from '../../contexts/CalendarContext';
+import { usePrinter } from '../../contexts/PrinterContext';
+import { fiscalizeInvoice, loadTeconioCertificate, type FiscalResult } from '../../lib/fiscalService';
+import { stavkeZaFiskal, stampajFiskalniRacun, ljekarNaRacunu } from '../../lib/fiskalniRacun';
 
 interface PaymentFormProps {
   isOpen: boolean;
@@ -23,6 +27,8 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
   const { patients } = usePatients();
   const { user } = useAuth();
   const { addPayment, getAppointmentBalance } = useBilling();
+  const { doctors } = useCalendar();
+  const stampac = usePrinter();
   const balance = getAppointmentBalance(appointment);
   const patient = patients.find((p) => p.id === appointment.patient_id);
 
@@ -44,7 +50,8 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
   const [iznos, setIznos] = useState(preostaloZaNaplatu > 0 ? preostaloZaNaplatu : 0);
   const [nacinPlacanja, setNacinPlacanja] = useState<'gotovina' | 'kartica' | 'bon' | 'transfer'>('gotovina');
   const [vaucer, setVaucer] = useState<Vaucer | null>(null);
-  const [fiskalizuj, setFiskalizuj] = useState(false);
+  // Fiskalni račun je uključen sam za gotovinu i karticu; ko ga neće, isključi ga.
+  const [fiskalizuj, setFiskalizuj] = useState(true);
   const [napomena, setNapomena] = useState('');
   const [saving, setSaving] = useState(false);
   // Postojeci aktivan dug ovog pacijenta — prikazujemo u crvenom warning-u
@@ -77,7 +84,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
 
   function getPaymentMethod(): PaymentMethod {
     if (nacinPlacanja === 'bon' || nacinPlacanja === 'transfer') return nacinPlacanja;
-    if (fiskalizuj) {
+    if (fiskalizuj && mozeFiskal) {
       return nacinPlacanja === 'kartica' ? 'kartica_fiskalni' : 'gotovina_fiskalni';
     }
     return nacinPlacanja;
@@ -124,6 +131,23 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
       }
     }
 
+    // Fiskalni račun: šalje se poreskoj prije snimanja uplate; uplata se snima i kad fiskalizacija ne uspije.
+    const izdajRacun = fiskalizuj && mozeFiskal;
+    const fiskalStavke = stavkeZaFiskal(appointment.services, popust);
+    let fiskal: FiscalResult | null = null;
+    if (izdajRacun) {
+      if (fiskalStavke.length === 0) {
+        fiskal = { success: false, error: 'Termin nema usluga za fiskalni račun.' };
+      } else {
+        try {
+          await loadTeconioCertificate();
+          fiskal = await fiscalizeInvoice(fiskalStavke, [{ method: nacinPlacanja === 'kartica' ? 'CARD' : 'BANKNOTE', amount: iznos }]);
+        } catch (err) {
+          fiskal = { success: false, error: err instanceof Error ? err.message : 'Greška pri fiskalizaciji' };
+        }
+      }
+    }
+
     const paymentId = await addPayment({
       id: `pay-${Date.now()}`,
       appointment_id: appointment.id,
@@ -131,7 +155,11 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
       metoda,
       napomena: napomena || undefined,
       datum: new Date().toISOString(),
-      fiskalni_status: fiskalizuj && mozeFiskal ? 'pending' : undefined,
+      fiskalni_status: izdajRacun ? (fiskal?.success ? 'success' : 'failed') : undefined,
+      fiskalni_broj: fiskal?.invoiceNumber,
+      fic: fiskal?.fic,
+      iic: fiskal?.iic,
+      qr_code_url: fiskal?.qrCodeUrl,
       vaucer_id: nacinPlacanja === 'bon' ? vaucer?.id : undefined,
       naplatio_user_id: user?.id,
     });
@@ -187,6 +215,17 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
           status: 'aktivan',
           napomena: napomena || null,
         });
+      }
+    }
+
+    // Štampa računa poslije naplate; recepcija dobija poruku samo kad nešto nije u redu.
+    if (izdajRacun && fiskal) {
+      if (!fiskal.success) {
+        void obavijesti(`Uplata je sačuvana, ali fiskalni račun nije izdat: ${fiskal.error ?? 'nepoznata greška'}.`);
+      } else {
+        const ljekar = ljekarNaRacunu(doctors.find((d) => d.id === appointment.doctor_id));
+        const r = await stampajFiskalniRacun(stampac, fiskalStavke, fiskal, { datum: new Date(), kartica: nacinPlacanja === 'kartica', ljekar });
+        if (!r.ok) void obavijesti(`Fiskalni račun ${fiskal.invoiceNumber} je izdat. ${r.tekst} Kopiju možete odštampati sa Početne.`);
       }
     }
 
@@ -319,7 +358,7 @@ export default function PaymentForm({ isOpen, onClose, appointment }: PaymentFor
                 key={id}
                 type="button"
                 aria-pressed={nacinPlacanja === id}
-                onClick={() => { setNacinPlacanja(id); if (id === 'bon' || id === 'transfer') setFiskalizuj(false); }}
+                onClick={() => { setNacinPlacanja(id); setFiskalizuj(id === 'gotovina' || id === 'kartica'); }}
                 className={`px-4 py-3 rounded-xl text-sm font-medium border-2 transition-all
                   ${nacinPlacanja === id ? active : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'}`}
               >

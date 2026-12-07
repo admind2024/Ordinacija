@@ -59,7 +59,7 @@ export interface BridgeConfig {
   paperWidth: 58 | 80;
 }
 
-interface PrinterContextType {
+export interface PrinterContextType {
   method: PrintMethod;
   usbDevice: USBPrinterDevice | null;
   bleDevice: BLEPrinterDevice | null;

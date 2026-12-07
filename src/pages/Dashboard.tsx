@@ -7,9 +7,9 @@ import { Printer, CheckCircle, XCircle, Receipt, AlertTriangle, Tag, Plus, Arrow
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import { openPrintReport, type FiscalPrintData } from '../components/examinations/PrintReport';
-import { fiscalizeInvoice, loadTeconioCertificate, loadFiscalConfig, type FiscalItem, type FiscalResult } from '../lib/fiscalService';
+import { fiscalizeInvoice, loadTeconioCertificate, type FiscalResult } from '../lib/fiscalService';
 import { usePrinter } from '../contexts/PrinterContext';
-import { napraviFiskalniRacun } from '../lib/escpos';
+import { stavkeZaFiskal as stavkeUsluga, stampajFiskalniRacun as stampajRacun, ljekarNaRacunu } from '../lib/fiskalniRacun';
 import { useCalendar } from '../contexts/CalendarContext';
 import { usePatients } from '../contexts/PatientsContext';
 import { supabase } from '../lib/supabase';
@@ -28,15 +28,9 @@ import { obavijesti } from '../components/ui/dijalozi';
 
 type FiskalSaUplatom = FiscalResult & { datum?: string; kartica?: boolean };
 
-/** Stavke za fiskalizaciju — iste za slanje u CIS i za štampu računa. */
-function stavkeZaFiskal(exam: { appointmentServices?: any[] }): FiscalItem[] {
-  return (exam.appointmentServices || []).map((svc: any) => ({
-    name: svc.naziv,
-    unit: 'kom',
-    quantity: Number(svc.kolicina) || 1,
-    unitPriceWithVAT: Number(svc.ukupno) / (Number(svc.kolicina) || 1),
-    vatRate: 21,
-  }));
+/** Stavke za fiskalizaciju pregleda — iste za slanje u CIS i za štampu računa. */
+function stavkeZaFiskal(exam: { appointmentServices?: any[] }) {
+  return stavkeUsluga(exam.appointmentServices);
 }
 
 function isLocalToday(isoStr: string): boolean {
@@ -190,27 +184,7 @@ export default function Dashboard() {
 
   /** Fiskalni račun na 80 mm štampač. Vraća poruku za recepciju (štampano ili zašto nije). */
   async function stampajFiskalniRacun(exam: ExamWithDetails, fd: FiscalResult, o: { datum: Date; kartica: boolean; kopija?: boolean }) {
-    if (!fd.iic || !fd.invoiceNumber) return { ok: false, tekst: 'Račun nema fiskalne podatke za štampu.' };
-    if (!stampac.isConnected) return { ok: false, tekst: 'Račun nije odštampan: štampač nije povezan (Podešavanja → Štampač).' };
-    const c = loadFiscalConfig();
-    const t = fd.totals;
-    const podaci = napraviFiskalniRacun({
-      firma: {
-        naziv: c.sellerName, adresa: c.businessUnitAddress, grad: c.businessUnitTown, pib: c.sellerTIN,
-        pj: c.businessUnitCode, enu: c.tcrCode, softver: c.softwareCode, operater: c.operatorCode,
-      },
-      broj: fd.invoiceNumber, iic: fd.iic, fic: fd.fic, qrUrl: fd.qrCodeUrl, datum: o.datum,
-      stavke: stavkeZaFiskal(exam).map((i) => ({ naziv: i.name, kolicina: i.quantity, cijenaSaPdv: i.unitPriceWithVAT, pdvStopa: i.vatRate })),
-      nacinPlacanja: o.kartica ? 'CARD' : 'BANKNOTE',
-      ukupno: t ? { bezPdv: t.totalWithoutVAT, pdv: t.totalVAT, ukupno: t.totalPrice } : undefined,
-      ljekar: exam.doctor ? `${exam.doctor.titula ? `${exam.doctor.titula} ` : ''}${exam.doctor.ime} ${exam.doctor.prezime}` : undefined,
-      kopija: o.kopija,
-      produkcija: c.isProduction,
-    }, stampac.bridgeConfig?.paperWidth ?? 80);
-    const ok = await stampac.print(podaci);
-    return ok
-      ? { ok: true, tekst: o.kopija ? 'Kopija računa je poslata na štampač.' : 'Račun je poslat na štampač.' }
-      : { ok: false, tekst: `Račun nije odštampan: ${stampac.lastError ?? 'štampa nije uspjela'}.` };
+    return stampajRacun(stampac, stavkeZaFiskal(exam), fd, { ...o, ljekar: ljekarNaRacunu(exam.doctor) });
   }
 
   async function kopijaRacuna(exam: ExamWithDetails) {
@@ -241,7 +215,8 @@ export default function Dashboard() {
   const { user } = useAuth();
   // Vaucer i prenos na racun se ne fiskalizuju pri naplati.
   const payMozeFiskal = BREND.fiskalizacija && (payMethod === 'gotovina' || payMethod === 'kartica');
-  const [payFiskalizuj, setPayFiskalizuj] = useState(false);
+  // Fiskalni račun je uključen sam za gotovinu i karticu; ko ga neće, isključi ga.
+  const [payFiskalizuj, setPayFiskalizuj] = useState(true);
   const [payNapomena, setPayNapomena] = useState('');
   const [paySaving, setPaySaving] = useState(false);
   const [payPopust, setPayPopust] = useState(0);
@@ -273,7 +248,7 @@ export default function Dashboard() {
     setPayAmount(ostatak > 0 ? ostatak : zaNaplatu);
     setPayMethod('gotovina');
     setPayVaucer(null);
-    setPayFiskalizuj(false);
+    setPayFiskalizuj(true);
     setPayNapomena('');
   }
 
@@ -319,6 +294,8 @@ export default function Dashboard() {
 
     // Ako treba fiskalizacija — wrap u try/catch da payment uvijek snimi
     let fiscalResultData: FiscalResult | null = null;
+    // Iste stavke idu poreskoj i na odštampani račun (sa popustom iz forme za naplatu).
+    const fiskalStavke = stavkeUsluga(payExam.appointmentServices, payPopust);
     if (payFiskalizuj && payMozeFiskal) {
       if (!payExam.appointmentServices || payExam.appointmentServices.length === 0) {
         setFiscalResult({ id: payExam.id, result: { success: false, error: 'Nema usluga za fiskalizaciju' } });
@@ -330,7 +307,7 @@ export default function Dashboard() {
       try {
         await loadTeconioCertificate();
 
-        const items = stavkeZaFiskal(payExam);
+        const items = fiskalStavke;
 
         const fiscalMethod = payMethod === 'kartica' ? 'CARD' : 'BANKNOTE';
         fiscalResultData = await fiscalizeInvoice(items, [
@@ -344,7 +321,7 @@ export default function Dashboard() {
       setFiscalizing(null);
       let stampa: { ok: boolean; tekst: string } | undefined;
       if (fiscalResultData.success) {
-        stampa = await stampajFiskalniRacun(payExam, fiscalResultData, { datum: new Date(), kartica: payMethod === 'kartica' });
+        stampa = await stampajRacun(stampac, fiskalStavke, fiscalResultData, { datum: new Date(), kartica: payMethod === 'kartica', ljekar: ljekarNaRacunu(payExam.doctor) });
       }
       setFiscalResult({ id: payExam.id, result: fiscalResultData, stampa });
 
@@ -1310,7 +1287,7 @@ export default function Dashboard() {
                     key={id}
                     type="button"
                     aria-pressed={payMethod === id}
-                    onClick={() => { setPayMethod(id); if (id === 'bon' || id === 'transfer') setPayFiskalizuj(false); }}
+                    onClick={() => { setPayMethod(id); setPayFiskalizuj(id === 'gotovina' || id === 'kartica'); }}
                     className={`px-4 py-2.5 rounded-lg text-sm font-medium border transition-all
                       ${payMethod === id
                         ? 'border-gray-900 bg-gray-900 text-white'

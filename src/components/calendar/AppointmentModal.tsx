@@ -358,7 +358,7 @@ export default function AppointmentModal({
                       type="button"
                       onClick={() => {
                         setSelectedPatientId(p.id);
-                        setPolIzbor('');
+                        if (p.pol) setPolIzbor('');
                         setShowPatientList(false);
                         setPatientSearch('');
                       }}
@@ -377,25 +377,24 @@ export default function AppointmentModal({
           )}
         </div>
 
-        {selectedPatient && (
-          <div>
-            <Select
-              label="Pol pacijenta *"
-              value={polTermina}
-              onChange={(e) => setPolIzbor(e.target.value as '' | 'zenski' | 'muski' | 'ostalo')}
-              required
-              aria-describedby="pol-pacijenta-pomoc"
-            >
-              <option value="">Izaberite…</option>
-              <option value="zenski">Ženski</option>
-              <option value="muski">Muški</option>
-              <option value="ostalo">Ostalo</option>
-            </Select>
-            <p id="pol-pacijenta-pomoc" className="mt-1 text-[13px] text-gray-600">
-              Po polu karton bira sliku za zone tretmana. Izbor se upisuje i u podatke pacijenta.
-            </p>
-          </div>
-        )}
+        {/* Pol se vidi odmah po otvaranju forme, i prije izbora pacijenta. */}
+        <div>
+          <Select
+            label="Pol pacijenta *"
+            value={polTermina}
+            onChange={(e) => setPolIzbor(e.target.value as '' | 'zenski' | 'muski' | 'ostalo')}
+            required
+            aria-describedby="pol-pacijenta-pomoc"
+          >
+            <option value="">Izaberite…</option>
+            <option value="zenski">Ženski</option>
+            <option value="muski">Muški</option>
+            <option value="ostalo">Ostalo</option>
+          </Select>
+          <p id="pol-pacijenta-pomoc" className="mt-1 text-[13px] text-gray-600">
+            Po polu karton bira sliku za zone tretmana. Izbor se upisuje i u podatke pacijenta.
+          </p>
+        </div>
 
         {/* Doktor i Ordinacija */}
         <div className="grid grid-cols-2 gap-4">

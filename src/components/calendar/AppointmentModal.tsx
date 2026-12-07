@@ -58,8 +58,9 @@ export default function AppointmentModal({
   }, []);
 
   const [patientSearch, setPatientSearch] = useState('');
-  // Pol pacijenta bez upisanog pola: obavezan uz termin, jer bira sliku za zone tretmana u kartonu.
-  const [polIzbor, setPolIzbor] = useState<'' | 'zenski' | 'muski'>('');
+  // Pol pacijenta se bira uz svaki termin (obavezan, jer bira sliku za zone tretmana u kartonu).
+  // Prazno = ostaje pol upisan u podacima pacijenta; izbor se upisuje i u podatke pacijenta.
+  const [polIzbor, setPolIzbor] = useState<'' | 'zenski' | 'muski' | 'ostalo'>('');
   const [selectedPatientId, setSelectedPatientId] = useState(editAppointment?.patient_id || defaultPatientId || '');
   const [doctorId, setDoctorId] = useState(editAppointment?.doctor_id || defaultDoctorId || doctors[0]?.id || '');
   const [roomId, setRoomId] = useState(editAppointment?.room_id || rooms[0]?.id || '');
@@ -139,7 +140,8 @@ export default function AppointmentModal({
   }, [patientSearch, patients]);
 
   const selectedPatient = patients.find((p) => p.id === selectedPatientId);
-  const faliPol = !!selectedPatient && !selectedPatient.pol;
+  const polTermina = polIzbor || selectedPatient?.pol || '';
+  const faliPol = !!selectedPatient && !polTermina;
 
   const filteredServiceResults = useMemo(() => {
     // Pretraga bez obzira na kvacice i redoslijed rijeci; lista prikazuje SVE usluge (skroluje se).
@@ -209,7 +211,7 @@ export default function AppointmentModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedPatientId || !doctorId || !roomId) return;
-    if (faliPol && !polIzbor) return;
+    if (faliPol) return;
 
     const pocetak = new Date(`${datum}T${vrijeme}:00`);
     const kraj = addMinutes(pocetak, trajanje);
@@ -255,7 +257,7 @@ export default function AppointmentModal({
     const nedostupan = raspored ? provjeriDostupnost(doctorId, pocetak, kraj, raspored) : null;
     if (nedostupan && !(await potvrdi('Ipak zakazati termin?', { opis: nedostupan, potvrdi: 'Zakaži termin' }))) return;
 
-    if (faliPol && polIzbor) await updatePatient(selectedPatientId, { pol: polIzbor });
+    if (selectedPatient && polIzbor && polIzbor !== selectedPatient.pol) await updatePatient(selectedPatientId, { pol: polIzbor });
 
     if (isEdit && editAppointment) {
       updateAppointment(editAppointment.id, {
@@ -375,21 +377,22 @@ export default function AppointmentModal({
           )}
         </div>
 
-        {faliPol && (
+        {selectedPatient && (
           <div>
             <Select
               label="Pol pacijenta *"
-              value={polIzbor}
-              onChange={(e) => setPolIzbor(e.target.value as '' | 'zenski' | 'muski')}
+              value={polTermina}
+              onChange={(e) => setPolIzbor(e.target.value as '' | 'zenski' | 'muski' | 'ostalo')}
               required
               aria-describedby="pol-pacijenta-pomoc"
             >
               <option value="">Izaberite…</option>
               <option value="zenski">Ženski</option>
               <option value="muski">Muški</option>
+              <option value="ostalo">Ostalo</option>
             </Select>
             <p id="pol-pacijenta-pomoc" className="mt-1 text-[13px] text-gray-600">
-              Pacijentu nije upisan pol. Po njemu karton bira sliku za zone tretmana, a upisuje se i u podatke pacijenta.
+              Po polu karton bira sliku za zone tretmana. Izbor se upisuje i u podatke pacijenta.
             </p>
           </div>
         )}
